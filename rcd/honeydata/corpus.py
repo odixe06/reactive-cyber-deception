@@ -5,8 +5,14 @@ Financial Documents" (paper ref [38]). Header/footer with employee names, IDs,
 projects and addresses: Faker, fixed seed. Output JSONL, one document per line:
     {doc_id, template, text, pii: [{type, value}], source_row}
 
+v1: as above (43 % of the words are sensitive values). v2: the same documents with narrative
+paragraphs of public 10-K filings (EDGAR-CORPUS, data/raw/edgar/2020/test.jsonl) inserted around
+the body until sensitive values are at most --target of the words (user decision 2026-10-21;
+docs/fidelity-audit.md).
+
 Usage:
-    python -m rcd.honeydata.corpus --n 1000 --seed 42 --out data/corpus/docs.jsonl
+    python -m rcd.honeydata.corpus --n 1000 --seed 42                  # data/corpus/docs.jsonl
+    python -m rcd.honeydata.corpus --version v2 --target 0.09          # data/corpus/docs_v2.jsonl
 """
 from __future__ import annotations
 
@@ -20,8 +26,13 @@ import ftfy
 import pandas as pd
 from faker import Faker
 
+from .sanitize import PLACEHOLDER_RE, sanitize
+
 MENDELEY_TRAIN = Path("data/raw/mendeley/Training_Set.xlsx")
 MENDELEY_SHA256 = "5f960d4f2d17762b75317565dc61b6382d99693983ae7e8a2d2a0070ec96942c"
+EDGAR = Path("data/raw/edgar/2020/test.jsonl")   # hf: eloukas/edgar-corpus (Apache-2.0)
+EDGAR_REJECT = re.compile(r"@|https?://|www\.|\(\d{3}\)|\b(?:Mr|Ms|Mrs|Dr)\.|\bItem\s+\d|Table of Contents", re.I)
+WORD_RE = re.compile(r"\w+")
 
 # Mendeley column -> PII type
 MENDELEY_PII = {
@@ -189,6 +200,49 @@ def make_header_fields(fake: Faker, rng: random.Random, company: str) -> tuple[d
     return f, pii
 
 
+def edgar_paragraphs(path: Path, seed: int) -> list[str]:
+    """Narrative paragraphs of 10-K filings (Business, Risk Factors, MD&A) with no personal data."""
+    out, seen = [], set()
+    with path.open() as fh:
+        for line in fh:
+            filing = json.loads(line)
+            for sec in ("section_1", "section_1A", "section_7"):
+                for par in (filing.get(sec) or "").split("\n"):
+                    par = re.sub(r"\s+", " ", ftfy.fix_text(par)).strip()
+                    if (250 <= len(par) <= 900 and par[0].isupper() and par.endswith(".") and par not in seen
+                            and not EDGAR_REJECT.search(par)
+                            and sum(c.isdigit() for c in par) <= 0.05 * len(par)):
+                        seen.add(par)
+                        out.append(par)
+    random.Random(seed).shuffle(out)
+    return out
+
+
+def pii_word_fraction(text: str, pii: list[dict]) -> float:
+    template, _ = sanitize(text, pii)
+    kept = len(WORD_RE.findall(PLACEHOLDER_RE.sub(" ", template)))
+    return 1 - kept / max(1, len(WORD_RE.findall(text)))
+
+
+def dilute(docs: list[dict], paragraphs: list[str], target: float) -> list[dict]:
+    """Corpus v2: insert non-sensitive corporate paragraphs around each body until the sensitive
+    values are at most `target` of the words (paper's SS of 0.90-0.93 implies ~7-10 %)."""
+    it = iter(paragraphs)
+    out = []
+    for d in docs:
+        body = d["body"]
+        before, after = [], []
+        text = d["text"]
+        while pii_word_fraction(text, d["pii"]) > target:
+            (before if len(before) <= len(after) else after).append(next(it))
+            new_body = "\n\n".join(before + [body] + after)
+            text = d["text"].replace(body, new_body, 1)
+        out.append({**{k: v for k, v in d.items() if k != "body"}, "text": text,
+                    "edgar_paragraphs": len(before) + len(after),
+                    "pii_word_fraction": round(pii_word_fraction(text, d["pii"]), 4)})
+    return out
+
+
 def build(n: int, seed: int, max_body_chars: int, src: Path = MENDELEY_TRAIN) -> list[dict]:
     df = pd.read_excel(src)
     df = df[df["Text"].map(lambda t: isinstance(t, str) and len(t) <= max_body_chars)]
@@ -220,7 +274,7 @@ def build(n: int, seed: int, max_body_chars: int, src: Path = MENDELEY_TRAIN) ->
                 seen.add(p["value"])
                 pii.append(p)
         docs.append({"doc_id": f"d{i:04d}", "template": template, "text": text,
-                     "pii": pii, "source_row": int(row_idx)})
+                     "pii": pii, "source_row": int(row_idx), "body": body})
     return docs
 
 
@@ -229,9 +283,19 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--max-body-chars", type=int, default=1500)
-    ap.add_argument("--out", type=Path, default=Path("data/corpus/docs.jsonl"))
+    ap.add_argument("--version", choices=["v1", "v2"], default="v1")
+    ap.add_argument("--target", type=float, default=0.09, help="v2: max fraction of words that are sensitive values")
+    ap.add_argument("--out", type=Path)
     args = ap.parse_args()
     docs = build(args.n, args.seed, args.max_body_chars)
+    if args.version == "v2":
+        if not EDGAR.exists():
+            from huggingface_hub import hf_hub_download
+            hf_hub_download("eloukas/edgar-corpus", "2020/test.jsonl", repo_type="dataset", local_dir=str(EDGAR.parents[1]))
+        docs = dilute(docs, edgar_paragraphs(EDGAR, args.seed), args.target)
+    else:
+        docs = [{k: v for k, v in d.items() if k != "body"} for d in docs]
+    args.out = args.out or Path("data/corpus/docs.jsonl" if args.version == "v1" else "data/corpus/docs_v2.jsonl")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w") as fh:
         for d in docs:

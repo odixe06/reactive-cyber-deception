@@ -3,6 +3,8 @@
 Usage:
     python -m rcd.honeydata.evaluate                       # every file in results/exp3/generations
     python -m rcd.honeydata.evaluate --gen results/exp3/generations/x.jsonl --require 1000
+    python -m rcd.honeydata.evaluate --corpus data/corpus/docs_v2.jsonl \
+        --gen-dir results/exp3/v2/run1/generations --out-dir results/exp3/v2/run1
 Writes results/exp3/metrics/<slug>.csv (per document) and results/exp3/summary.json.
 """
 from __future__ import annotations
@@ -95,12 +97,13 @@ def summarize(df: pd.DataFrame, n_corpus: int, corpus_level: dict) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--gen", type=Path, nargs="*")
+    ap.add_argument("--gen-dir", type=Path, default=GEN_DIR)
     ap.add_argument("--corpus", type=Path, default=Path("data/corpus/docs.jsonl"))
     ap.add_argument("--out-dir", type=Path, default=Path("results/exp3"))
     ap.add_argument("--require", type=int, help="fail if a file scores fewer documents than this")
     args = ap.parse_args()
     corpus = {d["doc_id"]: d for d in load_corpus(args.corpus)}
-    gens = args.gen or sorted(GEN_DIR.glob("*.jsonl"))
+    gens = args.gen or sorted(args.gen_dir.glob("*.jsonl"))
     embedders = {"bert": M.Embedder(M.BERT_MODEL), "minilm": M.Embedder(M.EMBED_MODEL)}
     cache = EmbeddingCache(embedders)
     all_pairs = {g: load_pairs(g, corpus) for g in gens}

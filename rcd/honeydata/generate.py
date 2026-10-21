@@ -3,8 +3,11 @@
 Usage:
     python -m rcd.honeydata.generate --provider gemini:gemini-3.5-flash-lite --limit 20
     python -m rcd.honeydata.generate --provider groq:openai/gpt-oss-20b
-Output: results/exp3/generations/<provider-slug>.jsonl (one record per doc_id; reruns skip
-documents already generated without error).
+    python -m rcd.honeydata.generate --provider gemini:gemini-3.5-flash-lite --corpus data/corpus/docs_v2.jsonl \
+        --out-dir results/exp3/v2/run1/generations --wait-on-quota
+Output: <out-dir>/<provider-slug>.jsonl, default results/exp3/generations (one record per doc_id; reruns
+skip documents already generated without error). --wait-on-quota sleeps through a daily quota
+instead of stopping, so one background process finishes a multi-day run.
 """
 from __future__ import annotations
 
@@ -44,10 +47,10 @@ def load_done(out: Path) -> dict[str, dict]:
     return done
 
 
-def run(spec: str, corpus: Path, out: Path | None, limit: int | None, workers: int,
-        params: GenParams, rpm: int | None, tpm: int | None) -> Path:
+def run(spec: str, corpus: Path, out: Path, limit: int | None, workers: int,
+        params: GenParams, rpm: int | None, tpm: int | None) -> bool:
+    """Generate the missing documents; True when it stopped on a daily quota."""
     provider = make_provider(spec, rpm=rpm, tpm=tpm)
-    out = out or GEN_DIR / f"{slug(spec)}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     docs = load_corpus(corpus)[:limit] if limit else load_corpus(corpus)
     done = load_done(out)
@@ -90,7 +93,7 @@ def run(spec: str, corpus: Path, out: Path | None, limit: int | None, workers: i
             if i % 25 == 0 or i == len(futs):
                 el = time.time() - t_start
                 print(f"  {i}/{len(futs)} errors={n_err} elapsed={el/60:.1f} min", flush=True)
-    return out
+    return stop.is_set()
 
 
 def main() -> None:
@@ -98,6 +101,9 @@ def main() -> None:
     ap.add_argument("--provider", required=True)
     ap.add_argument("--corpus", type=Path, default=Path("data/corpus/docs.jsonl"))
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--out-dir", type=Path, default=GEN_DIR)
+    ap.add_argument("--wait-on-quota", type=int, nargs="?", const=1800, metavar="SECONDS",
+                    help="on a daily quota, sleep this long (default 1800 s) and resume instead of stopping")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--temperature", type=float, default=0.7)
@@ -107,8 +113,12 @@ def main() -> None:
     ap.add_argument("--tpm", type=int)
     args = ap.parse_args()
     load_dotenv(".env")
-    run(args.provider, args.corpus, args.out, args.limit, args.workers,
-        GenParams(args.temperature, args.top_p, args.max_tokens), args.rpm, args.tpm)
+    out = args.out or args.out_dir / f"{slug(args.provider)}.jsonl"
+    params = GenParams(args.temperature, args.top_p, args.max_tokens)
+    while run(args.provider, args.corpus, out, args.limit, args.workers, params, args.rpm, args.tpm) \
+            and args.wait_on_quota:
+        print(f"  sleeping {args.wait_on_quota} s for the quota ({time.strftime('%Y-%m-%d %H:%M')})", flush=True)
+        time.sleep(args.wait_on_quota)
 
 
 if __name__ == "__main__":

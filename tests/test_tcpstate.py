@@ -1,0 +1,149 @@
+"""Handover logic against a toy model of TCP endpoints (no network).
+
+The client keeps one byte stream with the 'server'; after the handover the server is a honey
+backend with a different ISN, window scale and timestamp clock. The client must see a single
+continuous connection: contiguous seq numbers, its acks valid for the honey, monotonic TSval.
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "controller"))
+
+from rcd_controller.tcpstate import (ACK, ESTABLISHED, HANDOVER, PSH, RST, SYN, Endpoint,  # noqa: E402
+                                     Flow, Handover, Seg, add, sub)
+
+C = Endpoint("10.0.0.3", 33333, "00:00:00:00:00:03")
+S = Endpoint("10.0.0.1", 11111, "00:00:00:00:00:01")
+
+
+def established_flow():
+    syn = Seg(seq=1000, ack=0, flags=SYN, window=64240, tsval=500, tsecr=0, mss=1460, wscale=7, sack_perm=True)
+    f = Flow(client=C, server=S, client_port=3, victim_port=1, backend_port=1, c_syn=syn)
+    f.on_client(syn)
+    synack = Seg(seq=7000, ack=1001, flags=SYN | ACK, window=65160, tsval=90000, tsecr=500, mss=1460, wscale=7)
+    f.on_server(synack)
+    f.on_client(Seg(seq=1001, ack=7001, flags=ACK, tsval=501, tsecr=90000))
+    return f
+
+
+def exchange(f, n, req=b"sent=%d hello", resp=b"hello back %d"):
+    """n request/response rounds through the identity translator (before any redirect)."""
+    cseq, sseq = f.c_nxt, f.s_nxt
+    for i in range(n):
+        q = req % i
+        f.on_client(Seg(seq=cseq, ack=sseq, flags=PSH | ACK, payload=q, tsval=600 + i, tsecr=90000 + i))
+        f.on_backend_ack(Seg(seq=sseq, ack=add(cseq, len(q)), flags=ACK))
+        cseq = add(cseq, len(q))
+        r = resp % i
+        f.on_server(Seg(seq=sseq, ack=cseq, flags=PSH | ACK, payload=r, tsval=90001 + i, tsecr=600 + i))
+        sseq = add(sseq, len(r))
+        f.on_client(Seg(seq=cseq, ack=sseq, flags=ACK, tsval=601 + i, tsecr=90001 + i))
+    return cseq, sseq
+
+
+def test_tracking_and_quiescence():
+    f = established_flow()
+    cseq, sseq = exchange(f, 5)
+    assert f.state == ESTABLISHED and f.c_nxt == cseq and f.s_nxt == sseq
+    assert f.quiescent and not f.pending and f.c2s_data_pkts == 5
+
+
+def test_handover_without_pending_request():
+    f = established_flow()
+    cseq, sseq = exchange(f, 3)
+    h = Handover(f, port=2)
+    syn = h.start()
+    assert f.state == HANDOVER
+    assert syn.flags == SYN and syn.seq == sub(cseq, 1) and syn.wscale == 7 and syn.mss == 1460
+    honey = Seg(seq=4_000_000_000, ack=cseq, flags=SYN | ACK, tsval=12, tsecr=syn.tsval, wscale=5)
+    segs, rsts = h.on_synack(honey)
+    assert len(segs) == 1 and segs[0].flags == ACK and segs[0].seq == cseq and segs[0].ack == 4_000_000_001
+    assert [r.seq for r in rsts] == [cseq] and rsts[0].flags == RST
+    assert f.backend_port == 2 and f.redirected and f.state == ESTABLISHED
+
+    # next request from the client, acking server bytes in the client-facing space
+    q = b"after"
+    to_honey = f.xlate.to_backend(Seg(seq=cseq, ack=sseq, flags=PSH | ACK, payload=q, tsval=700, tsecr=f.s_tsval, sack=[(sseq, add(sseq, 5))]))
+    assert to_honey.seq == cseq                       # client space untouched
+    assert to_honey.ack == 4_000_000_001              # = honey's next byte
+    assert to_honey.tsecr == 11                       # victim's last TSval maps just below the honey clock
+    assert to_honey.sack == [(4_000_000_001, 4_000_000_006)]
+
+    # honey's reply lands exactly where the victim's stream stopped
+    reply = Seg(seq=4_000_000_001, ack=add(cseq, len(q)), flags=PSH | ACK, payload=b"honey says hi", tsval=13, window=1000)
+    to_client = f.xlate.to_client(reply)
+    assert to_client.seq == sseq
+    assert to_client.tsval > f.s_tsval                 # monotonic for PAWS
+    assert to_client.window == (1000 << 5) >> 7        # rescaled to the victim's wscale
+
+
+def test_handover_replays_unanswered_request():
+    f = established_flow()
+    cseq, sseq = exchange(f, 2)
+    q = b"cat /etc/shadow"
+    f.on_client(Seg(seq=cseq, ack=sseq, flags=PSH | ACK, payload=q, tsval=800, tsecr=f.s_tsval))
+    assert bytes(f.pending) == q and f.pending_seq == cseq
+    h = Handover(f, port=2)
+    syn = h.start()
+    assert syn.seq == sub(cseq, 1)                      # honey will expect the unanswered request
+    segs, _ = h.on_synack(Seg(seq=55, ack=cseq, flags=SYN | ACK, tsval=1, wscale=7))
+    assert [s.payload for s in segs] == [b"", q]
+    assert segs[1].seq == cseq and f.b_ack == add(cseq, len(q))
+
+
+def test_retransmission_does_not_duplicate_pending():
+    f = established_flow()
+    cseq, sseq = exchange(f, 1)
+    q = b"abcdef"
+    f.on_client(Seg(seq=cseq, ack=sseq, flags=PSH | ACK, payload=q))
+    f.on_client(Seg(seq=cseq, ack=sseq, flags=PSH | ACK, payload=q))           # full retransmission
+    f.on_client(Seg(seq=add(cseq, 3), ack=sseq, flags=PSH | ACK, payload=b"defgh"))  # overlap + 2 new
+    assert bytes(f.pending) == b"abcdefgh" and f.c_nxt == add(cseq, 8)
+
+
+def test_restore_back_to_victim_composes_offsets():
+    f = established_flow()
+    cseq, sseq = exchange(f, 2)
+    h = Handover(f, port=2)
+    h.start()
+    h.on_synack(Seg(seq=100, ack=cseq, flags=SYN | ACK, tsval=5, wscale=7))
+    # one round with the honey: client-facing view keeps advancing
+    q, r = b"q", b"rr"
+    f.on_client(Seg(seq=cseq, ack=sseq, flags=PSH | ACK, payload=q, tsval=900))
+    back = f.xlate.to_client(Seg(seq=101, ack=add(cseq, 1), flags=PSH | ACK, payload=r, tsval=6))
+    f.on_server(back)
+    assert back.seq == sseq
+    cseq, sseq = add(cseq, 1), add(sseq, 2)
+    f.on_client(Seg(seq=cseq, ack=sseq, flags=ACK, tsval=901))
+    assert f.quiescent
+    # false positive: move back to the victim (new connection on its listening socket)
+    h2 = Handover(f, port=1)
+    syn = h2.start()
+    assert syn.seq == sub(cseq, 1)
+    h2.on_synack(Seg(seq=777, ack=cseq, flags=SYN | ACK, tsval=50, wscale=7))
+    assert not f.redirected and f.backend_port == 1 and f.migrations == 2
+    assert f.xlate.to_client(Seg(seq=778, ack=cseq, flags=ACK)).seq == sseq
+
+
+def test_wraparound():
+    f = established_flow()
+    f.s_nxt = (1 << 32) - 3
+    f.c_ack = f.s_nxt
+    h = Handover(f, port=2)
+    h.start()
+    h.on_synack(Seg(seq=10, ack=f.c_nxt, flags=SYN | ACK))
+    assert f.xlate.to_client(Seg(seq=11, ack=0, flags=ACK)).seq == (1 << 32) - 3
+    assert f.xlate.to_client(Seg(seq=15, ack=0, flags=ACK)).seq == 1
+
+
+def test_request_answered_by_old_backend_during_handover_is_still_replayed():
+    """Smoke-test regression: the victim answered the pending request after the SYN went out."""
+    f = established_flow()
+    cseq, sseq = exchange(f, 2)
+    q = b"sent=106 Hello, server1 test"
+    f.on_client(Seg(seq=cseq, ack=sseq, flags=PSH | ACK, payload=q))
+    h = Handover(f, port=2)
+    h.start()
+    f.on_server(Seg(seq=sseq, ack=add(cseq, len(q)), flags=PSH | ACK, payload=b"late victim reply"))  # must not happen in app, but logic must not lose bytes
+    segs, _ = h.on_synack(Seg(seq=9, ack=cseq, flags=SYN | ACK, wscale=7))
+    assert b"".join(s.payload for s in segs) == q and segs[1].seq == cseq

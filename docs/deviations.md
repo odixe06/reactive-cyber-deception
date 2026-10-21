@@ -20,12 +20,16 @@ Mỗi dòng: chỗ bài bỏ ngỏ hoặc không làm được → lựa chọn 
 | N12 | Case "1 Attacker – 2 Attacks": attack ở gói 100 và 200 | Alert thứ 2 → **restore** về victim (`exp1_seq.yaml`); case one/two: bỏ qua alert lặp (`exp1.yaml`) | Code Mininet của tác giả đảo chiều ở alert thứ 2; §4.2.1 "controller can revert the connection if the IDS reissues an alert" |
 | N13 | §4.2.3 thông lượng ~9.9 / 51 / 1.2 Mbit/s (không nói cách đạt) | Giới hạn link attacker bằng `tbf` 10 / 52 / 10 Mbit/s; MQTT feed 150 msg/s × 1000 B; SSH: upload qua stunnel; HTTP/2: `h2load` tải lặp trên 1 kết nối | Workload phải có gói PSH/ACK client→server để rule "gói thứ 100" kích hoạt |
 | N14 | KS "mỗi 500 inter-packet interval" | Cửa sổ 500 IPI chiều bulk; mỗi cửa sổ sau redirect so với cửa sổ cuối trước redirect; thêm đối chứng trước–trước | Bài không nói mẫu so sánh |
+| N15 | Số gói mỗi lần chạy không nêu trong chữ | Theo trục x của hình: Exp1 250 (Fig. 4), Exp2 125 (Fig. 5), Exp4 120 (Fig. 8) | Hình là nguồn duy nhất của bài cho thông số này |
+| N16 | Bước 3–4 §3.2 không nói lúc nào bắt tay với honey | Bắt tay với honey **ngay lúc alert** (`PreHandshake`), dùng lại lúc cắt; `RCD_HANDSHAKE_AT_ALERT=0` = bắt tay lúc cắt để so | Code tác giả gửi SYN lúc alert; bắt tay lúc cắt cộng ~4 ms vào gói 101 (lệch tiêu chí ≤ 3 ms) |
+| N17 | Phiên ứng dụng mã hóa tiếp tục trên honey (§4.2.3) nhưng không mô tả cơ chế | **CRIU** chuyển cây tiến trình dịch vụ của victim kèm socket TCP sang netns honey (cùng IP/MAC); controller giữ gói client trong lúc chuyển (~0.2 s), không dịch seq | Honey là instance khác thì không có khóa phiên TLS/SSH nên phiên đứt; user chốt CRIU 2026-10-21 |
+| N18 | Số lần chạy không nêu | 100 lần / cấu hình, chạy xen kẽ (`rcd.netexp.campaign`), báo trung bình ± SD và tỉ lệ đạt | User 2026-10-21/22 |
 
 ## Honeydata (Exp3)
 
 | # | Bài | Rebuild | Lý do |
 |---|---|---|---|
-| H1 | Llama3 8B, GPT-3.5 Turbo 0613, Gemini 1.5 Pro | Llama 3.1 8B (Groq + Kaggle), Gemini (bản hiện hành qua API), Qwen3-8B và Mistral-7B (Kaggle) | Model cũ đã ngừng; không có key OpenAI; user chọn 2026-10-21 |
+| H1 | Llama3 8B, GPT-3.5 Turbo 0613, Gemini 1.5 Pro | Llama-3-8B-Instruct (`NousResearch/Meta-Llama-3-8B-Instruct`, file trùng bản Meta) tự host Kaggle vLLM fp16; `openai/gpt-oss-20b` tự host Kaggle llama.cpp (GGUF MXFP4 gốc, `reasoning_effort=low`); `gemini-3.5-flash-lite` qua API | GPT-3.5 0613 và Gemini 1.5 Pro đã ngừng; không có key OpenAI; dòng Gemini Pro free trả 429; chỉ dùng model của bài (user 2026-10-21) |
 | H2 | 1000 tài liệu kiểu doanh nghiệp, mô phỏng theo [38] | Thân = văn bản Mendeley [38] (sửa mojibake); header/footer doanh nghiệp (tên nhân viên, ID, dự án, địa chỉ) sinh bằng Faker; seed cố định | Bài không công bố corpus |
 | H3 | "Section" | Khối không rỗng ngăn bởi dòng trống | Định nghĩa khách quan, tái lập được |
 | H4 | P = dấu câu | Số ký tự thuộc `string.punctuation` | — |
@@ -34,4 +38,5 @@ Mỗi dòng: chỗ bài bỏ ngỏ hoặc không làm được → lựa chọn 
 | H7 | SS = 1 − JSD(P_o, P_f) | **Chính:** JSD divergence cơ số 2 trên tần suất từ (lowercase `\w+`) **từng tài liệu** (`SS_doc`, đúng chữ "the original and false document"); báo thêm mức **corpus** (`SS_corpus`) và biến thể distance | Tài liệu ngắn, nhiều PII → `SS_doc` ≈ 0.61–0.64 kể cả Faker; `SS_corpus` Faker 0.90 (gần bài 0.90–0.93) nhưng LLM chỉ 0.68 — LLM lặp giá trị giả khuôn mẫu (John Smith, 4111…, 555-…) |
 | H8 | Input LLM = "sanitized sample" | PII thay bằng placeholder có kiểu `[[NAME_1]]`, cùng giá trị → cùng placeholder | Theo §3.3; không gửi PII thật ra API |
 | H9 | Prompt / tham số sinh không công bố | temperature 0.7, top_p 0.95, prompt trong `rcd/honeydata/prompts.py` | — |
+| H11 | Corpus 1000 tài liệu doanh nghiệp theo [38] | **v2**: v1 + đoạn văn 10-K thật từ EDGAR-CORPUS (không PII) tới khi PII ≈ 8.5 % số từ; v1 giữ làm tham chiếu | v1 có 43 % số từ là PII → SS tối đa ~0.64 kể cả Faker; SS 0.90–0.93 của bài ngụ ý 7–10 % (user chốt 2026-10-21) |
 | H10 | — | Thêm metric phụ (không có trong bài): tỉ lệ rò PII gốc, tỉ lệ placeholder sót | Bộ ba FC/CC/SS cho điểm tối đa khi chép nguyên bản gốc; cần kiểm tra honeydata có thật sự thay dữ liệu nhạy cảm |

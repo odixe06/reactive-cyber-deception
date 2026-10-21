@@ -1,0 +1,76 @@
+# Rà soát độ trung thành với bài báo (2026-10-21)
+
+Nguyên tắc (user, 2026-10-21): **chỉ build theo bài báo**. Thứ tự ưu tiên khi quyết định: (1) chữ trong bài, (2) hình/bảng trong bài, (3) code của tác giả [12] khi bài không nói, (4) lựa chọn của rebuild chỉ khi cả ba im lặng hoặc không chạy được trong môi trường này — và phải ghi lý do. Những gì user yêu cầu thêm (100 lần/cấu hình, ghi số liệu từng lần, 2 lần sinh/model ở Exp3) giữ nguyên vì không đổi phương pháp của bài.
+
+Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt buộc (bài/code không chạy được hoặc không có tài nguyên) · 🔧 lệch do lựa chọn → **sửa về bài** · ➖ ngoài bài → **bỏ khỏi đánh giá** · ❓ bài mơ hồ, cần user chốt.
+
+## Kiến trúc và redirection (§3, Fig. 1–3, Algorithm 1)
+
+| Mục | Bài | Rebuild | Trạng thái → hành động |
+|---|---|---|---|
+| IDS Snort + Analyzer CIA + Post collector | §3.1; Fig. 3 ghi Snort + scikit-learn, không mô tả mô hình | Snort 2.9 + phân loại theo message rule + PCAP | ⚙️ bài không mô tả bộ phân loại sklearn → giữ |
+| Ryu IRS: Decision / Clone generator / Redirection | §3.1 | `controller/rcd_controller/app.py` | ✅ |
+| "OpenFlow rule áp sequence offset" | §3.2 bước 4, Alg. 1 dòng 19–20 | dịch seq/ack trong controller (packet-in/out) | ⚙️ OpenFlow/OVS không set được tcp_seq; code tác giả cũng làm trong controller |
+| Thời điểm bắt tay với honey | bài: controller "đóng kết nối victim" khi alert rồi lập kết nối honey (bước 3–4); code tác giả gửi SYN tới honey **ngay khi alert** | SYN chỉ gửi khi gói client kế tiếp tới (cắt lúc quiescent) → +~4 ms trên gói 101 | 🔧 → ✅ **đã sửa** (2026-10-21): bắt tay ngay lúc alert (mặc định); chế độ cũ chạy 10 lượt `_hscut` để so |
+| Honey trả lời "message cuối" của attacker | §3.2 bước 5 | phát lại byte request chưa được trả lời | ✅ cùng ý (message chưa được victim trả lời) |
+| Giữ TCP options, dịch TSval/SACK, window | bài khẳng định không RST, không lệch window (§4.2.3) | giữ options + dịch | ✅ theo kết quả bài (code tác giả bỏ options) |
+| Restore về victim khi IDS báo lại | §4.2.1, §5 | `exp1_seq.yaml` revert ở alert 2 | ✅ (code Mininet tác giả cũng revert) |
+| Honey cùng IP/MAC victim | Fig. 3 | 10.0.0.1 / :01 | ✅ |
+| Snort rule | Listing 1: `track by_dst, count 100, seconds 60`, `flags: PA` | `track by_src` | ⚙️ `by_dst` gộp 2 attacker → không thể "cả hai ở gói 100" như ca 2 Attackers mô tả; code tác giả dùng `by_src` |
+| Topo | Fig. 3: s1-eth1 victim, eth2 honey, eth4 IDS, eth5 controller, attacker 10.0.0.XXX | như Fig. 3; attacker 10.0.0.3; controller qua mạng Docker | ✅ (khác IP attacker không ảnh hưởng) |
+| Trễ link attacker | không nói; code tác giả netem 150 ms | netem 150 ms | ✅ |
+
+## Exp1 — Stealth redirection, không mã hóa (§4.2.1–4.2.2, Fig. 4)
+
+| Mục | Bài | Rebuild | Trạng thái → hành động |
+|---|---|---|---|
+| Số gói mỗi lần | Fig. 4 trục x **0–250** | 300 | 🔧 **sửa → 250** |
+| 3 ca × 2 môi trường | §4.2.2 | one / two / seq × nosat / sat | ✅ |
+| Bão hòa | "nhiều kết nối ICMP song song" | 30 host `ping -f -l 25` vòng kín | ⚙️ bài không nêu cường độ; hiệu chỉnh theo dải latency 200–500 ms của bài |
+| RAM/CPU "tại SDN controller" | chữ: 660–760 MB / 11.6–12.6 %; **hình**: ~1000–1500 MB / 15–25 % (bài tự mâu thuẫn) | ghi process Ryu + cgroup + toàn máy | ⚙️ phạm vi đo không rõ → báo cả ba |
+| Tiêu chí lệch latency ≤ 3 ms tại attack | §4.2.2 | chạy thử 4.75 ms (do thời điểm bắt tay); lượt 1 chính thức 1.1–2.8 ms | ✅ sau khi sửa bắt tay |
+| Số lần chạy | không nêu | 3 → **100/cấu hình** (user) | ✅ yêu cầu user |
+
+## Exp1 — Giao thức mã hóa (§4.2.3, Table 2)
+
+| Mục | Bài | Rebuild | Trạng thái → hành động |
+|---|---|---|---|
+| SSH-in-TLS (stunnel), HTTP/2 (nginx), MQTT; alert gói 100 | §4.2.3 | đúng các công cụ này | ✅ |
+| RTT, throughput, retrans, KS mỗi 500 IPI | §4.2.3 | có | ✅ (bài không nói cặp mẫu KS → ghi trong deviations N14) |
+| Phiên ứng dụng tiếp tục trên honey | bài khẳng định, **không mô tả cơ chế** (honey là instance khác thì không có khóa phiên) | CRIU live-migrate tiến trình | ⚙️ **user chốt giữ CRIU** (2026-10-21): cơ chế ngoài bài, cần để phiên tiếp tục và đo được Table 2; báo cáo ghi rõ. Đã làm (2026-10-22): smoke 3 giao thức `session_continues` (deviations N17) |
+| Băng thông ~9.9 / 51 / 1.2 Mbit/s | Table 2, không nói cách đạt | tbf 10 / 52 / 10 Mbit/s | ⚙️ |
+
+## Exp2 — Redirection + copy on-demand (§4.3, Fig. 5)
+
+| Mục | Bài | Rebuild | Trạng thái → hành động |
+|---|---|---|---|
+| KVM, "victim machine image", CoW | §3.3, §4.3.1 | qcow2 overlay + QEMU-KVM | ✅ (QEMU trực tiếp thay libvirt: ⚙️ libvirtd không ổn định trong container WSL2) |
+| Cấu hình VM | không nói; code tác giả **2048 MiB, 1 vCPU** | 512 MiB, 1 vCPU | 🔧 **sửa → 2048 MiB** |
+| Sẵn sàng của clone | code tác giả `sleep(15)` cố định; bài đo KPI#2 | probe TCP → KPI#2 đo được | ✅ (bài định nghĩa KPI#2 là thời gian tới khi hoạt động) |
+| Số gói | Fig. 5 trục x **~125** | 400 | 🔧 **sửa → 125** (đủ cho redirect ở gói 100) |
+| Chế độ giữ flow | chữ: "redirect ở gói 100", "spike khi tạo honeypot"; Fig. 5: latency attacker phẳng 154–156 ms, thời gian dựng honey ~4.8 s vẽ trên trục phụ; code tác giả **giữ flow (blocking)** | async + blocking | 🔧 **user chốt blocking** (2026-10-21): theo chữ + code tác giả; campaign chỉ chạy blocking |
+| Exp2 "không LLM" | §4.3 | chế độ `honeydata` là smoke riêng | ➖ không đưa vào đánh giá Exp2 |
+
+## Exp3 — Honeydata (§3.3, §4.4, Fig. 6)
+
+| Mục | Bài | Rebuild | Trạng thái → hành động |
+|---|---|---|---|
+| Llama3 8B | §4.4 | Llama-3-8B-Instruct, trọng số trùng 100 % bản Meta (NousResearch), tự host Kaggle | ✅ |
+| GPT-3.5 Turbo 0613 | §4.4 | `openai/gpt-oss-20b` tự host Kaggle (llama.cpp, GGUF MXFP4 gốc) | ⚙️ 0613 đã ngừng; OpenAI cần key trả phí; Groq free quá chậm |
+| Gemini 1.5 Pro | §4.4 | `gemini-3.5-flash-lite` | ⚙️ 1.5 Pro đã ngừng; dòng Pro free tier trả 429 |
+| Qwen3-8B, Mistral-7B | không có | đã probe | ➖ **bỏ** (chỉ dùng model của bài) |
+| Corpus 1000 tài liệu kiểu doanh nghiệp, template + trường nhạy cảm theo [38] | §4.4 | v1: thân = văn bản Mendeley [38] + header Faker; **43 % số từ là PII** | ⚙️ **user chốt corpus v2** (2026-10-21): thêm đoạn văn 10-K thật từ EDGAR-CORPUS (không PII) để PII ≈ 8–10 % số từ như SS của bài ngụ ý; v1 giữ làm tham chiếu |
+| Reference-based generation, sanitized sample | §3.3 | placeholder `[[TYPE_n]]`, prompt `v1-faithful` | ✅ (prompt/tham số bài không công bố) |
+| Sinh tăng dần suốt vòng đời decoy | §3.3 (mô tả, **không đánh giá**) | chỉ bộ dữ liệu ban đầu | ➖ ngoài phạm vi thí nghiệm của bài |
+| FC (1), CC (2) BERT [43], SS (3) JSD | §4.4 | đúng công thức; biến thể chính `CC_bert_text_idx`, `SS_doc` | ✅ |
+| Metric phụ rò PII / placeholder sót | không có | có | ➖ chỉ để kiểm tra, không đưa vào bảng so với bài |
+| Cải tiến A1–A9 | không có | đã lên kế hoạch | ➖ **dừng** |
+
+## Exp4 — Raspberry Pi 4 (§4.5, Fig. 7–8)
+
+| Mục | Bài | Rebuild | Trạng thái → hành động |
+|---|---|---|---|
+| Phần cứng | RPi 4 4 GB | cgroup: 30 % một core, 4 GB | ⚙️ không có thiết bị |
+| Số gói | Fig. 8 trục x **0–120** | 299 | 🔧 **sửa → 120** |
+| Ca, rule, attack gói 100 | §4.5.1 | ca "1 Attacker", rule Listing 1 | ✅ |
+| Bão hòa với tải thấp hơn Exp1 | §4.5.1 | 10 host thay 30 | ✅ |

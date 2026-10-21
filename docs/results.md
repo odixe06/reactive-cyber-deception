@@ -1,74 +1,21 @@
-# Kết quả tái lập so với bài báo
+# Kết quả chính thức
 
-Cập nhật 2026-10-21. Số liệu gốc: `results/exp*/summary.csv|txt|json`; hình: `results/exp1/fig4_controller.png`, `fig4_host.png`, `results/exp2/fig5.png`, `results/exp3/fig6.png`, `results/exp4/fig4_controller.png`. Cách chạy lại: [runbook.md](runbook.md). Lựa chọn khi bài bỏ ngỏ: [deviations.md](deviations.md).
+Chỉ các lượt chạy theo cấu hình đã rà soát độ trung thành với bài ([fidelity-audit.md](fidelity-audit.md), chốt 2026-10-21) là kết quả chính thức. Các lượt trước đó chỉ kiểm tra hệ thống hoạt động: [results-trial.md](results-trial.md) (dữ liệu `results/trial/`).
 
-Môi trường: WSL2 (16 CPU, 9 GB RAM), Docker; bài dùng i7-6700, 16 GB. Mỗi cấu hình mạng chạy 3 lần.
+Mỗi bảng báo **giá trị trung bình** qua các lần thử, kèm độ lệch chuẩn và tỉ lệ lần thử đạt từng tiêu chí của bài; số liệu từng lần nằm cạnh dữ liệu thô (`results/exp*/rounds.csv`). Cách chạy lại: [runbook.md](runbook.md).
 
-## Exp1 — Stealth TCP redirection, không mã hóa (§4.2.2, Fig. 4)
+## Tiến độ
 
-| | Rebuild (TB 3 lần) | Bài |
-|---|---|---|
-| Latency không bão hòa | 152.6–153.1 ms (min 151.5, max 165.5) | 154–157 ms |
-| Lệch latency tại attack | 3.6–5.3 ms (max 7.5) | ≤ 3 ms |
-| Latency bão hòa | ~315 ms (295–830), spike +175–185 ms đúng lúc attack | 200–500 ms, spike quanh attack |
-| RAM (process Ryu) | ~50 MB cả hai môi trường | 660–760 / 2200–3000 MB |
-| RAM (toàn máy WSL) | 4.4–4.7 GB / 4.4–8.6 GB | — |
-| CPU (process Ryu) | ~1 % / ~100 % (1 core) | 11.6–12.6 % / 69–75 % |
-| Mất gói, RST tới attacker, đổi MAC, thêm hop (TTL) | 0, 0, không, không (18/18 lần) | không |
-| Alert tại | đúng gói 100 (và 200) | gói 100 (và 200) |
-| Restore về victim (case 2 attack) | thành công 6/6 | có |
-
-Đánh giá: **tái lập về hành vi** (redirect tàng hình, restore, không mất gói/RST/đổi địa chỉ, spike khi bão hòa). Lệch latency lúc cắt 3.6–5 ms, nhỉnh hơn ngưỡng 3 ms của bài (một bắt tay với honey qua controller Python). Số RAM/CPU tuyệt đối không so trực tiếp được: bài không nói phạm vi đo; 660 MB vượt xa RSS điển hình của Ryu.
-
-## Exp1 — Giao thức mã hóa / adaptive-window (§4.2.3, Table 2)
-
-Smoke 1 lần/giao thức (`results/exp1_tls/smoke`, `table2.csv`):
-
-| | SSH/TLS (stunnel) | HTTP/2 (nginx) | MQTT (mosquitto) |
+| Thực nghiệm | Cấu hình chính thức | Số lần | Trạng thái |
 |---|---|---|---|
-| Redirect | có | có, ở gói 100 | có |
-| Phiên sau redirect | gãy ngay (client "Broken pipe") | 0.3 s, 3 RST từ nginx honey | broker honey từ chối, client kết nối lại |
-| Bài | ΔRTT +1.4 ms, ΔTh −1.2 %, p = 0.11 | +1.6 ms, −1.8 %, p = 0.14 | +0.9 ms, −1.7 %, p = 0.18 |
+| Exp1 không mã hóa (Fig. 4) | 3 ca × 2 môi trường, 250 gói, bắt tay honey lúc alert | 100 / cấu hình | đang chạy (campaign xen kẽ): lượt 1 có 3 ca không bão hòa — mọi tiêu chí của bài đạt, ΔRTT tại attack 1.1–2.8 ms |
+| Exp1 mã hóa (Table 2) | SSH-in-TLS, HTTP/2, MQTT; phiên chuyển sang honey bằng CRIU | 100 / giao thức | CRIU xong; smoke 3 giao thức: phiên tiếp tục, không RST, retrans < 0.2 %; ΔRTT/Δth/KS chưa đạt → rà cách chọn cửa sổ đo trong phân tích (pcap thô giữ nguyên, phân tích lại được) |
+| Exp2 (Fig. 5) | KVM, blocking, VM 2048 MiB / 1 vCPU, 125 gói | 100 | đang chạy: lần 1 mọi tiêu chí của bài đạt; KPI#2 (clone sẵn sàng) 6.8 s (bài ~4.8 s), RTT tối đa 7 s lúc giữ flow |
+| Exp3 (Fig. 6) | corpus v2 (PII ≈ 8.5 % số từ), 2 lần sinh × 1000 tài liệu / model | 2 / model | Llama-3-8B **xong** 2 × 1000 (Kaggle vLLM); gpt-oss-20b đang chạy (Kaggle llama.cpp, 2 kernel); Gemini flash-lite run 1 497/1000 (quota ngày) |
+| Exp4 (Fig. 8) | cgroup kiểu Pi 4, 120 gói, 10 host bão hòa | 100 / môi trường | đang chạy: 1 lần không bão hòa |
 
-Đánh giá: **không tái lập được**. Cơ chế dịch seq/ack giữ kết nối TCP (attacker không nhận RST do cơ chế gây ra), nhưng tiến trình dịch vụ trên honey là một instance mới, không có trạng thái phiên của victim (khóa TLS/SSH, preface HTTP/2, phiên MQTT) nên đóng kết nối. Bài không mô tả cơ chế nào giải quyết điểm này. Hướng xử lý: [improvements.md](improvements.md) mục C (để giai đoạn cải tiến).
+Trạng thái chi tiết, việc đang chạy: [operation/handover.md](operation/handover.md).
 
-## Exp2 — Redirection + copy on-demand, KVM (§4.3, Fig. 5)
+## Exp3 — Honeydata
 
-| | async (victim phục vụ tới khi clone sẵn sàng) | blocking (như code tác giả) | Bài |
-|---|---|---|---|
-| KPI#2 thời gian sẵn sàng | 7.0–8.4 s | 7.1–7.3 s | code tác giả `sleep(15)` |
-| Điểm redirect | gói ~147–155 | gói 101 | gói 100 |
-| Latency attacker lúc clone | không treo; vài spike ≤ 240 ms do tải host khi QEMU boot | **treo 7.2–7.4 s** tại gói 100 | "spike khi tạo honeypot, attacker không nhận ra" |
-| KPI#1 | RSS QEMU ~290–302 MB, overlay CoW ~1.2 MB, CPU host khi boot 4–23 % | như trái | không có số |
-| Mất gói / RST / đổi MAC, TTL | 0 / 0 / không | 0 / 0 / không | không |
-
-Đánh giá: **tái lập** (clone KVM từ image vàng, redirect sau khi clone sẵn sàng, tàng hình). Cách đọc Fig. 5 của bài phụ thuộc chế độ: giữ flow như code tác giả làm attacker treo đúng bằng thời gian tạo clone.
-
-**Pipeline đầy đủ (clone + honeydata LLM, smoke 1 lần, Groq gpt-oss-20b):** alert C → LLM sinh 5 file trong 1.8 s → clone KVM sẵn sàng sau tổng ~7.1 s → redirect ở gói 150. Trên clone: 5/5 file là honeydata, 0 file trùng bản gốc, rò PII 0, placeholder sót 0, FC 0.86, SS 0.63 so với file thật của victim.
-
-## Exp3 — Honeydata (§4.4, Fig. 6)
-
-Một phần: Gemini 475/1000, Groq 196/1000 tài liệu (quota free/ngày); model tự host chưa chạy.
-
-| | FC | CC (BERT, i-th) | SS (từng tài liệu) | SS (corpus) | Placeholder sót |
-|---|---|---|---|---|---|
-| Gemini 3.5 Flash-Lite | 0.838 | 0.856 | 0.609 | 0.682 | 59/475 |
-| gpt-oss-20b (Groq) | 0.861 | 0.722 | 0.610 | 0.690 | 20/196 |
-| Faker baseline | 0.967 | 0.878 | 0.637 | 0.899 | 0 |
-| Bài: Llama3 / GPT-3.5 / Gemini 1.5 Pro | 0.905 / 0.881 / 0.897 | 0.891 / 0.859 / 0.881 | 0.933 / 0.897 / 0.921 | | |
-
-Đánh giá: **một phần**. CC (biến thể BERT) gần bài; FC thấp hơn ~0.04–0.06; SS thấp xa. Bộ metric rất nhạy cách hiểu (xem deviations H6/H7). Rò dữ liệu gốc = 0 với mọi model.
-
-## Exp4 — Raspberry Pi 4 (giả lập cgroup, §4.5, Fig. 8)
-
-CPU báo theo % một core Pi giả lập (30 % core host).
-
-| | Rebuild | Bài |
-|---|---|---|
-| Latency bình thường | 152.7 ms, lệch tại attack ~4 ms | ~150 ms ổn định |
-| Latency bão hòa (10 host) | TB 327 ms, max 579 ms, spike +242 ms | > 500 ms, dao động mạnh |
-| CPU | 3.4 % / 100 % | ~20 % / > 90 %, đỉnh 100 % |
-| RAM (process Ryu) | ~50 MB | ~1300 / > 2800 MB |
-| Mất gói | 0 | — |
-
-Đánh giá: **tái lập định tính** (bão hòa với tải thấp hơn Exp1, CPU chạm trần, latency > 500 ms). Giới hạn: không phải phần cứng ARM thật.
+Đối chứng trên corpus v2 (không phải LLM): baseline Faker FC 0.990, SS_doc 0.929 — nằm trong dải SS 0.90–0.93 của bài (trên corpus v1 chỉ 0.64, xem fidelity-audit).

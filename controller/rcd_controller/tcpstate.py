@@ -154,6 +154,13 @@ class Flow:
         return self.c_ack == self.s_nxt
 
 
+def client_syn(f: Flow, seq: int) -> Seg:
+    """A SYN on behalf of the client, with the options of its original SYN."""
+    c = f.c_syn
+    return Seg(seq=seq, ack=0, flags=SYN, window=c.window, tsval=f.c_tsval, tsecr=0 if c.tsval is not None else None,
+               mss=c.mss, wscale=c.wscale, sack_perm=c.sack_perm)
+
+
 @dataclass
 class Handover:
     """Move `flow` to a new backend at switch port `port` (same IP/MAC as the victim)."""
@@ -175,9 +182,7 @@ class Handover:
         self.cut_c_nxt = f.c_nxt
         self.syn_seq = sub(base, 1)
         self.old_port, self.old_b_ack = f.backend_port, f.b_ack
-        c = f.c_syn
-        return Seg(seq=self.syn_seq, ack=0, flags=SYN, window=c.window, tsval=f.c_tsval, tsecr=0 if c.tsval is not None else None,
-                   mss=c.mss, wscale=c.wscale, sack_perm=c.sack_perm)
+        return client_syn(f, self.syn_seq)
 
     def on_synack(self, s: Seg, mss: int = 1400) -> tuple[list[Seg], list[Seg]]:
         """Return ([segments to the new backend], [RSTs for the old backend]).
@@ -202,3 +207,29 @@ class Handover:
         f.redirected = self.port != f.victim_port
         f.migrations += 1
         return out, rst
+
+
+@dataclass
+class PreHandshake:
+    """Connection to the new backend opened when the alert arrives, as the authors' code does, so
+    the cut itself needs no handshake (the SYN/SYN-ACK round trip is off the client's path).
+    Usable only if the client sent no new byte between the alert and the cut: the cut's replay
+    base must still equal syn_seq + 1."""
+    flow: Flow
+    port: int
+    syn_seq: int = 0
+    synack: Seg | None = None
+
+    def syn(self) -> Seg:
+        self.syn_seq = sub(self.flow.c_nxt, 1)
+        return client_syn(self.flow, self.syn_seq)
+
+    def on_synack(self, s: Seg) -> Seg:
+        """Store the backend's SYN/ACK and return the ACK that completes the handshake; the
+        backend then idles until the cut."""
+        self.synack = s
+        ts = dict(tsval=self.flow.c_tsval, tsecr=s.tsval) if s.tsval is not None else {}
+        return Seg(seq=add(self.syn_seq, 1), ack=add(s.seq, 1), flags=ACK, window=self.flow.c_syn.window, **ts)
+
+    def usable(self, h: Handover) -> bool:
+        return self.synack is not None and self.port == h.port and h.syn_seq == self.syn_seq

@@ -27,7 +27,7 @@ from ryu.lib.packet import arp, ether_types, ethernet, ipv4, packet, tcp
 from ryu.ofproto import ofproto_v1_3
 
 from .analyzer import Analyzer
-from .tcpstate import ACK, ESTABLISHED, HANDOVER, RST, SYN, Endpoint, Flow, Handover, Seg, Translator
+from .tcpstate import ACK, ESTABLISHED, HANDOVER, RST, SYN, Endpoint, Flow, Handover, PreHandshake, Seg, Translator, add
 
 IDENTITY = Translator()
 
@@ -161,6 +161,11 @@ class RcdController(app_manager.RyuApp):
         self.cuts: dict = {}             # key -> (port, reason): handover requested, waiting for quiescence
         self.buffers: dict = {}          # key -> [raw client frames] held during a handover
         self.migrating: set = set()
+        self.pre: dict = {}              # key -> PreHandshake opened at alert time
+        # SYN to the new backend when the alert arrives (authors' code) instead of at the cut;
+        # RCD_HANDSHAKE_AT_ALERT=0 selects the earlier cut-time handshake for comparison
+        env = os.environ.get("RCD_HANDSHAKE_AT_ALERT", "")
+        self.handshake_at_alert = env.lower() in ("1", "true", "yes") if env else cfg.get("handshake_at_alert", True)
         self.snort = kwargs["snortlib"]
         self.snort.set_config({"unixsock": True})
         self.snort.start_socket_server()
@@ -268,6 +273,12 @@ class RcdController(app_manager.RyuApp):
         if f is None:
             return self.out(self.l2_ports(eth.dst, in_port), data) if in_port in self.victim_ports else None
         s = seg_from_ryu(t, payload)
+        p = self.pre.get(key)
+        if p is not None and in_port == p.port:
+            if (t.bits & (SYN | ACK)) == (SYN | ACK) and p.synack is None:
+                self.out([p.port], build_frame(f.client, f.server, p.on_synack(s)))
+                self.rec.event("prehandshake_done", key, port=p.port)
+            return  # the pre-established backend idles until the cut
         h = self.handovers.get(key)
         if h is not None:
             if in_port == h.port and (t.bits & (SYN | ACK)) == (SYN | ACK):
@@ -341,6 +352,14 @@ class RcdController(app_manager.RyuApp):
             else:
                 port, why = sorted(self.honey_ports)[0], "static_honey"
             self.honey_ports.add(port) if port != f.victim_port else None
+            if self.handshake_at_alert and f.state != HANDOVER and port != f.backend_port:
+                p = PreHandshake(f, port)
+                self.pre[key] = p
+                self.out([port], build_frame(f.client, f.server, p.syn()))
+                self.rec.event("prehandshake_start", key, port=port, syn_seq=p.syn_seq)
+                deadline = time.time() + 0.5
+                while p.synack is None and time.time() < deadline:
+                    hub.sleep(0.002)
             # Cut at the first quiescent moment: the next client packet that acknowledges every
             # server byte starts the handover from packet-in (handle_tcp); polling misses the
             # ~1 ms windows of a request/response exchange.
@@ -380,8 +399,14 @@ class RcdController(app_manager.RyuApp):
         h = Handover(f, port)
         h.syn = h.start()
         self.handovers[key] = h
+        p = self.pre.pop(key, None)
+        reuse = p is not None and p.usable(h)
         self.rec.event("handover_start", key, port=port, reason=why, quiescent=f.quiescent,
-                       pending=len(f.pending), c2s_pkts=f.c2s_data_pkts)
+                       pending=len(f.pending), c2s_pkts=f.c2s_data_pkts, prehandshake=reuse)
+        if reuse:
+            return self.finish_handover(key, f, h, p.synack)
+        if p is not None and p.synack is not None:  # the client moved on: drop the stale backend socket
+            self.out([p.port], build_frame(f.client, f.server, Seg(seq=add(p.syn_seq, 1), ack=0, flags=RST, window=0)))
         self.out([port], build_frame(f.client, f.server, h.syn))
 
     def request_clone(self, key, f: Flow, pillar: str) -> int:

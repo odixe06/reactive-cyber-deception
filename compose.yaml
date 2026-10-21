@@ -37,6 +37,7 @@ services:
     hostname: controller
     environment:
       RCD_CONFIG: /etc/rcd/${RCD_CONFIG:-exp1.yaml}
+      RCD_HANDSHAKE_AT_ALERT: ${RCD_HANDSHAKE_AT_ALERT:-}   # empty = config value (default on)
     volumes:
       - snortsock:/tmp
       - ./controller/config:/etc/rcd:ro

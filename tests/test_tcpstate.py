@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "controller"))
 
 from rcd_controller.tcpstate import (ACK, ESTABLISHED, HANDOVER, PSH, RST, SYN, Endpoint,  # noqa: E402
-                                     Flow, Handover, Seg, add, sub)
+                                     Flow, Handover, PreHandshake, Seg, add, sub)
 
 C = Endpoint("10.0.0.3", 33333, "00:00:00:00:00:03")
 S = Endpoint("10.0.0.1", 11111, "00:00:00:00:00:01")
@@ -147,3 +147,37 @@ def test_request_answered_by_old_backend_during_handover_is_still_replayed():
     f.on_server(Seg(seq=sseq, ack=add(cseq, len(q)), flags=PSH | ACK, payload=b"late victim reply"))  # must not happen in app, but logic must not lose bytes
     segs, _ = h.on_synack(Seg(seq=9, ack=cseq, flags=SYN | ACK, wscale=7))
     assert b"".join(s.payload for s in segs) == q and segs[1].seq == cseq
+
+
+def test_prehandshake_at_alert_is_reused_at_the_cut():
+    f = established_flow()
+    cseq, sseq = exchange(f, 3)                      # alert after the victim answered request 3
+    pre = PreHandshake(f, port=2)
+    syn = pre.syn()
+    assert syn.flags == SYN and syn.seq == sub(cseq, 1) and syn.wscale == 7
+    synack = Seg(seq=5000, ack=cseq, flags=SYN | ACK, tsval=12, tsecr=syn.tsval, wscale=5)
+    ack = pre.on_synack(synack)
+    assert ack.flags == ACK and ack.seq == cseq and ack.ack == 5001 and ack.tsecr == 12
+    q = b"next request"                              # the client's next request triggers the cut
+    f.on_client(Seg(seq=cseq, ack=sseq, flags=PSH | ACK, payload=q, tsval=700, tsecr=f.s_tsval))
+    h = Handover(f, port=2)
+    h.start()
+    assert pre.usable(h)
+    segs, rsts = h.on_synack(pre.synack)
+    assert segs[1].payload == q and segs[1].seq == cseq and segs[1].ack == 5001
+    assert [r.seq for r in rsts] == [add(cseq, len(q)), cseq]   # victim's rcv_nxt is one of them
+    reply = f.xlate.to_client(Seg(seq=5001, ack=add(cseq, len(q)), flags=PSH | ACK, payload=b"r", tsval=40))
+    assert reply.seq == sseq and reply.tsval > f.s_tsval
+
+
+def test_prehandshake_is_not_reused_when_the_client_moved_on():
+    f = established_flow()
+    cseq, _ = exchange(f, 3)
+    pre = PreHandshake(f, port=2)
+    pre.syn()
+    pre.on_synack(Seg(seq=5000, ack=cseq, flags=SYN | ACK, tsval=12))
+    exchange(f, 1)                                   # one more answered request before the cut
+    h = Handover(f, port=2)
+    h.start()
+    assert not pre.usable(h)
+    assert not PreHandshake(f, port=3).usable(h)     # never used: no SYN/ACK, other port

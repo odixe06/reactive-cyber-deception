@@ -1,0 +1,4 @@
+# Paper Listing 1: redirect on the 100th PSH/ACK packet towards the protected asset.
+# track by_src instead of by_dst so two attackers are each caught at their own 100th packet
+# (docs/deviations.md N4; the authors' code also tracks by_src).
+alert tcp any any -> 10.0.0.1 any (msg:"MIGRATE"; flags:PA; threshold: type threshold, track by_src, count 100, seconds 60; sid:1000001; rev:1;)

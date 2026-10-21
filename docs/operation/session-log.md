@@ -1,0 +1,21 @@
+# Nhật ký phiên
+
+Mỗi phiên một mục (mới nhất ở trên): đã làm gì, kết quả chính. Trạng thái hiện tại và việc tiếp theo nằm ở [handover.md](handover.md), không ở đây.
+
+## 2026-10-22 (01:10–03:00)
+
+- Tài liệu: `CONTEXT.md` thành chỉ mục; nội dung chuyển vào [../decisions.md](../decisions.md), [../findings.md](../findings.md), `docs/operation/` (bàn giao, sổ Kaggle, lệnh khởi động lại, nhật ký); [../demo.md](../demo.md) hướng dẫn demo bằng tay; skill `project-docs`. Script dùng chung chuyển vào `scripts/` (local).
+- Kaggle: Llama-3 Exp3 v2 2 × 1000 xong và import; probe gpt-oss llama.cpp đạt (3.73 tài liệu/phút/GPU, 8 slot) → `kaggle/gen_batch_notebook.py` thêm chế độ llama.cpp (bản release, 1 server/GPU, thử 16→12→8 slot, chia shard), push 2 kernel; thêm kernel benchmark cấu hình T4.
+- Campaign xen kẽ `rcd.netexp.campaign` (đích 100/cấu hình); lượt 1 không bão hòa: mọi tiêu chí Exp1 của bài đạt (ΔRTT tại attack 1.1–2.8 ms).
+- CRIU cho Exp1 mã hóa: CRIU 4.3 trong `lab/Dockerfile`; agent `POST lab:8082/migrate` trong `lab/exp1_tls.py` (dump/restore trong netns + mntns của host Mininet, subreaper thu dọn PID); controller chế độ `migrate` (`exp1_tls.yaml`). Smoke: phiên ssh-in-TLS / HTTP/2 / MQTT tiếp tục trên honey, dump ~85 ms, restore ~48 ms.
+
+## 2026-10-21 (phiên 2)
+
+- Rà soát độ trung thành → [../fidelity-audit.md](../fidelity-audit.md); tìm nguyên nhân 2 tiêu chí lệch: SS (mật độ PII corpus → corpus v2, Faker SS_doc 0.929) và lệch latency Exp1 lúc cắt (bắt tay lúc alert → smoke 1.46 ms ≤ 3).
+- Code: `PreHandshake` (`tcpstate.py`, `app.py`, env `RCD_HANDSHAKE_AT_ALERT`); runner số gói theo hình, Exp2 blocking, VM 2048 MiB, resume + chịu lỗi; `aggregate.py` + `rounds.csv`/`aggregate.csv`; corpus `--version v2`; `generate.py --out-dir --wait-on-quota`; `evaluate.py --gen-dir`.
+- Kaggle: probe khả thi (boot/mount/fetch/hf/vllm/gptoss), batch vLLM Exp3; skill `kaggle-notebook`, `kaggle-llm-hosting`.
+- Git: lịch sử viết lại 16 commit theo chủ đề, bỏ file agent; user force-push (`main` = `1b9cccf`).
+
+## 2026-10-20 – 2026-10-21 (phiên 1)
+
+- Dựng toàn bộ rebuild: Docker stack (lab Mininet/OVS, Snort, Ryu, honeydata), Exp1/Exp1-TLS/Exp2/Exp4 runner + phân tích, pipeline honeydata, chạy thử 3 lần/cấu hình (nay ở `results/trial/`, [../results-trial.md](../results-trial.md)).

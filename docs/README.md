@@ -2,12 +2,21 @@
 
 | File | Nội dung |
 |---|---|
-| [results.md](results.md) | Kết quả tái lập so với bài, từng thực nghiệm |
+| [operation/handover.md](operation/handover.md) | **Bàn giao**: trạng thái lúc dừng phiên, việc đang chạy, việc tiếp theo, việc tay |
+| [operation/kaggle-runs.md](operation/kaggle-runs.md) | Sổ kernel Kaggle dự án đã push |
+| [operation/restart.md](operation/restart.md) | Lệnh kiểm tra / khởi động lại |
+| [operation/session-log.md](operation/session-log.md) | Nhật ký các phiên |
+| [decisions.md](decisions.md) | Quyết định đã chốt với user |
+| [results.md](results.md) | **Kết quả chính thức** (trung bình qua các lần thử) so với bài |
+| [fidelity-audit.md](fidelity-audit.md) | Rà soát từng mục so với bài: giống / lệch bắt buộc / đã sửa / bỏ |
+| [findings.md](findings.md) | Phát hiện đã kiểm chứng (mạng, CRIU, Exp3, Kaggle) |
+| [results-trial.md](results-trial.md) | Lượt chạy thử trước khi rà soát — chỉ kiểm tra hệ thống, không so với bài |
 | [runbook.md](runbook.md) | Lệnh chạy lại mọi test + công cụ dùng để test |
+| [demo.md](demo.md) | Demo bằng tay từng thực nghiệm (để quay video) |
 | [setup.md](setup.md) | Cài môi trường: Docker, Compose plugin, conda `rcd`, image |
 | [architecture.md](architecture.md) | Kiến trúc rebuild, ánh xạ Fig. 1/Fig. 3 sang container, luồng handover |
 | [deviations.md](deviations.md) | Lựa chọn khi bài bỏ ngỏ / chỗ lệch so với bài, kèm lý do |
-| [llm-hosting.md](llm-hosting.md) | LLM qua API (quota đo được) và phương án tự host Kaggle 2×T4 |
-| [improvements.md](improvements.md) | Đề xuất cải tiến (A honeydata, B redirect, C tầng ứng dụng, D clone) |
+| [llm-hosting.md](llm-hosting.md) | LLM qua API (quota đo được) và tự host Kaggle 2×T4 |
+| [improvements.md](improvements.md) | Đề xuất cải tiến (A honeydata, B redirect, C tầng ứng dụng, D clone) — chỉ tham khảo |
 | [paper/summary.md](paper/summary.md) | Dossier bài báo: phương pháp, công thức, số liệu cần tái lập |
 | [paper/upstream-code-analysis.md](paper/upstream-code-analysis.md) | Phân tích code GitHub của tác giả |

@@ -7,27 +7,22 @@ from __future__ import annotations
 
 import argparse
 import os
-import shutil
-import time
 from pathlib import Path
 
-from .run_exp1 import ROOT, HostMonitor, sh
+from .run_exp1 import ROOT, HostMonitor, fresh_run_dir, sh, start_stack
 
 
 def run_one(proto: str, rep: int, seconds: int, out_root: Path) -> Path:
     run = out_root / f"{proto}_r{rep}"
-    if run.exists():
-        shutil.rmtree(run)
-    (run / "controller").mkdir(parents=True)
-    (run / "pcap").mkdir()
+    if not fresh_run_dir(run):
+        return run
     env = {"RUN_DIR": f"./{run.relative_to(ROOT)}", "RCD_CONFIG": "exp1.yaml"}
-    sh("docker compose rm -sf controller ids", env, check=False)
-    sh("docker compose up -d --no-build lab controller ids", env)
-    time.sleep(4)
+    if not start_stack(run, env):
+        return run
     mon = HostMonitor(run / "host_samples.csv")
     mon.start()
     r = sh(f"docker exec rcd-lab python3 /work/lab/exp1_tls.py --proto {proto} --seconds {seconds} "
-           f"--out /work/{run.relative_to(ROOT)}", env, check=False)
+           f"--out /work/{run.relative_to(ROOT)}", env, check=False, timeout=1200)
     mon.stop.set()
     (run / "lab_stdout.txt").write_text(r.stdout + r.stderr)
     sh("docker compose stop controller ids", env, check=False)

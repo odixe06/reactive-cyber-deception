@@ -2,7 +2,8 @@
 
     python -m rcd.netexp.run_exp1 --cases one two seq --env nosat sat --reps 1
 Each run lands in results/exp1/<case>_<env>_r<k>/ (client RTT CSVs, server logs, controller
-events/samples, Snort post-collector PCAP, meta.json).
+events/samples, Snort post-collector PCAP, meta.json). A run with meta.json is complete and skipped, so
+rerunning the same command resumes a campaign; a failed run leaves error.txt and the campaign goes on.
 """
 from __future__ import annotations
 
@@ -19,9 +20,39 @@ import psutil
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def sh(cmd: str, env: dict | None = None, check: bool = True) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, shell=True, cwd=ROOT, env={**os.environ, **(env or {})}, check=check,
-                          capture_output=True, text=True)
+def sh(cmd: str, env: dict | None = None, check: bool = True, timeout: float | None = None) -> subprocess.CompletedProcess:
+    try:
+        return subprocess.run(cmd, shell=True, cwd=ROOT, env={**os.environ, **(env or {})}, check=check,
+                              capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        out = (e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+        return subprocess.CompletedProcess(cmd, 124, out, f"timeout after {timeout} s")
+
+
+def fresh_run_dir(run: Path) -> bool:
+    """False when the run is already complete (resume); otherwise an empty run directory exists."""
+    if (run / "meta.json").exists():
+        print(f"{run.name}: done, skipped", flush=True)
+        return False
+    if run.exists():
+        try:
+            shutil.rmtree(run)
+        except PermissionError:  # files a crashed run left as root
+            sh(f"docker exec rcd-lab rm -rf /work/{run.relative_to(ROOT)}", check=False)
+    (run / "controller").mkdir(parents=True)
+    (run / "pcap").mkdir()
+    return True
+
+
+def start_stack(run: Path, env: dict, services: str = "lab controller ids") -> bool:
+    sh("docker compose rm -sf controller ids", env, check=False)
+    up = sh(f"docker compose up -d --no-build {services}", env, check=False)
+    if up.returncode:
+        (run / "error.txt").write_text(up.stdout + up.stderr)
+        print(f"{run.name}: compose failed, see error.txt", flush=True)
+        return False
+    time.sleep(4)
+    return True
 
 
 class HostMonitor(threading.Thread):
@@ -45,20 +76,20 @@ def run_one(case: str, env_name: str, rep: int, count: int, saturators: int, sat
             out_root: Path, extra_env: dict | None = None, tag: str = "", sat_mode: str = "closed",
             sat_preload: int = 25) -> Path:
     run = out_root / f"{case}_{env_name}{tag}_r{rep}"
-    if run.exists():
-        shutil.rmtree(run)
-    (run / "controller").mkdir(parents=True)
-    (run / "pcap").mkdir()
+    if not fresh_run_dir(run):
+        return run
     env = {"RUN_DIR": f"./{run.relative_to(ROOT)}", "RCD_CONFIG": "exp1_seq.yaml" if case == "seq" else "exp1.yaml",
            **(extra_env or {})}
-    sh("docker compose rm -sf controller ids", env, check=False)
-    sh("docker compose up -d --no-build lab controller ids", env)
-    time.sleep(4)
+    if not start_stack(run, env):
+        return run
     sats = saturators if env_name == "sat" else 0
     mon = HostMonitor(run / "host_samples.csv")
     mon.start()
     r = sh(f"docker exec rcd-lab python3 /work/lab/exp1.py --case {case} --count {count} "
-           f"--saturators {sats} --sat-interval {sat_interval} --sat-mode {sat_mode} --sat-preload {sat_preload} --out /work/{run.relative_to(ROOT)}", env, check=False)
+           f"--saturators {sats} --sat-interval {sat_interval} --sat-mode {sat_mode} --sat-preload {sat_preload} --out /work/{run.relative_to(ROOT)}",
+           env, check=False, timeout=1200)
+    if r.returncode == 124:
+        sh("docker exec rcd-lab mn -c", check=False)
     mon.stop.set()
     (run / "lab_stdout.txt").write_text(r.stdout + r.stderr)
     sh("docker compose stop controller ids", env, check=False)
@@ -72,8 +103,8 @@ def main() -> None:
     ap.add_argument("--cases", nargs="+", default=["one", "two", "seq"])
     ap.add_argument("--env", nargs="+", default=["nosat", "sat"])
     ap.add_argument("--reps", type=int, default=1)
-    ap.add_argument("--count", type=int, default=300)
-    ap.add_argument("--saturators", type=int, default=20)
+    ap.add_argument("--count", type=int, default=250, help="Fig. 4 x-axis: 250 packets")
+    ap.add_argument("--saturators", type=int, default=30)
     ap.add_argument("--sat-interval", type=float, default=0.01)
     ap.add_argument("--out", type=Path, default=ROOT / "results/exp1")
     a = ap.parse_args()

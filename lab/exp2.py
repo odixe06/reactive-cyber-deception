@@ -36,7 +36,7 @@ def http(method, path, timeout=240):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--count", type=int, default=400)
+    ap.add_argument("--count", type=int, default=125, help="Fig. 5: ~125 packets")
     ap.add_argument("--delay", default="150ms")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -81,7 +81,7 @@ def main():
             json.dump(insts, fh, indent=2)
         with open(f"{args.out}/meta.json", "w") as fh:
             json.dump({"count": args.count, "delay": args.delay, "finished": time.time(),
-                       "vm_mem_mb": int(os.environ.get("RCD_VM_MEM_MB", "512"))}, fh, indent=2)
+                       "vm_mem_mb": int(os.environ.get("RCD_VM_MEM_MB", "2048"))}, fh, indent=2)
         # server-side logs of each VM, read through the management network
         key = "/work/results/exp1_tls/keys/client_key"
         for name, i in insts.items():

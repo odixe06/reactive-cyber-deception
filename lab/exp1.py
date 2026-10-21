@@ -74,7 +74,7 @@ def wait_connected(timeout=30):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", choices=["one", "two", "seq"], default="one")
-    ap.add_argument("--count", type=int, default=300, help="messages per attacker")
+    ap.add_argument("--count", type=int, default=250, help="messages per attacker (Fig. 4: 250)")
     ap.add_argument("--saturators", type=int, default=0)
     ap.add_argument("--sat-interval", type=float, default=0.01, help="ping interval per saturator (s)")
     ap.add_argument("--sat-preload", type=int, default=25, help="closed mode: echo requests kept in flight per host")

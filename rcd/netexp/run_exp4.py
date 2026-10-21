@@ -24,7 +24,7 @@ RPI_ENV = {"CONTROLLER_CPU_PERIOD": str(CFS_PERIOD_US),
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--reps", type=int, default=1)
-    ap.add_argument("--count", type=int, default=299)
+    ap.add_argument("--count", type=int, default=120, help="Fig. 8 x-axis: 120 packets")
     ap.add_argument("--saturators", type=int, default=10, help="Pi saturates with less load than Exp1 (30)")
     ap.add_argument("--out", type=Path, default=ROOT / "results/exp4")
     a = ap.parse_args()

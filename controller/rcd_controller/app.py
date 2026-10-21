@@ -162,6 +162,7 @@ class RcdController(app_manager.RyuApp):
         self.buffers: dict = {}          # key -> [raw client frames] held during a handover
         self.migrating: set = set()
         self.pre: dict = {}              # key -> PreHandshake opened at alert time
+        self.migrate_tried: set = set()  # flows already moved (or tried) with CRIU
         # SYN to the new backend when the alert arrives (authors' code) instead of at the cut;
         # RCD_HANDSHAKE_AT_ALERT=0 selects the earlier cut-time handshake for comparison
         env = os.environ.get("RCD_HANDSHAKE_AT_ALERT", "")
@@ -312,12 +313,40 @@ class RcdController(app_manager.RyuApp):
         x = f.xlate
         self.rec.event("handover_done", key, port=h.port, redirected=f.redirected, dseq=x.dseq, dts=x.dts,
                        ws=[x.ws_backend, x.ws_client_view], replayed=sum(len(s.payload) for s in segs))
+        self.replay_buffer(key, f)
+        self.migrating.discard(key)
+
+    def replay_buffer(self, key, f: Flow) -> None:
+        """Client frames held during a handover go to the flow's current backend."""
         for data in self.buffers.pop(key, []):
             pkt = packet.Packet(data)
             ip, t = pkt.get_protocol(ipv4.ipv4), pkt.get_protocol(tcp.tcp)
             payload = pkt.protocols[-1] if isinstance(pkt.protocols[-1], (bytes, bytearray)) else b""
             self.handle_tcp(ip, t, bytes(payload), pkt.get_protocol(ethernet.ethernet), f.client_port, False, data)
-        self.migrating.discard(key)
+
+    def migrate(self, key, f: Flow) -> None:
+        """Exp1 encrypted protocols: the lab agent moves the victim's service process, TCP sockets included,
+        to the honey with CRIU, so the application session goes on with its keys and sequence numbers (the
+        paper gives no mechanism for this, docs/fidelity-audit.md). The controller holds the client's
+        packets meanwhile, then points the flow at the honey port without translation."""
+        port, m = sorted(self.honey_ports)[0], self.cfg["migrate"]
+        if key in self.migrate_tried:
+            return  # one attempt per flow: the rule keeps alerting after packet 100
+        self.migrate_tried.add(key)
+        f.state = HANDOVER
+        self.rec.event("handover_start", key, port=port, reason="criu_migrate", c2s_pkts=f.c2s_data_pkts)
+        info = {"ok": False}
+        try:
+            req = urllib.request.Request(m["url"], data=b"{}", headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=m.get("timeout_s", 60)) as r:
+                info = json.loads(r.read())
+        finally:
+            if info.get("ok"):
+                f.backend_port, f.redirected, f.migrations = port, True, f.migrations + 1
+            f.state = ESTABLISHED
+            self.rec.event("handover_done" if info.get("ok") else "handover_failed", key, port=f.backend_port,
+                           redirected=f.redirected, held=len(self.buffers.get(key, [])), **info)
+            self.replay_buffer(key, f)
 
     # -- IDS alert -> IRS decision -------------------------------------------------------
     @set_ev_cls(snortlib.EventAlert, MAIN_DISPATCHER)
@@ -345,6 +374,8 @@ class RcdController(app_manager.RyuApp):
         try:
             if f.redirected and self.cfg.get("on_repeat_alert", "revert") == "revert":
                 port, why = f.victim_port, "restore"
+            elif self.cfg.get("migrate", {}).get("enabled"):
+                return self.migrate(key, f)
             elif self.cfg.get("clone", {}).get("enabled"):
                 if self.cfg["clone"].get("blocking"):
                     f.state = HANDOVER  # authors' KVM code: the flow waits until the clone is up

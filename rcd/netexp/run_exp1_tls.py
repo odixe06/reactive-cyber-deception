@@ -16,7 +16,7 @@ def run_one(proto: str, rep: int, seconds: int, out_root: Path) -> Path:
     run = out_root / f"{proto}_r{rep}"
     if not fresh_run_dir(run):
         return run
-    env = {"RUN_DIR": f"./{run.relative_to(ROOT)}", "RCD_CONFIG": "exp1.yaml"}
+    env = {"RUN_DIR": f"./{run.relative_to(ROOT)}", "RCD_CONFIG": "exp1_tls.yaml"}
     if not start_stack(run, env):
         return run
     mon = HostMonitor(run / "host_samples.csv")

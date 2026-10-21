@@ -1,7 +1,8 @@
 """Analyse Exp2 runs: Fig. 5 equivalent (attacker latency while the clone is created) and KPI#1/#2.
 
     python -m rcd.netexp.analyze_exp2 --root results/exp2
-Reads results/exp2/<mode>_r<k>/ (mode = async | blocking) and writes summary.csv, fig5.png.
+Reads results/exp2/<mode>_r<k>/ (mode = blocking | async | honeydata) and writes rounds.csv (every round,
+every measure and the paper's criteria), aggregate.csv (mean / SD / min / max, pass rates) and fig5.png.
 """
 from __future__ import annotations
 
@@ -13,9 +14,14 @@ from pathlib import Path
 import pandas as pd
 
 from .. import plotstyle
-from .analyze_exp1 import stealth
+from .aggregate import write as write_aggregate
+from .analyze_exp1 import TTL, VICTIM_MAC, stealth
 
 RUN_RE = re.compile(r"^(async|blocking|honeydata)_r(\d+)$")
+MEASURES = ["kpi2_ready_s", "boot_s", "kpi1_rss_mb_peak", "kpi1_overlay_mb", "kpi1_host_cpu_pct_mean_boot",
+            "rtt_median", "rtt_max", "rtt_max_during_cloning", "alert_pkt", "handover_pkt", "lost", "rst_seen"]
+CRITERIA = ["alert_at_100", "redirected_at_paper_pkt", "no_loss", "no_rst", "same_ip_mac", "no_extra_hop",
+            "size_unchanged"]
 
 
 def honeydata_check(d: Path) -> dict:
@@ -75,9 +81,17 @@ def main() -> None:
                      "server_ttls": r["stealth"].get("server_ttls"), "rst_seen": r["stealth"].get("rst_seen"),
                      "llm_s": (c.get("honeydata") or {}).get("llm_s"), "llm": (c.get("honeydata") or {}).get("provider"),
                      **r["hd"]})
-    df = pd.DataFrame(rows)
-    df.to_csv(a.root / "summary.csv", index=False)
-    print(df.round(2).to_string(index=False))
+        st, row = r["stealth"], rows[-1]
+        row.update({
+            "alert_at_100": row["alert_pkt"] == 100,
+            # §4.3.2 "redirection occurs at packet 100": the honey serves the request after the alerting one
+            "redirected_at_paper_pkt": row["handover_pkt"] is not None and row["handover_pkt"] <= 101,
+            "no_loss": row["lost"] == 0, "no_rst": row["rst_seen"] == 0,
+            "same_ip_mac": st.get("server_macs") == [VICTIM_MAC] and st.get("server_ips") == ["10.0.0.1"],
+            "no_extra_hop": st.get("server_ttls") == [TTL],
+            "size_unchanged": len(st.get("server_hdr_sizes") or []) == 1,
+        })
+    write_aggregate(pd.DataFrame(rows), a.root, ["mode"], MEASURES, CRITERIA)
 
     plotstyle.apply()
     import matplotlib.pyplot as plt

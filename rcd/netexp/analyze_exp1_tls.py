@@ -1,6 +1,6 @@
 """Table 2 metrics from the attacker-side PCAP of exp1_tls runs.
 
-    python -m rcd.netexp.analyze_exp1_tls --root results/exp1_tls
+    python -m rcd.netexp.analyze_exp1_tls --root results/exp1_tls      # rounds.csv, aggregate.csv
 For each run: RTT (TCP timestamp echo, attacker view), throughput of the bulk direction, retransmission
 rate, two-sample Kolmogorov-Smirnov p-values over windows of 500 inter-packet intervals (each window
 after the redirection against the last window before it; pre-vs-pre windows as control), RSTs seen by
@@ -18,9 +18,16 @@ import numpy as np
 import pandas as pd
 from scipy.stats import ks_2samp
 
+from .aggregate import write as write_aggregate
+
 SERVER_PORT = {"ssh": 4433, "h2": 8443, "mqtt": 1883}
 BULK_FROM_CLIENT = {"ssh": True, "h2": False, "mqtt": True}
 WIN = 500
+MEASURES = ["rtt_pre_ms", "rtt_post_ms", "d_rtt_ms", "th_pre_mbps", "th_post_mbps", "d_th_pct", "retrans_pct",
+            "ks_p_min", "ks_p_median", "rst_seen_by_attacker", "session_after_redirect_s"]
+# Table 2 acceptance (§4.2.3): dRTT <= 3 ms, |dTh| <= 2 %, retrans < 0.2 %, every KS p > 0.10, no reset,
+# and the session goes on after the redirection
+CRITERIA = ["d_rtt_le_3ms", "d_th_le_2pct", "retrans_lt_0_2pct", "ks_all_p_gt_0_10", "no_rst", "session_continues"]
 
 
 def read_flow(pcap: Path, port: int):
@@ -86,7 +93,7 @@ def analyse(run: Path) -> dict:
            "rst_seen_by_attacker": int(((df["flags"] & dpkt.tcp.TH_RST) > 0).sum()),
            "client_exit": meta.get("client_exit")}
     if t_red is None:
-        return out
+        return {**out, "session_continues": False}
     last = df.t.max()
     w = min(20.0, t_red - df.t.min(), last - t_red)
     rtt = rtt_samples(df)
@@ -98,6 +105,8 @@ def analyse(run: Path) -> dict:
     ipi = np.diff(bulk.t.to_numpy())
     tb = bulk.t.to_numpy()[1:]
     out.update({
+        # the application session survived: traffic until the workload's own end (5 s slack), no reset
+        "session_continues": bool(last >= meta["t_start"] + meta["seconds"] - 5 and out["rst_seen_by_attacker"] == 0),
         "window_s": round(w, 2), "session_after_redirect_s": round(last - t_red, 2),
         "rtt_pre_ms": pre.rtt_ms.mean(), "rtt_post_ms": post.rtt_ms.mean(),
         "d_rtt_ms": post.rtt_ms.mean() - pre.rtt_ms.mean(),
@@ -115,13 +124,18 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", type=Path, default=Path("results/exp1_tls"))
     a = ap.parse_args()
-    rows = [analyse(d) for d in sorted(a.root.iterdir()) if re.match(r"^(ssh|h2|mqtt)_r\d+$", d.name)]
+    rows = [analyse(d) for d in sorted(a.root.iterdir())
+            if re.match(r"^(ssh|h2|mqtt)_r\d+$", d.name) and (d / "meta.json").exists()]
     df = pd.DataFrame(rows)
-    df.to_csv(a.root / "table2.csv", index=False)
-    cols = [c for c in ["run", "alert_pkt", "rtt_pre_ms", "rtt_post_ms", "d_rtt_ms", "th_pre_mbps", "th_post_mbps",
-                        "d_th_pct", "retrans_pct", "ks_p_min", "ks_p_median", "ks_control_p", "rst_seen_by_attacker",
-                        "session_after_redirect_s", "client_exit"] if c in df]
-    print(df[cols].round(3).to_string(index=False))
+    for c in MEASURES:
+        if c not in df:
+            df[c] = np.nan
+    df["d_rtt_le_3ms"] = df.d_rtt_ms <= 3
+    df["d_th_le_2pct"] = df.d_th_pct.abs() <= 2
+    df["retrans_lt_0_2pct"] = df.retrans_pct < 0.2
+    df["ks_all_p_gt_0_10"] = df.ks_p_min > 0.10
+    df["no_rst"] = df.rst_seen_by_attacker == 0
+    write_aggregate(df, a.root, ["proto"], MEASURES, CRITERIA)
 
 
 if __name__ == "__main__":

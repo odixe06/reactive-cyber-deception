@@ -1,0 +1,65 @@
+# Reactive cyber deception testbed (docs/architecture.md).
+# RUN_DIR: host directory (under results/) that receives this run's controller logs and PCAPs.
+# RCD_CONFIG: controller config file inside /etc/rcd (controller/config/*.yaml).
+name: rcd
+
+services:
+  lab:
+    image: rcd/lab:dev
+    build: ./lab
+    container_name: rcd-lab
+    hostname: lab
+    privileged: true
+    cgroup: host
+    devices: ["/dev/kvm:/dev/kvm"]
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - ./:/work
+    networks: [ctrl]
+
+  ids:
+    image: rcd/ids:dev
+    build: ./ids
+    container_name: rcd-ids
+    network_mode: "service:lab"
+    cap_add: [NET_ADMIN, NET_RAW]
+    environment:
+      IDS_RULES: ${IDS_RULES:-/etc/rcd/rules/local.rules}
+    volumes:
+      - snortsock:/tmp
+      - ${RUN_DIR:-./results/live}/pcap:/data/pcap
+    depends_on: [lab, controller]
+
+  controller:
+    image: rcd/controller:dev
+    build: ./controller
+    container_name: rcd-controller
+    hostname: controller
+    environment:
+      RCD_CONFIG: /etc/rcd/${RCD_CONFIG:-exp1.yaml}
+    volumes:
+      - snortsock:/tmp
+      - ./controller/config:/etc/rcd:ro
+      - ${RUN_DIR:-./results/live}/controller:/data/metrics
+    networks: [ctrl]
+    # Exp4 (Raspberry Pi 4 emulation) sets these; 0 = unlimited
+    cpu_period: ${CONTROLLER_CPU_PERIOD:-100000}
+    cpu_quota: ${CONTROLLER_CPU_QUOTA:-0}
+    mem_limit: ${CONTROLLER_MEM:-0}
+
+  honeydata:
+    image: rcd/honeydata:dev
+    build: {context: ., dockerfile: services/honeydata/Dockerfile}
+    container_name: rcd-honeydata
+    hostname: honeydata
+    env_file: [.env]
+    environment:
+      HONEYDATA_PROVIDER: ${HONEYDATA_PROVIDER:-gemini:gemini-3.5-flash-lite}
+    networks: [ctrl]
+
+volumes:
+  snortsock:
+
+networks:
+  ctrl:
+    name: rcd-ctrl

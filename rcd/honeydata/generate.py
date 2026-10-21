@@ -1,0 +1,115 @@
+"""Generate honeydata for the corpus with one provider; resumable JSONL output.
+
+Usage:
+    python -m rcd.honeydata.generate --provider gemini:gemini-3.5-flash-lite --limit 20
+    python -m rcd.honeydata.generate --provider groq:openai/gpt-oss-20b
+Output: results/exp3/generations/<provider-slug>.jsonl (one record per doc_id; reruns skip
+documents already generated without error).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import asdict
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+from .prompts import PROMPT_VERSION
+from .providers import GenParams, QuotaExhausted, make_provider
+from .sanitize import sanitize
+
+GEN_DIR = Path("results/exp3/generations")
+
+
+def slug(spec: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "__", spec)
+
+
+def load_corpus(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.open()]
+
+
+def load_done(out: Path) -> dict[str, dict]:
+    done = {}
+    if out.exists():
+        for line in out.open():
+            r = json.loads(line)
+            if not r.get("error"):
+                done[r["doc_id"]] = r
+    return done
+
+
+def run(spec: str, corpus: Path, out: Path | None, limit: int | None, workers: int,
+        params: GenParams, rpm: int | None, tpm: int | None) -> Path:
+    provider = make_provider(spec, rpm=rpm, tpm=tpm)
+    out = out or GEN_DIR / f"{slug(spec)}.jsonl"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    docs = load_corpus(corpus)[:limit] if limit else load_corpus(corpus)
+    done = load_done(out)
+    todo = [d for d in docs if d["doc_id"] not in done]
+    print(f"{spec}: {len(done)} done, {len(todo)} to generate -> {out}", flush=True)
+    lock = threading.Lock()
+    stop = threading.Event()
+
+    def one(doc):
+        if stop.is_set():
+            return None
+        template, mapping = sanitize(doc["text"], doc["pii"])
+        t0 = time.time()
+        rec = {"doc_id": doc["doc_id"], "provider": spec, "prompt_version": PROMPT_VERSION,
+               "params": asdict(params), "created_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        try:
+            r = provider.generate_doc(doc, template, mapping, params)
+            rec.update(output=r.text, raw=r.raw, usage=r.usage, finish=r.finish, error=None)
+        except QuotaExhausted as e:
+            stop.set()
+            print(f"  daily quota exhausted, stopping (rerun later to resume): {e}", flush=True)
+            return None
+        except Exception as e:
+            rec.update(output=None, raw=None, error=f"{type(e).__name__}: {str(e)[:500]}")
+        rec["latency_s"] = round(time.time() - t0, 3)
+        with lock, out.open("a") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        return rec
+
+    n_err, t_start = 0, time.time()
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(one, d) for d in todo]
+        for i, f in enumerate(as_completed(futs), 1):
+            rec = f.result()
+            if rec is None:
+                continue
+            n_err += bool(rec["error"])
+            if rec["error"] and n_err <= 5:
+                print(f"  error {rec['doc_id']}: {rec['error'][:200]}", flush=True)
+            if i % 25 == 0 or i == len(futs):
+                el = time.time() - t_start
+                print(f"  {i}/{len(futs)} errors={n_err} elapsed={el/60:.1f} min", flush=True)
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--provider", required=True)
+    ap.add_argument("--corpus", type=Path, default=Path("data/corpus/docs.jsonl"))
+    ap.add_argument("--out", type=Path)
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--temperature", type=float, default=0.7)
+    ap.add_argument("--top-p", type=float, default=0.95)
+    ap.add_argument("--max-tokens", type=int, default=2048)
+    ap.add_argument("--rpm", type=int)
+    ap.add_argument("--tpm", type=int)
+    args = ap.parse_args()
+    load_dotenv(".env")
+    run(args.provider, args.corpus, args.out, args.limit, args.workers,
+        GenParams(args.temperature, args.top_p, args.max_tokens), args.rpm, args.tpm)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,11 @@
+[Unit]
+Description=Corporate request/response service (Exp2 victim/honey)
+After=network-online.target rcd-honeydata.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/rcd/echo_server.py --bind 0.0.0.0 --port 11111 --log /var/log/rcd/server.csv
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

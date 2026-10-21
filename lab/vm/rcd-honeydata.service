@@ -1,0 +1,11 @@
+[Unit]
+Description=Replace sensitive files with attached honeydata (clones only)
+After=local-fs.target systemd-udev-settle.service
+Before=ssh.service rcd-echo.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/rcd/honeydata_sync.sh
+
+[Install]
+WantedBy=multi-user.target

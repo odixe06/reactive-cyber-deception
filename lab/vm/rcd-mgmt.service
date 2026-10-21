@@ -1,0 +1,10 @@
+[Unit]
+Description=Configure the management NIC (clone manager readiness probe)
+After=systemd-networkd.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/rcd/mgmt_ip.sh
+
+[Install]
+WantedBy=multi-user.target

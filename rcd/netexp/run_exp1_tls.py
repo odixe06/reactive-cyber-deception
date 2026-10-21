@@ -1,0 +1,52 @@
+"""Run Exp1 §4.2.3 (encrypted / adaptive-window protocols) with a fresh controller and IDS per run.
+
+    python -m rcd.netexp.run_exp1_tls --protos ssh h2 mqtt --reps 3 --seconds 60
+    python -m rcd.netexp.analyze_exp1_tls
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import time
+from pathlib import Path
+
+from .run_exp1 import ROOT, HostMonitor, sh
+
+
+def run_one(proto: str, rep: int, seconds: int, out_root: Path) -> Path:
+    run = out_root / f"{proto}_r{rep}"
+    if run.exists():
+        shutil.rmtree(run)
+    (run / "controller").mkdir(parents=True)
+    (run / "pcap").mkdir()
+    env = {"RUN_DIR": f"./{run.relative_to(ROOT)}", "RCD_CONFIG": "exp1.yaml"}
+    sh("docker compose rm -sf controller ids", env, check=False)
+    sh("docker compose up -d --no-build lab controller ids", env)
+    time.sleep(4)
+    mon = HostMonitor(run / "host_samples.csv")
+    mon.start()
+    r = sh(f"docker exec rcd-lab python3 /work/lab/exp1_tls.py --proto {proto} --seconds {seconds} "
+           f"--out /work/{run.relative_to(ROOT)}", env, check=False)
+    mon.stop.set()
+    (run / "lab_stdout.txt").write_text(r.stdout + r.stderr)
+    sh("docker compose stop controller ids", env, check=False)
+    sh(f"docker exec rcd-lab chown -R {os.getuid()}:{os.getgid()} /work/{run.relative_to(ROOT)}", check=False)
+    print(f"{run.name}: exit={r.returncode}", flush=True)
+    return run
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--protos", nargs="+", default=["ssh", "h2", "mqtt"])
+    ap.add_argument("--reps", type=int, default=1)
+    ap.add_argument("--seconds", type=int, default=60)
+    ap.add_argument("--out", type=Path, default=ROOT / "results/exp1_tls")
+    a = ap.parse_args()
+    for rep in range(1, a.reps + 1):
+        for proto in a.protos:
+            run_one(proto, rep, a.seconds, a.out)
+
+
+if __name__ == "__main__":
+    main()

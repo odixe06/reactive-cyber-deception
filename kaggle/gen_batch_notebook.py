@@ -25,7 +25,7 @@ import nbformat
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "kaggle"))
-from probe_notebook import DOCKER_IMAGE, ENV, FETCH_MODEL, HF_ALLOW, LOG, MODELS, VLLM_INSTALL  # noqa: E402
+from probe_notebook import DOCKER_IMAGE, ENV, FETCH_MODEL, GUARD, HF_ALLOW, LOG, MODELS, VLLM_INSTALL  # noqa: E402
 from rcd.honeydata.prompts import PROMPT_VERSION, build_messages, clean_output  # noqa: E402
 from rcd.honeydata.sanitize import sanitize  # noqa: E402
 
@@ -36,6 +36,17 @@ PARAMS = {"temperature": 0.7, "top_p": 0.95, "max_tokens": 4096}
 MAX_MODEL_LEN = 8192
 CHUNK = 100                   # documents per vLLM call; each chunk is appended to the output file
 WORKER_TIMEOUT_S = 6 * 3600
+# Session budget (user, 2026-10-22: unattended runs must not waste GPU quota): set-up plus the documents at the
+# measured rate, x1.3. Past it, or STALL_S without a finished document, the notebook stops itself (GUARD).
+SETUP_MIN = {"vllm": 15, "llamacpp": 30}      # vLLM install + weights; llama.cpp source build 27 min + GGUF + load
+DOCS_PER_MIN = {"vllm": 11.5, "llamacpp": 11.3}  # Llama-3 TP2: 2 x 1000 in 3 h; gpt-oss 2 x 16 slots: 11.3-12.1 (2026-10-22)
+STALL_S = 20 * 60
+REQUEST_TIMEOUT_S = 900       # one v2 document at 4096 tokens takes ~6 min on a busy slot
+
+
+def budget_min(engine: str, docs: int) -> int:
+    return round(SETUP_MIN[engine] + docs / DOCS_PER_MIN[engine] * 1.3)
+
 
 WORKER = r'''import json, os, sys, time
 def wlog(msg):
@@ -93,9 +104,14 @@ for name in MODELS:
            "prompts": src[0], "runs": RUNS, "out_dir": OUT, "chunk": CHUNK, "max_model_len": MAX_MODEL_LEN}
     json.dump(cfg, open("/tmp/exp3_cfg.json", "w"))
     env = {**CLEAN, "NCCL_P2P_DISABLE": "1", "VLLM_WORKER_MULTIPROC_METHOD": "spawn", "PYTHONUNBUFFERED": "1"}
+    def echo(l):
+        if l.startswith("WORKER"):   # engine ready, then one line per chunk of CHUNK documents
+            progress()
+            return True
+        return "ERROR" in l or "Error" in l
     rc, lines = run_streamed([f"{VENV}/bin/python", "/tmp/exp3_worker.py", "/tmp/exp3_cfg.json"],
-                             f"{OUT}/vllm__{name}.log", "vllm", WORKER_TIMEOUT_S, env=env,
-                             echo=lambda l: l.startswith("WORKER") or "ERROR" in l or "Error" in l)
+                             f"{OUT}/vllm__{name}.log", "vllm", WORKER_TIMEOUT_S, env=env, echo=echo)
+    progress(False)
     log("worker finished", rc=rc, ok=any(l.startswith("RESULT ok") for l in lines))
 stage("done")'''
 
@@ -104,8 +120,8 @@ stage("done")'''
 LLAMACPP_TAG = "b11796"        # release the probe built from source (commit 0a1ef30, 2026-10-21)
 GGUF_REVISION = "15dcfc7e7c608c6161507211ed43c5b590801b4b"
 SLOT_CTX = 8192                # longest v2 prompt ~2.5k tokens + 4096 output budget (reasoning included)
-# Parallel slots per server, largest first: the probe ran 8 slots in 12.9 of 15 GB, and one decode step took
-# 68-76 ms with 8 requests vs 57 ms with 2, so throughput grows almost linearly with the slots.
+# Parallel slots per server, largest first. Benchmark 2026-10-22 (docs/llm-hosting.md): 16 slots 5.08 docs/min per
+# GPU vs 8 slots 4.44 and 32 slots with a unified KV 4.64; 24 x 8192 does not fit.
 SLOTS = [16, 12, 8]
 
 GPTOSS_SETUP = '''stage("llamacpp_setup")
@@ -183,7 +199,7 @@ def ask(port, run, q):
     t = time.time()
     req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
-    r = json.loads(urllib.request.urlopen(req, timeout=1800).read())
+    r = json.loads(urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_S).read())
     m, u = r["choices"][0], r.get("usage") or {}
     return {"doc_id": q["doc_id"], "run": run, "raw": m["message"].get("content") or "", "finish": m.get("finish_reason"),
             "usage": {"prompt": u.get("prompt_tokens"), "completion": u.get("completion_tokens")},
@@ -216,7 +232,7 @@ for run in RUNS:
 total, lock, st, t1 = jobs.qsize(), threading.Lock(), {"n": 0, "tok": 0, "err": 0}, time.time()
 
 def worker(port):
-    while True:
+    while not draining(REQUEST_TIMEOUT_S):
         try:
             run, q = jobs.get_nowait()
         except queue.Empty:
@@ -235,6 +251,7 @@ def worker(port):
                 continue
             with open(f"{OUT}/{NAME}__run{run}.jsonl", "a") as fh:
                 fh.write(json.dumps(rec) + "\\n")
+            progress()
             st["n"] += 1
             st["tok"] += rec["usage"]["completion"] or 0
             if st["n"] % 25 == 0 or st["n"] == total:
@@ -243,12 +260,14 @@ def worker(port):
                     tok_per_s=round(st["tok"] / dt, 1), errors=st["err"], gpu=gpu_state())
 
 threads = [threading.Thread(target=worker, args=(port,)) for port, slots, _ in servers for _ in range(slots)]
+progress()
 for t in threads:
     t.start()
 for t in threads:
     t.join()
 dt = time.time() - t1
 summary = {"binary": how, "servers": [(port, slots) for port, slots, _ in servers], "docs": st["n"], "errors": st["err"],
+           "left": jobs.qsize(),
            "gen_s": round(dt, 1), "docs_per_min": round(st["n"] / dt * 60, 2), "tok_per_s": round(st["tok"] / dt, 1)}
 log("RESULT", **{k: json.dumps(v) for k, v in summary.items()})
 json.dump({"info": INFO, "gptoss": summary}, open(f"{OUT}/probe.json", "w"), indent=2)
@@ -275,7 +294,9 @@ def measure(c, port, p, vram):
         return {**c, "ok": False}
     def safe(q):
         try:
-            return ask(port, 1, q)
+            r = ask(port, 1, q)
+            progress()
+            return r
         except Exception as e:
             return {"error": repr(e)[:200], "usage": {"completion": 0}, "finish": None}
     t0 = time.time()
@@ -291,6 +312,7 @@ for pair in BENCH:
     procs = [(c, port, start(*b, dev, port, c["slots"], c.get("ctx"), c.get("extra", [])))
              for (dev, port), c in zip((("CUDA0", 8080), ("CUDA1", 8081)), pair)]
     vram = gpu_state()
+    progress()
     with cf.ThreadPoolExecutor(2) as ex:
         res = list(ex.map(lambda a: measure(*a, vram), procs))
     for _, _, p in procs:
@@ -301,6 +323,7 @@ for pair in BENCH:
         log("bench", **{k: json.dumps(v) for k, v in r.items()})
     results += res
     json.dump({"info": INFO, "bench": results}, open(f"{OUT}/bench.json", "w"), indent=2)
+    progress(False)   # the next pair's servers load before any document finishes
 stage("done")'''
 
 
@@ -314,8 +337,12 @@ def prompts_file(corpus: Path, out: Path) -> int:
     return len(docs)
 
 
+def doc_ids(ds: Path) -> list[str]:
+    return [json.loads(line)["doc_id"] for line in (ds / "prompts.jsonl").open()]
+
+
 def build(owner: str, models: list[str], runs: list[int], corpus: Path, out: Path, shard: tuple[int, int],
-          bench: bool = False) -> None:
+          bench: bool = False, budget: int | None = None) -> None:
     ds = out / "dataset"
     ds.mkdir(parents=True, exist_ok=True)
     n = prompts_file(corpus, ds / "prompts.jsonl")
@@ -326,14 +353,18 @@ def build(owner: str, models: list[str], runs: list[int], corpus: Path, out: Pat
         rows = [json.loads(line) for line in (ds / "prompts.jsonl").open()][:BENCH_DOCS]
         head = (f"MODEL_JSON = {json.dumps(json.dumps(MODELS['gpt-oss-20b']))}\nPARAMS_JSON = {json.dumps(json.dumps(PARAMS))}\n"
                 f"LLAMACPP_TAG = {LLAMACPP_TAG!r}\nGGUF_REVISION = {GGUF_REVISION!r}\nSLOT_CTX = {SLOT_CTX}\n"
-                f"SLOTS = {SLOTS!r}\nBENCH = {BENCH!r}\nBENCH_PROMPTS_JSON = {json.dumps(json.dumps(rows))}\n")
+                f"SLOTS = {SLOTS!r}\nREQUEST_TIMEOUT_S = {REQUEST_TIMEOUT_S}\nBENCH = {BENCH!r}\nBENCH_PROMPTS_JSON = {json.dumps(json.dumps(rows))}\n")
         cells = (LOG, ENV, head + GPTOSS_SETUP, GPTOSS_BENCH)
+        # pairs run one after the other; each ends with its slower configuration (8 slots on one GPU)
+        budget = budget or budget_min("llamacpp", len(BENCH) * BENCH_DOCS * 2)
     elif models == ["gpt-oss-20b"]:   # llama.cpp, one kernel per shard of the documents
         slug, k = f"rcd-exp3-gptoss-s{shard[0]}", out / f"kernel-gptoss-s{shard[0]}"
         head = (f"MODEL_JSON = {json.dumps(json.dumps(MODELS['gpt-oss-20b']))}\nPARAMS_JSON = {json.dumps(json.dumps(PARAMS))}\n"
                 f"NAME = 'gpt-oss-20b'\nRUNS = {runs!r}\nSHARD = {shard!r}\nLLAMACPP_TAG = {LLAMACPP_TAG!r}\n"
-                f"GGUF_REVISION = {GGUF_REVISION!r}\nSLOT_CTX = {SLOT_CTX}\nSLOTS = {SLOTS!r}\n")
+                f"GGUF_REVISION = {GGUF_REVISION!r}\nSLOT_CTX = {SLOT_CTX}\nSLOTS = {SLOTS!r}\n"
+                f"REQUEST_TIMEOUT_S = {REQUEST_TIMEOUT_S}\n")
         cells = (LOG, ENV, head + GPTOSS_SETUP, GPTOSS_GEN)
+        budget = budget or budget_min("llamacpp", len(runs) * sum(int(d[1:]) % shard[1] == shard[0] for d in doc_ids(ds)))
     else:
         assert "gpt-oss-20b" not in models, "gpt-oss-20b runs on llama.cpp in a kernel of its own"
         slug, k = "rcd-exp3-selfhosted", out / "kernel"
@@ -342,7 +373,9 @@ def build(owner: str, models: list[str], runs: list[int], corpus: Path, out: Pat
                 f"HF_ALLOW = {HF_ALLOW!r}\nRUNS = {runs!r}\nCHUNK = {CHUNK}\nMAX_MODEL_LEN = {MAX_MODEL_LEN}\n"
                 f"WORKER_TIMEOUT_S = {WORKER_TIMEOUT_S}\nWORKER = {WORKER!r}\n")
         cells = (LOG, ENV, VLLM_INSTALL, head + EXP3)
+        budget = budget or budget_min("vllm", len(runs) * len(models) * n)
     nb = nbformat.v4.new_notebook()
+    cells = (cells[0], f"BUDGET_S = {budget * 60}\nSTALL_S = {STALL_S}\n" + GUARD, *cells[1:])
     nb.cells = [nbformat.v4.new_code_cell(c) for c in cells]
     nb.metadata.update({
         "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
@@ -359,7 +392,7 @@ def build(owner: str, models: list[str], runs: list[int], corpus: Path, out: Pat
         "dataset_sources": [] if bench else [f"{owner}/{DATASET_SLUG}"], "kernel_sources": [], "competition_sources": [],
         "model_sources": [],
     }, indent=2))
-    print(f"wrote {ds} ({n} prompts) and {k}")
+    print(f"wrote {ds} ({n} prompts) and {k}; session budget {budget} min, stall {STALL_S // 60} min")
 
 
 def import_outputs(pulled: list[Path], results: Path) -> None:
@@ -396,13 +429,14 @@ def main() -> None:
     ap.add_argument("--shard", nargs=2, type=int, default=[0, 1], metavar=("K", "N"),
                     help="gpt-oss-20b: this kernel generates the documents whose number %% N == K")
     ap.add_argument("--bench", action="store_true", help="llama.cpp serving benchmark kernel (gpt-oss-20b)")
+    ap.add_argument("--budget-min", type=int, help="session budget (default: set-up + documents at the measured rate x1.3)")
     ap.add_argument("--import-dir", type=Path, nargs="+", help="convert pulled kernel outputs instead of building")
     ap.add_argument("--results", type=Path, default=ROOT / "results/exp3/v2")
     a = ap.parse_args()
     if a.import_dir:
         import_outputs(a.import_dir, a.results)
     else:
-        build(a.owner, a.models, a.runs, a.corpus, a.out, tuple(a.shard), a.bench)
+        build(a.owner, a.models, a.runs, a.corpus, a.out, tuple(a.shard), a.bench, a.budget_min)
 
 
 if __name__ == "__main__":

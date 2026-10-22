@@ -122,6 +122,39 @@ CLEAN = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONS
 CLEAN["PYTHONNOUSERSITE"] = "1"
 log("notebook started", python=platform.python_version(), pid=os.getpid())'''
 
+# Kaggle cannot stop a session from outside (kaggle-notebook skill) and nobody watches the long runs (user,
+# 2026-10-22: never waste GPU quota), so a notebook bounds itself. The cell goes right after LOG, with
+# BUDGET_S and STALL_S set in front of it.
+GUARD = '''import psutil
+DEADLINE = T0 + BUDGET_S
+_PROGRESS = [None]
+
+def progress(on=True):
+    """Mark work done; once marked, STALL_S without another mark stops the notebook. on=False disarms."""
+    _PROGRESS[0] = time.time() if on else None
+
+def draining(margin_s):
+    """True when a job of up to margin_s would no longer end before the deadline: take no new job."""
+    return time.time() > DEADLINE - margin_s
+
+def _guard():
+    while True:
+        time.sleep(15)
+        now = time.time()
+        why = "budget" if now > DEADLINE else "stall" if _PROGRESS[0] and now - _PROGRESS[0] > STALL_S else None
+        if why:   # outputs already appended to /kaggle/working are kept; the session ends with the kernel
+            log("GUARD stop", why=why, budget_s=BUDGET_S, stall_s=STALL_S, gpu=gpu_state())
+            for c in psutil.Process().children(recursive=True):
+                try:
+                    c.kill()
+                except Exception:
+                    pass
+            _LOGF.flush()
+            os._exit(3)
+
+threading.Thread(target=_guard, daemon=True).start()
+log("guard armed", budget_min=round(BUDGET_S / 60), stall_min=round(STALL_S / 60))'''
+
 ENV = '''stage("env")
 t = time.time()
 import torch

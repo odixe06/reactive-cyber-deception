@@ -79,7 +79,11 @@ done
 $PY kaggle/gen_batch_notebook.py --owner <acct> --runs 1 2                                     # Llama
 $PY kaggle/gen_batch_notebook.py --owner <acct> --models gpt-oss-20b --runs 1 2 --shard K 2   # gpt-oss, K = 0, 1
 $PY kaggle/gen_batch_notebook.py --import-dir kaggle/out/<slug> [...]                          # -> generations/kaggle-*.jsonl
-$PY -m rcd.honeydata.evaluate --corpus data/corpus/docs_v2.jsonl --gen-dir results/exp3/v2/run1/generations --out-dir results/exp3/v2/run1
+$PY -m rcd.honeydata.evaluate --corpus data/corpus/docs_v2.jsonl --gen-dir results/exp3/v2/run1/generations --out-dir results/exp3/v2/run1   # CPU: ~2 h/file
+# chấm trên Kaggle GPU (~7 phút cho 2 run × 2 file; tự dừng sau --budget-min, mặc định 20):
+$PY kaggle/eval_notebook.py --owner <acct> --runs 1 2 --models <stem> [...]   # stem = tên file generations không .jsonl
+#   datasets create (lần đầu) / datasets version -m ... -p kaggle/build/exp3-eval/dataset; kernels push -p kaggle/build/exp3-eval/kernel
+$PY kaggle/eval_notebook.py --import-dir kaggle/out/rcd-exp3-eval              # gộp models vào results/exp3/v2/run<k>/summary.json
 ```
 - Free tier: Gemini flash-lite ~500 request/ngày, 15 RPM; Groq 200K token/ngày (~200 tài liệu). Hết quota → runner dừng và in `daily quota exhausted`; **chạy lại đúng lệnh đó hôm sau để resume** (bỏ qua tài liệu đã có).
 - `--limit N` để chạy thử N tài liệu đầu.

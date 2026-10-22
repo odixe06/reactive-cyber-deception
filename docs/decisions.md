@@ -5,6 +5,8 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 | Chủ đề | Quyết định | Ngày |
 |---|---|---|
 | Tài liệu | `CONTEXT.md` chỉ là **chỉ mục** hướng dẫn đọc; nội dung nằm trong `docs/`. Trạng thái vận hành gần nhất (việc đang chạy, sổ kernel Kaggle, việc tay, lệnh khởi động lại) ở [operation/](operation/) (commit, kèm tên account Kaggle). Quy tắc: skill `project-docs` | 2026-10-22 |
+| Kaggle tự dừng | User thường vắng mặt, không dừng tay được: mọi kernel tự host **tự kết thúc** khi hết ngân sách giờ (set-up + công việc theo tốc độ đo × 1.3) hoặc 20 phút không có tài liệu xong; không phí quota GPU. Cơ chế: cell `GUARD` (skill `kaggle-notebook`) | 2026-10-22 |
+| Máy local | RAM hạn chế (~10 GB): việc nặng chạy **tuần tự**, một việc một lúc; campaign đo mạng chạy một mình, không kèm watcher/phân tích nền | 2026-10-22 |
 | Script dùng chung | `scripts/` ở gốc repo, **chỉ local** (gitignore): helper Kaggle `scripts/kaggle/`, `scripts/kaggle_watch.py` | 2026-10-22 |
 | Kaggle | Chỉ theo dõi / báo cáo các kernel **dự án này đã push** (ghi trong [operation/kaggle-runs.md](operation/kaggle-runs.md)); session của dự án khác trên cùng account bỏ qua. Host trên 2×T4 (15 GB/card) theo phương án tối ưu đã đo, ghi trong skill `kaggle-llm-hosting` | 2026-10-22 |
 | Campaign mạng | Chạy **xen kẽ** (`rcd.netexp.campaign`): mỗi lượt chạy 1 lần mọi cấu hình, đích **100 lần / cấu hình**; mỗi phiên máy bật được bao nhiêu lượt thì chạy, phiên sau chạy tiếp. Báo cáo ghi rõ N hiện có | 2026-10-22 |

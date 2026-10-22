@@ -11,7 +11,8 @@ Những điều đã đo hoặc thử ra, để không phải khám phá lại. 
 - `ryu.lib.snortlib` giải mã Alertpkt sai → phân loại CIA theo message rule.
 - Mininet: tối đa ~40 host phụ (PTY 4095 ký tự). Bão hòa: vòng kín `ping -f -l 25` × 30 host (RPi 10); `hping3` open-loop làm OVS mất controller.
 - Bài tự mâu thuẫn: Fig. 4 RAM/CPU không bão hòa ~1000–1500 MB / 15–25 % vs chữ 660–760 MB / 11.6–12.6 %.
-- Thời gian một lần chạy (2026-10-22): Exp1 ~70 s không bão hòa / ~117 s bão hòa; Exp4 ~49 s / ~100 s; Exp2 ~63 s → một lượt campaign (11 cấu hình, chưa TLS) ~15 phút.
+- Thời gian một lần chạy (2026-10-22): Exp1 ~70 s không bão hòa / ~117 s bão hòa; Exp4 ~49 s / ~100 s; Exp2 ~63 s; Exp1 mã hóa ~90 s/giao thức → một lượt campaign có TLS (14 cấu hình; lượt ≤ 10 thêm 3 `_hscut`) ~19–22 phút: 03:05–07:14 chạy được 13 lượt.
+- 13 lượt đầu (2026-10-22), không bão hòa: ΔRTT tại attack ≤ 3 ms ở 86 % (one, seq) / 68 % (two, theo client) / 85 % (Exp4); lần trượt phần lớn 3–9 ms, rep 13 one/two ~1.5 s (cả hai cùng lượt → nghi sự cố máy lúc đó; xem `rtt_a*.csv` trước khi báo cáo). Trung bình bị outlier kéo → báo kèm trung vị.
 
 ## CRIU (Exp1 mã hóa)
 
@@ -20,10 +21,12 @@ Những điều đã đo hoặc thử ra, để không phải khám phá lại. 
 - netns tạo bằng `ip netns add` để lại bind mount `/run/netns/*` → dump lỗi "unreachable sharing"; Mininet dùng `unshare` nên không gặp.
 - Không cho cả cây tiến trình chung một file stdout: bash ghi "Killed" vào file sau khi dump → restore từ chối ("File … has bad size"). Supervisor để stdout `/dev/null`, mỗi dịch vụ tự ghi log.
 - Restore in "Iptables configuration failed" (network lock trong netns mới) nhưng vẫn rc=0 và kết nối không bị RST.
+- 13 lượt (2026-10-22): phiên tiếp tục, không RST ở 100 % lần chạy cả 3 giao thức. Đo trong cùng lần chạy: ssh alert ~2.4 s sau khi bắt đầu (pre còn slow-start, th 1.5 vs 8.3 Mbit/s); h2 sau CRIU RTT +3.5 ms trung bình (smoke +19 ms), th −12 %, KS p ≈ 0 → nghi socket restore mất trạng thái quick-ACK (chưa kiểm). Cả hai để phiên sau.
 
 ## Exp3
 
-- SS ≈ 1 − tỉ lệ từ bị thay (r = 0.94). Biến thể metric chính: CC = `CC_bert_text_idx`, SS = `SS_doc` (+ `SS_corpus`). Evaluate BERT trên CPU ~25 phút / ~47k câu (v2 dài gấp ~5) → chạy trên Kaggle GPU.
+- SS ≈ 1 − tỉ lệ từ bị thay (r = 0.94). Biến thể metric chính: CC = `CC_bert_text_idx`, SS = `SS_doc` (+ `SS_corpus`). Evaluate BERT trên CPU ~25 phút / ~47k câu (v2 dài gấp ~5) → chạy trên Kaggle GPU: 2 run × 2 file trong 6.5 phút (`kaggle/eval_notebook.py`).
+- Llama-3-8B v2: 530 / 504 trên 1000 tài liệu còn sót placeholder (`residue`), FC 0.823 (bài 0.905). Chưa xem nguyên nhân (cắt chuỗi? model chép template?).
 - Prompt v1 với Qwen3/Mistral: chép lại template hoặc in danh sách giá trị thay vì điền (FC ~0.5) — chỉ ghi nhận, các model này không dùng.
 
 ## Kaggle (chi tiết: [llm-hosting.md](llm-hosting.md), skill `kaggle-llm-hosting`)
@@ -34,6 +37,8 @@ Những điều đã đo hoặc thử ra, để không phải khám phá lại. 
 - vLLM không chạy gpt-oss MXFP4 trên T4 (cần sm ≥ 8.0) → llama.cpp. Build llama.cpp từ source trên Kaggle ~27 phút (CMake thiếu `CUDA::cuda_driver` → `-DGGML_CUDA_NO_VMM=ON`); release b11796 có sẵn bản `ubuntu-cuda-12.8-x64`.
 - llama.cpp gpt-oss-20b trên 1 T4, 8 slot: một bước decode 68–76 ms với 8 request, 57 ms với 2 → thông lượng gần tỉ lệ với số slot.
 - Image pin `gcr.io/kaggle-private-byod/python@sha256:37c64f…` = torch 2.10 cu128, Python 3.12, driver 580, transformers 5.0.
+- Kaggle tự giải nén file `.tar.gz` trong dataset (thấy các file con trong `datasets files`) → notebook tìm cả file nén lẫn thư mục đã giải nén.
+- Không có cách dừng session từ ngoài → mọi notebook có cell `GUARD` (hết ngân sách giờ / 20 phút không tiến triển → kill tiến trình con, kết thúc kernel, giữ output). Thử local 2026-10-22: dừng đúng cả 2 điều kiện, tiến trình con bị kill.
 
 ## Khác
 

@@ -5,7 +5,7 @@
 | Bài | Rebuild | Cách chạy | Đo được |
 |---|---|---|---|
 | Llama3 8B | `NousResearch/Meta-Llama-3-8B-Instruct` | Kaggle vLLM 0.32 TP2 fp16 | v2: 2 × 1000 tài liệu trong 3 h (~185 tok/s) |
-| GPT-3.5 Turbo 0613 (đã ngừng) | `openai/gpt-oss-20b` | Kaggle llama.cpp, GGUF MXFP4 gốc, 1 server/GPU (Groq free chỉ ~62 tài liệu v2/ngày) | probe 1 GPU 8 slot: 3.73 tài liệu/phút |
+| GPT-3.5 Turbo 0613 (đã ngừng) | `openai/gpt-oss-20b` | Kaggle llama.cpp, GGUF MXFP4 gốc, 1 server/GPU × 16 slot (Groq free chỉ ~62 tài liệu v2/ngày) | v2: 2 × 1000 tài liệu bằng 2 kernel (shard) trong ~1 h 55 phút mỗi kernel; 11.3–12.1 tài liệu/phút/kernel, mọi tài liệu `finish=stop` |
 | Gemini 1.5 Pro (đã ngừng; Pro cần billing) | `gemini-3.5-flash-lite` | API free | ~500 tài liệu/ngày → ~4 ngày cho 2 run |
 
 Smoke v2 (2 tài liệu): Gemini FC 0.88–0.97 SS 0.92; gpt-oss (Groq) FC 0.82–1.00 SS 0.93.
@@ -49,6 +49,8 @@ Chỉ model của bài (user, 2026-10-21): **Llama-3-8B-Instruct** tự host b�
 | `gptoss` v1 | vLLM: `gpt_oss_mxfp4` cần compute capability ≥ 8.0 → **không chạy trên T4**; llama.cpp: CMake thiếu `CUDA::cuda_driver` → v2 thêm `-DGGML_CUDA_NO_VMM=ON` |
 | `gptoss` v2 (llama.cpp source, commit 0a1ef30 = tag b11796) | build 27 phút (`-j4`, sm_75); GGUF 11.3 GB tải 52 s; server 1 GPU 8 slot × 8192 ctx: 12.9 GB VRAM, load 21 s; 10 tài liệu v2 trong 161 s = **3.73 tài liệu/phút**, 81 tok/s; bước decode 68–76 ms với 8 request, 57 ms với 2; mọi tài liệu `finish=stop` |
 | bench v1 (bản release b11796 `ubuntu-cuda-12.8-x64`) | **không chạy**: cần GLIBC 2.38 / GLIBCXX 3.4.32, image Kaggle là Ubuntu 22.04 → luôn build từ source |
+| Exp3 v2 gpt-oss `rcd-exp3-gptoss-s{0,1}` (2026-10-22) | build source 26.5 phút; 2 server × 16 slot × 8192 ctx: 14.5 GB VRAM/card, load 6–30 s; 1000 tài liệu (shard × 2 run) trong 82–88 phút = 12.1 / 11.3 tài liệu/phút, 244 / 228 tok/s, 0 lỗi |
+| Exp3 evaluate `rcd-exp3-eval` v1 (2026-10-22) | Faker + Llama-3, run 1 GPU0 / run 2 GPU1 song song: 75k câu × 2 encoder (BERT, MiniLM) + metric trong **6.5 phút** cả kernel (CPU local ~2 h/file) |
 
 ### Tối ưu trên 2×T4 (15 GB/card)
 
@@ -60,7 +62,12 @@ Chỉ model của bài (user, 2026-10-21): **Llama-3-8B-Instruct** tự host b�
 | Cấu hình (1 GPU) | tài liệu/phút | tok/s | VRAM sau load | Ghi chú |
 |---|---|---|---|---|
 | np8, ctx 8×8192 | 3.73 (probe, 10 tài liệu) | 81 | 12.9 GB | đo ở probe v2 |
-| np16 / np24 / np32 KV unified | _chờ bench v2_ | | | `minhtrit06/rcd-llamacpp-bench` |
+| np8, ctx 8×8192 | 4.44 | 88 | 12.9 GB | bench v2 (64 tài liệu, `minhtrit06/rcd-llamacpp-bench`) |
+| **np16, ctx 16×8192** | **5.08** | **107** | 14.5 GB | bench v2; **chọn** (`SLOTS[0]`). Chạy thật 1000 tài liệu: ~6 tài liệu/phút/GPU (đuôi batch ít hơn) |
+| np24, ctx 24×8192 | — | — | — | không lên (hết VRAM) |
+| np32 `--kv-unified`, ctx 131072 | 4.64 | 96 | ~14.5 GB | bench v2; chậm hơn np16 |
+
+Kết luận: 16 slot × 8192 là điểm tối ưu trên 1 T4 cho gpt-oss-20b (thêm slot với KV chung không nhanh hơn). Mọi cấu hình 0 lỗi, 0 `finish=length`.
 
 ### Nguồn trọng số (chốt 2026-10-21)
 - **Hugging Face khi chạy** (nhanh gấp ~14 lần mount Kaggle), không cần token:

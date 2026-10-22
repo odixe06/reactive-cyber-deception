@@ -14,11 +14,11 @@ $PY scripts/kaggle/kaggle_account.py quota  # giờ GPU từng account
 
 **Kaggle** — chỉ kernel trong [kaggle-runs.md](kaggle-runs.md):
 ```bash
-$PY scripts/kaggle_watch.py odixeuit/rcd-exp3-gptoss-s0 odixeuit/rcd-exp3-gptoss-s1 minhtrit06/rcd-llamacpp-bench   # poll 120 s, kéo về kaggle/out/<slug>/
-$PY kaggle/gen_batch_notebook.py --import-dir kaggle/out/rcd-exp3-gptoss-s0 kaggle/out/rcd-exp3-gptoss-s1
+$PY scripts/kaggle_watch.py takids1909/rcd-exp3-eval     # poll 120 s, kéo về kaggle/out/<slug>/, thoát khi xong
+$PY kaggle/eval_notebook.py --import-dir kaggle/out/rcd-exp3-eval
 ```
 
-**Campaign mạng** (nền; tự bỏ qua lần đã có `meta.json`; dừng sau lần đang chạy: `touch results/campaign.stop`):
+**Campaign mạng** (nền, **chạy một mình** — RAM hạn chế; tự bỏ qua lần đã có `meta.json`; dừng sau lần đang chạy: `touch results/campaign.stop`):
 ```bash
 setsid nohup $PY -m rcd.netexp.campaign --reps 100 --tls >> results/logs/campaign.log 2>&1 < /dev/null &
 $PY -m rcd.netexp.analyze_exp1 --root results/exp1          # rounds.csv + aggregate.csv + Fig. 4 (khi campaign dừng)

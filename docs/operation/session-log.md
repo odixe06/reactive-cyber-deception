@@ -2,6 +2,12 @@
 
 Mỗi phiên một mục (mới nhất ở trên): đã làm gì, kết quả chính. Trạng thái hiện tại và việc tiếp theo nằm ở [handover.md](handover.md), không ở đây.
 
+## 2026-10-22 (03:03–07:20, sau reboot)
+
+- Quy tắc mới (user): notebook tự host **tự dừng** (cell `GUARD` trong `kaggle/probe_notebook.py`: ngân sách = set-up + công việc theo tốc độ đo × 1.3, dừng khi 20 phút không tiến triển; `--budget-min`); máy local RAM hạn chế → việc nặng chạy tuần tự. Ghi trong [../decisions.md](../decisions.md), skill `kaggle-notebook`, `kaggle-llm-hosting`.
+- Campaign `--tls` chạy 03:05–07:14: **13 lượt** (14 cấu hình/lượt) + 3 cấu hình đầu lượt 14. Phân tích: tiêu chí cấu trúc Exp1/2/4 đạt 100 %; ΔRTT ≤ 3 ms không bão hòa 68–86 %; Exp2 KPI#2 7.31 s; Exp1 mã hóa phiên tiếp tục 100 %, ΔRTT/Δth/KS chưa đạt (cách đo để phiên sau).
+- Kaggle: gpt-oss-20b 2 × 1000 xong (2 kernel × ~1 h 55 phút, 11.3–12.1 tài liệu/phút) và import; benchmark T4: 16 slot tốt nhất (5.08 tài liệu/phút/GPU); `kaggle/eval_notebook.py` chấm Exp3 trên GPU: Faker + Llama-3 xong (6.5 phút), gpt-oss đang chấm (v2).
+
 ## 2026-10-22 (01:10–03:00)
 
 - Tài liệu: `CONTEXT.md` thành chỉ mục; nội dung chuyển vào [../decisions.md](../decisions.md), [../findings.md](../findings.md), `docs/operation/` (bàn giao, sổ Kaggle, lệnh khởi động lại, nhật ký); [../demo.md](../demo.md) hướng dẫn demo bằng tay; skill `project-docs`. Script dùng chung chuyển vào `scripts/` (local).

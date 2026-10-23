@@ -365,6 +365,8 @@ class RcdController(app_manager.RyuApp):
         self.rec.event("alert", key, msg=text, pillar=pillar, c2s_pkts=f.c2s_data_pkts if f else None)
         if f is None or key in self.migrating or f.state != ESTABLISHED:
             return
+        if not self.cfg.get("react", True):  # control runs: the alert is logged, the flow stays on the victim
+            return
         if f.redirected and self.cfg.get("on_repeat_alert", "revert") == "ignore":
             return
         self.migrating.add(key)

@@ -1,10 +1,12 @@
 """Table 2 metrics from the attacker-side PCAP of exp1_tls runs.
 
-    python -m rcd.netexp.analyze_exp1_tls --root results/exp1_tls      # rounds.csv, aggregate.csv
-For each run: RTT (TCP timestamp echo, attacker view), throughput of the bulk direction, retransmission
-rate, two-sample Kolmogorov-Smirnov p-values over windows of 500 inter-packet intervals (each window
-after the redirection against the last window before it; pre-vs-pre windows as control), RSTs seen by
-the attacker and whether the application session survived.
+    python -m rcd.netexp.analyze_exp1_tls --root results/official/exp1_tls --ctrl results/official/exp1_tls_ctrl   # rounds.csv, aggregate.csv
+Run k of a protocol (redirected: live migration of the victim VM) is compared with control run k (the alert is
+only logged) on the same window [r, r + 20 s], r = redirection time from the flow's first packet (user,
+2026-10-23, docs/deviations.md N14: inside one run the window before the alert holds the handshake and slow
+start). "pre" = control, "post" = redirected: RTT (TCP timestamp echo, median), throughput of the bulk
+direction, retransmission rate of the redirected run, two-sample Kolmogorov-Smirnov p-values over windows of
+500 inter-packet intervals (i-th window of each run), RSTs seen by the attacker, whether the session survived.
 """
 from __future__ import annotations
 
@@ -20,11 +22,12 @@ from scipy.stats import ks_2samp
 
 from .aggregate import write as write_aggregate
 
+W = 20.0
 SERVER_PORT = {"ssh": 4433, "h2": 8443, "mqtt": 1883}
 BULK_FROM_CLIENT = {"ssh": True, "h2": False, "mqtt": True}
 WIN = 500
 MEASURES = ["rtt_pre_ms", "rtt_post_ms", "d_rtt_ms", "th_pre_mbps", "th_post_mbps", "d_th_pct", "retrans_pct",
-            "ks_p_min", "ks_p_median", "rst_seen_by_attacker", "session_after_redirect_s"]
+            "ks_p_min", "ks_p_median", "rst_seen_by_attacker", "session_after_redirect_s", "migrate_s"]
 # Table 2 acceptance (§4.2.3): dRTT <= 3 ms, |dTh| <= 2 %, retrans < 0.2 %, every KS p > 0.10, no reset,
 # and the session goes on after the redirection
 CRITERIA = ["d_rtt_le_3ms", "d_th_le_2pct", "retrans_lt_0_2pct", "ks_all_p_gt_0_10", "no_rst", "session_continues"]
@@ -70,61 +73,75 @@ def retrans_rate(d: pd.DataFrame) -> float:
     return 100 * re_ / len(data) if len(data) else float("nan")
 
 
-def ks_windows(ipi_pre: np.ndarray, ipi_post: np.ndarray) -> dict:
-    if len(ipi_pre) < WIN or len(ipi_post) < WIN:
-        return {"ks_p_min": None, "ks_p_median": None, "ks_windows": 0, "ks_control_p": None}
-    base = ipi_pre[-WIN:]
-    ps = [ks_2samp(base, ipi_post[i:i + WIN]).pvalue for i in range(0, len(ipi_post) - WIN + 1, WIN)]
-    ctrl = ks_2samp(ipi_pre[-2 * WIN:-WIN], base).pvalue if len(ipi_pre) >= 2 * WIN else None
-    return {"ks_p_min": float(min(ps)), "ks_p_median": float(np.median(ps)), "ks_windows": len(ps),
-            "ks_control_p": None if ctrl is None else float(ctrl)}
+def window(run: Path, proto: str, r: float, w: float) -> dict:
+    """Attacker-side metrics of `run` in [r, r + w] seconds after its flow's first packet."""
+    df = read_flow(run / "a1.pcap", SERVER_PORT[proto])
+    lo, hi = df.t.min() + r, df.t.min() + r + w
+    rtt = rtt_samples(df)
+    bulk = df[df.c2s == BULK_FROM_CLIENT[proto]]
+    b = bulk[(bulk.t >= lo) & (bulk.t <= hi)]
+    # median: a few samples wait for the receiver's delayed-ACK timer and move the mean of a run by up to
+    # 30 ms, while the median stays within 1 ms of the path RTT in every run (2026-10-23)
+    return {"rtt": rtt[(rtt.t >= lo) & (rtt.t <= hi)].rtt_ms.median(), "th": b.len.sum() * 8 / w / 1e6,
+            "retrans": retrans_rate(b), "ipi": np.diff(b.t.to_numpy())}
 
 
-def analyse(run: Path) -> dict:
+def redirection(run: Path, proto: str) -> float | None:
+    """Seconds from the flow's first packet to the end of the redirection (handover_done)."""
+    ev = pd.read_csv(run / "controller" / "events.csv")
+    done = ev[ev.event == "handover_done"]["t"]
+    if not len(done):
+        return None
+    return float(done.iloc[0]) - read_flow(run / "a1.pcap", SERVER_PORT[proto]).t.min()
+
+
+def compare(a: dict, b: dict) -> dict:
+    """a = test window, b = reference window; KS on the i-th 500-IPI window of each."""
+    n = min(len(a["ipi"]), len(b["ipi"])) // WIN
+    ps = [ks_2samp(a["ipi"][i * WIN:(i + 1) * WIN], b["ipi"][i * WIN:(i + 1) * WIN]).pvalue for i in range(n)]
+    return {"rtt_test": a["rtt"], "rtt_ref": b["rtt"], "d_rtt_ms": a["rtt"] - b["rtt"],
+            "th_test": a["th"], "th_ref": b["th"], "d_th_pct": 100 * (a["th"] - b["th"]) / b["th"] if b["th"] else np.nan,
+            "retrans_pct": a["retrans"], "ks_windows": n,
+            "ks_p_min": min(ps) if ps else np.nan, "ks_p_median": float(np.median(ps)) if ps else np.nan}
+
+
+def analyse(run: Path, ctrl: Path) -> dict:
     meta = json.loads((run / "meta.json").read_text())
     proto = meta["proto"]
     ev = pd.read_csv(run / "controller" / "events.csv")
-    done = ev[ev.event == "handover_done"]["t"]
-    t_red = float(done.iloc[0]) if len(done) else None
     df = read_flow(run / "a1.pcap", SERVER_PORT[proto])
-    bulk = df[df.c2s == BULK_FROM_CLIENT[proto]]
-    out = {"run": run.name, "proto": proto, "redirected": t_red is not None,
+    out = {"run": run.name, "proto": proto,
            "alert_pkt": next((json.loads(x).get("c2s_pkts") for x in ev[ev.event == "alert"]["detail"]), None),
            "rst_seen_by_attacker": int(((df["flags"] & dpkt.tcp.TH_RST) > 0).sum()),
            "client_exit": meta.get("client_exit")}
-    if t_red is None:
+    mig = run / "migrate.json"
+    out["migrate_s"] = json.loads(mig.read_text().splitlines()[0])["wall_s"] if mig.exists() else None
+    r = redirection(run, proto)
+    out["redirected"] = r is not None
+    if r is None:
         return {**out, "session_continues": False}
     last = df.t.max()
-    w = min(20.0, t_red - df.t.min(), last - t_red)
-    rtt = rtt_samples(df)
-    pre, post = rtt[(rtt.t < t_red) & (rtt.t >= t_red - w)], rtt[(rtt.t > t_red) & (rtt.t <= t_red + w)]
-    bpre = bulk[(bulk.t < t_red) & (bulk.t >= t_red - w)]
-    bpost = bulk[(bulk.t > t_red) & (bulk.t <= t_red + w)]
-    th_pre = bpre.len.sum() * 8 / w / 1e6 if w > 0 else float("nan")
-    th_post = bpost.len.sum() * 8 / w / 1e6 if w > 0 else float("nan")
-    ipi = np.diff(bulk.t.to_numpy())
-    tb = bulk.t.to_numpy()[1:]
-    out.update({
-        # the application session survived: traffic until the workload's own end (5 s slack), no reset
-        "session_continues": bool(last >= meta["t_start"] + meta["seconds"] - 5 and out["rst_seen_by_attacker"] == 0),
-        "window_s": round(w, 2), "session_after_redirect_s": round(last - t_red, 2),
-        "rtt_pre_ms": pre.rtt_ms.mean(), "rtt_post_ms": post.rtt_ms.mean(),
-        "d_rtt_ms": post.rtt_ms.mean() - pre.rtt_ms.mean(),
-        "th_pre_mbps": th_pre, "th_post_mbps": th_post,
-        "d_th_pct": 100 * (th_post - th_pre) / th_pre if th_pre else float("nan"),
-        "retrans_pct": retrans_rate(bulk[bulk.t <= t_red + w]),
-        **ks_windows(ipi[tb < t_red], ipi[tb > t_red]),
-    })
-    log = run / "client.log"
-    out["client_log_tail"] = log.read_text(errors="replace")[-300:] if log.exists() else ""
+    # the application session survived: traffic until the workload's own end (5 s slack), no reset
+    out["session_continues"] = bool(last >= meta["t_start"] + meta["seconds"] - 5 and out["rst_seen_by_attacker"] == 0)
+    out["session_after_redirect_s"] = round(last - df.t.min() - r, 2)
+    if not (ctrl / "meta.json").exists():
+        return out
+    w = min(W, meta["seconds"] - 3 - r)
+    c = compare(window(run, proto, r, w), window(ctrl, proto, r, w))
+    out.update({"control": ctrl.name, "r_s": round(r, 2), "window_s": round(w, 2),
+                "rtt_pre_ms": c["rtt_ref"], "rtt_post_ms": c["rtt_test"], "d_rtt_ms": c["d_rtt_ms"],
+                "th_pre_mbps": c["th_ref"], "th_post_mbps": c["th_test"], "d_th_pct": c["d_th_pct"],
+                "retrans_pct": c["retrans_pct"], "ks_p_min": c["ks_p_min"], "ks_p_median": c["ks_p_median"],
+                "ks_windows": c["ks_windows"]})
     return out
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", type=Path, default=Path("results/exp1_tls"))
+    ap.add_argument("--root", type=Path, default=Path("results/official/exp1_tls"))
+    ap.add_argument("--ctrl", type=Path, default=Path("results/official/exp1_tls_ctrl"))
     a = ap.parse_args()
-    rows = [analyse(d) for d in sorted(a.root.iterdir())
+    rows = [analyse(d, a.ctrl / d.name) for d in sorted(a.root.iterdir())
             if re.match(r"^(ssh|h2|mqtt)_r\d+$", d.name) and (d / "meta.json").exists()]
     df = pd.DataFrame(rows)
     for c in MEASURES:

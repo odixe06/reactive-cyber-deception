@@ -9,7 +9,7 @@ port 2 (honey), same MAC and disk. The controller (exp1_tls.yaml, unchanged) hol
 calls the agent (POST lab:8082/migrate), which live-migrates the VM over a unix socket; the guest kernel, TCP
 state included, resumes on the honey port. Attacker, Snort rule, workloads and capture as in exp1_tls.py.
 
-    docker exec rcd-lab python3 /work/lab/exp1_tls_vm.py --proto ssh --out /work/results/trial/exp1_tls_vm/ssh_r1
+    docker exec rcd-lab python3 /work/lab/exp1_tls_vm.py --proto ssh --out /work/results/trial/exp1_tls/vm_pre_clockfix/ssh_r1
 """
 import argparse
 import json
@@ -27,14 +27,19 @@ from mininet.log import setLogLevel  # noqa: E402
 from mininet.net import Mininet  # noqa: E402
 from mininet.node import OVSSwitch, RemoteController  # noqa: E402
 
-GOLDEN = "/work/lab/images/tls-golden.qcow2"
 RUN = "/var/lib/rcd-vms/tls"
 MEM_MB = 1024
-SMP = 2
 DOWNTIME_MS = 30            # QEMU's allowed stop-and-copy pause (default 300)
-# low jitter (2026-10-23; 1 vCPU, userspace virtio-net and a guest that halts gave +-20 ms RTT between runs):
-# guest idle=poll (image), 2 vCPUs pinned to cores of their own, vhost-net
-PORTS = {"victim": (1, "vtls1", "8-9"), "honey": (2, "vtls2", "10-11")}
+# basic: the first set-up, migrates in 0.2-0.3 s. lowjitter (guest idle=poll in the image, 2 vCPUs pinned to cores
+# of their own, vhost-net) was tried against +-20 ms RTT between runs, which came from WSL clock steps instead
+# (docs/findings.md); with it a migration takes 0.5-1.5 s (2026-10-23)
+PROFILES = {
+    "basic": {"golden": "/work/lab/images/tls-golden-v1.qcow2", "smp": 1, "cpus": {}, "net": "vnet_hdr=off", "dev": ""},
+    "lowjitter": {"golden": "/work/lab/images/tls-golden.qcow2", "smp": 2, "cpus": {"victim": "8-9", "honey": "10-11"},
+                  "net": "vhost=on", "dev": ",csum=off,guest_csum=off,gso=off,host_tso4=off,host_tso6=off,host_ecn=off,"
+                                            "host_ufo=off,guest_tso4=off,guest_tso6=off,guest_ecn=off,guest_ufo=off"},
+}
+PORTS = {"victim": (1, "vtls1"), "honey": (2, "vtls2")}
 SERVICE_PORT = {"ssh": 4433, "h2": 8443, "mqtt": 1883}
 
 
@@ -62,16 +67,16 @@ class QMP:
             return r["return"]
 
 
-def qemu(name, overlay, out, incoming=False):
+def qemu(name, overlay, out, prof, incoming=False):
     """One QEMU with the data NIC on its OVS port; the honey waits for the incoming migration."""
-    port, tap, cpus = PORTS[name]
-    sh(f"taskset -c {cpus} qemu-system-x86_64 -enable-kvm -cpu host -m {MEM_MB} -smp {SMP} -display none -daemonize "
+    port, tap = PORTS[name]
+    pin = f"taskset -c {prof['cpus'][name]} " if name in prof["cpus"] else ""
+    sh(f"{pin}qemu-system-x86_64 -enable-kvm -cpu host -m {MEM_MB} -smp {prof['smp']} -display none -daemonize "
        f"-pidfile {RUN}/{name}.pid -serial file:{out}/{name}.console.log -qmp unix:{RUN}/{name}.qmp,server=on,wait=off "
        f"-drive file={overlay},if=virtio,format=qcow2 "
        # no offloads negotiated: the guest segments itself, like the Mininet hosts with offloads off
-       f"-netdev tap,id=d0,ifname={tap},script=no,downscript=no,vhost=on "
-       f"-device virtio-net-pci,netdev=d0,mac=00:00:00:00:00:01,csum=off,guest_csum=off,gso=off,host_tso4=off,"
-       f"host_tso6=off,host_ecn=off,host_ufo=off,guest_tso4=off,guest_tso6=off,guest_ecn=off,guest_ufo=off"
+       f"-netdev tap,id=d0,ifname={tap},script=no,downscript=no,{prof['net']} "
+       f"-device virtio-net-pci,netdev=d0,mac=00:00:00:00:00:01{prof['dev']}"
        + (f" -incoming unix:{RUN}/mig.sock" if incoming else ""))
     sh(f"ethtool -K {tap} {OFFLOADS} >/dev/null 2>&1 || true; ip link set {tap} up && "
        f"ovs-vsctl add-port s1 {tap} -- set interface {tap} ofport_request={port}")
@@ -102,7 +107,7 @@ def migrate():
 
 
 def stop_vms():
-    for name, (_, tap, _) in PORTS.items():
+    for name, (_, tap) in PORTS.items():
         subprocess.run(f"kill $(cat {RUN}/{name}.pid 2>/dev/null) 2>/dev/null; ovs-vsctl --if-exists del-port s1 {tap}",
                        shell=True)
 
@@ -113,7 +118,9 @@ def main():
     ap.add_argument("--seconds", type=int, default=60)
     ap.add_argument("--delay", default="150ms")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--profile", choices=sorted(PROFILES), default="basic")
     args = ap.parse_args()
+    prof = PROFILES[args.profile]
     os.makedirs(args.out, exist_ok=True)
     setLogLevel("warning")
     subprocess.run(f"mkdir -p {RUN} && rm -f {RUN}/*", shell=True)
@@ -135,9 +142,9 @@ def main():
         if not wait_connected():
             sys.exit("switch did not connect to the controller")
         overlay = f"{RUN}/disk.qcow2"
-        sh(f"qemu-img create -q -f qcow2 -b {GOLDEN} -F qcow2 {overlay}")
-        qemu("victim", overlay, args.out)
-        qemu("honey", overlay, args.out, incoming=True)
+        sh(f"qemu-img create -q -f qcow2 -b {prof['golden']} -F qcow2 {overlay}")
+        qemu("victim", overlay, args.out, prof)
+        qemu("honey", overlay, args.out, prof, incoming=True)
         boot_s = wait_services(a1, args.proto)
         agent = serve_agent(migrate, args.out)
         time.sleep(3)
@@ -151,8 +158,8 @@ def main():
         with open(f"{args.out}/meta.json", "w") as fh:
             json.dump({"proto": args.proto, "seconds": args.seconds, "delay": args.delay, "rate": RATE[args.proto],
                        "t_start": t0, "t_end": time.time(), "client_exit": p.returncode,
-                       "vm": {"mem_mb": MEM_MB, "smp": SMP, "downtime_limit_ms": DOWNTIME_MS, "boot_s": boot_s,
-                              "vhost": True, "idle_poll": True}}, fh, indent=2)
+                       "vm": {"profile": args.profile, "mem_mb": MEM_MB, "smp": prof["smp"],
+                              "downtime_limit_ms": DOWNTIME_MS, "boot_s": boot_s}}, fh, indent=2)
     finally:
         stop_vms()
         if agent:

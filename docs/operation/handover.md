@@ -20,7 +20,7 @@ Quy tắc vận hành (chi tiết [../decisions.md](../decisions.md)):
 | Campaign mạng (`rcd.netexp.campaign --reps 100 --tls`) | `results/official/exp{1,1_tls,1_tls_ctrl,2,4}` | **Dừng** bằng file stop lúc 15:20: đủ **5 lượt** (chạy từ 13:03, sau khi sửa đồng hồ), cộng `exp1 one_nosat_r6`. Chạy lại lệnh thì tự bổ sung từ `rep 6 exp1 two_nosat`. Một lượt ~27 phút (có VM + đối chứng) |
 | Phân tích mạng | `results/official/exp*/{rounds,aggregate}.csv`, log `results/logs/analyze_*.log` | chạy lúc 15:2x trên 5 lượt; số tạm ở [../results.md](../results.md) |
 | Gemini generator | máy local | **dừng theo yêu cầu user** (2026-10-23 16:4x); chỉ chạy lại khi user báo |
-| Exp3 v2 sinh | `results/official/exp3/v2/run{1,2}/generations/` | Llama-3, gpt-oss, Faker xong 2 × 1000. Gemini run 1: 1000 (1 lỗi). Gemini run 2: **500/1000**, quota ngày hết |
+| Exp3 v2 sinh | `results/official/exp3/v2/run{1,2}/generations/` | Llama-3, gpt-oss, Faker xong 2 × 1000. Gemini run 1: đủ 1000 (doc lỗi d0508 đã chạy bù lúc 16:35, file 1001 dòng: dòng lỗi cũ vẫn còn; `eval_notebook.py` assert 1000 dòng → bỏ dòng lỗi trước khi chấm). Gemini run 2: **500/1000**, quota ngày hết |
 | Exp3 v2 chấm | `summary.json` + `metrics/` | Faker, Llama-3, gpt-oss xong |
 
 Ghi chú: job Gemini hẹn 14:02 dùng đường dẫn cũ `results/exp3/`, sinh 500 tài liệu cho run 2 ở đó; đã chuyển vào `results/official/exp3/v2/run2/` (ghi trong `results/official/exp3/v2/logs/gemini.log`). Lệnh trong [restart.md](restart.md) đã đúng đường dẫn mới.

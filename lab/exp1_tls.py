@@ -122,11 +122,11 @@ def migrate(victim, honey, root, out):
             "restore_s": round(t2 - t1, 3), "images_mb": round(size / 2**20, 2)}
 
 
-def serve_agent(victim, honey, root, out, port=8082):
-    """POST /migrate from the controller (lab:8082) -> migrate(); result logged to <out>/migrate.json."""
+def serve_agent(do_migrate, out, port=8082):
+    """POST /migrate from the controller (lab:8082) -> do_migrate(); result logged to <out>/migrate.json."""
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
-            info = migrate(victim, honey, root, out) if self.path == "/migrate" else {"ok": False, "error": "path"}
+            info = do_migrate() if self.path == "/migrate" else {"ok": False, "error": "path"}
             with open(f"{out}/migrate.json", "a") as fh:
                 fh.write(json.dumps({"t": time.time(), **info}) + "\n")
             body = json.dumps(info).encode()
@@ -205,7 +205,7 @@ def main():
         if not wait_connected():
             sys.exit("switch did not connect to the controller")
         root = start_services(h1, args.proto)   # the honey starts empty and receives the moved service
-        agent = serve_agent(h1, h2, root, args.out)
+        agent = serve_agent(lambda: migrate(h1, h2, root, args.out), args.out)
         time.sleep(3)
         a1.cmd(f"tcpdump -i a1-eth0 -s 96 -U -w {args.out}/a1.pcap 'host 10.0.0.1 and tcp' >/dev/null 2>&1 &")
         time.sleep(1)

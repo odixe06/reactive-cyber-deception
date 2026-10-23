@@ -2,6 +2,8 @@
 
     python -m rcd.netexp.run_exp1_tls --protos ssh h2 mqtt --reps 3 --seconds 60
     python -m rcd.netexp.analyze_exp1_tls
+    # control runs (alert logged, no redirect; trial): --config exp1_tls_ctrl.yaml --out results/trial/exp1_tls_ctrl
+    # live migration of a VM instead of CRIU (trial): --script exp1_tls_vm.py --out results/trial/exp1_tls_vm
 """
 from __future__ import annotations
 
@@ -12,16 +14,17 @@ from pathlib import Path
 from .run_exp1 import ROOT, HostMonitor, fresh_run_dir, sh, start_stack
 
 
-def run_one(proto: str, rep: int, seconds: int, out_root: Path) -> Path:
+def run_one(proto: str, rep: int, seconds: int, out_root: Path, config: str = "exp1_tls.yaml",
+            script: str = "exp1_tls.py") -> Path:
     run = out_root / f"{proto}_r{rep}"
     if not fresh_run_dir(run):
         return run
-    env = {"RUN_DIR": f"./{run.relative_to(ROOT)}", "RCD_CONFIG": "exp1_tls.yaml"}
+    env = {"RUN_DIR": f"./{run.relative_to(ROOT)}", "RCD_CONFIG": config}
     if not start_stack(run, env):
         return run
     mon = HostMonitor(run / "host_samples.csv")
     mon.start()
-    r = sh(f"docker exec rcd-lab python3 /work/lab/exp1_tls.py --proto {proto} --seconds {seconds} "
+    r = sh(f"docker exec rcd-lab python3 /work/lab/{script} --proto {proto} --seconds {seconds} "
            f"--out /work/{run.relative_to(ROOT)}", env, check=False, timeout=1200)
     mon.stop.set()
     (run / "lab_stdout.txt").write_text(r.stdout + r.stderr)
@@ -37,10 +40,12 @@ def main() -> None:
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--seconds", type=int, default=60)
     ap.add_argument("--out", type=Path, default=ROOT / "results/exp1_tls")
+    ap.add_argument("--config", default="exp1_tls.yaml", help="controller config in controller/config/")
+    ap.add_argument("--script", default="exp1_tls.py", help="lab script in lab/")
     a = ap.parse_args()
     for rep in range(1, a.reps + 1):
         for proto in a.protos:
-            run_one(proto, rep, a.seconds, a.out)
+            run_one(proto, rep, a.seconds, a.out, a.config, a.script)
 
 
 if __name__ == "__main__":

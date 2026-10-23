@@ -4,6 +4,10 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 
 | Thư mục | Thí nghiệm | Thời gian | Sai / thử điều gì |
 |---|---|---|---|
+| `exp1/interrupted_for_git_20261024/` | Exp1 `two_nosat_r6` | 2026-10-24 ~01:34 | Service vừa sang lượt 6 khi dừng để commit/push theo user; workload trong container kết thúc sau khi NTP đã bật lại, host monitor bị ngắt. Giữ toàn bộ lượt trong trial; campaign sẽ chạy lại. Lý do tại `interruption.json` |
+| `exp4/host_load_20261024/`, `exp1/host_load_20261024/`, `exp1_tls/host_load_20261024/`, `exp1_tls_ctrl/host_load_20261024/` | 5 phép đo user chỉ định | chuyển 2026-10-24 | Bản gốc CPU host 21–35 %: Exp4 one_nosat/one_sat r2, Exp1 seq_sat r2, TLS mqtt r3, TLS control h2 r3. Đã chạy thay đúng tham số, có probe đồng hồ; 97 file gốc khớp SHA-256. Chi tiết [kết quả](../../docs/results.md), manifest `results/logs/measurement_20261024/rerun_manifest.json` |
+| `exp4/background_probe_20261024/` | Exp4 không bão hòa, 1 lần | 2026-10-24 00:53–00:54 | Thử cấu hình campaign cũ khi task nền vẫn chạy; CPU host 2.49 %, ΔRTT 1.731 ms. **Không hợp lệ để thay lượt chính thức**: probe phát hiện bước nhảy giờ +1.001 / +1.189 s dù clocksource đúng. So 5 lượt cũ: `comparison.csv`; điều kiện: `conditions.json` |
+| `exp1_tls/clock_diag_20261024/` | Chẩn đoán đồng hồ WSL, không chạy workload | 2026-10-24 | A–B–A: NTP bật có nhảy, tắt 90 s không nhảy, bật lại lại nhảy (`summary.json`). Probe tắt NTP 120 s đầu chưa chờ ổn định: không nhảy nhưng tốc độ lệch −0.424 %. Chi tiết/kiểm sau ổn định: [findings](../../docs/findings.md) |
 | `exp1/pre_audit/` | Exp1 không mã hóa (Fig. 4) | 2026-10-20 → 21 | Cấu hình **trước khi rà soát** độ trung thành: 300 gói, bắt tay honey lúc cắt, 3 lần/cấu hình. `smoke/`: dò tham số bão hòa |
 | `exp1/pre_clockfix/` | Exp1 không mã hóa | 2026-10-22 02:xx → 07:14 | Cấu hình chính thức, 13–14 lượt, nhưng **đồng hồ WSL nhảy +2–4 s mỗi ~35 s** (clocksource `tsc`): `rtt_max` ~1.8 s, outlier ΔRTT |
 | `exp2/pre_audit/` | Exp2 (Fig. 5, KVM) | 2026-10-20 → 21 | Trước rà soát: VM 512 MiB, async + blocking, 400 gói |

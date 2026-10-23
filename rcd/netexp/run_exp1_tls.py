@@ -2,8 +2,8 @@
 
     python -m rcd.netexp.run_exp1_tls --protos ssh h2 mqtt --reps 3 --seconds 60
     python -m rcd.netexp.analyze_exp1_tls
-    # control runs (alert logged, no redirect; trial): --config exp1_tls_ctrl.yaml --out results/trial/exp1_tls_ctrl
-    # live migration of a VM instead of CRIU (trial): --script exp1_tls_vm.py --out results/trial/exp1_tls_vm
+    # control runs (alert logged, no redirect; trial): --config exp1_tls_ctrl.yaml --out results/trial/exp1_tls/ctrl_pre_clockfix
+    # live migration of a VM instead of CRIU (trial): --script exp1_tls_vm.py --out results/trial/exp1_tls/vm_pre_clockfix
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def main() -> None:
     ap.add_argument("--protos", nargs="+", default=["ssh", "h2", "mqtt"])
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--seconds", type=int, default=60)
-    ap.add_argument("--out", type=Path, default=ROOT / "results/exp1_tls")
+    ap.add_argument("--out", type=Path, default=ROOT / "results/official/exp1_tls")
     ap.add_argument("--config", default="exp1_tls.yaml", help="controller config in controller/config/")
     ap.add_argument("--script", default="exp1_tls.py", help="lab script in lab/")
     a = ap.parse_args()

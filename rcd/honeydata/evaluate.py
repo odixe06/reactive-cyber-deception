@@ -1,11 +1,11 @@
 """Score generation files with FC/CC/SS (paper Eqs. 1-3) and leakage checks.
 
 Usage:
-    python -m rcd.honeydata.evaluate                       # every file in results/exp3/generations
-    python -m rcd.honeydata.evaluate --gen results/exp3/generations/x.jsonl --require 1000
+    python -m rcd.honeydata.evaluate                       # every file in results/official/exp3/generations
+    python -m rcd.honeydata.evaluate --gen results/official/exp3/generations/x.jsonl --require 1000
     python -m rcd.honeydata.evaluate --corpus data/corpus/docs_v2.jsonl \
-        --gen-dir results/exp3/v2/run1/generations --out-dir results/exp3/v2/run1
-Writes results/exp3/metrics/<slug>.csv (per document) and results/exp3/summary.json.
+        --gen-dir results/official/exp3/v2/run1/generations --out-dir results/official/exp3/v2/run1
+Writes results/official/exp3/metrics/<slug>.csv (per document) and results/official/exp3/summary.json.
 """
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ def main() -> None:
     ap.add_argument("--gen", type=Path, nargs="*")
     ap.add_argument("--gen-dir", type=Path, default=GEN_DIR)
     ap.add_argument("--corpus", type=Path, default=Path("data/corpus/docs.jsonl"))
-    ap.add_argument("--out-dir", type=Path, default=Path("results/exp3"))
+    ap.add_argument("--out-dir", type=Path, default=Path("results/official/exp3"))
     ap.add_argument("--require", type=int, help="fail if a file scores fewer documents than this")
     args = ap.parse_args()
     corpus = {d["doc_id"]: d for d in load_corpus(args.corpus)}

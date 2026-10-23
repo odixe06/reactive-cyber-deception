@@ -5,7 +5,7 @@ budget (GUARD, kaggle-notebook skill).
     python kaggle/eval_notebook.py --owner <user> --runs 1 2 --models baseline__faker kaggle-vllm__llama-3-8b-instruct
     kaggle datasets create -p kaggle/build/exp3-eval/dataset      (as <owner>; later: datasets version -m ...)
     kaggle kernels push -p kaggle/build/exp3-eval/kernel           (as <owner>)
-    # after COMPLETE, pull the output, then copy run<k>/{summary.json,metrics/} into results/exp3/v2/run<k>/
+    # after COMPLETE, pull the output, then copy run<k>/{summary.json,metrics/} into results/official/exp3/v2/run<k>/
     python kaggle/eval_notebook.py --import-dir <pulled dir>
 """
 from __future__ import annotations
@@ -106,7 +106,7 @@ def main() -> None:
     ap.add_argument("--runs", nargs="+", type=int, default=[1, 2])
     ap.add_argument("--models", nargs="+", help="generation file stems, e.g. baseline__faker")
     ap.add_argument("--corpus", type=Path, default=ROOT / "data/corpus/docs_v2.jsonl")
-    ap.add_argument("--results", type=Path, default=ROOT / "results/exp3/v2")
+    ap.add_argument("--results", type=Path, default=ROOT / "results/official/exp3/v2")
     ap.add_argument("--out", type=Path, default=ROOT / "kaggle/build/exp3-eval")
     ap.add_argument("--budget-min", type=int, default=BUDGET_MIN)
     ap.add_argument("--import-dir", type=Path, help="copy a pulled kernel output into --results instead of building")

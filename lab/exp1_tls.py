@@ -12,7 +12,7 @@ and call this script's agent (POST lab:8082/migrate), which moves the tree with 
 honey with CRIU, so the application session continues there. a1-side PCAP is analysed by
 rcd.netexp.analyze_exp1_tls.
 
-    docker exec rcd-lab python3 /work/lab/exp1_tls.py --proto ssh --out /work/results/exp1_tls/ssh_r1
+    docker exec rcd-lab python3 /work/lab/exp1_tls.py --proto ssh --out /work/results/official/exp1_tls/ssh_r1
 """
 import argparse
 import ctypes
@@ -32,7 +32,7 @@ from mininet.log import setLogLevel  # noqa: E402
 from mininet.net import Mininet  # noqa: E402
 from mininet.node import OVSSwitch, RemoteController  # noqa: E402
 
-KEYS = "/work/results/exp1_tls/keys"   # shared by victim and honey (the clone has the same identity)
+KEYS = "/work/results/keys"   # shared by victim and honey (the clone has the same identity)
 RATE = {"ssh": "10mbit", "h2": "52mbit", "mqtt": "10mbit"}   # attacker link rate (Th of Table 2 ~9.9 / 51 / 1.2)
 
 

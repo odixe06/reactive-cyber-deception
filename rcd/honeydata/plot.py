@@ -1,6 +1,6 @@
 """Fig. 6 equivalent: FC / CC / SS per model, next to the values the paper reports.
 
-    python -m rcd.honeydata.plot            # reads results/exp3/summary.json -> results/exp3/fig6.png
+    python -m rcd.honeydata.plot            # reads results/official/exp3/summary.json -> results/official/exp3/fig6.png
 One panel per metric; the paper's models are drawn in neutral ink (reported values, not rerun).
 """
 from __future__ import annotations
@@ -20,8 +20,8 @@ METRICS = [("FC", "FC", "FC"), ("CC", "CC_bert_text_idx", "CC (BERT, i-th senten
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--summary", type=Path, default=Path("results/exp3/summary.json"))
-    ap.add_argument("--out", type=Path, default=Path("results/exp3/fig6.png"))
+    ap.add_argument("--summary", type=Path, default=Path("results/official/exp3/summary.json"))
+    ap.add_argument("--out", type=Path, default=Path("results/official/exp3/fig6.png"))
     a = ap.parse_args()
     s = json.loads(a.summary.read_text())
     ours = [k for k in LABELS if k in s["models"]]

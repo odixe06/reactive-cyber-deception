@@ -1,7 +1,7 @@
 """Analyse Exp1 runs: Fig. 4 equivalent (latency / RAM / CPU vs packet) and stealth checks.
 
-    python -m rcd.netexp.analyze_exp1 --root results/exp1
-Reads results/exp1/<case>_<env>_r<k>/ and writes rounds.csv (one row per round and attacker: every
+    python -m rcd.netexp.analyze_exp1 --root results/official/exp1
+Reads results/official/exp1/<case>_<env>_r<k>/ and writes rounds.csv (one row per round and attacker: every
 measure and the paper's criteria), aggregate.csv (mean / SD / min / max and pass rate per case and
 environment), fig4_controller.png (controller process) and fig4_host.png (whole machine).
 """
@@ -167,7 +167,7 @@ def figure(runs: dict, out: Path, cols: list[tuple[str, str]]) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", type=Path, default=Path("results/exp1"))
+    ap.add_argument("--root", type=Path, default=Path("results/official/exp1"))
     ap.add_argument("--cpu-fraction", type=float, default=1.0,
                     help="Exp4: CPU quota of the controller (0.30) -> report CPU as %% of the emulated Pi core")
     a = ap.parse_args()

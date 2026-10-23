@@ -39,7 +39,7 @@ def main() -> None:
     ap.add_argument("--modes", nargs="+", default=["blocking"], help="blocking = paper text + authors' code (fidelity-audit)")
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--count", type=int, default=125, help="Fig. 5: ~125 packets")
-    ap.add_argument("--out", type=Path, default=ROOT / "results/exp2")
+    ap.add_argument("--out", type=Path, default=ROOT / "results/official/exp2")
     a = ap.parse_args()
     for rep in range(1, a.reps + 1):
         for mode in a.modes:

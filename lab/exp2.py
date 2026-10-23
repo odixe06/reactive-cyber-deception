@@ -6,7 +6,7 @@
     s1 port 4   ids0 mirror port (Snort)
     s1 port 20+ clones created on demand by clone_manager when Snort raises MIGRATE (packet 100)
 
-    docker exec rcd-lab python3 /work/lab/exp2.py --count 400 --out /work/results/exp2/async_r1
+    docker exec rcd-lab python3 /work/lab/exp2.py --count 400 --out /work/results/official/exp2/async_r1
 """
 import argparse
 import json
@@ -83,7 +83,7 @@ def main():
             json.dump({"count": args.count, "delay": args.delay, "finished": time.time(),
                        "vm_mem_mb": int(os.environ.get("RCD_VM_MEM_MB", "2048"))}, fh, indent=2)
         # server-side logs of each VM, read through the management network
-        key = "/work/results/exp1_tls/keys/client_key"
+        key = "/work/results/keys/client_key"
         for name, i in insts.items():
             ssh = (f"ssh -i {key} -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "
                    f"-o ConnectTimeout=5 corp@{i['mgmt_ip']}")

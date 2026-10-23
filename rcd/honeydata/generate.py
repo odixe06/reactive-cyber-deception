@@ -4,8 +4,8 @@ Usage:
     python -m rcd.honeydata.generate --provider gemini:gemini-3.5-flash-lite --limit 20
     python -m rcd.honeydata.generate --provider groq:openai/gpt-oss-20b
     python -m rcd.honeydata.generate --provider gemini:gemini-3.5-flash-lite --corpus data/corpus/docs_v2.jsonl \
-        --out-dir results/exp3/v2/run1/generations --wait-on-quota
-Output: <out-dir>/<provider-slug>.jsonl, default results/exp3/generations (one record per doc_id; reruns
+        --out-dir results/official/exp3/v2/run1/generations --wait-on-quota
+Output: <out-dir>/<provider-slug>.jsonl, default results/official/exp3/generations (one record per doc_id; reruns
 skip documents already generated without error). --wait-on-quota sleeps through a daily quota
 instead of stopping, so one background process finishes a multi-day run.
 """
@@ -26,7 +26,7 @@ from .prompts import PROMPT_VERSION
 from .providers import GenParams, QuotaExhausted, make_provider
 from .sanitize import sanitize
 
-GEN_DIR = Path("results/exp3/generations")
+GEN_DIR = Path("results/official/exp3/generations")
 
 
 def slug(spec: str) -> str:

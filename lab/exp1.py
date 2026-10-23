@@ -9,7 +9,7 @@
     s1 port 10+ sat<k> ICMP load generators 10.0.0.(100+k) (saturated environment)
 
 Cases: one = 1 attacker; two = 2 attackers in parallel; seq = 1 attacker, 2 attacks (100, 200).
-Usage (from the host): docker exec rcd-lab python3 /work/lab/exp1.py --case one --out /work/results/exp1/run
+Usage (from the host): docker exec rcd-lab python3 /work/lab/exp1.py --case one --out /work/results/official/exp1/run
 """
 import argparse
 import json

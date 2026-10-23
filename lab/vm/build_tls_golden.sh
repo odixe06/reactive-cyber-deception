@@ -5,7 +5,7 @@
 #   docker exec rcd-lab bash /work/lab/vm/build_tls_golden.sh
 set -euo pipefail
 IMG=/work/lab/images
-KEYS=/work/results/exp1_tls/keys
+KEYS=/work/results/keys
 OUT=$IMG/tls-golden.qcow2
 WORK=$(mktemp -d)
 mkdir -p "$WORK/keys"

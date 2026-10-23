@@ -1,7 +1,7 @@
 """Analyse Exp2 runs: Fig. 5 equivalent (attacker latency while the clone is created) and KPI#1/#2.
 
-    python -m rcd.netexp.analyze_exp2 --root results/exp2
-Reads results/exp2/<mode>_r<k>/ (mode = blocking | async | honeydata) and writes rounds.csv (every round,
+    python -m rcd.netexp.analyze_exp2 --root results/official/exp2
+Reads results/official/exp2/<mode>_r<k>/ (mode = blocking | async | honeydata) and writes rounds.csv (every round,
 every measure and the paper's criteria), aggregate.csv (mean / SD / min / max, pass rates) and fig5.png.
 """
 from __future__ import annotations
@@ -63,7 +63,7 @@ def load(d: Path) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", type=Path, default=Path("results/exp2"))
+    ap.add_argument("--root", type=Path, default=Path("results/official/exp2"))
     a = ap.parse_args()
     runs = {(m.group(1), int(m.group(2))): load(d) for d in sorted(a.root.iterdir())
             if (m := RUN_RE.match(d.name)) and (d / "meta.json").exists()}

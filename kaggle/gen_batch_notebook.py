@@ -9,7 +9,7 @@ venv (see kaggle/probe_notebook.py for the measurements behind these choices).
     python kaggle/gen_batch_notebook.py --owner <user> --runs 1 2          # kaggle/build/exp3/{dataset,kernel}
     kaggle datasets create -p kaggle/build/exp3/dataset                    (as <owner>, once)
     kaggle kernels push -p kaggle/build/exp3/kernel                         (as <owner>)
-    # after COMPLETE, pull the output, then convert it into results/exp3/v2/run<k>/generations/
+    # after COMPLETE, pull the output, then convert it into results/official/exp3/v2/run<k>/generations/
     python kaggle/gen_batch_notebook.py --import-dir <pulled dir>
 """
 from __future__ import annotations
@@ -397,7 +397,7 @@ def build(owner: str, models: list[str], runs: list[int], corpus: Path, out: Pat
 
 def import_outputs(pulled: list[Path], results: Path) -> None:
     """<model>__run<k>.jsonl from one or more kernels (gpt-oss: one per shard) ->
-    results/exp3/v2/run<k>/generations/kaggle-<engine>__<model>.jsonl, sorted by document."""
+    results/official/exp3/v2/run<k>/generations/kaggle-<engine>__<model>.jsonl, sorted by document."""
     groups: dict[tuple[str, str], dict] = {}
     for d in pulled:
         for f in sorted(d.glob("*__run*.jsonl")):
@@ -431,7 +431,7 @@ def main() -> None:
     ap.add_argument("--bench", action="store_true", help="llama.cpp serving benchmark kernel (gpt-oss-20b)")
     ap.add_argument("--budget-min", type=int, help="session budget (default: set-up + documents at the measured rate x1.3)")
     ap.add_argument("--import-dir", type=Path, nargs="+", help="convert pulled kernel outputs instead of building")
-    ap.add_argument("--results", type=Path, default=ROOT / "results/exp3/v2")
+    ap.add_argument("--results", type=Path, default=ROOT / "results/official/exp3/v2")
     a = ap.parse_args()
     if a.import_dir:
         import_outputs(a.import_dir, a.results)

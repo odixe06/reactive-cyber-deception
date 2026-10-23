@@ -6,7 +6,7 @@
 set -euo pipefail
 IMG=/work/lab/images
 VM=/work/lab/vm
-KEYS=/work/results/exp1_tls/keys            # same client key as Exp1 (SSH use case)
+KEYS=/work/results/keys            # same client key as Exp1 (SSH use case)
 OUT=$IMG/victim-golden.qcow2
 WORK=$(mktemp -d)
 mkdir -p "$KEYS"

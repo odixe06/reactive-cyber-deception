@@ -5,7 +5,7 @@ modelled on a Pi 4 (4 GB RAM; one Cortex-A72 1.5 GHz core ~ RPI_CPU_FRACTION of 
 the single-threaded Ryu loop). A short CFS period keeps throttling bursts small.
 
     python -m rcd.netexp.run_exp4 --reps 3
-    python -m rcd.netexp.analyze_exp1 --root results/exp4
+    python -m rcd.netexp.analyze_exp1 --root results/official/exp4
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def main() -> None:
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--count", type=int, default=120, help="Fig. 8 x-axis: 120 packets")
     ap.add_argument("--saturators", type=int, default=10, help="Pi saturates with less load than Exp1 (30)")
-    ap.add_argument("--out", type=Path, default=ROOT / "results/exp4")
+    ap.add_argument("--out", type=Path, default=ROOT / "results/official/exp4")
     a = ap.parse_args()
     for rep in range(1, a.reps + 1):
         for env_name in ("nosat", "sat"):

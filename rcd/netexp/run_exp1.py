@@ -1,7 +1,7 @@
 """Run Exp1 cases (paper §4.2.2) with a fresh controller and IDS per run.
 
     python -m rcd.netexp.run_exp1 --cases one two seq --env nosat sat --reps 1
-Each run lands in results/exp1/<case>_<env>_r<k>/ (client RTT CSVs, server logs, controller
+Each run lands in results/official/exp1/<case>_<env>_r<k>/ (client RTT CSVs, server logs, controller
 events/samples, Snort post-collector PCAP, meta.json). A run with meta.json is complete and skipped, so
 rerunning the same command resumes a campaign; a failed run leaves error.txt and the campaign goes on.
 """
@@ -106,7 +106,7 @@ def main() -> None:
     ap.add_argument("--count", type=int, default=250, help="Fig. 4 x-axis: 250 packets")
     ap.add_argument("--saturators", type=int, default=30)
     ap.add_argument("--sat-interval", type=float, default=0.01)
-    ap.add_argument("--out", type=Path, default=ROOT / "results/exp1")
+    ap.add_argument("--out", type=Path, default=ROOT / "results/official/exp1")
     a = ap.parse_args()
     for rep in range(1, a.reps + 1):
         for env_name in a.env:

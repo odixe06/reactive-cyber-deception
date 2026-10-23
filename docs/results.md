@@ -28,25 +28,43 @@ Mọi kết quả chính thức nằm trong **`results/official/`** (bản đồ
 
 Trạng thái chi tiết, việc đang chạy: [operation/handover.md](operation/handover.md).
 
-## Mạng: số tạm sau 5 lượt (cập nhật 2026-10-23 21:0x)
+2026-10-24: đã thay đúng **5 lượt user chỉ định** sau khi xử lý đồng hồ; bản cũ giữ trong `results/trial/<exp>/host_load_20261024/`. Xem bảng bên dưới. Phép thử ban đầu trượt đồng hồ vẫn chỉ ở trial. Trạng thái campaign tiếp: [operation/handover.md](operation/handover.md).
 
-Analyzer chạy lại 21:0x (sau khi bỏ lượt bị tải nền); số đầy đủ trong `results/official/exp*/aggregate.csv`, log `results/logs/analyze_*.log`. Mới 5 lượt, chưa phải số cuối.
+## Mạng: số tạm sau 5 lượt (cập nhật 2026-10-24, sau thay 5 phép đo)
+
+4 analyzer chạy lại tuần tự sau lô thay 5 phép đo; số đầy đủ trong `results/official/exp*/aggregate.csv`, log `results/logs/measurement_20261024/analyze_*.log`. Mọi cấu hình có 5 lượt, riêng Exp1 `one_nosat` có 6; ca two có 2 attacker/lượt nên `aggregate.csv` ghi 10 dòng quan sát. Đây là snapshot trước khi tiếp campaign, chưa phải số cuối.
 
 **Table 2** (redirect so với đối chứng cùng `<proto>_r<k>`, trung bình 5 lượt; tỉ lệ đạt trong ngoặc):
 
 | Giao thức | RTT đối chứng → redirect (ms) | ΔRTT (ms) | ΔTh | Retrans | KS p > 0.10 | Không RST, phiên tiếp tục | Migrate (s) |
 |---|---|---|---|---|---|---|---|
 | SSH-in-TLS | 152.1 → 151.8 | −0.3 (1.0) | −1.2 % (0.8) | 0.000 % (1.0) | 0.0 | 1.0 | 0.30 |
-| HTTP/2 | 159.7 → 158.7 | −1.0 (1.0) | +2.3 % (0.4) | 0.001 % (1.0) | 0.0 | 1.0 | 0.31 |
-| MQTT | 159.3 → 159.5 | +0.2 (1.0) | +1.9 % (0.8) | 0.000 % (1.0) | 0.8 | 1.0 | 0.95 |
+| HTTP/2 | 157.9 → 158.7 | +0.8 (1.0) | −1.7 % (0.4) | 0.001 % (1.0) | 0.0 | 1.0 | 0.31 |
+| MQTT | 159.3 → 159.2 | −0.2 (1.0) | +1.8 % (0.8) | 0.000 % (1.0) | 0.8 | 1.0 | 0.49 |
 
-ΔTh dương nghĩa là redirect nhanh hơn đối chứng: chênh nằm trong nhiễu ±10 % giữa hai lần đối chứng (trial `t2_clean`).
+ΔTh dương nghĩa là redirect nhanh hơn đối chứng. Nhiễu giữa hai lần đối chứng khoảng ±10 % (trial `t2_clean`); đây là chẩn đoán, không đổi ngưỡng đạt của bài. SD của ΔRTT ssh/h2/mqtt: 0.14 / 1.52 / 0.53 ms; SD ΔTh: 1.51 / 2.96 / 4.09 điểm phần trăm.
 
-**Exp1 không mã hóa (Fig. 4):** mọi ca đạt alert/redirect đúng gói, không mất gói, không RST, cùng IP/MAC. ΔRTT tại attack ≤ 3 ms: one/two/seq không bão hòa 0.83 / 1.0 / 1.0 (TB 2.4 / 1.9 / 1.3 ms); bão hòa 0 (TB 31–802 ms, nhiễu đối chứng 38–45 ms).
+**Exp1 không mã hóa (Fig. 4):** mọi ca đạt alert/redirect đúng gói, không mất gói, không RST, cùng IP/MAC. ΔRTT tại attack ≤ 3 ms: one/two/seq không bão hòa 0.83 / 1.0 / 1.0 (TB 2.4 / 1.9 / 1.3 ms); bão hòa 0 (TB one/two/seq 31.1 / 44.5 / 57.4 ms; SD 28.6 / 28.4 / 58.8 ms; nhiễu đối chứng 32–44 ms).
 
 **Exp2 (Fig. 5):** KPI#2 (VM sẵn sàng) 8.3 s (5 lượt: 8.1 / 8.3 / 8.2 / 9.7 / 7.2), RSS đỉnh 337 MB; mọi tiêu chí đạt. r1–r2 đã chạy lại vì lần đầu bị tải nền (findings). `rtt_max` = KPI#2 (gói chờ VM boot, đúng chế độ blocking).
 
-**Exp4 (Fig. 8):** đạt mọi tiêu chí redirect; ΔRTT ≤ 3 ms: không bão hòa 0.8, bão hòa 0.
+**Exp4 (Fig. 8):** đạt mọi tiêu chí redirect; ΔRTT ≤ 3 ms: không bão hòa 1.0, bão hòa 0. ΔRTT TB ± SD: 1.302 ± 0.450 / 96.642 ± 158.569 ms (không bão hòa / bão hòa).
+
+### Lô chạy thay 2026-10-24
+
+Giữ code/config workload, số gói, quota giả lập Pi, VM profile basic; không build/pull image, không pin CPU, không dừng task nền dự án khác. Thay đổi vận hành đã được user duyệt: NTP guest dừng trong phiên đo, giữ Hyper-V + `hyperv_clocksource_tsc_page`, chờ ổn định 60 s và kiểm 120 s trước đo. Cả 5 lượt mới có probe đồng hồ suốt lượt: 0 bước nhảy, tốc độ đạt gate vận hành ([findings.md](findings.md)). NTP tự bật lại khi lô kết thúc.
+
+| Phép đo | CPU host cũ → mới (%, mọi mẫu) | Kết quả cũ → mới |
+|---|---|---|
+| Exp4 `one_nosat_r2` | 22.09 → 3.09 | ΔRTT tại attack 4.748 → 1.847 ms; đạt ≤3 ms |
+| Exp4 `one_sat_r2` | 25.76 → 5.95 | ΔRTT tại attack 499.421 → 27.546 ms; vẫn trượt ≤3 ms |
+| Exp1 `seq_sat_r2` | 35.18 → 15.35 | ΔRTT tại attack 3748.380 → 23.335 ms; vẫn trượt ≤3 ms |
+| Exp1 TLS `mqtt_r3` redirect | 21.01 → 4.24 | dRTT +0.924 → −0.885 ms; ΔTh +9.45 → +9.17 %; throughput/KS vẫn trượt |
+| Exp1 TLS control `h2_r3` | 24.60 → 4.05 | Cặp với redirect `h2_r3` không đổi: dRTT −7.594 → +1.214 ms; ΔTh +15.38 → −4.54 %; throughput/KS vẫn trượt |
+
+Các lượt thay giữ alert/redirect đúng, không mất gói/RST; phiên MQTT tiếp tục. H2 control vẫn chỉ ghi alert. Kiểm 97 file bản cũ khớp SHA-256; metadata tham số workload cũ/mới khớp. Chênh lệch này chưa tách riêng tác động CPU với thay đổi vận hành đồng hồ, chưa chứng minh cô lập hoàn toàn khi có task nền.
+
+Bằng chứng: `results/logs/measurement_20261024/{rerun_manifest,rerun_audit,rerun_conditions}.json`, `rerun_comparison.csv`, `rerun_*_clock.jsonl`. Bản cũ: `results/trial/<exp>/host_load_20261024/`; ghép TLS vẫn theo cùng `<proto>_r<k>`.
 
 ## Exp3 — Honeydata
 

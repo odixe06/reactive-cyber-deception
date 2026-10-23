@@ -2,6 +2,15 @@
 
 Mỗi phiên một mục (mới nhất ở trên): đã làm gì, kết quả chính. Trạng thái hiện tại và việc tiếp theo nằm ở [handover.md](handover.md), không ở đây.
 
+## 2026-10-24 (sau reboot, từ 00:50)
+
+- Đọc ngữ cảnh; tạo 3 skill Codex tại `.agents/skills/` từ `.claude/skills/`, giữ nguyên tài liệu tham chiếu; `project-docs` đổi quy tắc memory cho Codex. Thêm UI metadata, validator đạt cả 3; 21 test đạt. Skill vẫn local như bản Claude.
+- User cho chạy lại 5 phép đo CPU cao rồi tiếp campaign; giữ Gemini dừng. Pipeline Drive/rclone dự án khác giữ nguyên theo user. Phép thử Exp4 ban đầu: CPU 2.49 %, ΔRTT 1.731 ms, nhưng clock probe trượt → chỉ trial.
+- Clocksource đã đúng `hyperv_clocksource_tsc_page` vẫn nhảy. Can thiệp NTP A–B–A: bật có nhảy, tắt 90 s không nhảy, bật lại lại nhảy. User cho dừng NTP suốt phiên đo và tự bật lại khi campaign dừng. Sau chờ ổn định 60 s, probe 120 s đạt cả bước nhảy và tốc độ so raw; chi tiết [../findings.md](../findings.md).
+- Chạy thay xong đúng 5 lượt, probe suốt mỗi lượt đạt; 97 file gốc khớp SHA-256, tham số workload khớp; bản cũ chuyển trial. CPU mới 3.09 / 5.95 / 15.35 / 4.24 / 4.05 %. Không pin CPU, không đổi code/config workload hay build/pull image.
+- 4 analyzer chạy tuần tự thành công sau khi đo xong. Cập nhật [../results.md](../results.md), bao gồm các tiêu chí TLS/saturation còn trượt và giới hạn chưa tách riêng CPU với đồng hồ. Audit/manifest/comparison tại `results/logs/measurement_20261024/`.
+- Service lô thay tự bật NTP lại thành công. Khoảng 01:31 khởi động service `rcd-network-campaign-20261024` để tiếp tới 100 lượt/cấu hình, có kiểm clock trước/suốt lượt và `ExecStopPost` khôi phục NTP. User yêu cầu push vài commit trước rồi tiếp; dừng service đúng lúc sang `two_nosat_r6`, giữ lượt bị ngắt trong trial, NTP đã bật lại. Chuẩn bị tách commit trial / kết quả / tài liệu, push rồi resume. Helper/lệnh dừng ở [restart.md](restart.md); trạng thái gần nhất ở [handover.md](handover.md).
+
 ## 2026-10-23 16:33–21:10 (sau reboot)
 
 - Clocksource đặt lại, campaign chạy tiếp lượt 6; Gemini dừng theo user.

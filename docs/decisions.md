@@ -4,6 +4,8 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 
 | Chủ đề | Quyết định | Ngày |
 |---|---|---|
+| NTP trong phiên đo | User cho phép dừng `systemd-timesyncd` **suốt phiên đo**, giữ đồng bộ Hyper-V và clocksource hiện tại; chỉ đo khi kiểm đồng hồ đạt, **tự bật lại NTP khi campaign dừng/lỗi**. Không đổi cấu hình auto-start. Trước đó đã hoàn tất phép thử dừng 90 s rồi bật lại | 2026-10-24 |
+| Phiên mạng 2026-10-24 | User cho chạy lại `exp4 one_nosat_r2`, `exp4 one_sat_r2`, `exp1 seq_sat_r2`, `exp1_tls mqtt_r3`, `exp1_tls_ctrl h2_r3`, rồi tiếp tục campaign tới 100 lượt/cấu hình; **giữ Gemini dừng**. Sau phát hiện task nền, user yêu cầu thử 1 lần so số đo trước; phép thử lưu trial, chưa thay 5 lượt chính thức | 2026-10-24 |
 | Tài liệu | `CONTEXT.md` chỉ là **chỉ mục** hướng dẫn đọc; nội dung nằm trong `docs/`. Trạng thái vận hành gần nhất (việc đang chạy, sổ kernel Kaggle, việc tay, lệnh khởi động lại) ở [operation/](operation/) (commit, kèm tên account Kaggle). Quy tắc: skill `project-docs` | 2026-10-22 |
 | Đồng hồ WSL | Trước mọi lần đo mạng: clocksource **`hyperv_clocksource_tsc_page`** (đặt qua container privileged `rcd-lab`, user cho phép; mất khi reboot → [operation/restart.md](operation/restart.md)). Với `tsc`, giờ hệ thống nhảy +2–4 s mỗi ~35 s khi có tải | 2026-10-23 |
 | Chạy lại mạng | Mọi lượt Exp1/2/4/Exp1-mã-hóa trước 2026-10-23 13:00 dính nhảy giờ → chuyển sang `results/trial/<exp>/pre_clockfix/`; campaign **chạy lại từ lượt 1** | 2026-10-23 |

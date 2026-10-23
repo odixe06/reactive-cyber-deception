@@ -2,6 +2,8 @@
 
 Chỉ các lần chạy theo cấu hình chính thức, chạy sau khi sửa đồng hồ WSL (từ 2026-10-23 13:03). Bảng kết quả, tiến độ và so sánh với bài: [docs/results.md](../../docs/results.md). Cách chạy lại: [docs/runbook.md](../../docs/runbook.md). Lượt thử, sai kỹ thuật: [../trial/](../trial/README.md).
 
+2026-10-24 đã thay 5 phép đo CPU cao, giữ tên lượt/cách ghép đối chứng; bản cũ ở `results/trial/<exp>/host_load_20261024/`. Thay đổi vận hành NTP đã được duyệt và probe từng lượt: [bảng chạy thay](../../docs/results.md#lô-chạy-thay-2026-10-24), audit/provenance tại `results/logs/measurement_20261024/`.
+
 | Thư mục | Thí nghiệm | Ghép với | Phân tích |
 |---|---|---|---|
 | `exp1/` | Exp1 không mã hóa (Fig. 4): `<one\|two\|seq>_<nosat\|sat>_r<k>`, `one_*_hscut_r<k>` (bắt tay lúc cắt, 10 lượt đầu) | — | `python -m rcd.netexp.analyze_exp1 --root results/official/exp1` |

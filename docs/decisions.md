@@ -5,6 +5,8 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 | Chủ đề | Quyết định | Ngày |
 |---|---|---|
 | Tài liệu | `CONTEXT.md` chỉ là **chỉ mục** hướng dẫn đọc; nội dung nằm trong `docs/`. Trạng thái vận hành gần nhất (việc đang chạy, sổ kernel Kaggle, việc tay, lệnh khởi động lại) ở [operation/](operation/) (commit, kèm tên account Kaggle). Quy tắc: skill `project-docs` | 2026-10-22 |
+| Đồng hồ WSL | Trước mọi lần đo mạng: clocksource **`hyperv_clocksource_tsc_page`** (đặt qua container privileged `rcd-lab`, user cho phép; mất khi reboot → [operation/restart.md](operation/restart.md)). Với `tsc`, giờ hệ thống nhảy +2–4 s mỗi ~35 s khi có tải | 2026-10-23 |
+| Chạy lại mạng | Mọi lượt Exp1/2/4/Exp1-mã-hóa trước 2026-10-23 13:00 dính nhảy giờ → chuyển sang `results/trial/<exp>/pre_clockfix/`; campaign **chạy lại từ lượt 1** | 2026-10-23 |
 | Kaggle tự dừng | User thường vắng mặt, không dừng tay được: mọi kernel tự host **tự kết thúc** khi hết ngân sách giờ (set-up + công việc theo tốc độ đo × 1.3) hoặc 20 phút không có tài liệu xong; không phí quota GPU. Cơ chế: cell `GUARD` (skill `kaggle-notebook`) | 2026-10-22 |
 | Máy local | RAM hạn chế (~10 GB): việc nặng chạy **tuần tự**, một việc một lúc; campaign đo mạng chạy một mình, không kèm watcher/phân tích nền | 2026-10-22 |
 | Script dùng chung | `scripts/` ở gốc repo, **chỉ local** (gitignore): helper Kaggle `scripts/kaggle/`, `scripts/kaggle_watch.py` | 2026-10-22 |
@@ -17,7 +19,7 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 | Số lần chạy | Mạng: **100 lần / cấu hình** (Exp1 6 cấu hình, Exp1-TLS 3, Exp2 1, Exp4 2), ghi số liệu + tiêu chí của bài **từng lần** (`rounds.csv`), báo cáo **trung bình** (± SD, tỉ lệ đạt; `aggregate.csv`). Exp3: **2 lần sinh × 1000 tài liệu / model** | 2026-10-21 |
 | Số gói mỗi lần | Theo trục x của hình: **Exp1 250** (Fig. 4), **Exp2 125** (Fig. 5), **Exp4 120** (Fig. 8) | 2026-10-21 |
 | Exp1 handover | **Bắt tay với honey lúc alert** (như code tác giả), dùng lại lúc cắt; `RCD_HANDSHAKE_AT_ALERT=0` = cách cũ (bắt tay lúc cắt), chạy 10 lượt đầu để so (tag `_hscut`) | 2026-10-21 |
-| Exp1 mã hóa (Table 2) | **CRIU** chuyển tiến trình dịch vụ victim (kèm socket TCP) sang netns honey để phiên tiếp tục (cơ chế ngoài bài, ghi rõ trong báo cáo) | 2026-10-21 |
+| Exp1 mã hóa (Table 2) | Phiên tiếp tục bằng **live migration VM (QEMU/KVM)**: dịch vụ chạy trong VM victim, lúc alert migrate sang VM chờ trên cổng honey (`lab/exp1_tls_vm.py --profile basic`; cơ chế ngoài bài, ghi rõ trong báo cáo). Đo: mỗi lượt 1 lần redirect + 1 lần **đối chứng** (alert chỉ ghi), so cùng cửa sổ [r, r+20 s], RTT = **trung vị**; báo trung bình ± CI qua N lượt. CRIU (2026-10-21) bỏ vì h2 −27 % throughput (findings) | 2026-10-23 |
 | Exp2 | **Blocking** (giữ flow tới khi clone sẵn sàng, như chữ của bài + code tác giả); VM clone **2048 MiB / 1 vCPU** | 2026-10-21 |
 | Exp3 corpus | **v2** = 1000 tài liệu v1 + đoạn văn 10-K thật từ **EDGAR-CORPUS** (HF `eloukas/edgar-corpus`, 2020/test) tới khi PII ≈ 8.5 % số từ (SS của bài ngụ ý 7–10 %; v1 có 43 % nên SS tối đa ~0.64). v1 giữ làm tham chiếu | 2026-10-21 |
 | Exp3 model | Llama-3-8B-Instruct = `NousResearch/Meta-Llama-3-8B-Instruct` (mọi file trùng bản meta-llama; Llama 3 Community License) tự host Kaggle; GPT-3.5 → `openai/gpt-oss-20b` **tự host Kaggle** (llama.cpp, GGUF MXFP4 gốc) thay Groq free (~32 ngày cho 2 run); Gemini 1.5 Pro → `gemini-3.5-flash-lite`. max_tokens 4096 trên v2 | 2026-10-21 |

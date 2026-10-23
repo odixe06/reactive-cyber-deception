@@ -36,8 +36,8 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 | Mục | Bài | Rebuild | Trạng thái → hành động |
 |---|---|---|---|
 | SSH-in-TLS (stunnel), HTTP/2 (nginx), MQTT; alert gói 100 | §4.2.3 | đúng các công cụ này | ✅ |
-| RTT, throughput, retrans, KS mỗi 500 IPI | §4.2.3 | có | ✅ (bài không nói cặp mẫu KS → ghi trong deviations N14) |
-| Phiên ứng dụng tiếp tục trên honey | bài khẳng định, **không mô tả cơ chế** (honey là instance khác thì không có khóa phiên) | CRIU live-migrate tiến trình | ⚙️ **user chốt giữ CRIU** (2026-10-21): cơ chế ngoài bài, cần để phiên tiếp tục và đo được Table 2; báo cáo ghi rõ. Đã làm (2026-10-22): smoke 3 giao thức `session_continues` (deviations N17) |
+| RTT, throughput, retrans, KS mỗi 500 IPI | §4.2.3 | có, so với lần đối chứng | ⚙️ bài không nói mẫu pre/post và cặp KS → deviations N14 |
+| Phiên ứng dụng tiếp tục trên honey | bài khẳng định, **không mô tả cơ chế** (honey là instance khác thì không có khóa phiên) | live migration VM (QEMU/KVM) | ⚙️ cơ chế ngoài bài, báo cáo ghi rõ (deviations N17). CRIU (2026-10-21) đổi sang VM 2026-10-23: CRIU làm h2 −27 % throughput |
 | Băng thông ~9.9 / 51 / 1.2 Mbit/s | Table 2, không nói cách đạt | tbf 10 / 52 / 10 Mbit/s | ⚙️ |
 
 ## Exp2 — Redirection + copy on-demand (§4.3, Fig. 5)

@@ -38,9 +38,9 @@ Ca khác:
 - `--case two` (2 attacker cùng bị chuyển).
 - `--case seq` với `RCD_CONFIG=exp1_seq.yaml`: chuyển ở gói 100, trả về victim ở gói 200.
 
-## Demo 2 — Phiên mã hóa đi tiếp trên honey (Exp1 mã hóa, Table 2, CRIU)
+## Demo 2 — Phiên mã hóa đi tiếp trên honey (Exp1 mã hóa, Table 2, live migration VM)
 
-Victim chạy ssh bọc TLS. Khi có báo động, CRIU chuyển nguyên tiến trình dịch vụ cùng socket TCP sang honey, nên phiên ssh của attacker vẫn chạy tiếp, không đứt.
+Dịch vụ (ssh bọc TLS, nginx h2, mosquitto) chạy trong VM victim. Khi có báo động, QEMU live-migrate cả VM sang QEMU đang chờ trên cổng honey, nên phiên ssh của attacker vẫn chạy tiếp, không đứt. Trước khi quay: đặt clocksource như [operation/restart.md](operation/restart.md).
 
 ```bash
 # A
@@ -48,18 +48,18 @@ export RUN_DIR=./results/demo/ssh_r1 RCD_CONFIG=exp1_tls.yaml
 mkdir -p $RUN_DIR/controller $RUN_DIR/pcap
 docker compose up -d --no-build lab controller ids
 # B
-tail -F results/demo/ssh_r1/controller/events.csv     # handover_start reason=criu_migrate -> handover_done dump_s/restore_s
-# C: tiến trình sshd/stunnel đang ở netns nào (inode net:[...] đổi khi chuyển sang honey)
-watch -n 0.5 "docker exec rcd-lab sh -c 'for p in \$(pgrep -f \"sshd -D|stunnel /dev/shm\"); do echo \$p \$(readlink /proc/\$p/ns/net) \$(cat /proc/\$p/comm); done'"
+tail -F results/demo/ssh_r1/controller/events.csv     # handover_start reason=criu_migrate (tên cũ) -> handover_done wall_s/downtime_ms
+# C: bộ đếm gói cổng victim (1) và honey (2): sau handover_done chỉ cổng 2 tăng
+watch -n 0.5 "docker exec rcd-lab sh -c 'ovs-ofctl -O OpenFlow13 dump-ports s1 1; ovs-ofctl -O OpenFlow13 dump-ports s1 2' | grep -E 'port|rx pkts'"
 # A: ssh upload 60 s qua stunnel (proto: ssh | h2 | mqtt)
-docker exec rcd-lab python3 /work/lab/exp1_tls.py --proto ssh --seconds 60 --out /work/results/demo/ssh_r1
+docker exec rcd-lab python3 /work/lab/exp1_tls_vm.py --profile basic --proto ssh --seconds 60 --out /work/results/demo/ssh_r1
 docker compose stop controller ids
-cat results/demo/ssh_r1/migrate.json                 # ok, dump_s, restore_s, images_mb
+cat results/demo/ssh_r1/migrate.json                 # ok, wall_s, downtime_ms, ram_mb
 ```
 Điểm cần quay:
-- Ô C: inode `net:[...]` của sshd/stunnel đổi sang netns honey ngay lúc `handover_done`; PID giữ nguyên.
+- Ô C: `rx pkts` của cổng 1 đứng yên, cổng 2 bắt đầu tăng đúng lúc `handover_done`.
 - `client.log` không có lỗi kết nối.
-- `$PY -m rcd.netexp.analyze_exp1_tls --root results/demo` → `session_continues=True`.
+- `$PY -m rcd.netexp.analyze_exp1_tls --root results/demo --ctrl results/demo` → `session_continues=True` (bảng Table 2 cần thêm một lần đối chứng, xem [runbook.md](runbook.md) §4).
 
 ## Demo 3 — Chuyển hướng + nhân bản theo yêu cầu (Exp2, Fig. 5, KVM)
 

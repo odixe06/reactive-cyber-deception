@@ -2,6 +2,15 @@
 
 Mỗi phiên một mục (mới nhất ở trên): đã làm gì, kết quả chính. Trạng thái hiện tại và việc tiếp theo nằm ở [handover.md](handover.md), không ở đây.
 
+## 2026-10-22 23:00 → 2026-10-23 15:40
+
+- Table 2: cách đo pre/post trong cùng lần chạy sai (cửa sổ pre còn slow-start). Thay bằng **lần đối chứng** (`controller/config/exp1_tls_ctrl.yaml`, `react: false`): pre = đối chứng, post = redirect, cùng cửa sổ [r, r+20 s], RTT trung vị.
+- CRIU làm h2 chậm −27 % (socket restore ACK từng gói). Thay bằng **live migration VM QEMU** (`lab/exp1_tls_vm.py`, image `lab/vm/build_tls_golden.sh`, profile basic, migrate ~0.3 s).
+- Tìm ra nguồn nhiễu mạng: đồng hồ WSL (clocksource `tsc`) nhảy +2–4 s mỗi ~35 s. Đổi sang `hyperv_clocksource_tsc_page` qua container lab (bước tay trong [restart.md](restart.md)). Mọi lần chạy trước 13:00 ngày 2026-10-23 chuyển vào trial.
+- Sắp lại kết quả: `results/official/` (chỉ chính thức) và `results/trial/<thí nghiệm>/<đợt>/` (16 đợt, có README).
+- Campaign chính thức 13:03–15:20: 5 lượt. Table 2: ΔRTT −1.0 → +0.2 ms, ΔTh −1.2 → +2.3 %, phiên tiếp tục 100 %, KS chưa chốt cách gộp.
+- Exp3: chấm gpt-oss xong (FC 0.906, CC 0.747, SS 0.925). Gemini run 1 đủ 1000, run 2 500.
+
 ## 2026-10-22 (03:03–07:20, sau reboot)
 
 - Quy tắc mới (user): notebook tự host **tự dừng** (cell `GUARD` trong `kaggle/probe_notebook.py`: ngân sách = set-up + công việc theo tốc độ đo × 1.3, dừng khi 20 phút không tiến triển; `--budget-min`); máy local RAM hạn chế → việc nặng chạy tuần tự. Ghi trong [../decisions.md](../decisions.md), skill `kaggle-notebook`, `kaggle-llm-hosting`.

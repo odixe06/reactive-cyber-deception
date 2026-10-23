@@ -14,6 +14,8 @@ Những điều đã đo hoặc thử ra, để không phải khám phá lại. 
 - Thời gian một lần chạy (2026-10-22): Exp1 ~70 s không bão hòa / ~117 s bão hòa; Exp4 ~49 s / ~100 s; Exp2 ~63 s; Exp1 mã hóa ~90 s/giao thức → một lượt campaign có TLS (14 cấu hình; lượt ≤ 10 thêm 3 `_hscut`) ~19–22 phút: 03:05–07:14 chạy được 13 lượt.
 - 13 lượt đầu (2026-10-22), không bão hòa: ΔRTT tại attack ≤ 3 ms ở 86 % (one, seq) / 68 % (two, theo client) / 85 % (Exp4); lần trượt phần lớn 3–9 ms, rep 13 one/two ~1.5 s (cả hai cùng lượt → nghi sự cố máy lúc đó; xem `rtt_a*.csv` trước khi báo cáo). Trung bình bị outlier kéo → báo kèm trung vị.
 
+- **Đồng hồ WSL nhảy giờ (2026-10-23):** trong lúc chạy thực nghiệm, `time.time()` nhảy **+1.7 → 4 s mỗi ~35 s** (đồng hồ chạy chậm ~8 % với clocksource `tsc`, Hyper-V time sync kéo bù theo bước). `time.monotonic()` không nhảy; máy và controller **không** đứng thật. pcap, controller, `latency_client` đều dùng giờ hệ thống → `rtt_max` ~1.8 s ở Exp1, lần trượt ~1.5 s (rep 13), "khoảng câm" 3 s trong pcap, throughput cửa sổ lệch ±15 %. Quét `controller/samples.csv`: **mọi lần chạy từ 2026-10-22 02:xx tới 2026-10-23 01:xx đều có bước nhảy**; lần đầu sau reboot 2026-10-23 10:xx thì không. Sửa: clocksource `hyperv_clocksource_tsc_page` (`docker exec rcd-lab sh -c 'echo hyperv_clocksource_tsc_page > /sys/devices/system/clocksource/clocksource0/current_clocksource'`, user cho phép; mất khi reboot). Kiểm: `python scripts/clock_probe.py 120` trong lúc chạy một lần thí nghiệm.
+
 ## CRIU (Exp1 mã hóa)
 
 - criu 3.16 (apt) lỗi vDSO trên kernel 6.18; **CRIU v4.3 build từ source** (trong `lab/Dockerfile`) `criu check` = "Looks good".
@@ -21,12 +23,18 @@ Những điều đã đo hoặc thử ra, để không phải khám phá lại. 
 - netns tạo bằng `ip netns add` để lại bind mount `/run/netns/*` → dump lỗi "unreachable sharing"; Mininet dùng `unshare` nên không gặp.
 - Không cho cả cây tiến trình chung một file stdout: bash ghi "Killed" vào file sau khi dump → restore từ chối ("File … has bad size"). Supervisor để stdout `/dev/null`, mỗi dịch vụ tự ghi log.
 - Restore in "Iptables configuration failed" (network lock trong netns mới) nhưng vẫn rc=0 và kết nối không bị RST.
-- 13 lượt (2026-10-22): phiên tiếp tục, không RST ở 100 % lần chạy cả 3 giao thức. Đo trong cùng lần chạy: ssh alert ~2.4 s sau khi bắt đầu (pre còn slow-start, th 1.5 vs 8.3 Mbit/s); h2 sau CRIU RTT +3.5 ms trung bình (smoke +19 ms), th −12 %, KS p ≈ 0 → nghi socket restore mất trạng thái quick-ACK (chưa kiểm). Cả hai để phiên sau.
+- 13 lượt (2026-10-22): phiên tiếp tục, không RST ở 100 % lần chạy cả 3 giao thức. Đo trong cùng lần chạy: ssh alert ~2.4 s sau khi bắt đầu (pre còn slow-start, th 1.5 vs 8.3 Mbit/s); h2 sau CRIU RTT +3.5 ms trung bình (smoke +19 ms), th −12 %, KS p ≈ 0.
+- **Thử đối chứng (2026-10-23, `results/trial/exp1_tls/ctrl_pre_clockfix/`, 5 lần/giao thức, alert chỉ ghi, không redirect; `rcd.netexp.compare_exp1_tls_control`):**
+  - So trước/sau **trong cùng lần chạy** trượt cả khi không redirect: ssh ΔTh +210 %, h2 ΔRTT −32 ms / ΔTh +31 %, mqtt ΔRTT +32 ms → cách đo này không dùng được (cửa sổ trước gồm bắt tay + slow-start).
+  - So lần redirect với lần đối chứng cùng cửa sổ: CRIU vẫn để lại dấu vết: ΔRTT ssh −11.5 / h2 +2.7 / mqtt −17 ms, h2 ΔTh −17 % (2 lần đối chứng lệch nhau 0.5 %), KS p trung vị ≈ 0 (đối chứng–đối chứng 0.08–0.35).
+  - Nguyên nhân: socket CRIU khôi phục **ACK từng gói** (mqtt 1.01 gói dữ liệu/ACK sau chuyển, đối chứng 1.6–1.7, trước chuyển 1.9–2.0): TCP_REPAIR không mang trạng thái delayed-ACK của kernel → RTT attacker đo giảm, KS phân biệt được. h2 −17 % chưa rõ (dữ liệu/RTT không đổi).
+  - KS giữa 2 lần chạy độc lập trượt cả khi không redirect (p min trên 28–44 cửa sổ) → tiêu chí "mọi p > 0.10" cần định nghĩa lại cách gộp p.
+- **Live migration VM thay CRIU (thử, 2026-10-23, `lab/exp1_tls_vm.py`, image `lab/vm/build_tls_golden.sh`):** dịch vụ trong VM Debian 12 (1 vCPU, 1 GiB) trên port victim, QEMU đích `-incoming` trên port honey, cùng MAC/đĩa; controller không đổi. Smoke mqtt: migrate 0.248 s (downtime 14 ms, 251 MB), phiên tiếp tục, không RST, tỉ lệ dữ liệu/ACK giữ nguyên (1.90 → 1.88).
 
 ## Exp3
 
 - SS ≈ 1 − tỉ lệ từ bị thay (r = 0.94). Biến thể metric chính: CC = `CC_bert_text_idx`, SS = `SS_doc` (+ `SS_corpus`). Evaluate BERT trên CPU ~25 phút / ~47k câu (v2 dài gấp ~5) → chạy trên Kaggle GPU: 2 run × 2 file trong 6.5 phút (`kaggle/eval_notebook.py`).
-- Llama-3-8B v2: 530 / 504 trên 1000 tài liệu còn sót placeholder (`residue`), FC 0.823 (bài 0.905). Chưa xem nguyên nhân (cắt chuỗi? model chép template?).
+- Llama-3-8B v2: 530 / 504 trên 1000 tài liệu còn sót placeholder (`residue`), FC 0.823 (bài 0.905). Không phải bị cắt (mọi tài liệu `finish=stop`): model **chép nguyên một phần template** (`[[NAME_4]]`, `[[EMAIL_1]]`…; trung bình 5.6, tối đa 65 placeholder/tài liệu, nhiều nhất NAME/EMAIL/EMPLOYEE_ID). FC nhóm sót 0.783, nhóm đủ 0.868. gpt-oss chỉ sót ở 6 % tài liệu.
 - Prompt v1 với Qwen3/Mistral: chép lại template hoặc in danh sách giá trị thay vì điền (FC ~0.5) — chỉ ghi nhận, các model này không dùng.
 
 ## Kaggle (chi tiết: [llm-hosting.md](llm-hosting.md), skill `kaggle-llm-hosting`)

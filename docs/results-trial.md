@@ -1,8 +1,10 @@
 # Lượt chạy thử (không phải kết quả chính thức)
 
+> Bản đồ thư mục (đợt nào thuộc thí nghiệm nào, sai/thử gì): [results/trial/README.md](../results/trial/README.md).
+
 > **Chỉ để kiểm tra hệ thống hoạt động** (user, 2026-10-21). Các số dưới đây chạy với cấu hình *trước* khi rà soát độ trung thành ([fidelity-audit.md](fidelity-audit.md)): 3 lần/cấu hình, 300/400/299 gói, bắt tay honey lúc cắt, VM 512 MiB, Exp2 async + blocking, Exp3 trên corpus v1 với model ngoài bài. **Không dùng để so sánh với bài.** Kết quả chính thức: [results.md](results.md). Dữ liệu: `results/trial/`.
 
-Cập nhật 2026-10-21. Số liệu gốc: `results/exp*/summary.csv|txt|json`; hình: `results/trial/exp1/fig4_controller.png`, `fig4_host.png`, `results/trial/exp2/fig5.png`, `results/trial/exp3/fig6.png`, `results/trial/exp4/fig4_controller.png`. Đánh giá lại Exp3 v1: `python -m rcd.honeydata.evaluate --gen-dir results/trial/exp3/generations --out-dir results/trial/exp3`. Lựa chọn khi bài bỏ ngỏ: [deviations.md](deviations.md).
+Cập nhật 2026-10-21. Số liệu gốc: `results/trial/exp*/pre_audit/summary.csv|txt|json`; hình: `results/trial/exp1/pre_audit/fig4_controller.png`, `fig4_host.png`, `results/trial/exp2/pre_audit/fig5.png`, `results/trial/exp3/pre_audit/fig6.png`, `results/trial/exp4/pre_audit/fig4_controller.png`. Đánh giá lại Exp3 v1: `python -m rcd.honeydata.evaluate --gen-dir results/trial/exp3/pre_audit/generations --out-dir results/trial/exp3`. Lựa chọn khi bài bỏ ngỏ: [deviations.md](deviations.md).
 
 Môi trường: WSL2 (16 CPU, 9 GB RAM), Docker; bài dùng i7-6700, 16 GB. Mỗi cấu hình mạng chạy 3 lần.
 
@@ -24,7 +26,7 @@ Môi trường: WSL2 (16 CPU, 9 GB RAM), Docker; bài dùng i7-6700, 16 GB. Mỗ
 
 ## Exp1 — Giao thức mã hóa / adaptive-window (§4.2.3, Table 2)
 
-Smoke 1 lần/giao thức (`results/trial/exp1_tls/smoke`, `table2.csv`):
+Smoke 1 lần/giao thức (`results/trial/exp1_tls/pre_audit/smoke`, `table2.csv`):
 
 | | SSH/TLS (stunnel) | HTTP/2 (nginx) | MQTT (mosquitto) |
 |---|---|---|---|
@@ -74,3 +76,19 @@ CPU báo theo % một core Pi giả lập (30 % core host).
 | Mất gói | 0 | — |
 
 Đánh giá: **tái lập định tính** (bão hòa với tải thấp hơn Exp1, CPU chạm trần, latency > 500 ms). Giới hạn: không phải phần cứng ARM thật.
+
+## 2026-10-22 – 2026-10-23: lượt trước khi sửa đồng hồ, thử Table 2
+
+**`results/trial/<exp>/pre_clockfix/`**: 13–14 lượt campaign (Exp1, Exp2, Exp4, Exp1 mã hóa bằng CRIU), chạy 2026-10-22 02:xx → 07:14 với cấu hình chính thức. Mọi lần chạy đều dính bước nhảy giờ WSL (+1.7 → 4 s mỗi ~35 s, findings). Không bão hòa: tiêu chí cấu trúc đạt 100 %, ΔRTT ≤ 3 ms 68–86 %. Exp2 KPI#2 7.31 ± 0.58 s.
+
+**Table 2 thử** (`results/trial/exp1_tls/t2_clean/`, đồng hồ đã sửa, 5 lượt; lần k so với đối chứng k trên [r, r+20 s], RTT trung vị; `python -m rcd.netexp.compare_exp1_tls_control`):
+
+| Trung bình 5 lần | ssh ΔRTT / ΔTh | h2 ΔRTT / ΔTh | mqtt ΔRTT / ΔTh |
+|---|---|---|---|
+| Bài | +1.4 ms / −1.2 % | +1.6 / −1.8 % | +0.9 / −1.7 % |
+| CRIU (Mininet host) | 0.0 / −3.5 % | +0.1 / **−27 %** (5/5 lần −21 → −30 %) | −0.6 / 0.0 % |
+| VM live migration, profile `lowjitter` (migrate 0.5–1.5 s) | +0.9 / −1.6 % | +5.9 / −6.5 % | +1.2 / +0.9 % |
+| VM live migration, profile `basic` (migrate 0.23–0.4 s, 2 lần 0.7/1.0 s) | −0.5 / −2.1 % | +1.1 / −3.6 % | +0.2 / 0.0 % |
+| 2 lần đối chứng lệch nhau | ±0.3 / 0–10 % | ±1 / ±4 % | ±0 / ±0 % |
+
+KS p > 0.10 trượt cả giữa 2 lần đối chứng với luồng bulk (ssh, h2; p trung vị 0.003–0.13); mqtt p trung vị 0.6–0.8. Các thử trước khi sửa đồng hồ (`results/trial/exp1_tls/ctrl_pre_clockfix`, `exp1_tls_vm*`, `freeze_test`) chỉ còn giá trị chẩn đoán.

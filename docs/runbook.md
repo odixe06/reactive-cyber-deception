@@ -51,16 +51,16 @@ Công cụ:
 Chỉ Exp1 (6 cấu hình; campaign ở trên đã gồm):
 ```bash
 $PY -m rcd.netexp.run_exp1 --cases one two seq --env nosat sat --reps 100     # 250 gói, 30 host bão hòa (mặc định)
-$PY -m rcd.netexp.analyze_exp1 --root results/exp1
+$PY -m rcd.netexp.analyze_exp1 --root results/official/exp1
 ```
-Kết quả: `results/exp1/<case>_<env>_r<k>/` (rtt_*.csv, victim.csv, honey.csv, controller/events.csv, controller/samples.csv, host_samples.csv, a1.pcap, pcap/post_collector_*.pcap) + `results/exp1/rounds.csv`, `aggregate.csv`, `fig4_controller.png`, `fig4_host.png`. Controller bắt tay với honey ngay lúc alert (mặc định); `RCD_HANDSHAKE_AT_ALERT=0` = bắt tay lúc cắt (cách cũ, để so).
+Kết quả: `results/official/exp1/<case>_<env>_r<k>/` (rtt_*.csv, victim.csv, honey.csv, controller/events.csv, controller/samples.csv, host_samples.csv, a1.pcap, pcap/post_collector_*.pcap) + `results/official/exp1/rounds.csv`, `aggregate.csv`, `fig4_controller.png`, `fig4_host.png`. Controller bắt tay với honey ngay lúc alert (mặc định); `RCD_HANDSHAKE_AT_ALERT=0` = bắt tay lúc cắt (cách cũ, để so).
 
 Chạy 1 lần thủ công (debug):
 ```bash
-RUN_DIR=./results/exp1/dbg RCD_CONFIG=exp1.yaml docker compose up -d --no-build lab controller ids
-docker exec rcd-lab python3 /work/lab/exp1.py --case one --count 150 --out /work/results/exp1/dbg
+RUN_DIR=./results/trial/exp1/dbg RCD_CONFIG=exp1.yaml docker compose up -d --no-build lab controller ids
+docker exec rcd-lab python3 /work/lab/exp1.py --case one --count 150 --out /work/results/official/exp1/dbg
 docker compose stop controller ids
-cat results/exp1/dbg/controller/events.csv
+cat results/official/exp1/dbg/controller/events.csv
 ```
 Đạt khi: `events.csv` có `alert` ở `c2s_pkts=100`, `handover_done`; `honey.csv` nhận message từ #100; `rtt_a1.csv` không có `TIMEOUT`; PCAP attacker: 1 MAC, 1 TTL, 0 RST.
 
@@ -68,10 +68,10 @@ cat results/exp1/dbg/controller/events.csv
 
 Công cụ: Faker + ftfy (corpus), **Gemini API** (`google-genai`), **GroqCloud** (OpenAI-compatible), **sentence-transformers** (`bert-base-uncased`, `all-MiniLM-L6-v2`), numpy/scipy (JSD).
 
-Chính thức: corpus **v2** (EDGAR-diluted), 2 lần sinh × 1000 tài liệu / model, kết quả `results/exp3/v2/run<k>/`.
+Chính thức: corpus **v2** (EDGAR-diluted), 2 lần sinh × 1000 tài liệu / model, kết quả `results/official/exp3/v2/run<k>/`.
 ```bash
 $PY -m rcd.honeydata.corpus --n 1000 --seed 42 --version v2           # data/corpus/docs_v2.jsonl (v1: docs.jsonl)
-for r in 1 2; do G=results/exp3/v2/run$r/generations
+for r in 1 2; do G=results/official/exp3/v2/run$r/generations
   $PY -m rcd.honeydata.generate --provider baseline:faker --corpus data/corpus/docs_v2.jsonl --out-dir $G --workers 1
   $PY -m rcd.honeydata.generate --provider gemini:gemini-3.5-flash-lite --corpus data/corpus/docs_v2.jsonl --out-dir $G --max-tokens 4096 --workers 4 --wait-on-quota
 done
@@ -79,11 +79,11 @@ done
 $PY kaggle/gen_batch_notebook.py --owner <acct> --runs 1 2                                     # Llama
 $PY kaggle/gen_batch_notebook.py --owner <acct> --models gpt-oss-20b --runs 1 2 --shard K 2   # gpt-oss, K = 0, 1
 $PY kaggle/gen_batch_notebook.py --import-dir kaggle/out/<slug> [...]                          # -> generations/kaggle-*.jsonl
-$PY -m rcd.honeydata.evaluate --corpus data/corpus/docs_v2.jsonl --gen-dir results/exp3/v2/run1/generations --out-dir results/exp3/v2/run1   # CPU: ~2 h/file
+$PY -m rcd.honeydata.evaluate --corpus data/corpus/docs_v2.jsonl --gen-dir results/official/exp3/v2/run1/generations --out-dir results/official/exp3/v2/run1   # CPU: ~2 h/file
 # chấm trên Kaggle GPU (~7 phút cho 2 run × 2 file; tự dừng sau --budget-min, mặc định 20):
 $PY kaggle/eval_notebook.py --owner <acct> --runs 1 2 --models <stem> [...]   # stem = tên file generations không .jsonl
 #   datasets create (lần đầu) / datasets version -m ... -p kaggle/build/exp3-eval/dataset; kernels push -p kaggle/build/exp3-eval/kernel
-$PY kaggle/eval_notebook.py --import-dir kaggle/out/rcd-exp3-eval              # gộp models vào results/exp3/v2/run<k>/summary.json
+$PY kaggle/eval_notebook.py --import-dir kaggle/out/rcd-exp3-eval              # gộp models vào results/official/exp3/v2/run<k>/summary.json
 ```
 - Free tier: Gemini flash-lite ~500 request/ngày, 15 RPM; Groq 200K token/ngày (~200 tài liệu). Hết quota → runner dừng và in `daily quota exhausted`; **chạy lại đúng lệnh đó hôm sau để resume** (bỏ qua tài liệu đã có).
 - `--limit N` để chạy thử N tài liệu đầu.
@@ -92,7 +92,8 @@ $PY kaggle/eval_notebook.py --import-dir kaggle/out/rcd-exp3-eval              #
 
 | Vai trò | Công cụ |
 |---|---|
-| Phiên tiếp tục trên honey | **CRIU 4.3** (build trong `lab/Dockerfile`): agent `POST lab:8082/migrate` trong `lab/exp1_tls.py` dump cây tiến trình dịch vụ (kèm socket TCP, `--tcp-established`) trong netns + mntns của victim, restore trong netns + mntns của honey (cùng IP/MAC); controller (`exp1_tls.yaml`, `migrate`) giữ gói client trong lúc chuyển rồi trỏ flow sang cổng honey, không dịch seq. Honey ban đầu trống |
+| Phiên tiếp tục trên honey | **QEMU live migration** (`lab/exp1_tls_vm.py`, profile `basic`): dịch vụ dưới đây chạy trong VM Debian 12 (image `lab/images/tls-golden-v1.qcow2`, dựng bằng `lab/vm/build_tls_golden.sh`), data NIC = cổng OVS 1; QEMU đích `-incoming` trên cổng 2, cùng MAC/đĩa. Agent `POST lab:8082/migrate` gọi QMP `migrate` (unix socket, downtime-limit 30 ms) và chờ khách chạy trên đích; controller (`exp1_tls.yaml`, `migrate`) giữ gói client trong lúc đó rồi trỏ flow sang cổng honey. Bản CRIU cũ: `lab/exp1_tls.py` |
+| Đối chứng | cùng VM/workload, controller `exp1_tls_ctrl.yaml` (`react: false`: alert chỉ ghi) → `results/official/exp1_tls_ctrl/` |
 | SSH bọc TLS | **OpenSSH** (`sshd -D`) + **stunnel** (server 10.0.0.1:4433 → sshd, client trên attacker) dưới một supervisor trên victim, workload upload `cat /dev/urandom \| ssh ... 'cat > /dev/null'` |
 | HTTP/2 | **nginx** (`listen 8443 ssl http2`, cùng cert) + **h2load** (tải lặp trên 1 kết nối) |
 | MQTT | **mosquitto** 2.0 + publisher `rcd/netexp/mqtt_feed.py` (**paho-mqtt**, 150 msg/s × 1000 B) |
@@ -100,10 +101,13 @@ $PY kaggle/eval_notebook.py --import-dir kaggle/out/rcd-exp3-eval              #
 | Đo | **tcpdump** phía attacker → **dpkt**: RTT (TSval/TSecr), throughput, retransmission; **scipy** `ks_2samp` cửa sổ 500 IPI |
 
 ```bash
-$PY -m rcd.netexp.run_exp1_tls --protos ssh h2 mqtt --reps 100 --seconds 60
-$PY -m rcd.netexp.analyze_exp1_tls --root results/exp1_tls      # rounds.csv, aggregate.csv, table2.csv
+docker exec rcd-lab bash /work/lab/vm/build_tls_golden.sh        # image VM (một lần; bản v1 = không idle=poll)
+S='exp1_tls_vm.py --profile basic'
+$PY -m rcd.netexp.run_exp1_tls --reps 100 --script "$S" --out results/official/exp1_tls
+$PY -m rcd.netexp.run_exp1_tls --reps 100 --script "$S" --config exp1_tls_ctrl.yaml --out results/official/exp1_tls_ctrl
+$PY -m rcd.netexp.analyze_exp1_tls --root results/official/exp1_tls --ctrl results/official/exp1_tls_ctrl   # rounds.csv, aggregate.csv
 ```
-Mỗi lần chạy có `migrate.json` (ok, dump_s, restore_s, images_mb), `criu_dump.log`, `criu_restore.log`. Cột `session_continues`, `rst_seen_by_attacker`, `session_after_redirect_s` cho biết phiên tầng ứng dụng có tiếp tục sau redirect không.
+(campaign `--tls` chạy cả hai mỗi lượt.) Mỗi lần redirect có `migrate.json` (ok, wall_s, downtime_ms, ram_mb). Lần k so với đối chứng k trên [r, r+20 s] (deviations N14). Cột `session_continues`, `rst_seen_by_attacker`, `session_after_redirect_s` cho biết phiên tầng ứng dụng có tiếp tục sau redirect không. So sánh thử (CRIU, VM, đối chứng–đối chứng): `python -m rcd.netexp.compare_exp1_tls_control --red <dir> --ctrl <dir>`.
 
 ## 5. Exp2 — Redirection + copy on-demand (KVM)
 
@@ -118,7 +122,7 @@ Mỗi lần chạy có `migrate.json` (ok, dump_s, restore_s, images_mb), `criu_
 ```bash
 docker exec rcd-lab bash /work/lab/vm/build_golden.sh                  # một lần, ~2–3 phút
 $PY -m rcd.netexp.run_exp2 --reps 100                                # blocking, 125 gói, VM 2048 MiB / 1 vCPU
-$PY -m rcd.netexp.analyze_exp2 --root results/exp2                    # rounds.csv, aggregate.csv, fig5.png
+$PY -m rcd.netexp.analyze_exp2 --root results/official/exp2                    # rounds.csv, aggregate.csv, fig5.png
 ```
 Chính thức chỉ chạy `blocking` (chữ của bài + code tác giả: flow bị giữ tới khi clone sẵn sàng). `--modes async` (victim phục vụ tiếp trong lúc clone boot) chỉ để so.
 
@@ -126,7 +130,7 @@ Chính thức chỉ chạy `blocking` (chữ của bài + code tác giả: flow 
 ```bash
 docker build -f services/honeydata/Dockerfile -t rcd/honeydata:dev .
 HONEYDATA_PROVIDER=gemini:gemini-3.5-flash-lite $PY -m rcd.netexp.run_exp2 --modes honeydata --reps 1
-$PY -m rcd.netexp.analyze_exp2 --root results/exp2     # cột hd_*: số file, trùng gốc, rò PII, FC, SS, llm_s
+$PY -m rcd.netexp.analyze_exp2 --root results/official/exp2     # cột hd_*: số file, trùng gốc, rò PII, FC, SS, llm_s
 ```
 
 ## 6. Exp4 — Raspberry Pi 4 giả lập
@@ -140,5 +144,5 @@ Không có Pi thật → controller chạy trong **cgroup** kiểu Pi 4: RAM 4 G
 
 ```bash
 $PY -m rcd.netexp.run_exp4 --reps 100                                # 120 gói, 10 host bão hòa
-$PY -m rcd.netexp.analyze_exp1 --root results/exp4 --cpu-fraction 0.30   # CPU báo theo % core Pi giả lập
+$PY -m rcd.netexp.analyze_exp1 --root results/official/exp4 --cpu-fraction 0.30   # CPU báo theo % core Pi giả lập
 ```

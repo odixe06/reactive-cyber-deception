@@ -2,6 +2,14 @@
 
 Mỗi phiên một mục (mới nhất ở trên): đã làm gì, kết quả chính. Trạng thái hiện tại và việc tiếp theo nằm ở [handover.md](handover.md), không ở đây.
 
+## 2026-10-23 16:33–21:10 (sau reboot)
+
+- Clocksource đặt lại, campaign chạy tiếp lượt 6; Gemini dừng theo user.
+- Exp3: nguyên nhân Llama-3 sót placeholder (chép nguyên header/footer template, findings); Fig. 6 trung bình 2 run (`rcd/honeydata/plot.py`). Gemini run 1 đủ 1000.
+- Quyết định user: KS Table 2 giữ đúng bài; không sửa lỗi do model (`clean_output` để nguyên, mọi model cùng đầu vào); lượt bị tải nền → trial và chạy lại.
+- Exp2 r1–r2 chạy lại: KPI#2 8.1 / 8.3 s (trước 14.5 / 11.8 s). Lượt 6 bị tải nền (phân tích chạy song song) → `results/trial/*/host_load/`. Exp2 KPI#2 TB 8.3 s.
+- Lỗi vận hành: waiter `pgrep -f` khớp chính nó, treo 4 giờ sau khi campaign dừng 16:54 → kiểm theo PID, không dùng `pgrep -f` trong vòng chờ.
+
 ## 2026-10-22 23:00 → 2026-10-23 15:40
 
 - Table 2: cách đo pre/post trong cùng lần chạy sai (cửa sổ pre còn slow-start). Thay bằng **lần đối chứng** (`controller/config/exp1_tls_ctrl.yaml`, `react: false`): pre = đối chứng, post = redirect, cùng cửa sổ [r, r+20 s], RTT trung vị.

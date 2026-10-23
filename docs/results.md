@@ -21,16 +21,16 @@ Mọi kết quả chính thức nằm trong **`results/official/`** (bản đồ
 | Thực nghiệm | Cấu hình chính thức | Số lần | Trạng thái |
 |---|---|---|---|
 | Exp1 không mã hóa (Fig. 4) | 3 ca × 2 môi trường, 250 gói, bắt tay honey lúc alert | 100 / cấu hình | **5 lượt** (13:03 → 15:20 ngày 2026-10-23, sau khi sửa đồng hồ); 13–14 lượt cũ → `results/trial/exp1/pre_clockfix/` |
-| Exp1 mã hóa (Table 2) | SSH-in-TLS, HTTP/2, MQTT; phiên chuyển bằng **live migration VM**; mỗi lượt 1 redirect + 1 đối chứng; RTT trung vị, cửa sổ [r, r+20 s] | 100 / giao thức | **5 lượt / giao thức** (bảng dưới). KS trượt cả giữa 2 lần đối chứng với luồng bulk (trial `t2_clean`) → cách gộp p chưa chốt |
+| Exp1 mã hóa (Table 2) | SSH-in-TLS, HTTP/2, MQTT; phiên chuyển bằng **live migration VM**; mỗi lượt 1 redirect + 1 đối chứng; RTT trung vị, cửa sổ [r, r+20 s] | 100 / giao thức | **5 lượt / giao thức** (bảng dưới). KS theo bài (mọi cửa sổ 500 IPI p > 0.10); ssh/h2 trượt cả giữa 2 lần đối chứng (trial `t2_clean`) |
 | Exp2 (Fig. 5) | KVM, blocking, VM 2048 MiB / 1 vCPU, 125 gói | 100 | **5 lượt** (13 lượt cũ: KPI#2 7.31 s → `results/trial/exp2/pre_clockfix/`) |
 | Exp3 (Fig. 6) | corpus v2 (PII ≈ 8.5 % số từ), 2 lần sinh × 1000 tài liệu / model | 2 / model | sinh: Llama-3-8B, gpt-oss-20b xong 2 × 1000; Gemini run 1 1000 (1 lỗi), run 2 500 / 1000 (hết quota ngày 2026-10-23, chạy tiếp sau 14:00 VN). Chấm: Faker, Llama-3, gpt-oss xong (bảng dưới) |
 | Exp4 (Fig. 8) | cgroup kiểu Pi 4, 120 gói, 10 host bão hòa | 100 / môi trường | **5 lượt / môi trường** |
 
 Trạng thái chi tiết, việc đang chạy: [operation/handover.md](operation/handover.md).
 
-## Mạng: số tạm sau 5 lượt (2026-10-23 15:20)
+## Mạng: số tạm sau 5 lượt (cập nhật 2026-10-23 21:0x)
 
-Analyzer chạy 15:2x; số đầy đủ trong `results/official/exp*/aggregate.csv`, log `results/logs/analyze_*.log`. Mới 5 lượt, chưa phải số cuối.
+Analyzer chạy lại 21:0x (sau khi bỏ lượt bị tải nền); số đầy đủ trong `results/official/exp*/aggregate.csv`, log `results/logs/analyze_*.log`. Mới 5 lượt, chưa phải số cuối.
 
 **Table 2** (redirect so với đối chứng cùng `<proto>_r<k>`, trung bình 5 lượt; tỉ lệ đạt trong ngoặc):
 
@@ -44,7 +44,7 @@ Analyzer chạy 15:2x; số đầy đủ trong `results/official/exp*/aggregate.
 
 **Exp1 không mã hóa (Fig. 4):** mọi ca đạt alert/redirect đúng gói, không mất gói, không RST, cùng IP/MAC. ΔRTT tại attack ≤ 3 ms: one/two/seq không bão hòa 0.83 / 1.0 / 1.0 (TB 2.4 / 1.9 / 1.3 ms); bão hòa 0 (TB 31–802 ms, nhiễu đối chứng 38–45 ms).
 
-**Exp2 (Fig. 5):** KPI#2 (VM sẵn sàng) 10.3 s, RSS đỉnh 335 MB; mọi tiêu chí đạt, trừ alert ở gói 100: 0.8. `rtt_max` 10.3 s lúc clone, cần xem trước khi báo cáo.
+**Exp2 (Fig. 5):** KPI#2 (VM sẵn sàng) 8.3 s (5 lượt: 8.1 / 8.3 / 8.2 / 9.7 / 7.2), RSS đỉnh 337 MB; mọi tiêu chí đạt. r1–r2 đã chạy lại vì lần đầu bị tải nền (findings). `rtt_max` = KPI#2 (gói chờ VM boot, đúng chế độ blocking).
 
 **Exp4 (Fig. 8):** đạt mọi tiêu chí redirect; ΔRTT ≤ 3 ms: không bão hòa 0.8, bão hòa 0.
 

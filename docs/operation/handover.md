@@ -19,6 +19,7 @@ Quy tắc vận hành (chi tiết [../decisions.md](../decisions.md)):
 |---|---|---|
 | Campaign mạng (`rcd.netexp.campaign --reps 100 --tls`) | `results/official/exp{1,1_tls,1_tls_ctrl,2,4}` | **Dừng** bằng file stop lúc 15:20: đủ **5 lượt** (chạy từ 13:03, sau khi sửa đồng hồ), cộng `exp1 one_nosat_r6`. Chạy lại lệnh thì tự bổ sung từ `rep 6 exp1 two_nosat`. Một lượt ~27 phút (có VM + đối chứng) |
 | Phân tích mạng | `results/official/exp*/{rounds,aggregate}.csv`, log `results/logs/analyze_*.log` | chạy lúc 15:2x trên 5 lượt; số tạm ở [../results.md](../results.md) |
+| Gemini generator | máy local | **dừng theo yêu cầu user** (2026-10-23 16:4x); chỉ chạy lại khi user báo |
 | Exp3 v2 sinh | `results/official/exp3/v2/run{1,2}/generations/` | Llama-3, gpt-oss, Faker xong 2 × 1000. Gemini run 1: 1000 (1 lỗi). Gemini run 2: **500/1000**, quota ngày hết |
 | Exp3 v2 chấm | `summary.json` + `metrics/` | Faker, Llama-3, gpt-oss xong |
 
@@ -29,11 +30,11 @@ Ghi chú: job Gemini hẹn 14:02 dùng đường dẫn cũ `results/exp3/`, sinh
 1. **Campaign tiếp** (nền, `setsid`, lệnh ở [restart.md](restart.md)), sau khi đặt clocksource.
    - **Xong khi** đạt số lượt user chấp nhận (đích 100; ~2.2 lượt/giờ).
    - Mỗi khi dừng: chạy 4 analyzer tuần tự (Table 2 ~50 s, các cái khác < 1 phút), cập nhật [../results.md](../results.md).
-2. **Gemini run 2**: chạy lại generator sau **14:00 VN** (tự resume, tự dừng khi hết quota). Khi đủ 2 × 1000: chấm bằng `kaggle/eval_notebook.py --models gemini__gemini-3.5-flash-lite`, import, ghi sổ [kaggle-runs.md](kaggle-runs.md).
+2. **Gemini run 2**: **chờ user báo**, rồi chạy lại generator sau **14:00 VN** (tự resume, tự dừng khi hết quota). Khi đủ 2 × 1000: chấm bằng `kaggle/eval_notebook.py --models gemini__gemini-3.5-flash-lite`, import, ghi sổ [kaggle-runs.md](kaggle-runs.md).
 3. **Chốt cách gộp KS p cho Table 2** (hỏi user). KS giữa hai lần đối chứng với luồng bulk (ssh, h2) cũng trượt (trial `t2_clean`), nên tiêu chí "KS p > 0.10" của bài không đo được sự khác biệt do redirect. Phương án: so redirect-vs-control với control-vs-control (đối chứng thứ hai), hoặc chỉ báo KS cho mqtt. Ghi kết quả vào deviations N14.
-4. **Exp2: KPI#2 10.3 s** (lượt cũ trước khi sửa đồng hồ: 7.31 s) và `rtt_max` 10.3 s lúc clone. Xem `results/official/exp2/blocking_r*` để biết đó là thời gian thật hay do phép đo, trước khi báo cáo.
-5. **Placeholder sót ở Llama-3** (53 % tài liệu): đọc vài tài liệu có `residue` > 0 trong `metrics/kaggle-vllm__llama-3-8b-instruct.csv`, ghi nguyên nhân vào [../findings.md](../findings.md).
-6. **Fig. 6**: thêm `LABELS` cho Llama/gpt-oss tự host trong `rcd/honeydata/plot.py`, vẽ từ trung bình 2 run.
+4. **Exp2 lượt 1–2 bị tải nền** (KPI#2 14.5 / 11.8 s, xem [../findings.md](../findings.md)): **hỏi user** giữ, hay chuyển sang trial rồi chạy lại.
+5. **Lỗi phụ `clean_output`** (Llama-3 còn dòng `<document>` ở ~34 % output, [../findings.md](../findings.md)): **hỏi user** có sửa, làm sạch lại từ `raw` và chấm lại (Kaggle ~20 phút) không.
+6. Fig. 6 đã có (`results/official/exp3/v2/fig6.png`, trung bình các run; `python -m rcd.honeydata.plot`). Vẽ lại khi Gemini có điểm.
 7. **Báo cáo chính thức** [../results.md](../results.md): bảng trung bình (ghi N, kèm trung vị cho ΔRTT), Fig. 4/5/6/8, Table 2.
 
 ## 3. Vấn đề mở / cần để ý

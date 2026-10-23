@@ -62,4 +62,4 @@ Trung bình 2 lần sinh × 1000 tài liệu (`results/official/exp3/v2/run{1,2}
 | gpt-oss-20b (Kaggle llama.cpp, thay GPT-3.5) | 0.906 | 0.747 (0.751/0.744) | 0.925 | 0.946 | 0.000 | 59 / 63 |
 | Faker (đối chứng) | 0.990 | 0.915 | 0.929 | 0.980 | 0.000 | 0 |
 
-Llama-3 thấp hơn bài ~0.08 FC / ~0.07 CC; hơn nửa tài liệu còn sót placeholder (cần xem trước khi báo cáo). gpt-oss: FC và SS cao hơn GPT-3.5 của bài, CC thấp hơn ~0.11. Gemini chưa đủ 2 × 1000.
+Fig. 6 (trung bình 2 run): `results/official/exp3/v2/fig6.png`. Llama-3 thấp hơn bài ~0.08 FC / ~0.07 CC: hơn nửa tài liệu model chép nguyên một phần template ([findings.md](findings.md)). gpt-oss: FC và SS cao hơn GPT-3.5 của bài, CC thấp hơn ~0.11. Gemini chưa đủ 2 × 1000.

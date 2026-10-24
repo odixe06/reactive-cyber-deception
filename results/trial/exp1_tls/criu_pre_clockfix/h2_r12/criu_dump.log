@@ -1,0 +1,2214 @@
+(00.000000) CRIU run id = d0df7c3b-61f6-433b-b2f4-15394ed80c03
+(00.000010) Version: 4.3 (gitid v4.3)
+(00.000013) Running on lab Linux 6.18.40.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Fri Jul 31 22:12:15 UTC 2026 x86_64
+(00.000019) File /run/criu.kdat does not exist
+(00.000027) sockets: Probing sock diag modules
+(00.001737) sockets: Done probing
+(00.003552) PAGEMAP_SCAN is supported
+(00.003560) Pagemap is fully functional
+(00.003576) Found anon-shmem device at 1
+(00.003589) Hugetlb size 2 Mb is supported but cannot get dev's number
+(00.003593) Hugetlb size 1024 Mb is supported but cannot get dev's number
+(00.003594) Reset 63037's dirty tracking
+(00.003625)  ... done
+(00.003634) Dirty track supported on kernel
+(00.003659) Found task size of 7ffffffff000
+(00.004349) net: Restoring netdev veth idx 10
+(00.004870) net: Dumping netns links
+(00.004886) net: 	LD: Got link 1, type 772
+(00.004887) net: 	LD: Got link 10, type 1
+(00.029059) vdso: Parsing at 7a37e45c1000 7a37e45c3000
+(00.029064) vdso: PT_LOAD p_vaddr: 0
+(00.029064) vdso: DT_HASH: 120
+(00.029065) vdso: DT_GNU_HASH: 170
+(00.029065) vdso: DT_STRTAB: 340
+(00.029066) vdso: DT_SYMTAB: 1d8
+(00.029066) vdso: DT_STRSZ: 9c
+(00.029066) vdso: DT_SYMENT: 18
+(00.029067) vdso: nbucket 3 nchain f bucket 7a37e45c1128 chain 7a37e45c1134
+(00.029068) vdso: symbol __vdso_clock_gettime at address a80
+(00.029068) vdso: symbol __vdso_getcpu at address e40
+(00.029069) vdso: symbol __vdso_gettimeofday at address 7c0
+(00.029069) vdso: symbol __vdso_time at address a50
+(00.029070) vdso: symbol __kernel_sigreturn at address 0
+(00.029070) vdso: symbol __kernel_rt_sigreturn at address 0
+(00.029071) vdso: symbol __vdso_clock_gettime64 at address 0
+(00.029071) vdso: rt [vdso] 7a37e45c1000-7a37e45c3000 [vvar] 7a37e45bb000-7a37e45c1000
+(00.029458) vdso: Parsing at 7a37e45b5000 7a37e45b7000
+(00.029464) vdso: PT_LOAD p_vaddr: 0
+(00.029465) vdso: DT_HASH: b4
+(00.029466) vdso: DT_GNU_HASH: f8
+(00.029466) vdso: DT_STRTAB: 208
+(00.029467) vdso: DT_SYMTAB: 148
+(00.029467) vdso: DT_STRSZ: ce
+(00.029467) vdso: DT_SYMENT: 10
+(00.029468) vdso: nbucket 3 nchain c bucket 7a37e45b50bc chain 7a37e45b50c8
+(00.029468) vdso: symbol __vdso_clock_gettime at address bc0
+(00.029469) vdso: symbol __vdso_getcpu at address 1800
+(00.029470) vdso: symbol __vdso_gettimeofday at address 690
+(00.029470) vdso: symbol __vdso_time at address b80
+(00.029470) vdso: symbol __kernel_sigreturn at address 580
+(00.029471) vdso: symbol __kernel_rt_sigreturn at address 590
+(00.029471) vdso: symbol __vdso_clock_gettime64 at address 1160
+(00.029472) vdso: compat [vdso] 7a37e45c1000-7a37e45c3000 [vvar] 7a37e45bb000-7a37e45c1000
+(00.029834) cpu: x86_family 6 x86_vendor_id GenuineIntel x86_model_id 12th Gen Intel(R) Core(TM) i5-12500H
+(00.029838) cpu: fpu: xfeatures_mask 0x5 xsave_size 832 xsave_size_max 832 xsaves_size 872
+(00.029842) cpu: fpu: x87 floating point registers     xstate_offsets      0 / 0      xstate_sizes    160 / 160   
+(00.029843) cpu: fpu: AVX registers                    xstate_offsets    576 / 576    xstate_sizes    256 / 256   
+(00.030594) binfmt_misc sandboxing is  supported
+(00.030603) statmount() with STATMOUNT_BY_FD flag isn't supported
+(00.030621) Found mmap_min_addr 0x10000
+(00.030624) files stat: fs/nr_open 1048576
+(00.030631) Will dump/restore TCP connections
+(00.030633) ========================================
+(00.030640) Dumping processes (pid: 63022 comm: bash)
+(00.030640) ========================================
+(00.030642) rlimit: RLIMIT_NOFILE unlimited for self
+(00.030645) Running pre-dump scripts
+(00.030654) irmap: Searching irmap cache in work dir
+(00.030658) No irmap-cache image
+(00.030660) irmap: Searching irmap cache in parent
+(00.030662) No parent images directory provided
+(00.030662) irmap: No irmap cache
+(00.030663) cpu: fpu:1 fxsr:1 xsave:1 xsaveopt:1 xsavec:1 xgetbv1:1 xsaves:1
+(00.030715) cg-prop: Parsing controller "cpu"
+(00.030716) cg-prop: 	Strategy "replace"
+(00.030717) cg-prop: 	Property "cpu.shares"
+(00.030718) cg-prop: 	Property "cpu.cfs_period_us"
+(00.030718) cg-prop: 	Property "cpu.cfs_quota_us"
+(00.030722) cg-prop: 	Property "cpu.rt_period_us"
+(00.030722) cg-prop: 	Property "cpu.rt_runtime_us"
+(00.030723) cg-prop: Parsing controller "memory"
+(00.030723) cg-prop: 	Strategy "replace"
+(00.030724) cg-prop: 	Property "memory.limit_in_bytes"
+(00.030724) cg-prop: 	Property "memory.memsw.limit_in_bytes"
+(00.030725) cg-prop: 	Property "memory.swappiness"
+(00.030726) cg-prop: 	Property "memory.soft_limit_in_bytes"
+(00.030726) cg-prop: 	Property "memory.move_charge_at_immigrate"
+(00.030727) cg-prop: 	Property "memory.oom_control"
+(00.030728) cg-prop: 	Property "memory.use_hierarchy"
+(00.030729) cg-prop: 	Property "memory.kmem.limit_in_bytes"
+(00.030729) cg-prop: 	Property "memory.kmem.tcp.limit_in_bytes"
+(00.030729) cg-prop: Parsing controller "cpuset"
+(00.030730) cg-prop: 	Strategy "replace"
+(00.030730) cg-prop: 	Property "cpuset.cpus"
+(00.030730) cg-prop: 	Property "cpuset.mems"
+(00.030731) cg-prop: 	Property "cpuset.memory_migrate"
+(00.030731) cg-prop: 	Property "cpuset.cpu_exclusive"
+(00.030732) cg-prop: 	Property "cpuset.mem_exclusive"
+(00.030732) cg-prop: 	Property "cpuset.mem_hardwall"
+(00.030732) cg-prop: 	Property "cpuset.memory_spread_page"
+(00.030733) cg-prop: 	Property "cpuset.memory_spread_slab"
+(00.030733) cg-prop: 	Property "cpuset.sched_load_balance"
+(00.030734) cg-prop: 	Property "cpuset.sched_relax_domain_level"
+(00.030734) cg-prop: Parsing controller "blkio"
+(00.030734) cg-prop: 	Strategy "replace"
+(00.030735) cg-prop: 	Property "blkio.weight"
+(00.030735) cg-prop: Parsing controller "freezer"
+(00.030735) cg-prop: 	Strategy "replace"
+(00.030736) cg-prop: Parsing controller "perf_event"
+(00.030736) cg-prop: 	Strategy "replace"
+(00.030737) cg-prop: Parsing controller "net_cls"
+(00.030737) cg-prop: 	Strategy "replace"
+(00.030738) cg-prop: 	Property "net_cls.classid"
+(00.030738) cg-prop: Parsing controller "net_prio"
+(00.030739) cg-prop: 	Strategy "replace"
+(00.030739) cg-prop: 	Property "net_prio.ifpriomap"
+(00.030740) cg-prop: Parsing controller "pids"
+(00.030740) cg-prop: 	Strategy "replace"
+(00.030740) cg-prop: 	Property "pids.max"
+(00.030741) cg-prop: Parsing controller "devices"
+(00.030741) cg-prop: 	Strategy "replace"
+(00.030742) cg-prop: 	Property "devices.list"
+(00.030751) No parent images directory provided
+(00.030752) Preparing image inventory (version 2)
+(00.030770) Add pid ns 1 pid 63037
+(00.030775) Add net ns 2 pid 63037
+(00.030778) Add ipc ns 3 pid 63037
+(00.030781) Add uts ns 4 pid 63037
+(00.030784) Add time ns 5 pid 63037
+(00.030789) Add mnt ns 6 pid 63037
+(00.030791) Add user ns 7 pid 63037
+(00.030793) Add cgroup ns 8 pid 63037
+(00.030794) cg: Dumping cgroups for thread 63037
+(00.030802) cg:  `- New css ID 1
+(00.030803) cg:     `- [] -> [/system.slice/docker-3e0eea723e5b25d4a1c847e6f0af550d35d9d667c3cdb958d6a4829f4e9d0df5.scope] [0]
+(00.030803) cg: Set 1 is criu one
+(00.030809) Detected cgroup V1 freezer
+(00.030955) Seized task 63022, state 1
+(00.030958) seccomp: Collected tid_real 63022 mode 0
+(00.030967) Collected (4 attempts, 0 in_progress)
+(00.031040) Seized task 63023, state 1
+(00.031041) seccomp: Collected tid_real 63023 mode 0
+(00.031045) Collected (4 attempts, 0 in_progress)
+(00.031185) Seized task 63025, state 1
+(00.031187) seccomp: Collected tid_real 63025 mode 0
+(00.031193) Collected (4 attempts, 0 in_progress)
+(00.031198) Collected (4 attempts, 0 in_progress)
+(00.031203) Collected 63025 in 1 state
+(00.031208) Collected (3 attempts, 0 in_progress)
+(00.031209) Collected 63023 in 1 state
+(00.031215) Collected (3 attempts, 0 in_progress)
+(00.031216) Collected 63022 in 1 state
+(00.031283) net: Lock network
+(00.031319) 	type overlay source overlay mnt_id 573 s_dev 0x51 / @ ./ flags 0x200000 options lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/552/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/549/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/548/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/547/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/546/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/545/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/36/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/553/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/553/work
+(00.031325) 	type proc source proc mnt_id 574 s_dev 0x5c / @ ./proc flags 0x20000e options 
+(00.031328) 	type tmpfs source tmpfs mnt_id 575 s_dev 0x5d / @ ./dev flags 0x1000002 options size=65536k,mode=755
+(00.031332) 	type devpts source devpts mnt_id 576 s_dev 0x5e / @ ./dev/pts flags 0x20000a options gid=5,mode=620,ptmxmode=666
+(00.031337) 	type mqueue source mqueue mnt_id 577 s_dev 0x5a / @ ./dev/mqueue flags 0x20000e options 
+(00.031338) 	type tmpfs source shm mnt_id 578 s_dev 0x60 / @ ./dev/shm flags 0x20000e options size=65536k
+(00.031340) 	type sysfs source sysfs mnt_id 579 s_dev 0x5f / @ ./sys flags 0x20000e options 
+(00.031342) 	type cgroup2 source cgroup mnt_id 580 s_dev 0x18 / @ ./sys/fs/cgroup flags 0x20000e options nsdelegate
+(00.031345) 	type ext4 source /dev/sdd mnt_id 581 s_dev 0x800030 /home/odixe/reactive_cyber_deception @ ./work flags 0x200000 options discard,errors=remount-ro,data=ordered
+(00.031348) 	type ext4 source /dev/sdd mnt_id 582 s_dev 0x800030 /usr/lib/modules @ ./usr/lib/modules flags 0x200001 options discard,errors=remount-ro,data=ordered
+(00.031351) 	type overlay source none mnt_id 583 s_dev 0x1e / @ ./usr/lib/modules/6.18.40.1-microsoft-standard-WSL2 flags 0x407 options lowerdir=/modules/6.18.40.1-microsoft-standard-WSL2/modules,upperdir=/lib/modules/6.18.40.1-microsoft-standard-WSL2/rw/upper,workdir=/lib/modules/6.18.40.1-microsoft-standard-WSL2/rw/work,uuid=on
+(00.031353) 	type ext4 source /dev/sdd mnt_id 584 s_dev 0x800030 /var/lib/docker/containers/3e0eea723e5b25d4a1c847e6f0af550d35d9d667c3cdb958d6a4829f4e9d0df5/resolv.conf @ ./etc/resolv.conf flags 0x200000 options discard,errors=remount-ro,data=ordered
+(00.031356) 	type ext4 source /dev/sdd mnt_id 585 s_dev 0x800030 /var/lib/docker/containers/3e0eea723e5b25d4a1c847e6f0af550d35d9d667c3cdb958d6a4829f4e9d0df5/hostname @ ./etc/hostname flags 0x200000 options discard,errors=remount-ro,data=ordered
+(00.031358) 	type ext4 source /dev/sdd mnt_id 586 s_dev 0x800030 /var/lib/docker/containers/3e0eea723e5b25d4a1c847e6f0af550d35d9d667c3cdb958d6a4829f4e9d0df5/hosts @ ./etc/hosts flags 0x200000 options discard,errors=remount-ro,data=ordered
+(00.031360) 	type sysfs source sysfs mnt_id 587 s_dev 0x59 / @ ./sys flags 0x200000 options 
+(00.031361) mnt: Building mountpoints tree
+(00.031362) mnt: 	Building plain mount tree
+(00.031362) mnt: 		Working on 587->579
+(00.031363) mnt: 		Working on 586->573
+(00.031363) mnt: 		Working on 585->573
+(00.031363) mnt: 		Working on 584->573
+(00.031364) mnt: 		Working on 583->582
+(00.031364) mnt: 		Working on 582->573
+(00.031364) mnt: 		Working on 581->573
+(00.031365) mnt: 		Working on 580->579
+(00.031365) mnt: 		Working on 579->573
+(00.031365) mnt: 		Working on 578->575
+(00.031366) mnt: 		Working on 577->575
+(00.031366) mnt: 		Working on 576->575
+(00.031366) mnt: 		Working on 575->573
+(00.031367) mnt: 		Working on 574->573
+(00.031367) mnt: 		Working on 573->515
+(00.031367) mnt: 	Resorting children of 573 in mount order
+(00.031368) mnt: 	Resorting children of 582 in mount order
+(00.031369) mnt: 	Resorting children of 583 in mount order
+(00.031369) mnt: 	Resorting children of 586 in mount order
+(00.031369) mnt: 	Resorting children of 585 in mount order
+(00.031370) mnt: 	Resorting children of 584 in mount order
+(00.031370) mnt: 	Resorting children of 581 in mount order
+(00.031370) mnt: 	Resorting children of 579 in mount order
+(00.031370) mnt: 	Resorting children of 580 in mount order
+(00.031371) mnt: 	Resorting children of 587 in mount order
+(00.031371) mnt: 	Resorting children of 575 in mount order
+(00.031372) mnt: 	Resorting children of 578 in mount order
+(00.031372) mnt: 	Resorting children of 577 in mount order
+(00.031372) mnt: 	Resorting children of 576 in mount order
+(00.031372) mnt: 	Resorting children of 574 in mount order
+(00.031374) mnt: Done:
+(00.031374) mnt: [./](573->515)
+(00.031375) mnt:  [./usr/lib/modules](582->573)
+(00.031375) mnt:   [./usr/lib/modules/6.18.40.1-microsoft-standard-WSL2](583->582)
+(00.031376) mnt:   <--
+(00.031376) mnt:  <--
+(00.031376) mnt:  [./etc/hosts](586->573)
+(00.031377) mnt:  <--
+(00.031377) mnt:  [./etc/hostname](585->573)
+(00.031378) mnt:  <--
+(00.031378) mnt:  [./etc/resolv.conf](584->573)
+(00.031378) mnt:  <--
+(00.031378) mnt:  [./work](581->573)
+(00.031379) mnt:  <--
+(00.031379) mnt:  [./sys](579->573)
+(00.031380) mnt:   [./sys/fs/cgroup](580->579)
+(00.031380) mnt:   <--
+(00.031380) mnt:   [./sys](587->579)
+(00.031381) mnt:   <--
+(00.031381) mnt:  <--
+(00.031381) mnt:  [./dev](575->573)
+(00.031382) mnt:   [./dev/shm](578->575)
+(00.031382) mnt:   <--
+(00.031382) mnt:   [./dev/mqueue](577->575)
+(00.031383) mnt:   <--
+(00.031383) mnt:   [./dev/pts](576->575)
+(00.031383) mnt:   <--
+(00.031384) mnt:  <--
+(00.031384) mnt:  [./proc](574->573)
+(00.031384) mnt:  <--
+(00.031385) mnt: <--
+(00.031391) mnt: 	The mount 585 is bind for 586 (@./etc/hostname -> @./etc/hosts)
+(00.031393) mnt: 	The mount 584 is bind for 586 (@./etc/resolv.conf -> @./etc/hosts)
+(00.031393) mnt: 	The mount 582 is bind for 586 (@./usr/lib/modules -> @./etc/hosts)
+(00.031394) mnt: 	The mount 581 is bind for 586 (@./work -> @./etc/hosts)
+(00.031396) net: Collecting netns 2/63037
+(00.031422) unix: 	Collected: ino 35811653 peer_ino 35811654 family    1 type    1 state  1 name null
+(00.031427) unix: 	Collected: ino 35815756 peer_ino 0 family    1 type    5 state  7 name null
+(00.031429) unix: 	Collected: ino 35811654 peer_ino 35811653 family    1 type    1 state  1 name null
+(00.031529) inet: 	Collected: ino 0x2227144 family AF_INET    type SOCK_STREAM    port     8443 state TCP_LISTEN       src_addr 10.0.0.1
+(00.031536) inet: 	Collected: ino 0x2226cd0 family AF_INET    type SOCK_STREAM    port     8443 state TCP_ESTABLISHED  src_addr 10.0.0.1
+(00.032351) sockets: Sockets collect procedure family AF_INET proto IPPROTO_RAW: -2
+(00.033135) sockets: Sockets collect procedure family AF_INET6 proto IPPROTO_RAW: -2
+(00.033159) netlink: Collect netlink sock 0x2226920
+(00.033167) netlink: Collect netlink sock 0x222814b
+(00.033168) netlink: Collect netlink sock 0x2226926
+(00.033169) netlink: Collect netlink sock 0x222692c
+(00.033169) netlink: Collect netlink sock 0x2226922
+(00.033170) netlink: Collect netlink sock 0x2226924
+(00.033170) netlink: Collect netlink sock 0x2226927
+(00.033170) netlink: Collect netlink sock 0x2226923
+(00.033171) netlink: Collect netlink sock 0x2226921
+(00.033174) Collecting pidns 1/63037
+(00.033191) ========================================
+(00.033197) Dumping task (pid: 63022 comm: bash)
+(00.033197) ========================================
+(00.033197) Obtaining task stat ... 
+(00.033209) 
+(00.033209) Collecting mappings (pid: 63022)
+(00.033210) ----------------------------------------
+(00.033246) Handling VMA with the following smaps entry: 56c9c6219000-56c9c6248000 r--p 00000000 00:51 454559                     /usr/bin/bash
+(00.033255) Found regular file mapping, OK
+(00.033273) Dumping path for -3 fd via self 12 [/usr/bin/bash]
+(00.033305) Handling VMA with the following smaps entry: 56c9c6248000-56c9c6327000 r-xp 0002f000 00:51 454559                     /usr/bin/bash
+(00.033309) vma 56c9c6248000 borrows vfi from previous 56c9c6219000
+(00.033311) Handling VMA with the following smaps entry: 56c9c6327000-56c9c6361000 r--p 0010e000 00:51 454559                     /usr/bin/bash
+(00.033312) vma 56c9c6327000 borrows vfi from previous 56c9c6248000
+(00.033314) Handling VMA with the following smaps entry: 56c9c6362000-56c9c6366000 r--p 00148000 00:51 454559                     /usr/bin/bash
+(00.033317) vma 56c9c6362000 borrows vfi from previous 56c9c6327000
+(00.033319) Handling VMA with the following smaps entry: 56c9c6366000-56c9c636f000 rw-p 0014c000 00:51 454559                     /usr/bin/bash
+(00.033320) vma 56c9c6366000 borrows vfi from previous 56c9c6362000
+(00.033322) Handling VMA with the following smaps entry: 56c9c636f000-56c9c637a000 rw-p 00000000 00:00 0 
+(00.033341) Handling VMA with the following smaps entry: 56c9f50ec000-56c9f510d000 rw-p 00000000 00:00 0                          [heap]
+(00.033344) Handling VMA with the following smaps entry: 79f845b96000-79f845b9d000 r--s 00000000 00:51 455753                     /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache
+(00.033348) Found regular file mapping, OK
+(00.033356) Dumping path for -3 fd via self 12 [/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache]
+(00.033368) Only file size could be stored for validation for file /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache
+(00.033372) Handling VMA with the following smaps entry: 79f845b9d000-79f845bf4000 r--p 00000000 00:51 454873                     /usr/lib/locale/C.utf8/LC_CTYPE
+(00.033377) Found regular file mapping, OK
+(00.033384) Dumping path for -3 fd via self 12 [/usr/lib/locale/C.utf8/LC_CTYPE]
+(00.033396) Only file size could be stored for validation for file /usr/lib/locale/C.utf8/LC_CTYPE
+(00.033399) Handling VMA with the following smaps entry: 79f845bf4000-79f845bf7000 rw-p 00000000 00:00 0 
+(00.033404) Handling VMA with the following smaps entry: 79f845bf7000-79f845c1f000 r--p 00000000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.033407) Found regular file mapping, OK
+(00.033413) Dumping path for -3 fd via self 12 [/usr/lib/x86_64-linux-gnu/libc.so.6]
+(00.033440) Handling VMA with the following smaps entry: 79f845c1f000-79f845db4000 r-xp 00028000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.033443) vma 79f845c1f000 borrows vfi from previous 79f845bf7000
+(00.033444) Handling VMA with the following smaps entry: 79f845db4000-79f845e0c000 r--p 001bd000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.033446) vma 79f845db4000 borrows vfi from previous 79f845c1f000
+(00.033447) Handling VMA with the following smaps entry: 79f845e0c000-79f845e0d000 ---p 00215000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.033449) vma 79f845e0c000 borrows vfi from previous 79f845db4000
+(00.033451) Handling VMA with the following smaps entry: 79f845e0d000-79f845e11000 r--p 00215000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.033452) vma 79f845e0d000 borrows vfi from previous 79f845e0c000
+(00.033454) Handling VMA with the following smaps entry: 79f845e11000-79f845e13000 rw-p 00219000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.033455) vma 79f845e11000 borrows vfi from previous 79f845e0d000
+(00.033457) Handling VMA with the following smaps entry: 79f845e13000-79f845e20000 rw-p 00000000 00:00 0 
+(00.033468) Handling VMA with the following smaps entry: 79f845e20000-79f845e2e000 r--p 00000000 00:51 458492                     /usr/lib/x86_64-linux-gnu/libtinfo.so.6.3
+(00.033471) Found regular file mapping, OK
+(00.033476) Dumping path for -3 fd via self 12 [/usr/lib/x86_64-linux-gnu/libtinfo.so.6.3]
+(00.033490) Handling VMA with the following smaps entry: 79f845e2e000-79f845e3f000 r-xp 0000e000 00:51 458492                     /usr/lib/x86_64-linux-gnu/libtinfo.so.6.3
+(00.033493) vma 79f845e2e000 borrows vfi from previous 79f845e20000
+(00.033494) Handling VMA with the following smaps entry: 79f845e3f000-79f845e4d000 r--p 0001f000 00:51 458492                     /usr/lib/x86_64-linux-gnu/libtinfo.so.6.3
+(00.033496) vma 79f845e3f000 borrows vfi from previous 79f845e2e000
+(00.033497) Handling VMA with the following smaps entry: 79f845e4d000-79f845e51000 r--p 0002c000 00:51 458492                     /usr/lib/x86_64-linux-gnu/libtinfo.so.6.3
+(00.033499) vma 79f845e4d000 borrows vfi from previous 79f845e3f000
+(00.033500) Handling VMA with the following smaps entry: 79f845e51000-79f845e52000 rw-p 00030000 00:51 458492                     /usr/lib/x86_64-linux-gnu/libtinfo.so.6.3
+(00.033502) vma 79f845e51000 borrows vfi from previous 79f845e4d000
+(00.033510) Handling VMA with the following smaps entry: 79f845e57000-79f845e59000 rw-p 00000000 00:00 0 
+(00.033514) Handling VMA with the following smaps entry: 79f845e59000-79f845e5d000 r--p 00000000 00:00 0                          [vvar]
+(00.033518) Handling VMA with the following smaps entry: 79f845e5d000-79f845e5f000 r--p 00000000 00:00 0                          [vvar_vclock]
+(00.033521) Handling VMA with the following smaps entry: 79f845e5f000-79f845e61000 r-xp 00000000 00:00 0                          [vdso]
+(00.033524) Handling VMA with the following smaps entry: 79f845e61000-79f845e63000 r--p 00000000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.033527) Found regular file mapping, OK
+(00.033532) Dumping path for -3 fd via self 12 [/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2]
+(00.033554) Handling VMA with the following smaps entry: 79f845e63000-79f845e8d000 r-xp 00002000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.033556) vma 79f845e63000 borrows vfi from previous 79f845e61000
+(00.033558) Handling VMA with the following smaps entry: 79f845e8d000-79f845e98000 r--p 0002c000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.033559) vma 79f845e8d000 borrows vfi from previous 79f845e63000
+(00.033561) Handling VMA with the following smaps entry: 79f845e99000-79f845e9b000 r--p 00037000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.033563) vma 79f845e99000 borrows vfi from previous 79f845e8d000
+(00.033564) Handling VMA with the following smaps entry: 79f845e9b000-79f845e9d000 rw-p 00039000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.033566) vma 79f845e9b000 borrows vfi from previous 79f845e99000
+(00.033568) Handling VMA with the following smaps entry: 7ffe70d7d000-7ffe70d9e000 rw-p 00000000 00:00 0                          [stack]
+(00.033584) Collected, longest area occupies 405 pages
+(00.033585) 0x56c9c6219000-0x56c9c6248000 (188K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x1
+(00.033586) 0x56c9c6248000-0x56c9c6327000 (892K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2f000 reg fp noacct  shmid: 0x1
+(00.033587) 0x56c9c6327000-0x56c9c6361000 (232K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x10e000 reg fp noacct  shmid: 0x1
+(00.033587) 0x56c9c6362000-0x56c9c6366000 (16K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x148000 reg fp noacct  shmid: 0x1
+(00.033588) 0x56c9c6366000-0x56c9c636f000 (36K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x14c000 reg fp noacct  shmid: 0x1
+(00.033588) 0x56c9c636f000-0x56c9c637a000 (44K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.033589) 0x56c9f50ec000-0x56c9f510d000 (132K) prot 0x3 flags 0x22 fdflags 0 st 0x221 off 0 reg heap ap  shmid: 0
+(00.033589) 0x79f845b96000-0x79f845b9d000 (28K) prot 0x1 flags 0x1 fdflags 0 st 0x40081 off 0 reg fs noacct  shmid: 0x2
+(00.033590) 0x79f845b9d000-0x79f845bf4000 (348K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x3
+(00.033590) 0x79f845bf4000-0x79f845bf7000 (12K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.033591) 0x79f845bf7000-0x79f845c1f000 (160K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x4
+(00.033591) 0x79f845c1f000-0x79f845db4000 (1620K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x28000 reg fp noacct  shmid: 0x4
+(00.033592) 0x79f845db4000-0x79f845e0c000 (352K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x1bd000 reg fp noacct  shmid: 0x4
+(00.033592) 0x79f845e0c000-0x79f845e0d000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x215000 reg fp noacct  shmid: 0x4
+(00.033593) 0x79f845e0d000-0x79f845e11000 (16K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x215000 reg fp noacct  shmid: 0x4
+(00.033594) 0x79f845e11000-0x79f845e13000 (8K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x219000 reg fp noacct  shmid: 0x4
+(00.033594) 0x79f845e13000-0x79f845e20000 (52K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.033594) 0x79f845e20000-0x79f845e2e000 (56K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x5
+(00.033595) 0x79f845e2e000-0x79f845e3f000 (68K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0xe000 reg fp noacct  shmid: 0x5
+(00.033597) 0x79f845e3f000-0x79f845e4d000 (56K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x1f000 reg fp noacct  shmid: 0x5
+(00.033597) 0x79f845e4d000-0x79f845e51000 (16K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x2c000 reg fp noacct  shmid: 0x5
+(00.033598) 0x79f845e51000-0x79f845e52000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x30000 reg fp noacct  shmid: 0x5
+(00.033598) 0x79f845e57000-0x79f845e59000 (8K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.033599) 0x79f845e59000-0x79f845e5f000 (24K) prot 0x1 flags 0x22 fdflags 0 st 0x41201 off 0 reg vvar ap noacct  shmid: 0
+(00.033599) 0x79f845e5f000-0x79f845e61000 (8K) prot 0x5 flags 0x22 fdflags 0 st 0x40209 off 0 reg vdso ap noacct  shmid: 0
+(00.033600) 0x79f845e61000-0x79f845e63000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x6
+(00.033600) 0x79f845e63000-0x79f845e8d000 (168K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x6
+(00.033601) 0x79f845e8d000-0x79f845e98000 (44K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x2c000 reg fp noacct  shmid: 0x6
+(00.033601) 0x79f845e99000-0x79f845e9b000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x37000 reg fp noacct  shmid: 0x6
+(00.033602) 0x79f845e9b000-0x79f845e9d000 (8K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x39000 reg fp noacct  shmid: 0x6
+(00.033602) 0x7ffe70d7d000-0x7ffe70d9e000 (132K) prot 0x3 flags 0x122 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.033603) ----------------------------------------
+(00.033603) 
+(00.033604) Collecting fds (pid: 63022)
+(00.033604) ----------------------------------------
+(00.033612) Found 6 file descriptors
+(00.033613) ----------------------------------------
+(00.033616) Dump private signals of 63022
+(00.033619) Dump shared signals of 63022
+(00.033620) Dump rseq of 63022: ptr = 0x79f845bf50e0 sign = 0x53053053
+(00.033624) rseq of 63022: ptr = 0x79f845bf50e0 sign = 0x53053053
+(00.033628) Parasite syscall_ip at 0x56c9c6248000
+(00.033792) Set up parasite blob using memfd
+(00.033824) Putting parasite blob into 0x7a37e3b88000->0x79f845b82000
+(00.033871) Dumping general registers for 63022 in native mode
+(00.033872) Dumping GP/FPU registers for 63022
+(00.033880) x86: xsave runtime structure
+(00.033881) x86: -----------------------
+(00.033881) x86: cwd:0x37f swd:0 twd:0 fop:0 mxcsr:0x1f80 mxcsr_mask:0xffff
+(00.033882) x86: magic1:0x46505853 extended_size:580 xstate_bv:0x3 xstate_size:576
+(00.033883) x86: xstate_bv: 0x3
+(00.033883) x86: -----------------------
+(00.033884) Putting tsock into pid 63022
+(00.033966) Wait for parasite being daemonized...
+(00.033967) Wait for ack 2 on daemon socket
+pie: 63022: Running daemon thread leader
+pie: 63022: __sent ack msg: 2 2 0
+pie: 63022: Daemon waits for command
+(00.033988) Fetched ack: 2 2 0
+(00.033989) Parasite 63022 has been switched to daemon mode
+(00.033990) vdso: vDSO hint is reliable - omit checking
+(00.034000) Sent msg to daemon 74 0 0
+(00.034001) Wait for ack 74 on daemon socket
+pie: 63022: __fetched msg: 74 0 0
+pie: 63022: __sent ack msg: 74 74 0
+pie: 63022: Daemon waits for command
+(00.034019) Fetched ack: 74 74 0
+(00.034028) Sent msg to daemon 70 0 0
+(00.034029) Wait for ack 70 on daemon socket
+pie: 63022: __fetched msg: 70 0 0
+pie: 63022: __sent ack msg: 70 70 0
+pie: 63022: Daemon waits for command
+(00.034048) Fetched ack: 70 70 0
+(00.034050) sid=63022 pgid=63022 pid=63022
+(00.034057) 
+(00.034057) Dumping opened files (pid: 63022)
+(00.034058) ----------------------------------------
+(00.034068) Sent msg to daemon 71 0 0
+pie: 63022: __fetched msg: 71 0 0
+pie: 63022: __sent ack msg: 71 71 0
+pie: 63022: Daemon waits for command
+(00.034091) Wait for ack 71 on daemon socket
+(00.034093) Fetched ack: 71 71 0
+(00.034103) 63022 fdinfo 0: pos:                0 flags:           100002/0
+(00.034116) Dumping path for 0 fd via self 12 [/dev/null]
+(00.034129) 63022 fdinfo 1: pos:                0 flags:           100002/0
+(00.034133) 63022 fdinfo 2: pos:                0 flags:           100002/0
+(00.034142) 63022 fdinfo 3: pos:                0 flags:           100000/0
+(00.034152) 63022 fdinfo 4: pos:                0 flags:           100000/0
+(00.034160) 63022 fdinfo 255: pos:             0x3d flags:           100000/0x1
+(00.034164) Dumping path for 255 fd via self 19 [/dev/shm/rcd-svc/supervisor.sh]
+(00.034178) Only file size could be stored for validation for file /dev/shm/rcd-svc/supervisor.sh
+(00.034181) ----------------------------------------
+(00.034196) Sent msg to daemon 65 0 0
+(00.034197) Wait for ack 65 on daemon socket
+pie: 63022: __fetched msg: 65 0 0
+pie: 63022: __sent ack msg: 65 65 0
+pie: 63022: Daemon waits for command
+(00.034219) Fetched ack: 65 65 0
+(00.034221) 
+(00.034221) Dumping pages (type: 59 pid: 63022)
+(00.034222) ----------------------------------------
+(00.034222)    Private vmas 405/1178 pages
+(00.034226) pagemap-cache: created for pid 63022 (takes 4096 bytes)
+(00.034227) page-pipe: Create page pipe for 1178 segs
+(00.034228) page-pipe: Will grow page pipe (iov off is 0)
+(00.034240) No parent images directory provided
+(00.034240) pagemap-cache: 63022: filling VMA 56c9c6219000-56c9c6248000 (188K) [l:56c9c6200000 h:56c9c6400000]
+(00.034241) pagemap-cache: 	63022:     56c9c6219000-56c9c6248000     nr:1     cov:192512
+(00.034242) pagemap-cache: 	63022:     56c9c6248000-56c9c6327000     nr:2     cov:1105920
+(00.034243) pagemap-cache: 	63022:     56c9c6327000-56c9c6361000     nr:3     cov:1343488
+(00.034243) pagemap-cache: 	63022:     56c9c6362000-56c9c6366000     nr:4     cov:1359872
+(00.034244) pagemap-cache: 	63022:     56c9c6366000-56c9c636f000     nr:5     cov:1396736
+(00.034244) pagemap-cache: 	63022:     56c9c636f000-56c9c637a000     nr:6     cov:1441792
+(00.034245) pagemap-cache: 	63022: cache  mode [l:56c9c6219000 h:56c9c6400000]
+(00.034253) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034254) page-pipe: Add iov to page pipe (0 iovs, 0/1178 total)
+(00.034254) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.034255) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034255) page-pipe: Add iov to page pipe (1 iovs, 1/1178 total)
+(00.034256) Pagemap generated: 4 pages (0 lazy) 0 holes
+(00.034256) Pagemap generated: 9 pages (0 lazy) 0 holes
+(00.034257) page-pipe: Will grow page pipe (iov off is 2)
+(00.034259) page-pipe: Add iov to page pipe (0 iovs, 2/1178 total)
+(00.034259) page-pipe: Add iov to page pipe (1 iovs, 3/1178 total)
+(00.034260) Pagemap generated: 5 pages (0 lazy) 0 holes
+(00.034260) pagemap-cache: 63022: filling VMA 56c9f50ec000-56c9f510d000 (132K) [l:56c9f5000000 h:56c9f5200000]
+(00.034262) page-pipe: Add iov to page pipe (2 iovs, 4/1178 total)
+(00.034263) page-pipe: Grow pipe 10 -> 20
+(00.034264) Pagemap generated: 16 pages (0 lazy) 0 holes
+(00.034264) pagemap-cache: 63022: filling VMA 79f845b9d000-79f845bf4000 (348K) [l:79f845a00000 h:79f845c00000]
+(00.034266) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034267) pagemap-cache: 63022: filling VMA 79f845bf4000-79f845bf7000 (12K) [l:79f845a00000 h:79f845c00000]
+(00.034268) page-pipe: Add iov to page pipe (3 iovs, 5/1178 total)
+(00.034268) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.034269) pagemap-cache: 63022: filling VMA 79f845bf7000-79f845c1f000 (160K) [l:79f845a00000 h:79f845c00000]
+(00.034270) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034271) pagemap-cache: 63022: filling VMA 79f845c1f000-79f845db4000 (1620K) [l:79f845c00000 h:79f845e00000]
+(00.034271) pagemap-cache: 	63022:     79f845c1f000-79f845db4000     nr:1     cov:1658880
+(00.034272) pagemap-cache: 	63022: simple mode [l:79f845c1f000 h:79f845db4000]
+(00.034275) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034276) pagemap-cache: 63022: filling VMA 79f845db4000-79f845e0c000 (352K) [l:79f845c00000 h:79f845e00000]
+(00.034278) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034278) pagemap-cache: 63022: filling VMA 79f845e0c000-79f845e0d000 (4K) [l:79f845e00000 h:79f846000000]
+(00.034279) pagemap-cache: 	63022:     79f845e0c000-79f845e0d000     nr:1     cov:4096
+(00.034279) pagemap-cache: 	63022:     79f845e0d000-79f845e11000     nr:2     cov:20480
+(00.034282) pagemap-cache: 	63022:     79f845e11000-79f845e13000     nr:3     cov:28672
+(00.034283) pagemap-cache: 	63022:     79f845e13000-79f845e20000     nr:4     cov:81920
+(00.034283) pagemap-cache: 	63022:     79f845e20000-79f845e2e000     nr:5     cov:139264
+(00.034284) pagemap-cache: 	63022:     79f845e2e000-79f845e3f000     nr:6     cov:208896
+(00.034284) pagemap-cache: 	63022:     79f845e3f000-79f845e4d000     nr:7     cov:266240
+(00.034284) pagemap-cache: 	63022:     79f845e4d000-79f845e51000     nr:8     cov:282624
+(00.034285) pagemap-cache: 	63022:     79f845e51000-79f845e52000     nr:9     cov:286720
+(00.034285) pagemap-cache: 	63022:     79f845e57000-79f845e59000     nr:10    cov:294912
+(00.034286) pagemap-cache: 	63022:     79f845e59000-79f845e5f000     nr:11    cov:319488
+(00.034286) pagemap-cache: 	63022:     79f845e5f000-79f845e61000     nr:12    cov:327680
+(00.034287) pagemap-cache: 	63022:     79f845e61000-79f845e63000     nr:13    cov:335872
+(00.034287) pagemap-cache: 	63022:     79f845e63000-79f845e8d000     nr:14    cov:507904
+(00.034287) pagemap-cache: 	63022:     79f845e8d000-79f845e98000     nr:15    cov:552960
+(00.034288) pagemap-cache: 	63022:     79f845e99000-79f845e9b000     nr:16    cov:561152
+(00.034288) pagemap-cache: 	63022:     79f845e9b000-79f845e9d000     nr:17    cov:569344
+(00.034289) pagemap-cache: 	63022: cache  mode [l:79f845e0c000 h:79f846000000]
+(00.034294) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034294) page-pipe: Will grow page pipe (iov off is 6)
+(00.034296) page-pipe: Add iov to page pipe (0 iovs, 6/1178 total)
+(00.034297) Pagemap generated: 4 pages (0 lazy) 0 holes
+(00.034297) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.034297) page-pipe: Will grow page pipe (iov off is 7)
+(00.034300) page-pipe: Add iov to page pipe (0 iovs, 7/1178 total)
+(00.034301) page-pipe: Add iov to page pipe (1 iovs, 8/1178 total)
+(00.034301) page-pipe: Add iov to page pipe (2 iovs, 9/1178 total)
+(00.034302) Pagemap generated: 6 pages (0 lazy) 0 holes
+(00.034302) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034302) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034303) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034303) page-pipe: Will grow page pipe (iov off is 10)
+(00.034305) page-pipe: Add iov to page pipe (0 iovs, 10/1178 total)
+(00.034305) Pagemap generated: 4 pages (0 lazy) 0 holes
+(00.034306) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.034306) page-pipe: Will grow page pipe (iov off is 11)
+(00.034308) page-pipe: Add iov to page pipe (0 iovs, 11/1178 total)
+(00.034308) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.034309) page-pipe: Will grow page pipe (iov off is 12)
+(00.034310) page-pipe: Add iov to page pipe (0 iovs, 12/1178 total)
+(00.034311) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.034311) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034311) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034312) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.034312) page-pipe: Add iov to page pipe (1 iovs, 13/1178 total)
+(00.034313) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.034313) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.034313) pagemap-cache: 63022: filling VMA 7ffe70d7d000-7ffe70d9e000 (132K) [l:7ffe70c00000 h:7ffe70e00000]
+(00.034315) page-pipe: Will grow page pipe (iov off is 14)
+(00.034317) page-pipe: Add iov to page pipe (0 iovs, 14/1178 total)
+(00.034318) Pagemap generated: 3 pages (0 lazy) 0 holes
+(00.034318) page-pipe: Page pipe:
+(00.034319) page-pipe: * 8 pipes 15/1178 iovs:
+(00.034319) page-pipe: 	buf e pages, 2 iovs, flags: 0 pipe_off: 0 :
+(00.034320) page-pipe: 		0x56c9c6248000 - 0x56c9c6249000
+(00.034320) page-pipe: 		0x56c9c6362000 - 0x56c9c636f000
+(00.034321) page-pipe: 	buf 17 pages, 4 iovs, flags: 1 pipe_off: 0 :
+(00.034321) page-pipe: 		0x56c9c636f000 - 0x56c9c6372000
+(00.034321) page-pipe: 		0x56c9c6375000 - 0x56c9c6377000
+(00.034322) page-pipe: 		0x56c9f50ec000 - 0x56c9f50fc000
+(00.034322) page-pipe: 		0x79f845bf4000 - 0x79f845bf6000
+(00.034322) page-pipe: 	buf 6 pages, 1 iovs, flags: 0 pipe_off: 0 :
+(00.034323) page-pipe: 		0x79f845e0d000 - 0x79f845e13000
+(00.034324) page-pipe: 	buf 6 pages, 3 iovs, flags: 1 pipe_off: 0 :
+(00.034324) page-pipe: 		0x79f845e13000 - 0x79f845e14000
+(00.034325) page-pipe: 		0x79f845e17000 - 0x79f845e1b000
+(00.034325) page-pipe: 		0x79f845e1f000 - 0x79f845e20000
+(00.034325) page-pipe: 	buf 5 pages, 1 iovs, flags: 0 pipe_off: 0 :
+(00.034326) page-pipe: 		0x79f845e4d000 - 0x79f845e52000
+(00.034326) page-pipe: 	buf 2 pages, 1 iovs, flags: 1 pipe_off: 0 :
+(00.034326) page-pipe: 		0x79f845e57000 - 0x79f845e59000
+(00.034327) page-pipe: 	buf 6 pages, 2 iovs, flags: 0 pipe_off: 0 :
+(00.034327) page-pipe: 		0x79f845e5f000 - 0x79f845e61000
+(00.034328) page-pipe: 		0x79f845e99000 - 0x79f845e9d000
+(00.034328) page-pipe: 	buf 3 pages, 1 iovs, flags: 1 pipe_off: 0 :
+(00.034328) page-pipe: 		0x7ffe70d9b000 - 0x7ffe70d9e000
+(00.034329) page-pipe: * 0 holes:
+(00.034329) PPB: 14 pages 2 segs 16 pipe 0 off
+(00.034340) Sent msg to daemon 66 0 0
+(00.034342) Wait for ack 66 on daemon socket
+pie: 63022: __fetched msg: 66 0 0
+pie: 63022: __sent ack msg: 66 66 0
+pie: 63022: Daemon waits for command
+(00.034362) Fetched ack: 66 66 0
+(00.034363) PPB: 23 pages 4 segs 32 pipe 2 off
+(00.034372) Sent msg to daemon 66 0 0
+(00.034374) Wait for ack 66 on daemon socket
+pie: 63022: __fetched msg: 66 0 0
+pie: 63022: __sent ack msg: 66 66 0
+pie: 63022: Daemon waits for command
+(00.034393) Fetched ack: 66 66 0
+(00.034394) PPB: 6 pages 1 segs 16 pipe 6 off
+(00.034403) Sent msg to daemon 66 0 0
+(00.034404) Wait for ack 66 on daemon socket
+pie: 63022: __fetched msg: 66 0 0
+pie: 63022: __sent ack msg: 66 66 0
+pie: 63022: Daemon waits for command
+(00.034422) Fetched ack: 66 66 0
+(00.034423) PPB: 6 pages 3 segs 16 pipe 7 off
+(00.034432) Sent msg to daemon 66 0 0
+(00.034434) Wait for ack 66 on daemon socket
+pie: 63022: __fetched msg: 66 0 0
+pie: 63022: __sent ack msg: 66 66 0
+pie: 63022: Daemon waits for command
+(00.034452) Fetched ack: 66 66 0
+(00.034453) PPB: 5 pages 1 segs 16 pipe 10 off
+(00.034462) Sent msg to daemon 66 0 0
+(00.034463) Wait for ack 66 on daemon socket
+pie: 63022: __fetched msg: 66 0 0
+pie: 63022: __sent ack msg: 66 66 0
+pie: 63022: Daemon waits for command
+(00.034481) Fetched ack: 66 66 0
+(00.034482) PPB: 2 pages 1 segs 16 pipe 11 off
+(00.034491) Sent msg to daemon 66 0 0
+(00.034493) Wait for ack 66 on daemon socket
+pie: 63022: __fetched msg: 66 0 0
+pie: 63022: __sent ack msg: 66 66 0
+pie: 63022: Daemon waits for command
+(00.034511) Fetched ack: 66 66 0
+(00.034511) PPB: 6 pages 2 segs 16 pipe 12 off
+(00.034520) Sent msg to daemon 66 0 0
+(00.034522) Wait for ack 66 on daemon socket
+pie: 63022: __fetched msg: 66 0 0
+pie: 63022: __sent ack msg: 66 66 0
+pie: 63022: Daemon waits for command
+(00.034541) Fetched ack: 66 66 0
+(00.034542) PPB: 3 pages 1 segs 16 pipe 14 off
+(00.034551) Sent msg to daemon 66 0 0
+(00.034553) Wait for ack 66 on daemon socket
+pie: 63022: __fetched msg: 66 0 0
+pie: 63022: __sent ack msg: 66 66 0
+pie: 63022: Daemon waits for command
+(00.034571) Fetched ack: 66 66 0
+(00.034572) page-xfer: Transferring pages:
+(00.034573) page-xfer: 	buf e/2
+(00.034573) page-xfer: 	p 0x56c9c6248000 - 0x56c9c6249000
+(00.034578) page-xfer: 	p 0x56c9c6362000 - 0x56c9c636f000
+(00.034594) page-xfer: 	buf 17/4
+(00.034594) page-xfer: 	p 0x56c9c636f000 - 0x56c9c6372000
+(00.034598) page-xfer: 	p 0x56c9c6375000 - 0x56c9c6377000
+(00.034601) page-xfer: 	p 0x56c9f50ec000 - 0x56c9f50fc000
+(00.034618) page-xfer: 	p 0x79f845bf4000 - 0x79f845bf6000
+(00.034620) page-xfer: 	buf 6/1
+(00.034621) page-xfer: 	p 0x79f845e0d000 - 0x79f845e13000
+(00.034627) page-xfer: 	buf 6/3
+(00.034628) page-xfer: 	p 0x79f845e13000 - 0x79f845e14000
+(00.034630) page-xfer: 	p 0x79f845e17000 - 0x79f845e1b000
+(00.034634) page-xfer: 	p 0x79f845e1f000 - 0x79f845e20000
+(00.034635) page-xfer: 	buf 5/1
+(00.034636) page-xfer: 	p 0x79f845e4d000 - 0x79f845e52000
+(00.034649) page-xfer: 	buf 2/1
+(00.034649) page-xfer: 	p 0x79f845e57000 - 0x79f845e59000
+(00.034652) page-xfer: 	buf 6/2
+(00.034653) page-xfer: 	p 0x79f845e5f000 - 0x79f845e61000
+(00.034655) page-xfer: 	p 0x79f845e99000 - 0x79f845e9d000
+(00.034662) page-xfer: 	buf 3/1
+(00.034663) page-xfer: 	p 0x7ffe70d9b000 - 0x7ffe70d9e000
+(00.034670) page-pipe: Killing page pipe
+(00.034680) ----------------------------------------
+(00.034691) Sent msg to daemon 65 0 0
+(00.034692) Wait for ack 65 on daemon socket
+pie: 63022: __fetched msg: 65 0 0
+pie: 63022: __sent ack msg: 65 65 0
+pie: 63022: Daemon waits for command
+(00.034711) Fetched ack: 65 65 0
+(00.034721) Sent msg to daemon 67 0 0
+(00.034722) Wait for ack 67 on daemon socket
+pie: 63022: __fetched msg: 67 0 0
+pie: 63022: __sent ack msg: 67 67 0
+pie: 63022: Daemon waits for command
+(00.034745) Fetched ack: 67 67 0
+(00.034757) Sent msg to daemon 68 0 0
+(00.034758) Wait for ack 68 on daemon socket
+pie: 63022: __fetched msg: 68 0 0
+pie: 63022: __sent ack msg: 68 68 0
+pie: 63022: Daemon waits for command
+(00.034776) Fetched ack: 68 68 0
+(00.034785) Sent msg to daemon 69 0 0
+(00.034786) Wait for ack 69 on daemon socket
+pie: 63022: __fetched msg: 69 0 0
+pie: 63022: __sent ack msg: 69 69 0
+pie: 63022: Daemon waits for command
+(00.034804) Fetched ack: 69 69 0
+(00.034805) 
+(00.034806) Dumping core (pid: 63022)
+(00.034806) ----------------------------------------
+(00.034807) Obtaining personality ... 
+(00.034821) Sent msg to daemon 64 0 0
+(00.034822) Wait for ack 64 on daemon socket
+pie: 63022: __fetched msg: 64 0 0
+pie: 63022: __sent ack msg: 64 64 0
+pie: 63022: Daemon waits for command
+(00.034849) Fetched ack: 64 64 0
+(00.034851) 63022 has 0 sched policy
+(00.034852) 	dumping 0 nice for 63022
+(00.034854) dumping /proc/63022/loginuid
+(00.034857) dumping /proc/63022/oom_score_adj
+(00.034872) Sent msg to daemon 76 0 0
+(00.034873) Wait for ack 76 on daemon socket
+pie: 63022: __fetched msg: 76 0 0
+pie: 63022: __sent ack msg: 76 76 0
+pie: 63022: Daemon waits for command
+(00.034903) Fetched ack: 76 76 0
+(00.034905) cg: Dumping cgroups for thread 63022
+(00.034917) cg:  `- Existing css 1 found
+(00.034918) cg: Set 1 is root one
+(00.034935) ----------------------------------------
+(00.034946) Waiting for 63022 to trap
+(00.034963) Daemon 63022 exited trapping
+(00.034965) Sent msg to daemon 3 0 0
+(00.034993) 63022 was trapped
+(00.034994) 63022 (native) is going to execute the syscall 45, required is 15
+(00.035020) 63022 was trapped
+(00.035020) `- Expecting exit
+(00.035046) 63022 was trapped
+(00.035048) 63022 (native) is going to execute the syscall 186, required is 15
+(00.035073) 63022 was trapped
+(00.035074) `- Expecting exit
+(00.035098) 63022 was trapped
+(00.035100) 63022 (native) is going to execute the syscall 1, required is 15
+pie: 63022: __fetched msg: 3 0 0
+(00.035125) 63022 was trapped
+(00.035126) `- Expecting exit
+(00.035151) 63022 was trapped
+(00.035153) 63022 (native) is going to execute the syscall 186, required is 15
+(00.035178) 63022 was trapped
+(00.035179) `- Expecting exit
+(00.035203) 63022 was trapped
+(00.035205) 63022 (native) is going to execute the syscall 186, required is 15
+(00.035230) 63022 was trapped
+(00.035231) `- Expecting exit
+(00.035256) 63022 was trapped
+(00.035257) 63022 (native) is going to execute the syscall 1, required is 15
+pie: 63022: 63022: new_sp=0x79f845b8cf88 ip 0x79f845ce13a8
+(00.035282) 63022 was trapped
+(00.035283) `- Expecting exit
+(00.035308) 63022 was trapped
+(00.035309) 63022 (native) is going to execute the syscall 3, required is 15
+(00.035337) 63022 was trapped
+(00.035337) `- Expecting exit
+(00.035362) 63022 was trapped
+(00.035364) 63022 (native) is going to execute the syscall 3, required is 15
+(00.035390) 63022 was trapped
+(00.035391) `- Expecting exit
+(00.035416) 63022 was trapped
+(00.035417) 63022 (native) is going to execute the syscall 15, required is 15
+(00.035442) 63022 was stopped
+(00.035499) 
+(00.035500) Dumping mm (pid: 63022)
+(00.035501) ----------------------------------------
+(00.035501) 0x56c9c6219000-0x56c9c6248000 (188K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x1
+(00.035502) 0x56c9c6248000-0x56c9c6327000 (892K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2f000 reg fp noacct  shmid: 0x1
+(00.035503) 0x56c9c6327000-0x56c9c6361000 (232K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x10e000 reg fp noacct  shmid: 0x1
+(00.035505) 0x56c9c6362000-0x56c9c6366000 (16K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x148000 reg fp noacct  shmid: 0x1
+(00.035506) 0x56c9c6366000-0x56c9c636f000 (36K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x14c000 reg fp noacct  shmid: 0x1
+(00.035506) 0x56c9c636f000-0x56c9c637a000 (44K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.035507) 0x56c9f50ec000-0x56c9f510d000 (132K) prot 0x3 flags 0x22 fdflags 0 st 0x221 off 0 reg heap ap  shmid: 0
+(00.035507) 0x79f845b96000-0x79f845b9d000 (28K) prot 0x1 flags 0x1 fdflags 0 st 0x40081 off 0 reg fs noacct  shmid: 0x2
+(00.035508) 0x79f845b9d000-0x79f845bf4000 (348K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x3
+(00.035509) 0x79f845bf4000-0x79f845bf7000 (12K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.035509) 0x79f845bf7000-0x79f845c1f000 (160K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x4
+(00.035510) 0x79f845c1f000-0x79f845db4000 (1620K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x28000 reg fp noacct  shmid: 0x4
+(00.035510) 0x79f845db4000-0x79f845e0c000 (352K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x1bd000 reg fp noacct  shmid: 0x4
+(00.035511) 0x79f845e0c000-0x79f845e0d000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x215000 reg fp noacct  shmid: 0x4
+(00.035511) 0x79f845e0d000-0x79f845e11000 (16K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x215000 reg fp noacct  shmid: 0x4
+(00.035512) 0x79f845e11000-0x79f845e13000 (8K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x219000 reg fp noacct  shmid: 0x4
+(00.035512) 0x79f845e13000-0x79f845e20000 (52K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.035513) 0x79f845e20000-0x79f845e2e000 (56K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x5
+(00.035513) 0x79f845e2e000-0x79f845e3f000 (68K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0xe000 reg fp noacct  shmid: 0x5
+(00.035514) 0x79f845e3f000-0x79f845e4d000 (56K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x1f000 reg fp noacct  shmid: 0x5
+(00.035514) 0x79f845e4d000-0x79f845e51000 (16K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x2c000 reg fp noacct  shmid: 0x5
+(00.035515) 0x79f845e51000-0x79f845e52000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x30000 reg fp noacct  shmid: 0x5
+(00.035515) 0x79f845e57000-0x79f845e59000 (8K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.035516) 0x79f845e59000-0x79f845e5f000 (24K) prot 0x1 flags 0x22 fdflags 0 st 0x41201 off 0 reg vvar ap noacct  shmid: 0
+(00.035516) 0x79f845e5f000-0x79f845e61000 (8K) prot 0x5 flags 0x22 fdflags 0 st 0x40209 off 0 reg vdso ap noacct  shmid: 0
+(00.035517) 0x79f845e61000-0x79f845e63000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x6
+(00.035517) 0x79f845e63000-0x79f845e8d000 (168K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x6
+(00.035518) 0x79f845e8d000-0x79f845e98000 (44K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x2c000 reg fp noacct  shmid: 0x6
+(00.035518) 0x79f845e99000-0x79f845e9b000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x37000 reg fp noacct  shmid: 0x6
+(00.035519) 0x79f845e9b000-0x79f845e9d000 (8K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x39000 reg fp noacct  shmid: 0x6
+(00.035519) 0x7ffe70d7d000-0x7ffe70d9e000 (132K) prot 0x3 flags 0x122 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.035520) Obtaining task auvx ...
+(00.035557) Dumping path for -3 fd via self 15 [/work]
+(00.035566) Dumping path for -3 fd via self 15 [/]
+(00.035568) Dumping task cwd id 0xb root id 0xc
+(00.035578) ========================================
+(00.035581) Dumping task (pid: 63023 comm: nginx)
+(00.035582) ========================================
+(00.035582) Obtaining task stat ... 
+(00.035591) 
+(00.035591) Collecting mappings (pid: 63023)
+(00.035591) ----------------------------------------
+(00.035617) Handling VMA with the following smaps entry: 5ca71d7e2000-5ca71d802000 r--p 00000000 00:51 586049                     /usr/sbin/nginx
+(00.035623) Found regular file mapping, OK
+(00.035631) Dumping path for -3 fd via self 11 [/usr/sbin/nginx]
+(00.035650) Handling VMA with the following smaps entry: 5ca71d802000-5ca71d8b7000 r-xp 00020000 00:51 586049                     /usr/sbin/nginx
+(00.035653) vma 5ca71d802000 borrows vfi from previous 5ca71d7e2000
+(00.035655) Handling VMA with the following smaps entry: 5ca71d8b7000-5ca71d8ea000 r--p 000d5000 00:51 586049                     /usr/sbin/nginx
+(00.035657) vma 5ca71d8b7000 borrows vfi from previous 5ca71d802000
+(00.035658) Handling VMA with the following smaps entry: 5ca71d8ea000-5ca71d8ec000 r--p 00107000 00:51 586049                     /usr/sbin/nginx
+(00.035660) vma 5ca71d8ea000 borrows vfi from previous 5ca71d8b7000
+(00.035662) Handling VMA with the following smaps entry: 5ca71d8ec000-5ca71d901000 rw-p 00109000 00:51 586049                     /usr/sbin/nginx
+(00.035663) vma 5ca71d8ec000 borrows vfi from previous 5ca71d8ea000
+(00.035665) Handling VMA with the following smaps entry: 5ca71d901000-5ca71d920000 rw-p 00000000 00:00 0 
+(00.035691) Handling VMA with the following smaps entry: 5ca73018d000-5ca730299000 rw-p 00000000 00:00 0                          [heap]
+(00.035694) Handling VMA with the following smaps entry: 7a960f72e000-7a960f733000 rw-p 00000000 00:00 0 
+(00.035697) Handling VMA with the following smaps entry: 7a960f733000-7a960f75b000 r--p 00000000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.035700) Found regular file mapping, OK
+(00.035704) Handling VMA with the following smaps entry: 7a960f75b000-7a960f8f0000 r-xp 00028000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.035706) vma 7a960f75b000 borrows vfi from previous 7a960f733000
+(00.035708) Handling VMA with the following smaps entry: 7a960f8f0000-7a960f948000 r--p 001bd000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.035709) vma 7a960f8f0000 borrows vfi from previous 7a960f75b000
+(00.035720) Handling VMA with the following smaps entry: 7a960f948000-7a960f949000 ---p 00215000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.035723) vma 7a960f948000 borrows vfi from previous 7a960f8f0000
+(00.035724) Handling VMA with the following smaps entry: 7a960f949000-7a960f94d000 r--p 00215000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.035726) vma 7a960f949000 borrows vfi from previous 7a960f948000
+(00.035727) Handling VMA with the following smaps entry: 7a960f94d000-7a960f94f000 rw-p 00219000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.035729) vma 7a960f94d000 borrows vfi from previous 7a960f949000
+(00.035730) Handling VMA with the following smaps entry: 7a960f94f000-7a960f95c000 rw-p 00000000 00:00 0 
+(00.035734) Handling VMA with the following smaps entry: 7a960f95c000-7a960f95e000 r--p 00000000 00:51 458650                     /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+(00.035738) Found regular file mapping, OK
+(00.035743) Dumping path for -3 fd via self 11 [/usr/lib/x86_64-linux-gnu/libz.so.1.2.11]
+(00.035758) Handling VMA with the following smaps entry: 7a960f95e000-7a960f96f000 r-xp 00002000 00:51 458650                     /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+(00.035761) vma 7a960f95e000 borrows vfi from previous 7a960f95c000
+(00.035776) Handling VMA with the following smaps entry: 7a960f96f000-7a960f975000 r--p 00013000 00:51 458650                     /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+(00.035778) vma 7a960f96f000 borrows vfi from previous 7a960f95e000
+(00.035780) Handling VMA with the following smaps entry: 7a960f975000-7a960f976000 ---p 00019000 00:51 458650                     /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+(00.035781) vma 7a960f975000 borrows vfi from previous 7a960f96f000
+(00.035783) Handling VMA with the following smaps entry: 7a960f976000-7a960f977000 r--p 00019000 00:51 458650                     /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+(00.035784) vma 7a960f976000 borrows vfi from previous 7a960f975000
+(00.035787) Handling VMA with the following smaps entry: 7a960f977000-7a960f978000 rw-p 0001a000 00:51 458650                     /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+(00.035789) vma 7a960f977000 borrows vfi from previous 7a960f976000
+(00.035791) Handling VMA with the following smaps entry: 7a960f978000-7a960fa2a000 r--p 00000000 00:51 455940                     /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+(00.035795) Found regular file mapping, OK
+(00.035800) Dumping path for -3 fd via self 11 [/usr/lib/x86_64-linux-gnu/libcrypto.so.3]
+(00.035842) Handling VMA with the following smaps entry: 7a960fa2a000-7a960fc89000 r-xp 000b2000 00:51 455940                     /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+(00.035845) vma 7a960fa2a000 borrows vfi from previous 7a960f978000
+(00.035846) Handling VMA with the following smaps entry: 7a960fc89000-7a960fd5b000 r--p 00311000 00:51 455940                     /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+(00.035848) vma 7a960fc89000 borrows vfi from previous 7a960fa2a000
+(00.035849) Handling VMA with the following smaps entry: 7a960fd5b000-7a960fdb6000 r--p 003e2000 00:51 455940                     /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+(00.035851) vma 7a960fd5b000 borrows vfi from previous 7a960fc89000
+(00.035853) Handling VMA with the following smaps entry: 7a960fdb6000-7a960fdb9000 rw-p 0043d000 00:51 455940                     /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+(00.035854) vma 7a960fdb6000 borrows vfi from previous 7a960fd5b000
+(00.035856) Handling VMA with the following smaps entry: 7a960fdb9000-7a960fdbc000 rw-p 00000000 00:00 0 
+(00.035869) Handling VMA with the following smaps entry: 7a960fdbc000-7a960fdda000 r--p 00000000 00:51 457591                     /usr/lib/x86_64-linux-gnu/libssl.so.3
+(00.035873) Found regular file mapping, OK
+(00.035878) Dumping path for -3 fd via self 11 [/usr/lib/x86_64-linux-gnu/libssl.so.3]
+(00.035892) Handling VMA with the following smaps entry: 7a960fdda000-7a960fe36000 r-xp 0001e000 00:51 457591                     /usr/lib/x86_64-linux-gnu/libssl.so.3
+(00.035895) vma 7a960fdda000 borrows vfi from previous 7a960fdbc000
+(00.035897) Handling VMA with the following smaps entry: 7a960fe36000-7a960fe53000 r--p 0007a000 00:51 457591                     /usr/lib/x86_64-linux-gnu/libssl.so.3
+(00.035898) vma 7a960fe36000 borrows vfi from previous 7a960fdda000
+(00.035900) Handling VMA with the following smaps entry: 7a960fe53000-7a960fe5d000 r--p 00096000 00:51 457591                     /usr/lib/x86_64-linux-gnu/libssl.so.3
+(00.035901) vma 7a960fe53000 borrows vfi from previous 7a960fe36000
+(00.035903) Handling VMA with the following smaps entry: 7a960fe5d000-7a960fe61000 rw-p 000a0000 00:51 457591                     /usr/lib/x86_64-linux-gnu/libssl.so.3
+(00.035905) vma 7a960fe5d000 borrows vfi from previous 7a960fe53000
+(00.035916) Handling VMA with the following smaps entry: 7a960fe61000-7a960fe63000 r--p 00000000 00:51 457572                     /usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3
+(00.035920) Found regular file mapping, OK
+(00.035925) Dumping path for -3 fd via self 11 [/usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3]
+(00.035938) Handling VMA with the following smaps entry: 7a960fe63000-7a960feb8000 r-xp 00002000 00:51 457572                     /usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3
+(00.035942) vma 7a960fe63000 borrows vfi from previous 7a960fe61000
+(00.035944) Handling VMA with the following smaps entry: 7a960feb8000-7a960fed5000 r--p 00057000 00:51 457572                     /usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3
+(00.035946) vma 7a960feb8000 borrows vfi from previous 7a960fe63000
+(00.035947) Handling VMA with the following smaps entry: 7a960fed5000-7a960fed6000 r--p 00073000 00:51 457572                     /usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3
+(00.035949) vma 7a960fed5000 borrows vfi from previous 7a960feb8000
+(00.035950) Handling VMA with the following smaps entry: 7a960fed6000-7a960fed7000 rw-p 00074000 00:51 457572                     /usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3
+(00.035952) vma 7a960fed6000 borrows vfi from previous 7a960fed5000
+(00.035961) Handling VMA with the following smaps entry: 7a960fed7000-7a960fed9000 r--p 00000000 00:51 455939                     /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+(00.035966) Found regular file mapping, OK
+(00.035971) Dumping path for -3 fd via self 11 [/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0]
+(00.035984) Handling VMA with the following smaps entry: 7a960fed9000-7a960feed000 r-xp 00002000 00:51 455939                     /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+(00.035987) vma 7a960fed9000 borrows vfi from previous 7a960fed7000
+(00.035988) Handling VMA with the following smaps entry: 7a960feed000-7a960ff06000 r--p 00016000 00:51 455939                     /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+(00.035990) vma 7a960feed000 borrows vfi from previous 7a960fed9000
+(00.035991) Handling VMA with the following smaps entry: 7a960ff06000-7a960ff07000 ---p 0002f000 00:51 455939                     /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+(00.035993) vma 7a960ff06000 borrows vfi from previous 7a960feed000
+(00.035994) Handling VMA with the following smaps entry: 7a960ff07000-7a960ff08000 r--p 0002f000 00:51 455939                     /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+(00.035995) vma 7a960ff07000 borrows vfi from previous 7a960ff06000
+(00.035997) Handling VMA with the following smaps entry: 7a960ff08000-7a960ff09000 rw-p 00030000 00:51 455939                     /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+(00.035999) vma 7a960ff08000 borrows vfi from previous 7a960ff07000
+(00.036006) Handling VMA with the following smaps entry: 7a960ff09000-7a960ff11000 rw-p 00000000 00:00 0 
+(00.036009) Handling VMA with the following smaps entry: 7a960ff16000-7a960ff18000 rw-p 00000000 00:00 0 
+(00.036011) Handling VMA with the following smaps entry: 7a960ff18000-7a960ff1c000 r--p 00000000 00:00 0                          [vvar]
+(00.036014) Handling VMA with the following smaps entry: 7a960ff1c000-7a960ff1e000 r--p 00000000 00:00 0                          [vvar_vclock]
+(00.036016) Handling VMA with the following smaps entry: 7a960ff1e000-7a960ff20000 r-xp 00000000 00:00 0                          [vdso]
+(00.036025) Handling VMA with the following smaps entry: 7a960ff20000-7a960ff22000 r--p 00000000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.036029) Found regular file mapping, OK
+(00.036033) Handling VMA with the following smaps entry: 7a960ff22000-7a960ff4c000 r-xp 00002000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.036034) vma 7a960ff22000 borrows vfi from previous 7a960ff20000
+(00.036036) Handling VMA with the following smaps entry: 7a960ff4c000-7a960ff57000 r--p 0002c000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.036038) vma 7a960ff4c000 borrows vfi from previous 7a960ff22000
+(00.036039) Handling VMA with the following smaps entry: 7a960ff57000-7a960ff58000 rw-s 00000000 00:01 8243                       /dev/zero (deleted)
+(00.036043) Found regular file mapping, OK
+(00.036052) Strip ' (deleted)' tag from './dev/zero (deleted)'
+(00.036054) Dumping memfd:/dev/zero contents (id 0x1, shmid: 0x2033, size: 4096)
+(00.036057) page-pipe: Create page pipe for 1 segs
+(00.036057) page-pipe: Will grow page pipe (iov off is 0)
+(00.036065) No parent images directory provided
+(00.036067) page-pipe: Add iov to page pipe (0 iovs, 0/1 total)
+(00.036070) page-xfer: Transferring pages:
+(00.036070) page-xfer: 	buf 1/1
+(00.036071) page-xfer: 	p (nil) - 0x1000
+(00.036075) page-pipe: Killing page pipe
+(00.036090) Handling VMA with the following smaps entry: 7a960ff58000-7a960ff5a000 r--p 00037000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.036094) Found regular file mapping, OK
+(00.036103) Handling VMA with the following smaps entry: 7a960ff5a000-7a960ff5c000 rw-p 00039000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.036105) vma 7a960ff5a000 borrows vfi from previous 7a960ff58000
+(00.036107) Handling VMA with the following smaps entry: 7ffdd76db000-7ffdd76fc000 rw-p 00000000 00:00 0                          [stack]
+(00.036129) Collected, longest area occupies 607 pages
+(00.036129) 0x5ca71d7e2000-0x5ca71d802000 (128K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0xd
+(00.036130) 0x5ca71d802000-0x5ca71d8b7000 (724K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x20000 reg fp noacct  shmid: 0xd
+(00.036131) 0x5ca71d8b7000-0x5ca71d8ea000 (204K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0xd5000 reg fp noacct  shmid: 0xd
+(00.036132) 0x5ca71d8ea000-0x5ca71d8ec000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x107000 reg fp noacct  shmid: 0xd
+(00.036132) 0x5ca71d8ec000-0x5ca71d901000 (84K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x109000 reg fp noacct  shmid: 0xd
+(00.036133) 0x5ca71d901000-0x5ca71d920000 (124K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.036133) 0x5ca73018d000-0x5ca730299000 (1072K) prot 0x3 flags 0x22 fdflags 0 st 0x221 off 0 reg heap ap  shmid: 0
+(00.036134) 0x7a960f72e000-0x7a960f733000 (20K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.036134) 0x7a960f733000-0x7a960f75b000 (160K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x4
+(00.036135) 0x7a960f75b000-0x7a960f8f0000 (1620K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x28000 reg fp noacct  shmid: 0x4
+(00.036135) 0x7a960f8f0000-0x7a960f948000 (352K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x1bd000 reg fp noacct  shmid: 0x4
+(00.036136) 0x7a960f948000-0x7a960f949000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x215000 reg fp noacct  shmid: 0x4
+(00.036136) 0x7a960f949000-0x7a960f94d000 (16K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x215000 reg fp noacct  shmid: 0x4
+(00.036137) 0x7a960f94d000-0x7a960f94f000 (8K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x219000 reg fp noacct  shmid: 0x4
+(00.036137) 0x7a960f94f000-0x7a960f95c000 (52K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.036138) 0x7a960f95c000-0x7a960f95e000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0xe
+(00.036138) 0x7a960f95e000-0x7a960f96f000 (68K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0xe
+(00.036139) 0x7a960f96f000-0x7a960f975000 (24K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x13000 reg fp noacct  shmid: 0xe
+(00.036139) 0x7a960f975000-0x7a960f976000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x19000 reg fp noacct  shmid: 0xe
+(00.036140) 0x7a960f976000-0x7a960f977000 (4K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x19000 reg fp noacct  shmid: 0xe
+(00.036140) 0x7a960f977000-0x7a960f978000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x1a000 reg fp noacct  shmid: 0xe
+(00.036141) 0x7a960f978000-0x7a960fa2a000 (712K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0xf
+(00.036141) 0x7a960fa2a000-0x7a960fc89000 (2428K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0xb2000 reg fp noacct  shmid: 0xf
+(00.036142) 0x7a960fc89000-0x7a960fd5b000 (840K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x311000 reg fp noacct  shmid: 0xf
+(00.036142) 0x7a960fd5b000-0x7a960fdb6000 (364K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x3e2000 reg fp noacct  shmid: 0xf
+(00.036143) 0x7a960fdb6000-0x7a960fdb9000 (12K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x43d000 reg fp noacct  shmid: 0xf
+(00.036143) 0x7a960fdb9000-0x7a960fdbc000 (12K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.036144) 0x7a960fdbc000-0x7a960fdda000 (120K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x10
+(00.036144) 0x7a960fdda000-0x7a960fe36000 (368K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x1e000 reg fp noacct  shmid: 0x10
+(00.036145) 0x7a960fe36000-0x7a960fe53000 (116K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x7a000 reg fp noacct  shmid: 0x10
+(00.036145) 0x7a960fe53000-0x7a960fe5d000 (40K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x96000 reg fp noacct  shmid: 0x10
+(00.036146) 0x7a960fe5d000-0x7a960fe61000 (16K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0xa0000 reg fp noacct  shmid: 0x10
+(00.036147) 0x7a960fe61000-0x7a960fe63000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x11
+(00.036147) 0x7a960fe63000-0x7a960feb8000 (340K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x11
+(00.036148) 0x7a960feb8000-0x7a960fed5000 (116K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x57000 reg fp noacct  shmid: 0x11
+(00.036148) 0x7a960fed5000-0x7a960fed6000 (4K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x73000 reg fp noacct  shmid: 0x11
+(00.036149) 0x7a960fed6000-0x7a960fed7000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x74000 reg fp noacct  shmid: 0x11
+(00.036149) 0x7a960fed7000-0x7a960fed9000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x12
+(00.036150) 0x7a960fed9000-0x7a960feed000 (80K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x12
+(00.036150) 0x7a960feed000-0x7a960ff06000 (100K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x16000 reg fp noacct  shmid: 0x12
+(00.036151) 0x7a960ff06000-0x7a960ff07000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x2f000 reg fp noacct  shmid: 0x12
+(00.036151) 0x7a960ff07000-0x7a960ff08000 (4K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x2f000 reg fp noacct  shmid: 0x12
+(00.036152) 0x7a960ff08000-0x7a960ff09000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x30000 reg fp noacct  shmid: 0x12
+(00.036152) 0x7a960ff09000-0x7a960ff11000 (32K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.036153) 0x7a960ff16000-0x7a960ff18000 (8K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.036153) 0x7a960ff18000-0x7a960ff1e000 (24K) prot 0x1 flags 0x22 fdflags 0 st 0x41201 off 0 reg vvar ap noacct  shmid: 0
+(00.036154) 0x7a960ff1e000-0x7a960ff20000 (8K) prot 0x5 flags 0x22 fdflags 0 st 0x40209 off 0 reg vdso ap noacct  shmid: 0
+(00.036154) 0x7a960ff20000-0x7a960ff22000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x6
+(00.036155) 0x7a960ff22000-0x7a960ff4c000 (168K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x6
+(00.036155) 0x7a960ff4c000-0x7a960ff57000 (44K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x2c000 reg fp noacct  shmid: 0x6
+(00.036156) 0x7a960ff57000-0x7a960ff58000 (4K) prot 0x3 flags 0x1 fdflags 02 st 0x44081 off 0 reg fs memfd noacct  shmid: 0x13
+(00.036157) 0x7a960ff58000-0x7a960ff5a000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x41 off 0x37000 reg fp  shmid: 0x6
+(00.036157) 0x7a960ff5a000-0x7a960ff5c000 (8K) prot 0x3 flags 0x2 fdflags 0 st 0x41 off 0x39000 reg fp  shmid: 0x6
+(00.036158) 0x7ffdd76db000-0x7ffdd76fc000 (132K) prot 0x3 flags 0x122 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.036158) ----------------------------------------
+(00.036159) 
+(00.036159) Collecting fds (pid: 63023)
+(00.036159) ----------------------------------------
+(00.036173) Found 9 file descriptors
+(00.036173) ----------------------------------------
+(00.036177) Dump private signals of 63023
+(00.036178) Dump shared signals of 63023
+(00.036179) Dump rseq of 63023: ptr = 0x7a960f72f0e0 sign = 0x53053053
+(00.036184) rseq of 63023: ptr = 0x7a960f72f0e0 sign = 0x53053053
+(00.036187) Parasite syscall_ip at 0x5ca71d802000
+(00.036346) Set up parasite blob using memfd
+(00.036377) Putting parasite blob into 0x7a37e3b82000->0x7a960f714000
+(00.036420) Dumping general registers for 63023 in native mode
+(00.036421) Dumping GP/FPU registers for 63023
+(00.036426) x86: xsave runtime structure
+(00.036427) x86: -----------------------
+(00.036427) x86: cwd:0x37f swd:0 twd:0 fop:0 mxcsr:0x1f80 mxcsr_mask:0xffff
+(00.036440) x86: magic1:0x46505853 extended_size:580 xstate_bv:0x3 xstate_size:576
+(00.036441) x86: xstate_bv: 0x3
+(00.036442) x86: -----------------------
+(00.036442) Putting tsock into pid 63023
+(00.036498) Wait for parasite being daemonized...
+(00.036498) Wait for ack 2 on daemon socket
+pie: 63023: Running daemon thread leader
+pie: 63023: __sent ack msg: 2 2 0
+pie: 63023: Daemon waits for command
+(00.036523) Fetched ack: 2 2 0
+(00.036524) Parasite 63023 has been switched to daemon mode
+(00.036526) vdso: vDSO hint is reliable - omit checking
+(00.036534) Sent msg to daemon 74 0 0
+(00.036535) Wait for ack 74 on daemon socket
+pie: 63023: __fetched msg: 74 0 0
+pie: 63023: __sent ack msg: 74 74 0
+pie: 63023: Daemon waits for command
+(00.036556) Fetched ack: 74 74 0
+(00.036564) Sent msg to daemon 70 0 0
+(00.036565) Wait for ack 70 on daemon socket
+pie: 63023: __fetched msg: 70 0 0
+pie: 63023: __sent ack msg: 70 70 0
+pie: 63023: Daemon waits for command
+(00.036587) Fetched ack: 70 70 0
+(00.036589) sid=63022 pgid=63022 pid=63023
+(00.036595) 
+(00.036596) Dumping opened files (pid: 63023)
+(00.036596) ----------------------------------------
+(00.036604) Sent msg to daemon 71 0 0
+pie: 63023: __fetched msg: 71 0 0
+pie: 63023: __sent ack msg: 71 71 0
+pie: 63023: Daemon waits for command
+(00.036634) Wait for ack 71 on daemon socket
+(00.036635) Fetched ack: 71 71 0
+(00.036645) 63023 fdinfo 0: pos:                0 flags:           100000/0
+(00.036652) Dumping path for 0 fd via self 11 [/dev/null]
+(00.036665) 63023 fdinfo 1: pos:                0 flags:           100002/0
+(00.036671) 63023 fdinfo 2: pos:                0 flags:           102001/0
+(00.036674) Dumping path for 2 fd via self 17 [/dev/shm/rcd-svc/nginx_error.log]
+(00.036680) 63023 fdinfo 3: pos:                0 flags:           100000/0
+(00.036689) 63023 fdinfo 4: pos:                0 flags:           100000/0
+(00.036696) 63023 fdinfo 5: pos:                0 flags:            24002/0x1
+(00.036699) sockets: Searching for socket 0x2227145 family 1
+(00.036700) sockets: Searching for socket 0x2227146 family 1
+(00.036700) unix: 	Add a peer: ino 35811654 peer_ino 35811653 family    1 type    1 state  1 name null
+(00.036705) sockets: No filter for socket
+(00.036705) unix: Dumping unix socket at 5
+(00.036706) unix: 	Dumping: ino 35811653 peer_ino 35811654 family    1 type    1 state  1 name null
+(00.036710) 63023 fdinfo 6: pos:                0 flags:           102001/0x1
+(00.036716) 63023 fdinfo 7: pos:                0 flags:             4002/0
+(00.036717) sockets: Searching for socket 0x2227144 family 2
+(00.036722) sockets: No filter for socket
+(00.036722) inet: Dumping inet socket at 7
+(00.036723) inet: 	Dumping: ino 0x2227144 family AF_INET    type SOCK_STREAM    port     8443 state TCP_LISTEN       src_addr 10.0.0.1
+(00.036725) inet: 	Dumped: family AF_INET    type SOCK_STREAM    proto IPPROTO_TCP      port 8443 state 0                src_addr 10.0.0.1
+(00.036734) 63023 fdinfo 8: pos:                0 flags:             4002/0x1
+(00.036735) sockets: Searching for socket 0x2227146 family 1
+(00.036735) sockets: Searching for socket 0x2227145 family 1
+(00.036738) sockets: No filter for socket
+(00.036738) unix: Dumping unix socket at 8
+(00.036739) unix: 	Dumping: ino 35811654 peer_ino 35811653 family    1 type    1 state  1 name null
+(00.036741) unix: 	Dumped: id 0x18 ino 35811654 peer 35811653 type 1 state 1 name 0 bytes
+(00.036743) unix: 	Dumped: id 0x16 ino 35811653 peer 35811654 type 1 state 1 name 0 bytes
+(00.036744) ----------------------------------------
+(00.036757) Sent msg to daemon 65 0 0
+(00.036758) Wait for ack 65 on daemon socket
+pie: 63023: __fetched msg: 65 0 0
+pie: 63023: __sent ack msg: 65 65 0
+pie: 63023: Daemon waits for command
+(00.036794) Fetched ack: 65 65 0
+(00.036795) 
+(00.036796) Dumping pages (type: 59 pid: 63023)
+(00.036796) ----------------------------------------
+(00.036797)    Private vmas 607/2705 pages
+(00.036800) pagemap-cache: created for pid 63023 (takes 4856 bytes)
+(00.036801) page-pipe: Create page pipe for 2705 segs
+(00.036802) page-pipe: Will grow page pipe (iov off is 0)
+(00.036810) No parent images directory provided
+(00.036810) pagemap-cache: 63023: filling VMA 5ca71d7e2000-5ca71d802000 (128K) [l:5ca71d600000 h:5ca71d800000]
+(00.036814) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036815) pagemap-cache: 63023: filling VMA 5ca71d802000-5ca71d8b7000 (724K) [l:5ca71d800000 h:5ca71da00000]
+(00.036815) pagemap-cache: 	63023:     5ca71d802000-5ca71d8b7000     nr:1     cov:741376
+(00.036816) pagemap-cache: 	63023:     5ca71d8b7000-5ca71d8ea000     nr:2     cov:950272
+(00.036818) pagemap-cache: 	63023:     5ca71d8ea000-5ca71d8ec000     nr:3     cov:958464
+(00.036819) pagemap-cache: 	63023:     5ca71d8ec000-5ca71d901000     nr:4     cov:1044480
+(00.036819) pagemap-cache: 	63023:     5ca71d901000-5ca71d920000     nr:5     cov:1171456
+(00.036820) pagemap-cache: 	63023: cache  mode [l:5ca71d802000 h:5ca71da00000]
+(00.036827) page-pipe: Add iov to page pipe (0 iovs, 0/2705 total)
+(00.036828) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.036828) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036829) page-pipe: Add iov to page pipe (1 iovs, 1/2705 total)
+(00.036829) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.036830) page-pipe: Grow pipe 10 -> 20
+(00.036831) page-pipe: Add iov to page pipe (2 iovs, 2/2705 total)
+(00.036831) Pagemap generated: 20 pages (0 lazy) 0 holes
+(00.036832) page-pipe: Will grow page pipe (iov off is 3)
+(00.036833) page-pipe: Add iov to page pipe (0 iovs, 3/2705 total)
+(00.036834) page-pipe: Add iov to page pipe (1 iovs, 4/2705 total)
+(00.036834) page-pipe: Add iov to page pipe (2 iovs, 5/2705 total)
+(00.036834) Pagemap generated: 5 pages (0 lazy) 0 holes
+(00.036835) pagemap-cache: 63023: filling VMA 5ca73018d000-5ca730299000 (1072K) [l:5ca730000000 h:5ca730200000]
+(00.036843) page-pipe: Add iov to page pipe (3 iovs, 6/2705 total)
+(00.036844) page-pipe: Grow pipe 10 -> 20
+(00.036845) page-pipe: Grow pipe 20 -> 40
+(00.036845) page-pipe: Add iov to page pipe (4 iovs, 7/2705 total)
+(00.036847) page-pipe: Grow pipe 40 -> 80
+(00.036848) page-pipe: Grow pipe 80 -> 100
+(00.036849) Pagemap generated: 235 pages (0 lazy) 0 holes
+(00.036849) pagemap-cache: 63023: filling VMA 7a960f72e000-7a960f733000 (20K) [l:7a960f600000 h:7a960f800000]
+(00.036852) page-pipe: Add iov to page pipe (5 iovs, 8/2705 total)
+(00.036852) page-pipe: Add iov to page pipe (6 iovs, 9/2705 total)
+(00.036853) Pagemap generated: 3 pages (0 lazy) 0 holes
+(00.036873) pagemap-cache: 63023: filling VMA 7a960f733000-7a960f75b000 (160K) [l:7a960f600000 h:7a960f800000]
+(00.036876) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036876) pagemap-cache: 63023: filling VMA 7a960f75b000-7a960f8f0000 (1620K) [l:7a960f600000 h:7a960f800000]
+(00.036880) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036880) pagemap-cache: 63023: filling VMA 7a960f8f0000-7a960f948000 (352K) [l:7a960f800000 h:7a960fa00000]
+(00.036882) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036882) pagemap-cache: 63023: filling VMA 7a960f948000-7a960f949000 (4K) [l:7a960f800000 h:7a960fa00000]
+(00.036884) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036884) pagemap-cache: 63023: filling VMA 7a960f949000-7a960f94d000 (16K) [l:7a960f800000 h:7a960fa00000]
+(00.036885) page-pipe: Will grow page pipe (iov off is 10)
+(00.036887) page-pipe: Add iov to page pipe (0 iovs, 10/2705 total)
+(00.036888) Pagemap generated: 4 pages (0 lazy) 0 holes
+(00.036888) pagemap-cache: 63023: filling VMA 7a960f94d000-7a960f94f000 (8K) [l:7a960f800000 h:7a960fa00000]
+(00.036889) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.036890) pagemap-cache: 63023: filling VMA 7a960f94f000-7a960f95c000 (52K) [l:7a960f800000 h:7a960fa00000]
+(00.036891) page-pipe: Will grow page pipe (iov off is 11)
+(00.036893) page-pipe: Add iov to page pipe (0 iovs, 11/2705 total)
+(00.036893) page-pipe: Add iov to page pipe (1 iovs, 12/2705 total)
+(00.036894) page-pipe: Add iov to page pipe (2 iovs, 13/2705 total)
+(00.036894) Pagemap generated: 6 pages (0 lazy) 0 holes
+(00.036894) pagemap-cache: 63023: filling VMA 7a960f95c000-7a960f95e000 (8K) [l:7a960f800000 h:7a960fa00000]
+(00.036896) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036896) pagemap-cache: 63023: filling VMA 7a960f95e000-7a960f96f000 (68K) [l:7a960f800000 h:7a960fa00000]
+(00.036897) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036898) pagemap-cache: 63023: filling VMA 7a960f96f000-7a960f975000 (24K) [l:7a960f800000 h:7a960fa00000]
+(00.036899) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036899) pagemap-cache: 63023: filling VMA 7a960f975000-7a960f976000 (4K) [l:7a960f800000 h:7a960fa00000]
+(00.036901) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036901) pagemap-cache: 63023: filling VMA 7a960f976000-7a960f977000 (4K) [l:7a960f800000 h:7a960fa00000]
+(00.036903) page-pipe: Will grow page pipe (iov off is 14)
+(00.036904) page-pipe: Add iov to page pipe (0 iovs, 14/2705 total)
+(00.036905) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.036905) pagemap-cache: 63023: filling VMA 7a960f977000-7a960f978000 (4K) [l:7a960f800000 h:7a960fa00000]
+(00.036906) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.036907) pagemap-cache: 63023: filling VMA 7a960f978000-7a960fa2a000 (712K) [l:7a960f800000 h:7a960fa00000]
+(00.036911) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036911) pagemap-cache: 63023: filling VMA 7a960fa2a000-7a960fc89000 (2428K) [l:7a960fa00000 h:7a960fc00000]
+(00.036921) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036922) pagemap-cache: 63023: filling VMA 7a960fc89000-7a960fd5b000 (840K) [l:7a960fc00000 h:7a960fe00000]
+(00.036924) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036925) pagemap-cache: 63023: filling VMA 7a960fd5b000-7a960fdb6000 (364K) [l:7a960fc00000 h:7a960fe00000]
+(00.036928) page-pipe: Add iov to page pipe (1 iovs, 15/2705 total)
+(00.036929) page-pipe: Grow pipe 10 -> 20
+(00.036930) page-pipe: Grow pipe 20 -> 40
+(00.036931) page-pipe: Grow pipe 40 -> 80
+(00.036931) Pagemap generated: 91 pages (0 lazy) 0 holes
+(00.036932) pagemap-cache: 63023: filling VMA 7a960fdb6000-7a960fdb9000 (12K) [l:7a960fc00000 h:7a960fe00000]
+(00.036933) Pagemap generated: 3 pages (0 lazy) 0 holes
+(00.036933) pagemap-cache: 63023: filling VMA 7a960fdb9000-7a960fdbc000 (12K) [l:7a960fc00000 h:7a960fe00000]
+(00.036934) page-pipe: Will grow page pipe (iov off is 16)
+(00.036936) page-pipe: Add iov to page pipe (0 iovs, 16/2705 total)
+(00.036936) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.036937) pagemap-cache: 63023: filling VMA 7a960fdbc000-7a960fdda000 (120K) [l:7a960fc00000 h:7a960fe00000]
+(00.036938) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036938) pagemap-cache: 63023: filling VMA 7a960fdda000-7a960fe36000 (368K) [l:7a960fc00000 h:7a960fe00000]
+(00.036940) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036941) pagemap-cache: 63023: filling VMA 7a960fe36000-7a960fe53000 (116K) [l:7a960fe00000 h:7a9610000000]
+(00.036941) pagemap-cache: 	63023:     7a960fe36000-7a960fe53000     nr:1     cov:118784
+(00.036942) pagemap-cache: 	63023:     7a960fe53000-7a960fe5d000     nr:2     cov:159744
+(00.036942) pagemap-cache: 	63023:     7a960fe5d000-7a960fe61000     nr:3     cov:176128
+(00.036943) pagemap-cache: 	63023:     7a960fe61000-7a960fe63000     nr:4     cov:184320
+(00.036943) pagemap-cache: 	63023:     7a960fe63000-7a960feb8000     nr:5     cov:532480
+(00.036944) pagemap-cache: 	63023:     7a960feb8000-7a960fed5000     nr:6     cov:651264
+(00.036944) pagemap-cache: 	63023:     7a960fed5000-7a960fed6000     nr:7     cov:655360
+(00.036945) pagemap-cache: 	63023:     7a960fed6000-7a960fed7000     nr:8     cov:659456
+(00.036945) pagemap-cache: 	63023:     7a960fed7000-7a960fed9000     nr:9     cov:667648
+(00.036945) pagemap-cache: 	63023:     7a960fed9000-7a960feed000     nr:10    cov:749568
+(00.036946) pagemap-cache: 	63023:     7a960feed000-7a960ff06000     nr:11    cov:851968
+(00.036946) pagemap-cache: 	63023:     7a960ff06000-7a960ff07000     nr:12    cov:856064
+(00.036947) pagemap-cache: 	63023:     7a960ff07000-7a960ff08000     nr:13    cov:860160
+(00.036947) pagemap-cache: 	63023:     7a960ff08000-7a960ff09000     nr:14    cov:864256
+(00.036948) pagemap-cache: 	63023:     7a960ff09000-7a960ff11000     nr:15    cov:897024
+(00.036948) pagemap-cache: 	63023:     7a960ff16000-7a960ff18000     nr:16    cov:905216
+(00.036948) pagemap-cache: 	63023:     7a960ff18000-7a960ff1e000     nr:17    cov:929792
+(00.036949) pagemap-cache: 	63023:     7a960ff1e000-7a960ff20000     nr:18    cov:937984
+(00.036949) pagemap-cache: 	63023:     7a960ff20000-7a960ff22000     nr:19    cov:946176
+(00.036950) pagemap-cache: 	63023:     7a960ff22000-7a960ff4c000     nr:20    cov:1118208
+(00.036951) pagemap-cache: 	63023:     7a960ff4c000-7a960ff57000     nr:21    cov:1163264
+(00.036952) pagemap-cache: 	63023:     7a960ff57000-7a960ff58000     nr:22    cov:1167360
+(00.036952) pagemap-cache: 	63023:     7a960ff58000-7a960ff5a000     nr:23    cov:1175552
+(00.036952) pagemap-cache: 	63023:     7a960ff5a000-7a960ff5c000     nr:24    cov:1183744
+(00.036953) pagemap-cache: 	63023: cache  mode [l:7a960fe36000 h:7a9610000000]
+(00.036959) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036960) page-pipe: Will grow page pipe (iov off is 17)
+(00.036961) page-pipe: Add iov to page pipe (0 iovs, 17/2705 total)
+(00.036962) Pagemap generated: 10 pages (0 lazy) 0 holes
+(00.036962) Pagemap generated: 4 pages (0 lazy) 0 holes
+(00.036962) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036963) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036963) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036964) page-pipe: Add iov to page pipe (1 iovs, 18/2705 total)
+(00.036964) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.036964) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.036965) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036965) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036965) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036966) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036966) page-pipe: Grow pipe 10 -> 20
+(00.036967) page-pipe: Add iov to page pipe (2 iovs, 19/2705 total)
+(00.036967) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.036968) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.036968) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036968) page-pipe: Will grow page pipe (iov off is 20)
+(00.036970) page-pipe: Add iov to page pipe (0 iovs, 20/2705 total)
+(00.036970) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.036971) page-pipe: Will grow page pipe (iov off is 21)
+(00.036971) Pagemap full
+(00.036972) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.036972) page-pipe: Page pipe:
+(00.036972) page-pipe: * 8 pipes 21/2705 iovs:
+(00.036973) page-pipe: 	buf 17 pages, 3 iovs, flags: 0 pipe_off: 0 :
+(00.036974) page-pipe: 		0x5ca71d802000 - 0x5ca71d803000
+(00.036974) page-pipe: 		0x5ca71d8ea000 - 0x5ca71d8ff000
+(00.036974) page-pipe: 		0x5ca71d900000 - 0x5ca71d901000
+(00.036975) page-pipe: 	buf f3 pages, 7 iovs, flags: 1 pipe_off: 0 :
+(00.036975) page-pipe: 		0x5ca71d901000 - 0x5ca71d904000
+(00.036976) page-pipe: 		0x5ca71d90f000 - 0x5ca71d910000
+(00.036976) page-pipe: 		0x5ca71d91f000 - 0x5ca71d920000
+(00.036976) page-pipe: 		0x5ca73018d000 - 0x5ca7301ae000
+(00.036976) page-pipe: 		0x5ca7301af000 - 0x5ca730279000
+(00.036977) page-pipe: 		0x7a960f72e000 - 0x7a960f730000
+(00.036977) page-pipe: 		0x7a960f731000 - 0x7a960f732000
+(00.036977) page-pipe: 	buf 6 pages, 1 iovs, flags: 0 pipe_off: 0 :
+(00.036978) page-pipe: 		0x7a960f949000 - 0x7a960f94f000
+(00.036978) page-pipe: 	buf 6 pages, 3 iovs, flags: 1 pipe_off: 0 :
+(00.036979) page-pipe: 		0x7a960f94f000 - 0x7a960f950000
+(00.036979) page-pipe: 		0x7a960f953000 - 0x7a960f957000
+(00.036979) page-pipe: 		0x7a960f95b000 - 0x7a960f95c000
+(00.036980) page-pipe: 	buf 60 pages, 2 iovs, flags: 0 pipe_off: 0 :
+(00.036980) page-pipe: 		0x7a960f976000 - 0x7a960f978000
+(00.036980) page-pipe: 		0x7a960fd5b000 - 0x7a960fdb9000
+(00.036981) page-pipe: 	buf 2 pages, 1 iovs, flags: 1 pipe_off: 0 :
+(00.036981) page-pipe: 		0x7a960fdba000 - 0x7a960fdbc000
+(00.036981) page-pipe: 	buf 12 pages, 3 iovs, flags: 0 pipe_off: 0 :
+(00.036982) page-pipe: 		0x7a960fe53000 - 0x7a960fe61000
+(00.036982) page-pipe: 		0x7a960fed5000 - 0x7a960fed7000
+(00.036982) page-pipe: 		0x7a960ff07000 - 0x7a960ff09000
+(00.036983) page-pipe: 	buf 2 pages, 1 iovs, flags: 1 pipe_off: 0 :
+(00.036983) page-pipe: 		0x7a960ff16000 - 0x7a960ff18000
+(00.036983) page-pipe: * 0 holes:
+(00.036984) PPB: 23 pages 3 segs 32 pipe 0 off
+(00.036995) Sent msg to daemon 66 0 0
+(00.037000) Wait for ack 66 on daemon socket
+pie: 63023: __fetched msg: 66 0 0
+pie: 63023: __sent ack msg: 66 66 0
+pie: 63023: Daemon waits for command
+(00.037047) Fetched ack: 66 66 0
+(00.037049) PPB: 243 pages 7 segs 256 pipe 3 off
+(00.037059) Sent msg to daemon 66 0 0
+(00.037061) Wait for ack 66 on daemon socket
+pie: 63023: __fetched msg: 66 0 0
+pie: 63023: __sent ack msg: 66 66 0
+pie: 63023: Daemon waits for command
+(00.037118) Fetched ack: 66 66 0
+(00.037121) PPB: 6 pages 1 segs 16 pipe 10 off
+(00.037131) Sent msg to daemon 66 0 0
+(00.037134) Wait for ack 66 on daemon socket
+pie: 63023: __fetched msg: 66 0 0
+pie: 63023: __sent ack msg: 66 66 0
+pie: 63023: Daemon waits for command
+(00.037151) Fetched ack: 66 66 0
+(00.037152) PPB: 6 pages 3 segs 16 pipe 11 off
+(00.037161) Sent msg to daemon 66 0 0
+(00.037163) Wait for ack 66 on daemon socket
+pie: 63023: __fetched msg: 66 0 0
+pie: 63023: __sent ack msg: 66 66 0
+pie: 63023: Daemon waits for command
+(00.037180) Fetched ack: 66 66 0
+(00.037181) PPB: 96 pages 2 segs 128 pipe 14 off
+(00.037190) Sent msg to daemon 66 0 0
+(00.037191) Wait for ack 66 on daemon socket
+pie: 63023: __fetched msg: 66 0 0
+pie: 63023: __sent ack msg: 66 66 0
+pie: 63023: Daemon waits for command
+(00.037211) Fetched ack: 66 66 0
+(00.037212) PPB: 2 pages 1 segs 16 pipe 16 off
+(00.037221) Sent msg to daemon 66 0 0
+(00.037223) Wait for ack 66 on daemon socket
+pie: 63023: __fetched msg: 66 0 0
+pie: 63023: __sent ack msg: 66 66 0
+pie: 63023: Daemon waits for command
+(00.037240) Fetched ack: 66 66 0
+(00.037241) PPB: 18 pages 3 segs 32 pipe 17 off
+(00.037250) Sent msg to daemon 66 0 0
+(00.037252) Wait for ack 66 on daemon socket
+pie: 63023: __fetched msg: 66 0 0
+pie: 63023: __sent ack msg: 66 66 0
+pie: 63023: Daemon waits for command
+(00.037270) Fetched ack: 66 66 0
+(00.037271) PPB: 2 pages 1 segs 16 pipe 20 off
+(00.037280) Sent msg to daemon 66 0 0
+(00.037281) Wait for ack 66 on daemon socket
+pie: 63023: __fetched msg: 66 0 0
+pie: 63023: __sent ack msg: 66 66 0
+pie: 63023: Daemon waits for command
+(00.037299) Fetched ack: 66 66 0
+(00.037300) page-xfer: Transferring pages:
+(00.037301) page-xfer: 	buf 17/3
+(00.037301) page-xfer: 	p 0x5ca71d802000 - 0x5ca71d803000
+(00.037307) page-xfer: 	p 0x5ca71d8ea000 - 0x5ca71d8ff000
+(00.037331) page-xfer: 	p 0x5ca71d900000 - 0x5ca71d901000
+(00.037333) page-xfer: 	buf f3/7
+(00.037333) page-xfer: 	p 0x5ca71d901000 - 0x5ca71d904000
+(00.037337) page-xfer: 	p 0x5ca71d90f000 - 0x5ca71d910000
+(00.037346) page-xfer: 	p 0x5ca71d91f000 - 0x5ca71d920000
+(00.037348) page-xfer: 	p 0x5ca73018d000 - 0x5ca7301ae000
+(00.037449) page-xfer: 	p 0x5ca7301af000 - 0x5ca730279000
+(00.037753) page-xfer: 	p 0x7a960f72e000 - 0x7a960f730000
+(00.037757) page-xfer: 	p 0x7a960f731000 - 0x7a960f732000
+(00.037759) page-xfer: 	buf 6/1
+(00.037760) page-xfer: 	p 0x7a960f949000 - 0x7a960f94f000
+(00.037768) page-xfer: 	buf 6/3
+(00.037769) page-xfer: 	p 0x7a960f94f000 - 0x7a960f950000
+(00.037771) page-xfer: 	p 0x7a960f953000 - 0x7a960f957000
+(00.037776) page-xfer: 	p 0x7a960f95b000 - 0x7a960f95c000
+(00.037778) page-xfer: 	buf 60/2
+(00.037778) page-xfer: 	p 0x7a960f976000 - 0x7a960f978000
+(00.037781) page-xfer: 	p 0x7a960fd5b000 - 0x7a960fdb9000
+(00.037893) page-xfer: 	buf 2/1
+(00.037894) page-xfer: 	p 0x7a960fdba000 - 0x7a960fdbc000
+(00.037897) page-xfer: 	buf 12/3
+(00.037898) page-xfer: 	p 0x7a960fe53000 - 0x7a960fe61000
+(00.037922) page-xfer: 	p 0x7a960fed5000 - 0x7a960fed7000
+(00.037925) page-xfer: 	p 0x7a960ff07000 - 0x7a960ff09000
+(00.037928) page-xfer: 	buf 2/1
+(00.037929) page-xfer: 	p 0x7a960ff16000 - 0x7a960ff18000
+(00.037933) page-pipe: Clean up page pipe
+(00.037934) page-pipe: Will grow page pipe (iov off is 21)
+(00.037934) page-pipe: Add iov to page pipe (0 iovs, 21/2705 total)
+(00.037935) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.037935) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.037936) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.037936) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.037937) page-pipe: Add iov to page pipe (1 iovs, 22/2705 total)
+(00.037937) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.037938) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.037938) pagemap-cache: 63023: filling VMA 7ffdd76db000-7ffdd76fc000 (132K) [l:7ffdd7600000 h:7ffdd7800000]
+(00.037943) page-pipe: Will grow page pipe (iov off is 23)
+(00.037945) page-pipe: Add iov to page pipe (0 iovs, 23/2705 total)
+(00.037946) Pagemap generated: 4 pages (0 lazy) 0 holes
+(00.037946) page-pipe: Page pipe:
+(00.037946) page-pipe: * 8 pipes 24/2705 iovs:
+(00.037947) page-pipe: 	buf 6 pages, 2 iovs, flags: 0 pipe_off: 0 :
+(00.037947) page-pipe: 		0x7a960ff1e000 - 0x7a960ff20000
+(00.037948) page-pipe: 		0x7a960ff58000 - 0x7a960ff5c000
+(00.037948) page-pipe: 	buf 4 pages, 1 iovs, flags: 1 pipe_off: 0 :
+(00.037949) page-pipe: 		0x7ffdd76f8000 - 0x7ffdd76fc000
+(00.037949) page-pipe: * 0 holes:
+(00.037949) PPB: 6 pages 2 segs 16 pipe 21 off
+(00.037961) Sent msg to daemon 66 0 0
+(00.037964) Wait for ack 66 on daemon socket
+pie: 63023: __fetched msg: 66 0 0
+pie: 63023: __sent ack msg: 66 66 0
+pie: 63023: Daemon waits for command
+(00.038009) Fetched ack: 66 66 0
+(00.038012) PPB: 4 pages 1 segs 32 pipe 23 off
+(00.038032) Sent msg to daemon 66 0 0
+(00.038035) Wait for ack 66 on daemon socket
+pie: 63023: __fetched msg: 66 0 0
+pie: 63023: __sent ack msg: 66 66 0
+pie: 63023: Daemon waits for command
+(00.038220) Fetched ack: 66 66 0
+(00.038222) page-xfer: Transferring pages:
+(00.038222) page-xfer: 	buf 6/2
+(00.038223) page-xfer: 	p 0x7a960ff1e000 - 0x7a960ff20000
+(00.038230) page-xfer: 	p 0x7a960ff58000 - 0x7a960ff5c000
+(00.038235) page-xfer: 	buf 4/1
+(00.038236) page-xfer: 	p 0x7ffdd76f8000 - 0x7ffdd76fc000
+(00.038248) page-pipe: Killing page pipe
+(00.038262) ----------------------------------------
+(00.038273) Sent msg to daemon 65 0 0
+(00.038274) Wait for ack 65 on daemon socket
+pie: 63023: __fetched msg: 65 0 0
+pie: 63023: __sent ack msg: 65 65 0
+pie: 63023: Daemon waits for command
+(00.038298) Fetched ack: 65 65 0
+(00.038307) Sent msg to daemon 67 0 0
+(00.038308) Wait for ack 67 on daemon socket
+pie: 63023: __fetched msg: 67 0 0
+pie: 63023: __sent ack msg: 67 67 0
+pie: 63023: Daemon waits for command
+(00.038329) Fetched ack: 67 67 0
+(00.038339) Sent msg to daemon 68 0 0
+(00.038340) Wait for ack 68 on daemon socket
+pie: 63023: __fetched msg: 68 0 0
+pie: 63023: __sent ack msg: 68 68 0
+pie: 63023: Daemon waits for command
+(00.038358) Fetched ack: 68 68 0
+(00.038367) Sent msg to daemon 69 0 0
+(00.038368) Wait for ack 69 on daemon socket
+pie: 63023: __fetched msg: 69 0 0
+pie: 63023: __sent ack msg: 69 69 0
+pie: 63023: Daemon waits for command
+(00.038385) Fetched ack: 69 69 0
+(00.038386) 
+(00.038387) Dumping core (pid: 63023)
+(00.038387) ----------------------------------------
+(00.038388) Obtaining personality ... 
+(00.038405) Sent msg to daemon 64 0 0
+(00.038406) Wait for ack 64 on daemon socket
+pie: 63023: __fetched msg: 64 0 0
+pie: 63023: __sent ack msg: 64 64 0
+pie: 63023: Daemon waits for command
+(00.038433) Fetched ack: 64 64 0
+(00.038435) 63023 has 0 sched policy
+(00.038436) 	dumping 0 nice for 63023
+(00.038437) dumping /proc/63023/loginuid
+(00.038441) dumping /proc/63023/oom_score_adj
+(00.038445) cg: Dumping cgroups for thread 63023
+(00.038453) cg:  `- Existing css 1 found
+(00.038453) cg: Set 1 is a stray
+(00.038471) ----------------------------------------
+(00.038481) Waiting for 63023 to trap
+(00.038498) Daemon 63023 exited trapping
+(00.038501) Sent msg to daemon 3 0 0
+(00.038536) 63023 was trapped
+(00.038538) 63023 (native) is going to execute the syscall 45, required is 15
+(00.038566) 63023 was trapped
+(00.038567) `- Expecting exit
+(00.038592) 63023 was trapped
+(00.038593) 63023 (native) is going to execute the syscall 186, required is 15
+(00.038619) 63023 was trapped
+(00.038619) `- Expecting exit
+(00.038644) 63023 was trapped
+(00.038646) 63023 (native) is going to execute the syscall 1, required is 15
+pie: 63023: __fetched msg: 3 0 0
+(00.038671) 63023 was trapped
+(00.038672) `- Expecting exit
+(00.038699) 63023 was trapped
+(00.038700) 63023 (native) is going to execute the syscall 186, required is 15
+(00.038724) 63023 was trapped
+(00.038725) `- Expecting exit
+(00.038750) 63023 was trapped
+(00.038751) 63023 (native) is going to execute the syscall 186, required is 15
+(00.038775) 63023 was trapped
+(00.038776) `- Expecting exit
+(00.038800) 63023 was trapped
+(00.038803) 63023 (native) is going to execute the syscall 1, required is 15
+pie: 63023: 63023: new_sp=0x7a960f725148 ip 0x7a960f7757da
+(00.038829) 63023 was trapped
+(00.038830) `- Expecting exit
+(00.038855) 63023 was trapped
+(00.038856) 63023 (native) is going to execute the syscall 3, required is 15
+(00.038884) 63023 was trapped
+(00.038885) `- Expecting exit
+(00.038910) 63023 was trapped
+(00.038911) 63023 (native) is going to execute the syscall 3, required is 15
+(00.038936) 63023 was trapped
+(00.038936) `- Expecting exit
+(00.038961) 63023 was trapped
+(00.038962) 63023 (native) is going to execute the syscall 15, required is 15
+(00.038988) 63023 was stopped
+(00.039049) 
+(00.039050) Dumping mm (pid: 63023)
+(00.039051) ----------------------------------------
+(00.039052) 0x5ca71d7e2000-0x5ca71d802000 (128K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0xd
+(00.039053) 0x5ca71d802000-0x5ca71d8b7000 (724K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x20000 reg fp noacct  shmid: 0xd
+(00.039053) 0x5ca71d8b7000-0x5ca71d8ea000 (204K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0xd5000 reg fp noacct  shmid: 0xd
+(00.039054) 0x5ca71d8ea000-0x5ca71d8ec000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x107000 reg fp noacct  shmid: 0xd
+(00.039054) 0x5ca71d8ec000-0x5ca71d901000 (84K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x109000 reg fp noacct  shmid: 0xd
+(00.039055) 0x5ca71d901000-0x5ca71d920000 (124K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039056) 0x5ca73018d000-0x5ca730299000 (1072K) prot 0x3 flags 0x22 fdflags 0 st 0x221 off 0 reg heap ap  shmid: 0
+(00.039056) 0x7a960f72e000-0x7a960f733000 (20K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039057) 0x7a960f733000-0x7a960f75b000 (160K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x4
+(00.039057) 0x7a960f75b000-0x7a960f8f0000 (1620K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x28000 reg fp noacct  shmid: 0x4
+(00.039058) 0x7a960f8f0000-0x7a960f948000 (352K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x1bd000 reg fp noacct  shmid: 0x4
+(00.039058) 0x7a960f948000-0x7a960f949000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x215000 reg fp noacct  shmid: 0x4
+(00.039059) 0x7a960f949000-0x7a960f94d000 (16K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x215000 reg fp noacct  shmid: 0x4
+(00.039059) 0x7a960f94d000-0x7a960f94f000 (8K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x219000 reg fp noacct  shmid: 0x4
+(00.039060) 0x7a960f94f000-0x7a960f95c000 (52K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039060) 0x7a960f95c000-0x7a960f95e000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0xe
+(00.039061) 0x7a960f95e000-0x7a960f96f000 (68K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0xe
+(00.039061) 0x7a960f96f000-0x7a960f975000 (24K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x13000 reg fp noacct  shmid: 0xe
+(00.039062) 0x7a960f975000-0x7a960f976000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x19000 reg fp noacct  shmid: 0xe
+(00.039062) 0x7a960f976000-0x7a960f977000 (4K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x19000 reg fp noacct  shmid: 0xe
+(00.039063) 0x7a960f977000-0x7a960f978000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x1a000 reg fp noacct  shmid: 0xe
+(00.039063) 0x7a960f978000-0x7a960fa2a000 (712K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0xf
+(00.039064) 0x7a960fa2a000-0x7a960fc89000 (2428K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0xb2000 reg fp noacct  shmid: 0xf
+(00.039064) 0x7a960fc89000-0x7a960fd5b000 (840K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x311000 reg fp noacct  shmid: 0xf
+(00.039065) 0x7a960fd5b000-0x7a960fdb6000 (364K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x3e2000 reg fp noacct  shmid: 0xf
+(00.039065) 0x7a960fdb6000-0x7a960fdb9000 (12K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x43d000 reg fp noacct  shmid: 0xf
+(00.039066) 0x7a960fdb9000-0x7a960fdbc000 (12K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039066) 0x7a960fdbc000-0x7a960fdda000 (120K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x10
+(00.039068) 0x7a960fdda000-0x7a960fe36000 (368K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x1e000 reg fp noacct  shmid: 0x10
+(00.039068) 0x7a960fe36000-0x7a960fe53000 (116K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x7a000 reg fp noacct  shmid: 0x10
+(00.039069) 0x7a960fe53000-0x7a960fe5d000 (40K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x96000 reg fp noacct  shmid: 0x10
+(00.039070) 0x7a960fe5d000-0x7a960fe61000 (16K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0xa0000 reg fp noacct  shmid: 0x10
+(00.039070) 0x7a960fe61000-0x7a960fe63000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x11
+(00.039071) 0x7a960fe63000-0x7a960feb8000 (340K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x11
+(00.039071) 0x7a960feb8000-0x7a960fed5000 (116K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x57000 reg fp noacct  shmid: 0x11
+(00.039071) 0x7a960fed5000-0x7a960fed6000 (4K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x73000 reg fp noacct  shmid: 0x11
+(00.039072) 0x7a960fed6000-0x7a960fed7000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x74000 reg fp noacct  shmid: 0x11
+(00.039072) 0x7a960fed7000-0x7a960fed9000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x12
+(00.039073) 0x7a960fed9000-0x7a960feed000 (80K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x12
+(00.039073) 0x7a960feed000-0x7a960ff06000 (100K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x16000 reg fp noacct  shmid: 0x12
+(00.039074) 0x7a960ff06000-0x7a960ff07000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x2f000 reg fp noacct  shmid: 0x12
+(00.039074) 0x7a960ff07000-0x7a960ff08000 (4K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x2f000 reg fp noacct  shmid: 0x12
+(00.039075) 0x7a960ff08000-0x7a960ff09000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x30000 reg fp noacct  shmid: 0x12
+(00.039075) 0x7a960ff09000-0x7a960ff11000 (32K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039076) 0x7a960ff16000-0x7a960ff18000 (8K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039076) 0x7a960ff18000-0x7a960ff1e000 (24K) prot 0x1 flags 0x22 fdflags 0 st 0x41201 off 0 reg vvar ap noacct  shmid: 0
+(00.039077) 0x7a960ff1e000-0x7a960ff20000 (8K) prot 0x5 flags 0x22 fdflags 0 st 0x40209 off 0 reg vdso ap noacct  shmid: 0
+(00.039077) 0x7a960ff20000-0x7a960ff22000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x6
+(00.039078) 0x7a960ff22000-0x7a960ff4c000 (168K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x6
+(00.039078) 0x7a960ff4c000-0x7a960ff57000 (44K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x2c000 reg fp noacct  shmid: 0x6
+(00.039079) 0x7a960ff57000-0x7a960ff58000 (4K) prot 0x3 flags 0x1 fdflags 02 st 0x44081 off 0 reg fs memfd noacct  shmid: 0x13
+(00.039080) 0x7a960ff58000-0x7a960ff5a000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x41 off 0x37000 reg fp  shmid: 0x6
+(00.039080) 0x7a960ff5a000-0x7a960ff5c000 (8K) prot 0x3 flags 0x2 fdflags 0 st 0x41 off 0x39000 reg fp  shmid: 0x6
+(00.039081) 0x7ffdd76db000-0x7ffdd76fc000 (132K) prot 0x3 flags 0x122 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039081) Obtaining task auvx ...
+(00.039121) Dumping path for -3 fd via self 13 [/work]
+(00.039132) Dumping path for -3 fd via self 13 [/]
+(00.039133) Dumping task cwd id 0x19 root id 0x1a
+(00.039145) ========================================
+(00.039148) Dumping task (pid: 63025 comm: nginx)
+(00.039149) ========================================
+(00.039149) Obtaining task stat ... 
+(00.039158) 
+(00.039158) Collecting mappings (pid: 63025)
+(00.039159) ----------------------------------------
+(00.039183) Handling VMA with the following smaps entry: 5ca71d7e2000-5ca71d802000 r--p 00000000 00:51 586049                     /usr/sbin/nginx
+(00.039189) Found regular file mapping, OK
+(00.039195) Handling VMA with the following smaps entry: 5ca71d802000-5ca71d8b7000 r-xp 00020000 00:51 586049                     /usr/sbin/nginx
+(00.039198) vma 5ca71d802000 borrows vfi from previous 5ca71d7e2000
+(00.039200) Handling VMA with the following smaps entry: 5ca71d8b7000-5ca71d8ea000 r--p 000d5000 00:51 586049                     /usr/sbin/nginx
+(00.039202) vma 5ca71d8b7000 borrows vfi from previous 5ca71d802000
+(00.039203) Handling VMA with the following smaps entry: 5ca71d8ea000-5ca71d8ec000 r--p 00107000 00:51 586049                     /usr/sbin/nginx
+(00.039205) vma 5ca71d8ea000 borrows vfi from previous 5ca71d8b7000
+(00.039206) Handling VMA with the following smaps entry: 5ca71d8ec000-5ca71d901000 rw-p 00109000 00:51 586049                     /usr/sbin/nginx
+(00.039208) vma 5ca71d8ec000 borrows vfi from previous 5ca71d8ea000
+(00.039210) Handling VMA with the following smaps entry: 5ca71d901000-5ca71d920000 rw-p 00000000 00:00 0 
+(00.039231) Handling VMA with the following smaps entry: 5ca73018d000-5ca730299000 rw-p 00000000 00:00 0                          [heap]
+(00.039233) Handling VMA with the following smaps entry: 5ca730299000-5ca7302e3000 rw-p 00000000 00:00 0                          [heap]
+(00.039236) Handling VMA with the following smaps entry: 7a960f6ed000-7a960f72e000 rw-p 00000000 00:00 0 
+(00.039239) Handling VMA with the following smaps entry: 7a960f72e000-7a960f733000 rw-p 00000000 00:00 0 
+(00.039241) Handling VMA with the following smaps entry: 7a960f733000-7a960f75b000 r--p 00000000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.039245) Found regular file mapping, OK
+(00.039262) Handling VMA with the following smaps entry: 7a960f75b000-7a960f8f0000 r-xp 00028000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.039263) vma 7a960f75b000 borrows vfi from previous 7a960f733000
+(00.039265) Handling VMA with the following smaps entry: 7a960f8f0000-7a960f948000 r--p 001bd000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.039266) vma 7a960f8f0000 borrows vfi from previous 7a960f75b000
+(00.039268) Handling VMA with the following smaps entry: 7a960f948000-7a960f949000 ---p 00215000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.039271) vma 7a960f948000 borrows vfi from previous 7a960f8f0000
+(00.039272) Handling VMA with the following smaps entry: 7a960f949000-7a960f94d000 r--p 00215000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.039274) vma 7a960f949000 borrows vfi from previous 7a960f948000
+(00.039275) Handling VMA with the following smaps entry: 7a960f94d000-7a960f94f000 rw-p 00219000 00:51 455930                     /usr/lib/x86_64-linux-gnu/libc.so.6
+(00.039277) vma 7a960f94d000 borrows vfi from previous 7a960f949000
+(00.039278) Handling VMA with the following smaps entry: 7a960f94f000-7a960f95c000 rw-p 00000000 00:00 0 
+(00.039288) Handling VMA with the following smaps entry: 7a960f95c000-7a960f95e000 r--p 00000000 00:51 458650                     /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+(00.039292) Found regular file mapping, OK
+(00.039295) Handling VMA with the following smaps entry: 7a960f95e000-7a960f96f000 r-xp 00002000 00:51 458650                     /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+(00.039297) vma 7a960f95e000 borrows vfi from previous 7a960f95c000
+(00.039298) Handling VMA with the following smaps entry: 7a960f96f000-7a960f975000 r--p 00013000 00:51 458650                     /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+(00.039300) vma 7a960f96f000 borrows vfi from previous 7a960f95e000
+(00.039301) Handling VMA with the following smaps entry: 7a960f975000-7a960f976000 ---p 00019000 00:51 458650                     /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+(00.039303) vma 7a960f975000 borrows vfi from previous 7a960f96f000
+(00.039304) Handling VMA with the following smaps entry: 7a960f976000-7a960f977000 r--p 00019000 00:51 458650                     /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+(00.039306) vma 7a960f976000 borrows vfi from previous 7a960f975000
+(00.039326) Handling VMA with the following smaps entry: 7a960f977000-7a960f978000 rw-p 0001a000 00:51 458650                     /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+(00.039329) vma 7a960f977000 borrows vfi from previous 7a960f976000
+(00.039331) Handling VMA with the following smaps entry: 7a960f978000-7a960fa2a000 r--p 00000000 00:51 455940                     /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+(00.039335) Found regular file mapping, OK
+(00.039339) Handling VMA with the following smaps entry: 7a960fa2a000-7a960fc89000 r-xp 000b2000 00:51 455940                     /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+(00.039341) vma 7a960fa2a000 borrows vfi from previous 7a960f978000
+(00.039342) Handling VMA with the following smaps entry: 7a960fc89000-7a960fd5b000 r--p 00311000 00:51 455940                     /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+(00.039344) vma 7a960fc89000 borrows vfi from previous 7a960fa2a000
+(00.039345) Handling VMA with the following smaps entry: 7a960fd5b000-7a960fdb6000 r--p 003e2000 00:51 455940                     /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+(00.039348) vma 7a960fd5b000 borrows vfi from previous 7a960fc89000
+(00.039361) Handling VMA with the following smaps entry: 7a960fdb6000-7a960fdb9000 rw-p 0043d000 00:51 455940                     /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+(00.039363) vma 7a960fdb6000 borrows vfi from previous 7a960fd5b000
+(00.039365) Handling VMA with the following smaps entry: 7a960fdb9000-7a960fdbc000 rw-p 00000000 00:00 0 
+(00.039369) Handling VMA with the following smaps entry: 7a960fdbc000-7a960fdda000 r--p 00000000 00:51 457591                     /usr/lib/x86_64-linux-gnu/libssl.so.3
+(00.039373) Found regular file mapping, OK
+(00.039376) Handling VMA with the following smaps entry: 7a960fdda000-7a960fe36000 r-xp 0001e000 00:51 457591                     /usr/lib/x86_64-linux-gnu/libssl.so.3
+(00.039378) vma 7a960fdda000 borrows vfi from previous 7a960fdbc000
+(00.039379) Handling VMA with the following smaps entry: 7a960fe36000-7a960fe53000 r--p 0007a000 00:51 457591                     /usr/lib/x86_64-linux-gnu/libssl.so.3
+(00.039381) vma 7a960fe36000 borrows vfi from previous 7a960fdda000
+(00.039389) Handling VMA with the following smaps entry: 7a960fe53000-7a960fe5d000 r--p 00096000 00:51 457591                     /usr/lib/x86_64-linux-gnu/libssl.so.3
+(00.039390) vma 7a960fe53000 borrows vfi from previous 7a960fe36000
+(00.039392) Handling VMA with the following smaps entry: 7a960fe5d000-7a960fe61000 rw-p 000a0000 00:51 457591                     /usr/lib/x86_64-linux-gnu/libssl.so.3
+(00.039393) vma 7a960fe5d000 borrows vfi from previous 7a960fe53000
+(00.039395) Handling VMA with the following smaps entry: 7a960fe61000-7a960fe63000 r--p 00000000 00:51 457572                     /usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3
+(00.039399) Found regular file mapping, OK
+(00.039402) Handling VMA with the following smaps entry: 7a960fe63000-7a960feb8000 r-xp 00002000 00:51 457572                     /usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3
+(00.039404) vma 7a960fe63000 borrows vfi from previous 7a960fe61000
+(00.039405) Handling VMA with the following smaps entry: 7a960feb8000-7a960fed5000 r--p 00057000 00:51 457572                     /usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3
+(00.039407) vma 7a960feb8000 borrows vfi from previous 7a960fe63000
+(00.039408) Handling VMA with the following smaps entry: 7a960fed5000-7a960fed6000 r--p 00073000 00:51 457572                     /usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3
+(00.039410) vma 7a960fed5000 borrows vfi from previous 7a960feb8000
+(00.039418) Handling VMA with the following smaps entry: 7a960fed6000-7a960fed7000 rw-p 00074000 00:51 457572                     /usr/lib/x86_64-linux-gnu/libpcre.so.3.13.3
+(00.039419) vma 7a960fed6000 borrows vfi from previous 7a960fed5000
+(00.039421) Handling VMA with the following smaps entry: 7a960fed7000-7a960fed9000 r--p 00000000 00:51 455939                     /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+(00.039424) Found regular file mapping, OK
+(00.039428) Handling VMA with the following smaps entry: 7a960fed9000-7a960feed000 r-xp 00002000 00:51 455939                     /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+(00.039431) vma 7a960fed9000 borrows vfi from previous 7a960fed7000
+(00.039432) Handling VMA with the following smaps entry: 7a960feed000-7a960ff06000 r--p 00016000 00:51 455939                     /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+(00.039434) vma 7a960feed000 borrows vfi from previous 7a960fed9000
+(00.039435) Handling VMA with the following smaps entry: 7a960ff06000-7a960ff07000 ---p 0002f000 00:51 455939                     /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+(00.039437) vma 7a960ff06000 borrows vfi from previous 7a960feed000
+(00.039444) Handling VMA with the following smaps entry: 7a960ff07000-7a960ff08000 r--p 0002f000 00:51 455939                     /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+(00.039446) vma 7a960ff07000 borrows vfi from previous 7a960ff06000
+(00.039447) Handling VMA with the following smaps entry: 7a960ff08000-7a960ff09000 rw-p 00030000 00:51 455939                     /usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0
+(00.039449) vma 7a960ff08000 borrows vfi from previous 7a960ff07000
+(00.039450) Handling VMA with the following smaps entry: 7a960ff09000-7a960ff11000 rw-p 00000000 00:00 0 
+(00.039455) Handling VMA with the following smaps entry: 7a960ff16000-7a960ff18000 rw-p 00000000 00:00 0 
+(00.039457) Handling VMA with the following smaps entry: 7a960ff18000-7a960ff1c000 r--p 00000000 00:00 0                          [vvar]
+(00.039468) Handling VMA with the following smaps entry: 7a960ff1c000-7a960ff1e000 r--p 00000000 00:00 0                          [vvar_vclock]
+(00.039470) Handling VMA with the following smaps entry: 7a960ff1e000-7a960ff20000 r-xp 00000000 00:00 0                          [vdso]
+(00.039473) Handling VMA with the following smaps entry: 7a960ff20000-7a960ff22000 r--p 00000000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.039476) Found regular file mapping, OK
+(00.039480) Handling VMA with the following smaps entry: 7a960ff22000-7a960ff4c000 r-xp 00002000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.039481) vma 7a960ff22000 borrows vfi from previous 7a960ff20000
+(00.039483) Handling VMA with the following smaps entry: 7a960ff4c000-7a960ff57000 r--p 0002c000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.039485) vma 7a960ff4c000 borrows vfi from previous 7a960ff22000
+(00.039486) Handling VMA with the following smaps entry: 7a960ff57000-7a960ff58000 rw-s 00000000 00:01 8243                       /dev/zero (deleted)
+(00.039490) Found regular file mapping, OK
+(00.039498) Handling VMA with the following smaps entry: 7a960ff58000-7a960ff5a000 r--p 00037000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.039502) Found regular file mapping, OK
+(00.039506) Handling VMA with the following smaps entry: 7a960ff5a000-7a960ff5c000 rw-p 00039000 00:51 455767                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+(00.039508) vma 7a960ff5a000 borrows vfi from previous 7a960ff58000
+(00.039510) Handling VMA with the following smaps entry: 7ffdd76db000-7ffdd76fc000 rw-p 00000000 00:00 0                          [stack]
+(00.039530) Collected, longest area occupies 607 pages
+(00.039530) 0x5ca71d7e2000-0x5ca71d802000 (128K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0xd
+(00.039531) 0x5ca71d802000-0x5ca71d8b7000 (724K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x20000 reg fp noacct  shmid: 0xd
+(00.039532) 0x5ca71d8b7000-0x5ca71d8ea000 (204K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0xd5000 reg fp noacct  shmid: 0xd
+(00.039532) 0x5ca71d8ea000-0x5ca71d8ec000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x107000 reg fp noacct  shmid: 0xd
+(00.039533) 0x5ca71d8ec000-0x5ca71d901000 (84K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x109000 reg fp noacct  shmid: 0xd
+(00.039533) 0x5ca71d901000-0x5ca71d920000 (124K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039534) 0x5ca73018d000-0x5ca730299000 (1072K) prot 0x3 flags 0x22 fdflags 0 st 0x221 off 0 reg heap ap  shmid: 0
+(00.039535) 0x5ca730299000-0x5ca7302e3000 (296K) prot 0x3 flags 0x22 fdflags 0 st 0x221 off 0 reg heap ap  shmid: 0
+(00.039536) 0x7a960f6ed000-0x7a960f72e000 (260K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039537) 0x7a960f72e000-0x7a960f733000 (20K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039537) 0x7a960f733000-0x7a960f75b000 (160K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x4
+(00.039538) 0x7a960f75b000-0x7a960f8f0000 (1620K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x28000 reg fp noacct  shmid: 0x4
+(00.039538) 0x7a960f8f0000-0x7a960f948000 (352K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x1bd000 reg fp noacct  shmid: 0x4
+(00.039539) 0x7a960f948000-0x7a960f949000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x215000 reg fp noacct  shmid: 0x4
+(00.039539) 0x7a960f949000-0x7a960f94d000 (16K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x215000 reg fp noacct  shmid: 0x4
+(00.039540) 0x7a960f94d000-0x7a960f94f000 (8K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x219000 reg fp noacct  shmid: 0x4
+(00.039540) 0x7a960f94f000-0x7a960f95c000 (52K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039541) 0x7a960f95c000-0x7a960f95e000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0xe
+(00.039541) 0x7a960f95e000-0x7a960f96f000 (68K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0xe
+(00.039542) 0x7a960f96f000-0x7a960f975000 (24K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x13000 reg fp noacct  shmid: 0xe
+(00.039542) 0x7a960f975000-0x7a960f976000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x19000 reg fp noacct  shmid: 0xe
+(00.039543) 0x7a960f976000-0x7a960f977000 (4K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x19000 reg fp noacct  shmid: 0xe
+(00.039543) 0x7a960f977000-0x7a960f978000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x1a000 reg fp noacct  shmid: 0xe
+(00.039544) 0x7a960f978000-0x7a960fa2a000 (712K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0xf
+(00.039544) 0x7a960fa2a000-0x7a960fc89000 (2428K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0xb2000 reg fp noacct  shmid: 0xf
+(00.039545) 0x7a960fc89000-0x7a960fd5b000 (840K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x311000 reg fp noacct  shmid: 0xf
+(00.039545) 0x7a960fd5b000-0x7a960fdb6000 (364K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x3e2000 reg fp noacct  shmid: 0xf
+(00.039546) 0x7a960fdb6000-0x7a960fdb9000 (12K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x43d000 reg fp noacct  shmid: 0xf
+(00.039546) 0x7a960fdb9000-0x7a960fdbc000 (12K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039546) 0x7a960fdbc000-0x7a960fdda000 (120K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x10
+(00.039547) 0x7a960fdda000-0x7a960fe36000 (368K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x1e000 reg fp noacct  shmid: 0x10
+(00.039548) 0x7a960fe36000-0x7a960fe53000 (116K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x7a000 reg fp noacct  shmid: 0x10
+(00.039548) 0x7a960fe53000-0x7a960fe5d000 (40K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x96000 reg fp noacct  shmid: 0x10
+(00.039548) 0x7a960fe5d000-0x7a960fe61000 (16K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0xa0000 reg fp noacct  shmid: 0x10
+(00.039549) 0x7a960fe61000-0x7a960fe63000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x11
+(00.039549) 0x7a960fe63000-0x7a960feb8000 (340K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x11
+(00.039550) 0x7a960feb8000-0x7a960fed5000 (116K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x57000 reg fp noacct  shmid: 0x11
+(00.039550) 0x7a960fed5000-0x7a960fed6000 (4K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x73000 reg fp noacct  shmid: 0x11
+(00.039551) 0x7a960fed6000-0x7a960fed7000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x74000 reg fp noacct  shmid: 0x11
+(00.039551) 0x7a960fed7000-0x7a960fed9000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x12
+(00.039553) 0x7a960fed9000-0x7a960feed000 (80K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x12
+(00.039553) 0x7a960feed000-0x7a960ff06000 (100K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x16000 reg fp noacct  shmid: 0x12
+(00.039554) 0x7a960ff06000-0x7a960ff07000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x2f000 reg fp noacct  shmid: 0x12
+(00.039554) 0x7a960ff07000-0x7a960ff08000 (4K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x2f000 reg fp noacct  shmid: 0x12
+(00.039555) 0x7a960ff08000-0x7a960ff09000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x30000 reg fp noacct  shmid: 0x12
+(00.039555) 0x7a960ff09000-0x7a960ff11000 (32K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039556) 0x7a960ff16000-0x7a960ff18000 (8K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039556) 0x7a960ff18000-0x7a960ff1e000 (24K) prot 0x1 flags 0x22 fdflags 0 st 0x41201 off 0 reg vvar ap noacct  shmid: 0
+(00.039557) 0x7a960ff1e000-0x7a960ff20000 (8K) prot 0x5 flags 0x22 fdflags 0 st 0x40209 off 0 reg vdso ap noacct  shmid: 0
+(00.039557) 0x7a960ff20000-0x7a960ff22000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x6
+(00.039558) 0x7a960ff22000-0x7a960ff4c000 (168K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x6
+(00.039558) 0x7a960ff4c000-0x7a960ff57000 (44K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x2c000 reg fp noacct  shmid: 0x6
+(00.039559) 0x7a960ff57000-0x7a960ff58000 (4K) prot 0x3 flags 0x1 fdflags 02 st 0x44081 off 0 reg fs memfd noacct  shmid: 0x13
+(00.039559) 0x7a960ff58000-0x7a960ff5a000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x41 off 0x37000 reg fp  shmid: 0x6
+(00.039560) 0x7a960ff5a000-0x7a960ff5c000 (8K) prot 0x3 flags 0x2 fdflags 0 st 0x41 off 0x39000 reg fp  shmid: 0x6
+(00.039561) 0x7ffdd76db000-0x7ffdd76fc000 (132K) prot 0x3 flags 0x122 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.039561) ----------------------------------------
+(00.039562) 
+(00.039562) Collecting fds (pid: 63025)
+(00.039562) ----------------------------------------
+(00.039576) Found 11 file descriptors
+(00.039576) ----------------------------------------
+(00.039579) Dump private signals of 63025
+(00.039581) Dump shared signals of 63025
+(00.039582) Dump rseq of 63025: ptr = 0x7a960f72f0e0 sign = 0x53053053
+(00.039585) rseq of 63025: ptr = 0x7a960f72f0e0 sign = 0x53053053
+(00.039589) Parasite syscall_ip at 0x5ca71d802000
+(00.039752) Set up parasite blob using memfd
+(00.039789) Putting parasite blob into 0x7a37e3b81000->0x7a960f6d2000
+(00.039834) Dumping general registers for 63025 in native mode
+(00.039835) Dumping GP/FPU registers for 63025
+(00.039841) x86: xsave runtime structure
+(00.039841) x86: -----------------------
+(00.039842) x86: cwd:0x37f swd:0 twd:0 fop:0 mxcsr:0x1f80 mxcsr_mask:0xffff
+(00.039842) x86: magic1:0x46505853 extended_size:580 xstate_bv:0x3 xstate_size:576
+(00.039843) x86: xstate_bv: 0x3
+(00.039843) x86: -----------------------
+(00.039844) Putting tsock into pid 63025
+(00.039896) Wait for parasite being daemonized...
+(00.039897) Wait for ack 2 on daemon socket
+pie: 63025: Running daemon thread leader
+pie: 63025: __sent ack msg: 2 2 0
+pie: 63025: Daemon waits for command
+(00.039916) Fetched ack: 2 2 0
+(00.039917) Parasite 63025 has been switched to daemon mode
+(00.039918) vdso: vDSO hint is reliable - omit checking
+(00.039928) Sent msg to daemon 74 0 0
+(00.039929) Wait for ack 74 on daemon socket
+pie: 63025: __fetched msg: 74 0 0
+pie: 63025: __sent ack msg: 74 74 0
+pie: 63025: Daemon waits for command
+(00.039947) Fetched ack: 74 74 0
+(00.039956) Sent msg to daemon 70 0 0
+(00.039957) Wait for ack 70 on daemon socket
+pie: 63025: __fetched msg: 70 0 0
+pie: 63025: __sent ack msg: 70 70 0
+pie: 63025: Daemon waits for command
+(00.039976) Fetched ack: 70 70 0
+(00.039978) sid=63022 pgid=63022 pid=63025
+(00.039985) 
+(00.039986) Dumping opened files (pid: 63025)
+(00.039986) ----------------------------------------
+(00.039996) Sent msg to daemon 71 0 0
+pie: 63025: __fetched msg: 71 0 0
+pie: 63025: __sent ack msg: 71 71 0
+pie: 63025: Daemon waits for command
+(00.040024) Wait for ack 71 on daemon socket
+(00.040026) Fetched ack: 71 71 0
+(00.040036) 63025 fdinfo 0: pos:                0 flags:           100000/0
+(00.040046) 63025 fdinfo 1: pos:                0 flags:           100002/0
+(00.040051) 63025 fdinfo 2: pos:                0 flags:           102001/0
+(00.040059) 63025 fdinfo 3: pos:                0 flags:           100000/0
+(00.040070) 63025 fdinfo 4: pos:                0 flags:           100000/0
+(00.040078) 63025 fdinfo 5: pos:                0 flags:             4002/0
+(00.040080) sockets: Searching for socket 0x2226cd0 family 2
+(00.040086) sockets: No filter for socket
+(00.040087) inet: Dumping inet socket at 5
+(00.040088) inet: 	Dumping: ino 0x2226cd0 family AF_INET    type SOCK_STREAM    port     8443 state TCP_ESTABLISHED  src_addr 10.0.0.1
+(00.040089) inet: 	Dumped: family AF_INET    type SOCK_STREAM    proto IPPROTO_TCP      port 8443 state 0                src_addr 10.0.0.1
+(00.040091) tcp: Dumping TCP connection
+(00.040092) tcp: 	Turning repair on for socket 2226cd0
+(00.040094) 	Running iptables [iptables -w -t filter -I INPUT --protocol tcp -m mark ! --mark 0xC114 --source 10.0.0.3 --sport 56908 --destination 10.0.0.1 --dport 8443 -j DROP]
+(00.041583) Locked 10.0.0.1:8443 - 10.0.0.3:56908 connection
+(00.041589) 	Running iptables [iptables -w -t filter -I OUTPUT --protocol tcp -m mark ! --mark 0xC114 --source 10.0.0.1 --sport 8443 --destination 10.0.0.3 --dport 56908 -j DROP]
+(00.042928) Locked 10.0.0.3:56908 - 10.0.0.1:8443 connection
+(00.043098) tcp: Done
+(00.043119) 63025 fdinfo 6: pos:                0 flags:           102001/0x1
+(00.043134) 63025 fdinfo 7: pos:                0 flags:             4002/0
+(00.043140) 63025 fdinfo 8: pos:                0 flags:             4002/0x1
+(00.043148) 63025 fdinfo 9: pos:                0 flags:                2/0
+(00.043165) epoll: find_tfd_bsearch: pid 63025 efd 9 tfd 10 toff 0
+(00.043167) epoll: find_tfd_bsearch (kcmp-yes): bsearch match pid 63025 efd 9 tfd 10 toff 0
+(00.043168) epoll: find_tfd_bsearch: pid 63025 efd 9 tfd 5 toff 0
+(00.043168) epoll: find_tfd_bsearch (kcmp-yes): bsearch match pid 63025 efd 9 tfd 5 toff 0
+(00.043169) epoll: find_tfd_bsearch: pid 63025 efd 9 tfd 8 toff 0
+(00.043170) epoll: find_tfd_bsearch (kcmp-yes): bsearch match pid 63025 efd 9 tfd 8 toff 0
+(00.043170) epoll: find_tfd_bsearch: pid 63025 efd 9 tfd 7 toff 0
+(00.043171) epoll: find_tfd_bsearch (kcmp-yes): bsearch match pid 63025 efd 9 tfd 7 toff 0
+(00.043171) epoll: Dumping eventpoll: id 0x00001c flags 0x02
+(00.043174) epoll: Dumping: eventpoll-tfd: id 0x00001c tfd       10 events 0x80000019 data 0x005ca71d91f6c0
+(00.043175) epoll: Dumping: eventpoll-tfd: id 0x00001c tfd        5 events 0x8000201d data 0x005ca730278d20
+(00.043175) epoll: Dumping: eventpoll-tfd: id 0x00001c tfd        8 events 0x002019 data 0x005ca730278c38
+(00.043176) epoll: Dumping: eventpoll-tfd: id 0x00001c tfd        7 events 0x002019 data 0x005ca730278b50
+(00.043181) 63025 fdinfo 10: pos:                0 flags:                2/0
+(00.043188) eventfd: Dumping : id 0x00001d flags 0x02 counter 0000000000000000
+(00.043191) ----------------------------------------
+(00.043212) Sent msg to daemon 65 0 0
+(00.043213) Wait for ack 65 on daemon socket
+pie: 63025: __fetched msg: 65 0 0
+pie: 63025: __sent ack msg: 65 65 0
+pie: 63025: Daemon waits for command
+(00.043286) Fetched ack: 65 65 0
+(00.043288) 
+(00.043288) Dumping pages (type: 59 pid: 63025)
+(00.043289) ----------------------------------------
+(00.043289)    Private vmas 607/2844 pages
+(00.043293) pagemap-cache: created for pid 63025 (takes 4856 bytes)
+(00.043294) page-pipe: Create page pipe for 2844 segs
+(00.043295) page-pipe: Will grow page pipe (iov off is 0)
+(00.043312) No parent images directory provided
+(00.043312) pagemap-cache: 63025: filling VMA 5ca71d7e2000-5ca71d802000 (128K) [l:5ca71d600000 h:5ca71d800000]
+(00.043316) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043317) pagemap-cache: 63025: filling VMA 5ca71d802000-5ca71d8b7000 (724K) [l:5ca71d800000 h:5ca71da00000]
+(00.043318) pagemap-cache: 	63025:     5ca71d802000-5ca71d8b7000     nr:1     cov:741376
+(00.043320) pagemap-cache: 	63025:     5ca71d8b7000-5ca71d8ea000     nr:2     cov:950272
+(00.043320) pagemap-cache: 	63025:     5ca71d8ea000-5ca71d8ec000     nr:3     cov:958464
+(00.043321) pagemap-cache: 	63025:     5ca71d8ec000-5ca71d901000     nr:4     cov:1044480
+(00.043321) pagemap-cache: 	63025:     5ca71d901000-5ca71d920000     nr:5     cov:1171456
+(00.043331) pagemap-cache: 	63025: cache  mode [l:5ca71d802000 h:5ca71da00000]
+(00.043337) page-pipe: Add iov to page pipe (0 iovs, 0/2844 total)
+(00.043338) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.043339) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043339) page-pipe: Add iov to page pipe (1 iovs, 1/2844 total)
+(00.043340) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.043341) page-pipe: Grow pipe 10 -> 20
+(00.043341) page-pipe: Add iov to page pipe (2 iovs, 2/2844 total)
+(00.043342) Pagemap generated: 20 pages (0 lazy) 0 holes
+(00.043342) page-pipe: Will grow page pipe (iov off is 3)
+(00.043344) page-pipe: Add iov to page pipe (0 iovs, 3/2844 total)
+(00.043345) page-pipe: Add iov to page pipe (1 iovs, 4/2844 total)
+(00.043345) page-pipe: Add iov to page pipe (2 iovs, 5/2844 total)
+(00.043345) Pagemap generated: 5 pages (0 lazy) 0 holes
+(00.043346) pagemap-cache: 63025: filling VMA 5ca73018d000-5ca730299000 (1072K) [l:5ca730000000 h:5ca730200000]
+(00.043353) page-pipe: Add iov to page pipe (3 iovs, 6/2844 total)
+(00.043353) page-pipe: Grow pipe 10 -> 20
+(00.043354) page-pipe: Grow pipe 20 -> 40
+(00.043355) page-pipe: Grow pipe 40 -> 80
+(00.043357) page-pipe: Grow pipe 80 -> 100
+(00.043360) page-pipe: Grow pipe 100 -> 200
+(00.043361) Pagemap generated: 268 pages (0 lazy) 0 holes
+(00.043361) pagemap-cache: 63025: filling VMA 5ca730299000-5ca7302e3000 (296K) [l:5ca730200000 h:5ca730400000]
+(00.043365) Pagemap generated: 63 pages (0 lazy) 0 holes
+(00.043365) pagemap-cache: 63025: filling VMA 7a960f6ed000-7a960f72e000 (260K) [l:7a960f600000 h:7a960f800000]
+(00.043366) page-pipe: Add iov to page pipe (4 iovs, 7/2844 total)
+(00.043367) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.043367) pagemap-cache: 63025: filling VMA 7a960f72e000-7a960f733000 (20K) [l:7a960f600000 h:7a960f800000]
+(00.043369) page-pipe: Add iov to page pipe (5 iovs, 8/2844 total)
+(00.043369) page-pipe: Add iov to page pipe (6 iovs, 9/2844 total)
+(00.043369) Pagemap generated: 3 pages (0 lazy) 0 holes
+(00.043370) pagemap-cache: 63025: filling VMA 7a960f733000-7a960f75b000 (160K) [l:7a960f600000 h:7a960f800000]
+(00.043371) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043371) pagemap-cache: 63025: filling VMA 7a960f75b000-7a960f8f0000 (1620K) [l:7a960f600000 h:7a960f800000]
+(00.043375) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043376) pagemap-cache: 63025: filling VMA 7a960f8f0000-7a960f948000 (352K) [l:7a960f800000 h:7a960fa00000]
+(00.043377) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043378) pagemap-cache: 63025: filling VMA 7a960f948000-7a960f949000 (4K) [l:7a960f800000 h:7a960fa00000]
+(00.043379) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043379) pagemap-cache: 63025: filling VMA 7a960f949000-7a960f94d000 (16K) [l:7a960f800000 h:7a960fa00000]
+(00.043380) page-pipe: Will grow page pipe (iov off is 10)
+(00.043382) page-pipe: Add iov to page pipe (0 iovs, 10/2844 total)
+(00.043383) Pagemap generated: 4 pages (0 lazy) 0 holes
+(00.043383) pagemap-cache: 63025: filling VMA 7a960f94d000-7a960f94f000 (8K) [l:7a960f800000 h:7a960fa00000]
+(00.043384) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.043385) pagemap-cache: 63025: filling VMA 7a960f94f000-7a960f95c000 (52K) [l:7a960f800000 h:7a960fa00000]
+(00.043386) page-pipe: Will grow page pipe (iov off is 11)
+(00.043387) page-pipe: Add iov to page pipe (0 iovs, 11/2844 total)
+(00.043388) page-pipe: Add iov to page pipe (1 iovs, 12/2844 total)
+(00.043388) page-pipe: Add iov to page pipe (2 iovs, 13/2844 total)
+(00.043389) Pagemap generated: 6 pages (0 lazy) 0 holes
+(00.043389) pagemap-cache: 63025: filling VMA 7a960f95c000-7a960f95e000 (8K) [l:7a960f800000 h:7a960fa00000]
+(00.043391) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043392) pagemap-cache: 63025: filling VMA 7a960f95e000-7a960f96f000 (68K) [l:7a960f800000 h:7a960fa00000]
+(00.043393) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043393) pagemap-cache: 63025: filling VMA 7a960f96f000-7a960f975000 (24K) [l:7a960f800000 h:7a960fa00000]
+(00.043394) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043395) pagemap-cache: 63025: filling VMA 7a960f975000-7a960f976000 (4K) [l:7a960f800000 h:7a960fa00000]
+(00.043396) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043396) pagemap-cache: 63025: filling VMA 7a960f976000-7a960f977000 (4K) [l:7a960f800000 h:7a960fa00000]
+(00.043397) page-pipe: Will grow page pipe (iov off is 14)
+(00.043398) page-pipe: Add iov to page pipe (0 iovs, 14/2844 total)
+(00.043399) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.043399) pagemap-cache: 63025: filling VMA 7a960f977000-7a960f978000 (4K) [l:7a960f800000 h:7a960fa00000]
+(00.043400) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.043401) pagemap-cache: 63025: filling VMA 7a960f978000-7a960fa2a000 (712K) [l:7a960f800000 h:7a960fa00000]
+(00.043402) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043402) pagemap-cache: 63025: filling VMA 7a960fa2a000-7a960fc89000 (2428K) [l:7a960fa00000 h:7a960fc00000]
+(00.043410) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043410) pagemap-cache: 63025: filling VMA 7a960fc89000-7a960fd5b000 (840K) [l:7a960fc00000 h:7a960fe00000]
+(00.043413) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043413) pagemap-cache: 63025: filling VMA 7a960fd5b000-7a960fdb6000 (364K) [l:7a960fc00000 h:7a960fe00000]
+(00.043415) page-pipe: Add iov to page pipe (1 iovs, 15/2844 total)
+(00.043416) page-pipe: Grow pipe 10 -> 20
+(00.043417) page-pipe: Grow pipe 20 -> 40
+(00.043417) page-pipe: Grow pipe 40 -> 80
+(00.043418) Pagemap generated: 91 pages (0 lazy) 0 holes
+(00.043418) pagemap-cache: 63025: filling VMA 7a960fdb6000-7a960fdb9000 (12K) [l:7a960fc00000 h:7a960fe00000]
+(00.043420) Pagemap generated: 3 pages (0 lazy) 0 holes
+(00.043420) pagemap-cache: 63025: filling VMA 7a960fdb9000-7a960fdbc000 (12K) [l:7a960fc00000 h:7a960fe00000]
+(00.043421) page-pipe: Will grow page pipe (iov off is 16)
+(00.043422) page-pipe: Add iov to page pipe (0 iovs, 16/2844 total)
+(00.043423) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.043423) pagemap-cache: 63025: filling VMA 7a960fdbc000-7a960fdda000 (120K) [l:7a960fc00000 h:7a960fe00000]
+(00.043424) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043425) pagemap-cache: 63025: filling VMA 7a960fdda000-7a960fe36000 (368K) [l:7a960fc00000 h:7a960fe00000]
+(00.043427) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043427) pagemap-cache: 63025: filling VMA 7a960fe36000-7a960fe53000 (116K) [l:7a960fe00000 h:7a9610000000]
+(00.043428) pagemap-cache: 	63025:     7a960fe36000-7a960fe53000     nr:1     cov:118784
+(00.043428) pagemap-cache: 	63025:     7a960fe53000-7a960fe5d000     nr:2     cov:159744
+(00.043429) pagemap-cache: 	63025:     7a960fe5d000-7a960fe61000     nr:3     cov:176128
+(00.043429) pagemap-cache: 	63025:     7a960fe61000-7a960fe63000     nr:4     cov:184320
+(00.043430) pagemap-cache: 	63025:     7a960fe63000-7a960feb8000     nr:5     cov:532480
+(00.043430) pagemap-cache: 	63025:     7a960feb8000-7a960fed5000     nr:6     cov:651264
+(00.043431) pagemap-cache: 	63025:     7a960fed5000-7a960fed6000     nr:7     cov:655360
+(00.043431) pagemap-cache: 	63025:     7a960fed6000-7a960fed7000     nr:8     cov:659456
+(00.043431) pagemap-cache: 	63025:     7a960fed7000-7a960fed9000     nr:9     cov:667648
+(00.043432) pagemap-cache: 	63025:     7a960fed9000-7a960feed000     nr:10    cov:749568
+(00.043432) pagemap-cache: 	63025:     7a960feed000-7a960ff06000     nr:11    cov:851968
+(00.043433) pagemap-cache: 	63025:     7a960ff06000-7a960ff07000     nr:12    cov:856064
+(00.043433) pagemap-cache: 	63025:     7a960ff07000-7a960ff08000     nr:13    cov:860160
+(00.043434) pagemap-cache: 	63025:     7a960ff08000-7a960ff09000     nr:14    cov:864256
+(00.043434) pagemap-cache: 	63025:     7a960ff09000-7a960ff11000     nr:15    cov:897024
+(00.043435) pagemap-cache: 	63025:     7a960ff16000-7a960ff18000     nr:16    cov:905216
+(00.043436) pagemap-cache: 	63025:     7a960ff18000-7a960ff1e000     nr:17    cov:929792
+(00.043436) pagemap-cache: 	63025:     7a960ff1e000-7a960ff20000     nr:18    cov:937984
+(00.043437) pagemap-cache: 	63025:     7a960ff20000-7a960ff22000     nr:19    cov:946176
+(00.043437) pagemap-cache: 	63025:     7a960ff22000-7a960ff4c000     nr:20    cov:1118208
+(00.043438) pagemap-cache: 	63025:     7a960ff4c000-7a960ff57000     nr:21    cov:1163264
+(00.043438) pagemap-cache: 	63025:     7a960ff57000-7a960ff58000     nr:22    cov:1167360
+(00.043439) pagemap-cache: 	63025:     7a960ff58000-7a960ff5a000     nr:23    cov:1175552
+(00.043439) pagemap-cache: 	63025:     7a960ff5a000-7a960ff5c000     nr:24    cov:1183744
+(00.043439) pagemap-cache: 	63025: cache  mode [l:7a960fe36000 h:7a9610000000]
+(00.043445) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043445) page-pipe: Will grow page pipe (iov off is 17)
+(00.043447) page-pipe: Add iov to page pipe (0 iovs, 17/2844 total)
+(00.043447) Pagemap generated: 10 pages (0 lazy) 0 holes
+(00.043448) Pagemap generated: 4 pages (0 lazy) 0 holes
+(00.043448) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043448) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043449) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043449) page-pipe: Add iov to page pipe (1 iovs, 18/2844 total)
+(00.043449) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.043450) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.043450) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043451) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043451) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043451) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043452) page-pipe: Grow pipe 10 -> 20
+(00.043452) page-pipe: Add iov to page pipe (2 iovs, 19/2844 total)
+(00.043453) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.043453) Pagemap generated: 1 pages (0 lazy) 0 holes
+(00.043453) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043454) page-pipe: Will grow page pipe (iov off is 20)
+(00.043455) page-pipe: Add iov to page pipe (0 iovs, 20/2844 total)
+(00.043456) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.043456) page-pipe: Will grow page pipe (iov off is 21)
+(00.043456) Pagemap full
+(00.043457) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.043457) page-pipe: Page pipe:
+(00.043458) page-pipe: * 8 pipes 21/2844 iovs:
+(00.043458) page-pipe: 	buf 17 pages, 3 iovs, flags: 0 pipe_off: 0 :
+(00.043459) page-pipe: 		0x5ca71d802000 - 0x5ca71d803000
+(00.043459) page-pipe: 		0x5ca71d8ea000 - 0x5ca71d8ff000
+(00.043459) page-pipe: 		0x5ca71d900000 - 0x5ca71d901000
+(00.043460) page-pipe: 	buf 154 pages, 7 iovs, flags: 1 pipe_off: 0 :
+(00.043460) page-pipe: 		0x5ca71d901000 - 0x5ca71d904000
+(00.043461) page-pipe: 		0x5ca71d90f000 - 0x5ca71d910000
+(00.043461) page-pipe: 		0x5ca71d91f000 - 0x5ca71d920000
+(00.043461) page-pipe: 		0x5ca73018d000 - 0x5ca7302d8000
+(00.043462) page-pipe: 		0x7a960f6ed000 - 0x7a960f6ee000
+(00.043462) page-pipe: 		0x7a960f72e000 - 0x7a960f730000
+(00.043462) page-pipe: 		0x7a960f731000 - 0x7a960f732000
+(00.043463) page-pipe: 	buf 6 pages, 1 iovs, flags: 0 pipe_off: 0 :
+(00.043463) page-pipe: 		0x7a960f949000 - 0x7a960f94f000
+(00.043463) page-pipe: 	buf 6 pages, 3 iovs, flags: 1 pipe_off: 0 :
+(00.043464) page-pipe: 		0x7a960f94f000 - 0x7a960f950000
+(00.043464) page-pipe: 		0x7a960f953000 - 0x7a960f957000
+(00.043464) page-pipe: 		0x7a960f95b000 - 0x7a960f95c000
+(00.043465) page-pipe: 	buf 60 pages, 2 iovs, flags: 0 pipe_off: 0 :
+(00.043465) page-pipe: 		0x7a960f976000 - 0x7a960f978000
+(00.043465) page-pipe: 		0x7a960fd5b000 - 0x7a960fdb9000
+(00.043466) page-pipe: 	buf 2 pages, 1 iovs, flags: 1 pipe_off: 0 :
+(00.043466) page-pipe: 		0x7a960fdba000 - 0x7a960fdbc000
+(00.043466) page-pipe: 	buf 12 pages, 3 iovs, flags: 0 pipe_off: 0 :
+(00.043467) page-pipe: 		0x7a960fe53000 - 0x7a960fe61000
+(00.043467) page-pipe: 		0x7a960fed5000 - 0x7a960fed7000
+(00.043467) page-pipe: 		0x7a960ff07000 - 0x7a960ff09000
+(00.043469) page-pipe: 	buf 2 pages, 1 iovs, flags: 1 pipe_off: 0 :
+(00.043469) page-pipe: 		0x7a960ff16000 - 0x7a960ff18000
+(00.043469) page-pipe: * 0 holes:
+(00.043470) PPB: 23 pages 3 segs 32 pipe 0 off
+(00.043482) Sent msg to daemon 66 0 0
+(00.043485) Wait for ack 66 on daemon socket
+pie: 63025: __fetched msg: 66 0 0
+pie: 63025: __sent ack msg: 66 66 0
+pie: 63025: Daemon waits for command
+(00.043506) Fetched ack: 66 66 0
+(00.043506) PPB: 340 pages 7 segs 512 pipe 3 off
+(00.043516) Sent msg to daemon 66 0 0
+(00.043518) Wait for ack 66 on daemon socket
+pie: 63025: __fetched msg: 66 0 0
+pie: 63025: __sent ack msg: 66 66 0
+pie: 63025: Daemon waits for command
+(00.043548) Fetched ack: 66 66 0
+(00.043548) PPB: 6 pages 1 segs 16 pipe 10 off
+(00.043558) Sent msg to daemon 66 0 0
+(00.043560) Wait for ack 66 on daemon socket
+pie: 63025: __fetched msg: 66 0 0
+pie: 63025: __sent ack msg: 66 66 0
+pie: 63025: Daemon waits for command
+(00.043578) Fetched ack: 66 66 0
+(00.043579) PPB: 6 pages 3 segs 16 pipe 11 off
+(00.043588) Sent msg to daemon 66 0 0
+(00.043590) Wait for ack 66 on daemon socket
+pie: 63025: __fetched msg: 66 0 0
+pie: 63025: __sent ack msg: 66 66 0
+pie: 63025: Daemon waits for command
+(00.043621) Fetched ack: 66 66 0
+(00.043622) PPB: 96 pages 2 segs 128 pipe 14 off
+(00.043629) Sent msg to daemon 66 0 0
+(00.043630) Wait for ack 66 on daemon socket
+pie: 63025: __fetched msg: 66 0 0
+pie: 63025: __sent ack msg: 66 66 0
+pie: 63025: Daemon waits for command
+(00.043659) Fetched ack: 66 66 0
+(00.043662) PPB: 2 pages 1 segs 16 pipe 16 off
+(00.043672) Sent msg to daemon 66 0 0
+(00.043675) Wait for ack 66 on daemon socket
+pie: 63025: __fetched msg: 66 0 0
+pie: 63025: __sent ack msg: 66 66 0
+pie: 63025: Daemon waits for command
+(00.043692) Fetched ack: 66 66 0
+(00.043693) PPB: 18 pages 3 segs 32 pipe 17 off
+(00.043702) Sent msg to daemon 66 0 0
+(00.043704) Wait for ack 66 on daemon socket
+pie: 63025: __fetched msg: 66 0 0
+pie: 63025: __sent ack msg: 66 66 0
+pie: 63025: Daemon waits for command
+(00.043722) Fetched ack: 66 66 0
+(00.043722) PPB: 2 pages 1 segs 16 pipe 20 off
+(00.043732) Sent msg to daemon 66 0 0
+(00.043733) Wait for ack 66 on daemon socket
+pie: 63025: __fetched msg: 66 0 0
+pie: 63025: __sent ack msg: 66 66 0
+pie: 63025: Daemon waits for command
+(00.043751) Fetched ack: 66 66 0
+(00.043752) page-xfer: Transferring pages:
+(00.043753) page-xfer: 	buf 17/3
+(00.043753) page-xfer: 	p 0x5ca71d802000 - 0x5ca71d803000
+(00.043759) page-xfer: 	p 0x5ca71d8ea000 - 0x5ca71d8ff000
+(00.043782) page-xfer: 	p 0x5ca71d900000 - 0x5ca71d901000
+(00.043784) page-xfer: 	buf 154/7
+(00.043785) page-xfer: 	p 0x5ca71d901000 - 0x5ca71d904000
+(00.043789) page-xfer: 	p 0x5ca71d90f000 - 0x5ca71d910000
+(00.043791) page-xfer: 	p 0x5ca71d91f000 - 0x5ca71d920000
+(00.043793) page-xfer: 	p 0x5ca73018d000 - 0x5ca7302d8000
+(00.044168) page-xfer: 	p 0x7a960f6ed000 - 0x7a960f6ee000
+(00.044171) page-xfer: 	p 0x7a960f72e000 - 0x7a960f730000
+(00.044174) page-xfer: 	p 0x7a960f731000 - 0x7a960f732000
+(00.044177) page-xfer: 	buf 6/1
+(00.044177) page-xfer: 	p 0x7a960f949000 - 0x7a960f94f000
+(00.044184) page-xfer: 	buf 6/3
+(00.044185) page-xfer: 	p 0x7a960f94f000 - 0x7a960f950000
+(00.044187) page-xfer: 	p 0x7a960f953000 - 0x7a960f957000
+(00.044191) page-xfer: 	p 0x7a960f95b000 - 0x7a960f95c000
+(00.044193) page-xfer: 	buf 60/2
+(00.044193) page-xfer: 	p 0x7a960f976000 - 0x7a960f978000
+(00.044197) page-xfer: 	p 0x7a960fd5b000 - 0x7a960fdb9000
+(00.044307) page-xfer: 	buf 2/1
+(00.044308) page-xfer: 	p 0x7a960fdba000 - 0x7a960fdbc000
+(00.044312) page-xfer: 	buf 12/3
+(00.044313) page-xfer: 	p 0x7a960fe53000 - 0x7a960fe61000
+(00.044348) page-xfer: 	p 0x7a960fed5000 - 0x7a960fed7000
+(00.044351) page-xfer: 	p 0x7a960ff07000 - 0x7a960ff09000
+(00.044354) page-xfer: 	buf 2/1
+(00.044354) page-xfer: 	p 0x7a960ff16000 - 0x7a960ff18000
+(00.044358) page-pipe: Clean up page pipe
+(00.044359) page-pipe: Will grow page pipe (iov off is 21)
+(00.044360) page-pipe: Add iov to page pipe (0 iovs, 21/2844 total)
+(00.044360) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.044362) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.044363) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.044364) Pagemap generated: 0 pages (0 lazy) 0 holes
+(00.044364) page-pipe: Add iov to page pipe (1 iovs, 22/2844 total)
+(00.044364) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.044365) Pagemap generated: 2 pages (0 lazy) 0 holes
+(00.044365) pagemap-cache: 63025: filling VMA 7ffdd76db000-7ffdd76fc000 (132K) [l:7ffdd7600000 h:7ffdd7800000]
+(00.044374) page-pipe: Will grow page pipe (iov off is 23)
+(00.044374) page-pipe: Add iov to page pipe (0 iovs, 23/2844 total)
+(00.044375) Pagemap generated: 4 pages (0 lazy) 0 holes
+(00.044375) page-pipe: Page pipe:
+(00.044375) page-pipe: * 8 pipes 24/2844 iovs:
+(00.044376) page-pipe: 	buf 6 pages, 2 iovs, flags: 0 pipe_off: 0 :
+(00.044376) page-pipe: 		0x7a960ff1e000 - 0x7a960ff20000
+(00.044377) page-pipe: 		0x7a960ff58000 - 0x7a960ff5c000
+(00.044377) page-pipe: 	buf 4 pages, 1 iovs, flags: 1 pipe_off: 0 :
+(00.044377) page-pipe: 		0x7ffdd76f8000 - 0x7ffdd76fc000
+(00.044378) page-pipe: * 0 holes:
+(00.044378) PPB: 6 pages 2 segs 16 pipe 21 off
+(00.044395) Sent msg to daemon 66 0 0
+(00.044398) Wait for ack 66 on daemon socket
+pie: 63025: __fetched msg: 66 0 0
+pie: 63025: __sent ack msg: 66 66 0
+pie: 63025: Daemon waits for command
+(00.044456) Fetched ack: 66 66 0
+(00.044457) PPB: 4 pages 1 segs 32 pipe 23 off
+(00.044467) Sent msg to daemon 66 0 0
+(00.044468) Wait for ack 66 on daemon socket
+pie: 63025: __fetched msg: 66 0 0
+pie: 63025: __sent ack msg: 66 66 0
+pie: 63025: Daemon waits for command
+(00.044486) Fetched ack: 66 66 0
+(00.044487) page-xfer: Transferring pages:
+(00.044487) page-xfer: 	buf 6/2
+(00.044488) page-xfer: 	p 0x7a960ff1e000 - 0x7a960ff20000
+(00.044491) page-xfer: 	p 0x7a960ff58000 - 0x7a960ff5c000
+(00.044495) page-xfer: 	buf 4/1
+(00.044496) page-xfer: 	p 0x7ffdd76f8000 - 0x7ffdd76fc000
+(00.044504) page-pipe: Killing page pipe
+(00.044516) ----------------------------------------
+(00.044526) Sent msg to daemon 65 0 0
+(00.044527) Wait for ack 65 on daemon socket
+pie: 63025: __fetched msg: 65 0 0
+pie: 63025: __sent ack msg: 65 65 0
+pie: 63025: Daemon waits for command
+(00.044551) Fetched ack: 65 65 0
+(00.044571) Sent msg to daemon 67 0 0
+(00.044572) Wait for ack 67 on daemon socket
+pie: 63025: __fetched msg: 67 0 0
+pie: 63025: __sent ack msg: 67 67 0
+pie: 63025: Daemon waits for command
+(00.044594) Fetched ack: 67 67 0
+(00.044607) Sent msg to daemon 68 0 0
+(00.044608) Wait for ack 68 on daemon socket
+pie: 63025: __fetched msg: 68 0 0
+pie: 63025: __sent ack msg: 68 68 0
+pie: 63025: Daemon waits for command
+(00.044625) Fetched ack: 68 68 0
+(00.044635) Sent msg to daemon 69 0 0
+(00.044636) Wait for ack 69 on daemon socket
+pie: 63025: __fetched msg: 69 0 0
+pie: 63025: __sent ack msg: 69 69 0
+pie: 63025: Daemon waits for command
+(00.044653) Fetched ack: 69 69 0
+(00.044654) 
+(00.044654) Dumping core (pid: 63025)
+(00.044655) ----------------------------------------
+(00.044655) Obtaining personality ... 
+(00.044673) Sent msg to daemon 64 0 0
+(00.044674) Wait for ack 64 on daemon socket
+pie: 63025: __fetched msg: 64 0 0
+pie: 63025: __sent ack msg: 64 64 0
+pie: 63025: Daemon waits for command
+(00.044700) Fetched ack: 64 64 0
+(00.044703) 63025 has 0 sched policy
+(00.044704) 	dumping 0 nice for 63025
+(00.044705) dumping /proc/63025/loginuid
+(00.044713) dumping /proc/63025/oom_score_adj
+(00.044718) cg: Dumping cgroups for thread 63025
+(00.044727) cg:  `- Existing css 1 found
+(00.044727) cg: Set 1 is a stray
+(00.044746) ----------------------------------------
+(00.044757) Waiting for 63025 to trap
+(00.044774) Daemon 63025 exited trapping
+(00.044777) Sent msg to daemon 3 0 0
+(00.044804) 63025 was trapped
+(00.044806) 63025 (native) is going to execute the syscall 45, required is 15
+(00.044831) 63025 was trapped
+(00.044832) `- Expecting exit
+(00.044894) 63025 was trapped
+(00.044897) 63025 (native) is going to execute the syscall 186, required is 15
+(00.044925) 63025 was trapped
+(00.044926) `- Expecting exit
+(00.044955) 63025 was trapped
+(00.044957) 63025 (native) is going to execute the syscall 1, required is 15
+pie: 63025: __fetched msg: 3 0 0
+(00.045006) 63025 was trapped
+(00.045008) `- Expecting exit
+(00.045186) 63025 was trapped
+(00.045189) 63025 (native) is going to execute the syscall 186, required is 15
+(00.045216) 63025 was trapped
+(00.045217) `- Expecting exit
+(00.045241) 63025 was trapped
+(00.045243) 63025 (native) is going to execute the syscall 186, required is 15
+(00.045267) 63025 was trapped
+(00.045268) `- Expecting exit
+(00.045292) 63025 was trapped
+(00.045294) 63025 (native) is going to execute the syscall 1, required is 15
+pie: 63025: 63025: new_sp=0x7a960f6e3a08 ip 0x7a960f858e7a
+(00.045318) 63025 was trapped
+(00.045319) `- Expecting exit
+(00.045344) 63025 was trapped
+(00.045345) 63025 (native) is going to execute the syscall 3, required is 15
+(00.045372) 63025 was trapped
+(00.045373) `- Expecting exit
+(00.045397) 63025 was trapped
+(00.045398) 63025 (native) is going to execute the syscall 3, required is 15
+(00.045422) 63025 was trapped
+(00.045423) `- Expecting exit
+(00.045447) 63025 was trapped
+(00.045449) 63025 (native) is going to execute the syscall 15, required is 15
+(00.045474) 63025 was stopped
+(00.045537) 
+(00.045538) Dumping mm (pid: 63025)
+(00.045539) ----------------------------------------
+(00.045540) 0x5ca71d7e2000-0x5ca71d802000 (128K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0xd
+(00.045541) 0x5ca71d802000-0x5ca71d8b7000 (724K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x20000 reg fp noacct  shmid: 0xd
+(00.045542) 0x5ca71d8b7000-0x5ca71d8ea000 (204K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0xd5000 reg fp noacct  shmid: 0xd
+(00.045542) 0x5ca71d8ea000-0x5ca71d8ec000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x107000 reg fp noacct  shmid: 0xd
+(00.045543) 0x5ca71d8ec000-0x5ca71d901000 (84K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x109000 reg fp noacct  shmid: 0xd
+(00.045543) 0x5ca71d901000-0x5ca71d920000 (124K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.045544) 0x5ca73018d000-0x5ca730299000 (1072K) prot 0x3 flags 0x22 fdflags 0 st 0x221 off 0 reg heap ap  shmid: 0
+(00.045545) 0x5ca730299000-0x5ca7302e3000 (296K) prot 0x3 flags 0x22 fdflags 0 st 0x221 off 0 reg heap ap  shmid: 0
+(00.045545) 0x7a960f6ed000-0x7a960f72e000 (260K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.045546) 0x7a960f72e000-0x7a960f733000 (20K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.045546) 0x7a960f733000-0x7a960f75b000 (160K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x4
+(00.045547) 0x7a960f75b000-0x7a960f8f0000 (1620K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x28000 reg fp noacct  shmid: 0x4
+(00.045547) 0x7a960f8f0000-0x7a960f948000 (352K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x1bd000 reg fp noacct  shmid: 0x4
+(00.045548) 0x7a960f948000-0x7a960f949000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x215000 reg fp noacct  shmid: 0x4
+(00.045548) 0x7a960f949000-0x7a960f94d000 (16K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x215000 reg fp noacct  shmid: 0x4
+(00.045549) 0x7a960f94d000-0x7a960f94f000 (8K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x219000 reg fp noacct  shmid: 0x4
+(00.045549) 0x7a960f94f000-0x7a960f95c000 (52K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.045550) 0x7a960f95c000-0x7a960f95e000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0xe
+(00.045550) 0x7a960f95e000-0x7a960f96f000 (68K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0xe
+(00.045551) 0x7a960f96f000-0x7a960f975000 (24K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x13000 reg fp noacct  shmid: 0xe
+(00.045551) 0x7a960f975000-0x7a960f976000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x19000 reg fp noacct  shmid: 0xe
+(00.045552) 0x7a960f976000-0x7a960f977000 (4K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x19000 reg fp noacct  shmid: 0xe
+(00.045552) 0x7a960f977000-0x7a960f978000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x1a000 reg fp noacct  shmid: 0xe
+(00.045553) 0x7a960f978000-0x7a960fa2a000 (712K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0xf
+(00.045555) 0x7a960fa2a000-0x7a960fc89000 (2428K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0xb2000 reg fp noacct  shmid: 0xf
+(00.045555) 0x7a960fc89000-0x7a960fd5b000 (840K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x311000 reg fp noacct  shmid: 0xf
+(00.045556) 0x7a960fd5b000-0x7a960fdb6000 (364K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x3e2000 reg fp noacct  shmid: 0xf
+(00.045556) 0x7a960fdb6000-0x7a960fdb9000 (12K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x43d000 reg fp noacct  shmid: 0xf
+(00.045557) 0x7a960fdb9000-0x7a960fdbc000 (12K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.045557) 0x7a960fdbc000-0x7a960fdda000 (120K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x10
+(00.045558) 0x7a960fdda000-0x7a960fe36000 (368K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x1e000 reg fp noacct  shmid: 0x10
+(00.045558) 0x7a960fe36000-0x7a960fe53000 (116K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x7a000 reg fp noacct  shmid: 0x10
+(00.045559) 0x7a960fe53000-0x7a960fe5d000 (40K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x96000 reg fp noacct  shmid: 0x10
+(00.045559) 0x7a960fe5d000-0x7a960fe61000 (16K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0xa0000 reg fp noacct  shmid: 0x10
+(00.045560) 0x7a960fe61000-0x7a960fe63000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x11
+(00.045560) 0x7a960fe63000-0x7a960feb8000 (340K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x11
+(00.045561) 0x7a960feb8000-0x7a960fed5000 (116K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x57000 reg fp noacct  shmid: 0x11
+(00.045561) 0x7a960fed5000-0x7a960fed6000 (4K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x73000 reg fp noacct  shmid: 0x11
+(00.045562) 0x7a960fed6000-0x7a960fed7000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x74000 reg fp noacct  shmid: 0x11
+(00.045562) 0x7a960fed7000-0x7a960fed9000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x12
+(00.045563) 0x7a960fed9000-0x7a960feed000 (80K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x12
+(00.045563) 0x7a960feed000-0x7a960ff06000 (100K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x16000 reg fp noacct  shmid: 0x12
+(00.045564) 0x7a960ff06000-0x7a960ff07000 (4K) prot 0 flags 0x2 fdflags 0 st 0x40041 off 0x2f000 reg fp noacct  shmid: 0x12
+(00.045564) 0x7a960ff07000-0x7a960ff08000 (4K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x2f000 reg fp noacct  shmid: 0x12
+(00.045565) 0x7a960ff08000-0x7a960ff09000 (4K) prot 0x3 flags 0x2 fdflags 0 st 0x40041 off 0x30000 reg fp noacct  shmid: 0x12
+(00.045565) 0x7a960ff09000-0x7a960ff11000 (32K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.045566) 0x7a960ff16000-0x7a960ff18000 (8K) prot 0x3 flags 0x22 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.045566) 0x7a960ff18000-0x7a960ff1e000 (24K) prot 0x1 flags 0x22 fdflags 0 st 0x41201 off 0 reg vvar ap noacct  shmid: 0
+(00.045567) 0x7a960ff1e000-0x7a960ff20000 (8K) prot 0x5 flags 0x22 fdflags 0 st 0x40209 off 0 reg vdso ap noacct  shmid: 0
+(00.045567) 0x7a960ff20000-0x7a960ff22000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0 reg fp noacct  shmid: 0x6
+(00.045568) 0x7a960ff22000-0x7a960ff4c000 (168K) prot 0x5 flags 0x2 fdflags 0 st 0x40041 off 0x2000 reg fp noacct  shmid: 0x6
+(00.045568) 0x7a960ff4c000-0x7a960ff57000 (44K) prot 0x1 flags 0x2 fdflags 0 st 0x40041 off 0x2c000 reg fp noacct  shmid: 0x6
+(00.045569) 0x7a960ff57000-0x7a960ff58000 (4K) prot 0x3 flags 0x1 fdflags 02 st 0x44081 off 0 reg fs memfd noacct  shmid: 0x13
+(00.045569) 0x7a960ff58000-0x7a960ff5a000 (8K) prot 0x1 flags 0x2 fdflags 0 st 0x41 off 0x37000 reg fp  shmid: 0x6
+(00.045570) 0x7a960ff5a000-0x7a960ff5c000 (8K) prot 0x3 flags 0x2 fdflags 0 st 0x41 off 0x39000 reg fp  shmid: 0x6
+(00.045571) 0x7ffdd76db000-0x7ffdd76fc000 (132K) prot 0x3 flags 0x122 fdflags 0 st 0x201 off 0 reg ap  shmid: 0
+(00.045571) Obtaining task auvx ...
+(00.045613) Dumping path for -3 fd via self 13 [/work]
+(00.045626) Dumping path for -3 fd via self 13 [/]
+(00.045628) Dumping task cwd id 0x1e root id 0x1f
+(00.045642) Dumping file-locks
+(00.045643) 
+(00.045643) Dumping pstree (pid: 63022)
+(00.045644) ----------------------------------------
+(00.045644) Process: 63022(63022)
+(00.045647) Process: 63023(63023)
+(00.045648) Process: 63025(63025)
+(00.045648) ----------------------------------------
+(00.045656) cg: All tasks in criu's cgroups. Nothing to dump.
+(00.045656) unix: Dumping external sockets
+(00.045658) Writing image inventory (version 2)
+(00.045679) Running post-dump scripts
+(00.045680) Unfreezing tasks into 2
+(00.045680) 	Unseizing 63022 into 2
+(00.045694) 	Unseizing 63023 into 2
+(00.045702) 	Unseizing 63025 into 2
+(00.046009) Writing stats
+(00.046021) Dumping finished successfully

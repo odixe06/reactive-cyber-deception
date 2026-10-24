@@ -20,35 +20,35 @@ Mọi kết quả chính thức nằm trong **`results/official/`** (bản đồ
 
 | Thực nghiệm | Cấu hình chính thức | Số lần | Trạng thái |
 |---|---|---|---|
-| Exp1 không mã hóa (Fig. 4) | 3 ca × 2 môi trường, 250 gói, bắt tay honey lúc alert | 100 / cấu hình | **5 lượt** (13:03 → 15:20 ngày 2026-10-23, sau khi sửa đồng hồ); 13–14 lượt cũ → `results/trial/exp1/pre_clockfix/` |
-| Exp1 mã hóa (Table 2) | SSH-in-TLS, HTTP/2, MQTT; phiên chuyển bằng **live migration VM**; mỗi lượt 1 redirect + 1 đối chứng; RTT trung vị, cửa sổ [r, r+20 s] | 100 / giao thức | **5 lượt / giao thức** (bảng dưới). KS theo bài (mọi cửa sổ 500 IPI p > 0.10); ssh/h2 trượt cả giữa 2 lần đối chứng (trial `t2_clean`) |
-| Exp2 (Fig. 5) | KVM, blocking, VM 2048 MiB / 1 vCPU, 125 gói | 100 | **5 lượt** (13 lượt cũ: KPI#2 7.31 s → `results/trial/exp2/pre_clockfix/`) |
+| Exp1 không mã hóa (Fig. 4) | 3 ca × 2 môi trường, 250 gói, bắt tay honey lúc alert | 100 / cấu hình | **7 lượt / cấu hình** khi dừng 2026-10-24 02:15; 13–14 lượt cũ → `results/trial/exp1/pre_clockfix/` |
+| Exp1 mã hóa (Table 2) | SSH-in-TLS, HTTP/2, MQTT; phiên chuyển bằng **live migration VM**; mỗi lượt 1 redirect + 1 đối chứng; RTT trung vị, cửa sổ [r, r+20 s] | 100 / giao thức | **6 lượt / giao thức** (bảng dưới). KS theo bài (mọi cửa sổ 500 IPI p > 0.10); ssh/h2 trượt cả giữa 2 lần đối chứng (trial `t2_clean`) |
+| Exp2 (Fig. 5) | KVM, blocking, VM 2048 MiB / 1 vCPU, 125 gói | 100 | **6 lượt** (13 lượt cũ: KPI#2 7.31 s → `results/trial/exp2/pre_clockfix/`) |
 | Exp3 (Fig. 6) | corpus v2 (PII ≈ 8.5 % số từ), 2 lần sinh × 1000 tài liệu / model | 2 / model | sinh: Llama-3-8B, gpt-oss-20b xong 2 × 1000; Gemini run 1 1000 (1 lỗi), run 2 500 / 1000 (hết quota ngày 2026-10-23, chạy tiếp sau 14:00 VN). Chấm: Faker, Llama-3, gpt-oss xong (bảng dưới) |
-| Exp4 (Fig. 8) | cgroup kiểu Pi 4, 120 gói, 10 host bão hòa | 100 / môi trường | **5 lượt / môi trường** |
+| Exp4 (Fig. 8) | cgroup kiểu Pi 4, 120 gói, 10 host bão hòa | 100 / môi trường | **6 lượt / môi trường** |
 
 Trạng thái chi tiết, việc đang chạy: [operation/handover.md](operation/handover.md).
 
 2026-10-24: đã thay đúng **5 lượt user chỉ định** sau khi xử lý đồng hồ; bản cũ giữ trong `results/trial/<exp>/host_load_20261024/`. Xem bảng bên dưới. Phép thử ban đầu trượt đồng hồ vẫn chỉ ở trial. Trạng thái campaign tiếp: [operation/handover.md](operation/handover.md).
 
-## Mạng: số tạm sau 5 lượt (cập nhật 2026-10-24, sau thay 5 phép đo)
+## Mạng: snapshot khi dừng 2026-10-24 02:15
 
-4 analyzer chạy lại tuần tự sau lô thay 5 phép đo; số đầy đủ trong `results/official/exp*/aggregate.csv`, log `results/logs/measurement_20261024/analyze_*.log`. Mọi cấu hình có 5 lượt, riêng Exp1 `one_nosat` có 6; ca two có 2 attacker/lượt nên `aggregate.csv` ghi 10 dòng quan sát. Đây là snapshot trước khi tiếp campaign, chưa phải số cuối.
+4 analyzer đã chạy lại tuần tự sau khi campaign dừng. Exp1 đủ 7 lượt/cấu hình; Exp2, Exp4 và TLS/đối chứng đủ 6 lượt. Ca two có 2 attacker/lượt nên `aggregate.csv` ghi 14 dòng quan sát. Kết quả chưa đạt đích 100 lượt/cấu hình. Dữ liệu `results/official/exp*/{rounds,aggregate}.csv`, log `results/logs/paused_20261024/analyze_*.log`.
 
-**Table 2** (redirect so với đối chứng cùng `<proto>_r<k>`, trung bình 5 lượt; tỉ lệ đạt trong ngoặc):
+**Table 2** (redirect so với đối chứng cùng `<proto>_r<k>`, trung bình 6 lượt; tỉ lệ đạt trong ngoặc):
 
 | Giao thức | RTT đối chứng → redirect (ms) | ΔRTT (ms) | ΔTh | Retrans | KS p > 0.10 | Không RST, phiên tiếp tục | Migrate (s) |
 |---|---|---|---|---|---|---|---|
-| SSH-in-TLS | 152.1 → 151.8 | −0.3 (1.0) | −1.2 % (0.8) | 0.000 % (1.0) | 0.0 | 1.0 | 0.30 |
-| HTTP/2 | 157.9 → 158.7 | +0.8 (1.0) | −1.7 % (0.4) | 0.001 % (1.0) | 0.0 | 1.0 | 0.31 |
-| MQTT | 159.3 → 159.2 | −0.2 (1.0) | +1.8 % (0.8) | 0.000 % (1.0) | 0.8 | 1.0 | 0.49 |
+| SSH-in-TLS | 152.3 → 152.0 | -0.3 (1.00) | -1.1 % (0.83) | 0.000 % (1.00) | 0.00 | 1.00 | 0.39 |
+| HTTP/2 | 158.4 → 158.7 | +0.3 (1.00) | -0.1 % (0.33) | 0.001 % (1.00) | 0.00 | 1.00 | 0.43 |
+| MQTT | 159.4 → 159.1 | -0.2 (1.00) | +3.2 % (0.67) | 0.000 % (1.00) | 0.67 | 1.00 | 0.72 |
 
-ΔTh dương nghĩa là redirect nhanh hơn đối chứng. Nhiễu giữa hai lần đối chứng khoảng ±10 % (trial `t2_clean`); đây là chẩn đoán, không đổi ngưỡng đạt của bài. SD của ΔRTT ssh/h2/mqtt: 0.14 / 1.52 / 0.53 ms; SD ΔTh: 1.51 / 2.96 / 4.09 điểm phần trăm.
+ΔTh dương nghĩa là redirect nhanh hơn đối chứng. Nhiễu giữa hai lần đối chứng khoảng ±10 % (trial `t2_clean`); đây là chẩn đoán, không đổi ngưỡng đạt của bài. SD của ΔRTT ssh/h2/mqtt: 0.12 / 1.71 / 0.52 ms; SD ΔTh: 1.37 / 4.65 / 4.99 điểm phần trăm.
 
-**Exp1 không mã hóa (Fig. 4):** mọi ca đạt alert/redirect đúng gói, không mất gói, không RST, cùng IP/MAC. ΔRTT tại attack ≤ 3 ms: one/two/seq không bão hòa 0.83 / 1.0 / 1.0 (TB 2.4 / 1.9 / 1.3 ms); bão hòa 0 (TB one/two/seq 31.1 / 44.5 / 57.4 ms; SD 28.6 / 28.4 / 58.8 ms; nhiễu đối chứng 32–44 ms).
+**Exp1 không mã hóa (Fig. 4):** ΔRTT tại attack ≤3 ms ở one/two/seq không bão hòa: 0.86 / 1.00 / 1.00; bão hòa: 0.00 / 0.00 / 0.00. TB ΔRTT bão hòa one/two/seq: 37.16 / 42.43 / 53.52 ms; SD: 29.69 / 24.31 / 48.98 ms. Tiêu chí từng lượt trong `rounds.csv`.
 
-**Exp2 (Fig. 5):** KPI#2 (VM sẵn sàng) 8.3 s (5 lượt: 8.1 / 8.3 / 8.2 / 9.7 / 7.2), RSS đỉnh 337 MB; mọi tiêu chí đạt. r1–r2 đã chạy lại vì lần đầu bị tải nền (findings). `rtt_max` = KPI#2 (gói chờ VM boot, đúng chế độ blocking).
+**Exp2 (Fig. 5):** KPI#2 (VM sẵn sàng) 8.826 ± 1.459 s qua 6 lượt; RSS đỉnh TB 336.4 MB. `rtt_max` gồm gói chờ VM boot theo chế độ blocking.
 
-**Exp4 (Fig. 8):** đạt mọi tiêu chí redirect; ΔRTT ≤ 3 ms: không bão hòa 1.0, bão hòa 0. ΔRTT TB ± SD: 1.302 ± 0.450 / 96.642 ± 158.569 ms (không bão hòa / bão hòa).
+**Exp4 (Fig. 8):** ΔRTT ≤3 ms không bão hòa / bão hòa: 1.00 / 0.00. ΔRTT TB ± SD: 1.314 ± 0.403 / 99.813 ± 142.041 ms, N=6 mỗi môi trường.
 
 ### Lô chạy thay 2026-10-24
 

@@ -20,3 +20,5 @@
 | [improvements.md](improvements.md) | Đề xuất cải tiến (A honeydata, B redirect, C tầng ứng dụng, D clone) — chỉ tham khảo |
 | [paper/summary.md](paper/summary.md) | Dossier bài báo: phương pháp, công thức, số liệu cần tái lập |
 | [paper/upstream-code-analysis.md](paper/upstream-code-analysis.md) | Phân tích code GitHub của tác giả |
+
+- [Khôi phục backup 2026-10-24](operation/backup-20261024/RESTORE.md): tải, SHA-256, setup/build và resume; kết quả xác minh ở cùng thư mục.

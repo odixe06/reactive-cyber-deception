@@ -2,6 +2,14 @@
 
 Mỗi phiên một mục (mới nhất ở trên): đã làm gì, kết quả chính. Trạng thái hiện tại và việc tiếp theo nằm ở [handover.md](handover.md), không ở đây.
 
+## 2026-10-24 — dừng phiên và backup trước xóa local
+
+- User yêu cầu dừng, ghi toàn bộ tiến trình, push cả log và backup dự án/runtime; xác nhận phạm vi dự án hiện tại, cho phép khóa SSH/TLS lab và VM/checkpoint; loại `.env` và credentials thật.
+- Campaign dừng an toàn 02:15:19 sau Exp1 `seq_sat_r7`; NTP tự bật lại. Exp1 7 lượt/cấu hình, Exp2/Exp4/TLS 6; mọi container RCD đã dừng. Không tự resume.
+- Chạy lại 4 analyzer sau dừng, cập nhật CSV/figures và báo cáo snapshot. Đưa agent instructions/skills/helpers/log nhỏ vào Git theo yêu cầu mới, thay quy tắc local-only cũ.
+- Đóng gói conda, 5 Docker images, 4 filesystem container, volume, model cache và toàn bộ project gồm PCAP/VM/raw/log; tạo manifest SHA-256, loại credentials thật. Gói lớn vào GitHub Release private, có tải ngược và kiểm restore; kết quả cuối xem `backup-20261024/VERIFIED.json`.
+- User yêu cầu thêm hướng dẫn tải/setup/pull/build: đã thêm [RESTORE.md](backup-20261024/RESTORE.md), gồm dùng runtime có sẵn hoặc build lại source, cảnh báo giữ đúng golden VM basic, kiểm clock trước resume. Helper launcher đã dùng user/Python/path hiện tại để khôi phục trên máy khác.
+
 ## 2026-10-24 (sau reboot, từ 00:50)
 
 - Đọc ngữ cảnh; tạo 3 skill Codex tại `.agents/skills/` từ `.claude/skills/`, giữ nguyên tài liệu tham chiếu; `project-docs` đổi quy tắc memory cho Codex. Thêm UI metadata, validator đạt cả 3; 21 test đạt. Skill vẫn local như bản Claude.
@@ -9,7 +17,8 @@ Mỗi phiên một mục (mới nhất ở trên): đã làm gì, kết quả ch
 - Clocksource đã đúng `hyperv_clocksource_tsc_page` vẫn nhảy. Can thiệp NTP A–B–A: bật có nhảy, tắt 90 s không nhảy, bật lại lại nhảy. User cho dừng NTP suốt phiên đo và tự bật lại khi campaign dừng. Sau chờ ổn định 60 s, probe 120 s đạt cả bước nhảy và tốc độ so raw; chi tiết [../findings.md](../findings.md).
 - Chạy thay xong đúng 5 lượt, probe suốt mỗi lượt đạt; 97 file gốc khớp SHA-256, tham số workload khớp; bản cũ chuyển trial. CPU mới 3.09 / 5.95 / 15.35 / 4.24 / 4.05 %. Không pin CPU, không đổi code/config workload hay build/pull image.
 - 4 analyzer chạy tuần tự thành công sau khi đo xong. Cập nhật [../results.md](../results.md), bao gồm các tiêu chí TLS/saturation còn trượt và giới hạn chưa tách riêng CPU với đồng hồ. Audit/manifest/comparison tại `results/logs/measurement_20261024/`.
-- Service lô thay tự bật NTP lại thành công. Khoảng 01:31 khởi động service `rcd-network-campaign-20261024` để tiếp tới 100 lượt/cấu hình, có kiểm clock trước/suốt lượt và `ExecStopPost` khôi phục NTP. User yêu cầu push vài commit trước rồi tiếp; dừng service đúng lúc sang `two_nosat_r6`, giữ lượt bị ngắt trong trial, NTP đã bật lại. Chuẩn bị tách commit trial / kết quả / tài liệu, push rồi resume. Helper/lệnh dừng ở [restart.md](restart.md); trạng thái gần nhất ở [handover.md](handover.md).
+- Service lô thay tự bật NTP lại thành công. Khoảng 01:31 khởi động service `rcd-network-campaign-20261024` để tiếp tới 100 lượt/cấu hình, có kiểm clock trước/suốt lượt và `ExecStopPost` khôi phục NTP. User yêu cầu push vài commit trước rồi tiếp; dừng service đúng lúc sang `two_nosat_r6`, giữ lượt bị ngắt trong trial, NTP đã bật lại. Đã push 3 commit `dea28f3` (trial), `18dac39` (kết quả), `e802ee1` (tài liệu), xác minh remote main khớp `e802ee1545aea8549401bf3247842beb6e9ad183`, rồi resume service campaign. Helper/lệnh dừng ở [restart.md](restart.md); trạng thái gần nhất ở [handover.md](handover.md).
+- Sau push, probe trước campaign đạt; `two_nosat_r6` chạy lại hoàn tất 01:42:43, exit 0, clock probe suốt 67 s có 0 bước nhảy và tốc độ đạt. Campaign tiếp cấu hình còn thiếu lượt 6; chưa phân tích song song.
 
 ## 2026-10-23 16:33–21:10 (sau reboot)
 

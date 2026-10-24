@@ -8,3 +8,7 @@ Rebuild of Beltrán-López et al., *"Reactive cyber deception: Stealth-based ada
 - Experiments 1–4 of the paper in Docker (Mininet testbed, KVM, cgroup-emulated Raspberry Pi 4)
 
 Start with the docs index [docs/README.md](docs/README.md), results in [docs/results.md](docs/results.md), how to rerun in [docs/runbook.md](docs/runbook.md).
+
+## Khôi phục từ backup
+
+[Hướng dẫn tải, setup, pull/build và tiếp experiment](docs/operation/backup-20261024/RESTORE.md). Dữ liệu lớn/runtime ở GitHub Release private `backup-2026-10-24`; `.env` và credentials thật do user lưu riêng.

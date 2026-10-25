@@ -1,21 +1,37 @@
 # Cài đặt môi trường
 
-## Host
-- WSL2 Ubuntu 24.04, kernel 6.18 (có module `openvswitch.ko`, `/dev/kvm`), 16 CPU, 9 GB RAM, RTX 3050 4 GB (không dùng cho LLM 8B).
-- Docker Engine 29 (systemd). Compose v2 và buildx cài dạng **user plugin** (không cần sudo):
-  ```bash
-  mkdir -p ~/.docker/cli-plugins && cd ~/.docker/cli-plugins
-  curl -sSLo docker-compose https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64
-  curl -sSLo docker-compose.sha256 https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64.sha256
-  sha256sum docker-compose && cat docker-compose.sha256 && chmod +x docker-compose
-  ```
-- Quyền: `sudo setfacl -m u:odixe:rw /var/run/docker.sock`, `sudo usermod -aG docker,kvm odixe` (thủ công).
+## Host hiện tại — 25/10/2026
+
+Ubuntu 26.04.1 LTS native, kernel 7.0.0-38-generic; i5-12500H, 16 luồng, RAM 15,34 GiB,
+swap 512 MiB; RTX 3050 Laptop 4 GiB, driver 595.99.02. GPU local dùng cho task ngắn phù hợp;
+LLM 7–8B và task dài dùng Kaggle. Chi tiết đo máy dùng chung ở `/home/odixe/project/mobihet/knowledge/local-env.md`.
+Không coi máy hiện tại tương đương số đo môi trường cũ của bài thực nghiệm.
+
+Docker Engine 29.1.3, Compose 2.40.3 đã cài và daemon trả lời. User `odixe` thuộc nhóm `docker`;
+phiên shell cũ dùng `sg docker -c '<docker command>'` hoặc đăng nhập lại để nhận nhóm mới.
+`/dev/kvm` tồn tại và user truy cập được. Clocksource hiện tại `tsc`; không tự đổi clocksource/NTP
+hoặc resume campaign khi chỉ thiết lập máy.
 
 ## Conda env `rcd`
 ```bash
-conda env create -f environment.yml      # hoặc: conda create -n rcd python=3.11 && pip install ... (xem file)
+source /home/odixe/Tools/miniconda3/etc/profile.d/conda.sh
+conda env create -f environment.yml
+conda activate rcd
 ```
+Đã cài Python 3.11 và torch 2.14.1+cpu theo environment.yml.
+
 Chứa: LLM client (google-genai, groq, openai), metric (sentence-transformers, scipy), phân tích (pandas, matplotlib, dpkt, scapy), Kaggle CLI, pytest. **Ryu không nằm trong env** (cần Python 3.9 + eventlet 0.30.2) — chạy trong image `rcd/controller`.
+
+## Kiểm tra sau cài
+
+Snapshot khi thiết lập 25/10: 49 test (`tests` và `scripts/kaggle`) PASS; import sentence-transformers/transformers và các LLM client thành công.
+Bốn image `rcd/lab:dev`, `rcd/controller:dev`, `rcd/ids:dev`, `rcd/honeydata:dev` đã build.
+Kiểm trong container tạm không có mạng: Mininet 2.3.0, OVS 2.17.12, QEMU 6.2.0,
+CRIU 4.3, Ryu 4.34, Snort 2.9.15.1 và honeydata imports đều PASS.
+[Bằng chứng lúc setup](operation/host-setup-2026-10-25.json). Sau đó user đã thêm `.env`,
+VM/data cần thiết được restore và các trial native đã chạy. Trạng thái cuối và số
+test mới nhất xem [handover](operation/handover.md); cách restore máy mới tại
+[restore](operation/backup-20261024/RESTORE.md). Không dùng snapshot setup làm trạng thái vận hành hiện tại.
 
 ## Image Docker
 | Image | Base | Nội dung chính |

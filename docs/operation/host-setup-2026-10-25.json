@@ -1,0 +1,74 @@
+{
+  "checked_on": "2026-10-25",
+  "environment": "rcd",
+  "python": "3.11.17",
+  "torch": "2.14.1+cpu",
+  "tests_passed": 49,
+  "image_builds": [
+    {
+      "image": "rcd/lab:dev",
+      "returncode": 0,
+      "log": "/tmp/setup-rcd-image-lab.log"
+    },
+    {
+      "image": "rcd/controller:dev",
+      "returncode": 0,
+      "log": "/tmp/setup-rcd-image-controller.log"
+    },
+    {
+      "image": "rcd/ids:dev",
+      "returncode": 0,
+      "log": "/tmp/setup-rcd-image-ids.log"
+    },
+    {
+      "image": "rcd/honeydata:dev",
+      "returncode": 0,
+      "log": "/tmp/setup-rcd-image-honeydata.log"
+    }
+  ],
+  "image_smoke": [
+    {
+      "check": "lab-mininet",
+      "image": "rcd/lab:dev",
+      "returncode": 0,
+      "output": "2.3.0\n"
+    },
+    {
+      "check": "lab-ovs",
+      "image": "rcd/lab:dev",
+      "returncode": 0,
+      "output": "ovs-vsctl (Open vSwitch) 2.17.12\nDB Schema 8.3.0\n"
+    },
+    {
+      "check": "lab-qemu",
+      "image": "rcd/lab:dev",
+      "returncode": 0,
+      "output": "QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.31)\nCopyright (c) 2003-2021 Fabrice Bellard and the QEMU Project developers\n"
+    },
+    {
+      "check": "lab-criu",
+      "image": "rcd/lab:dev",
+      "returncode": 0,
+      "output": "Version: 4.3\nGitID: v4.3\n"
+    },
+    {
+      "check": "controller",
+      "image": "rcd/controller:dev",
+      "returncode": 0,
+      "output": "ryu-manager 4.34\n"
+    },
+    {
+      "check": "ids",
+      "image": "rcd/ids:dev",
+      "returncode": 0,
+      "output": "\n   ,,_     -*> Snort! <*-\n  o\"  )~   Version 2.9.15.1 GRE (Build 15125) \n   ''''    By Martin Roesch & The Snort Team: http://www.snort.org/contact#team\n           Copyright (C) 2014-2019 Cisco and/or its affiliates. All rights reserved.\n           Copyright (C) 1998-2013 Sourcefire, Inc., et al.\n           Using libpcap version 1.10.1 (with TPACKET_V3)\n           Using PCRE version: 8.39 2016-06-14\n           Using ZLIB version: 1.2.11\n\n"
+    },
+    {
+      "check": "honeydata",
+      "image": "rcd/honeydata:dev",
+      "returncode": 0,
+      "output": "honeydata imports OK\n"
+    }
+  ],
+  "scope": "Images built; ephemeral version/import checks only. Campaign/Gemini not resumed, no Kaggle launch. VM/data release not restored."
+}

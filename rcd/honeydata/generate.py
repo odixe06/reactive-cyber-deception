@@ -42,18 +42,21 @@ def load_done(out: Path) -> dict[str, dict]:
     if out.exists():
         for line in out.open():
             r = json.loads(line)
-            if not r.get("error"):
+            if not r.get("error") and r.get("output") is not None:
                 done[r["doc_id"]] = r
     return done
 
 
 def run(spec: str, corpus: Path, out: Path, limit: int | None, workers: int,
-        params: GenParams, rpm: int | None, tpm: int | None) -> bool:
+        params: GenParams, rpm: int | None, tpm: int | None, strategy: str = "faithful") -> bool:
     """Generate the missing documents; True when it stopped on a daily quota."""
     provider = make_provider(spec, rpm=rpm, tpm=tpm)
     out.parent.mkdir(parents=True, exist_ok=True)
     docs = load_corpus(corpus)[:limit] if limit else load_corpus(corpus)
     done = load_done(out)
+    prompt_version = PROMPT_VERSION if strategy == "faithful" else "v2-fields-json"
+    if any(r.get("prompt_version") != prompt_version for r in done.values()):
+        raise ValueError("output already contains a different prompt; use a separate trial path")
     todo = [d for d in docs if d["doc_id"] not in done]
     print(f"{spec}: {len(done)} done, {len(todo)} to generate -> {out}", flush=True)
     lock = threading.Lock()
@@ -64,10 +67,14 @@ def run(spec: str, corpus: Path, out: Path, limit: int | None, workers: int,
             return None
         template, mapping = sanitize(doc["text"], doc["pii"])
         t0 = time.time()
-        rec = {"doc_id": doc["doc_id"], "provider": spec, "prompt_version": PROMPT_VERSION,
+        rec = {"doc_id": doc["doc_id"], "provider": spec, "prompt_version": prompt_version,
                "params": asdict(params), "created_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
         try:
-            r = provider.generate_doc(doc, template, mapping, params)
+            if strategy == "faithful":
+                r = provider.generate_doc(doc, template, mapping, params)
+            else:
+                from .processing import generate_fields
+                r = generate_fields(provider, doc, template, mapping, params)
             rec.update(output=r.text, raw=r.raw, usage=r.usage, finish=r.finish, error=None)
         except QuotaExhausted as e:
             stop.set()
@@ -99,6 +106,7 @@ def run(spec: str, corpus: Path, out: Path, limit: int | None, workers: int,
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--provider", required=True)
+    ap.add_argument("--strategy", choices=["faithful", "fields-json"], default="faithful")
     ap.add_argument("--corpus", type=Path, default=Path("data/corpus/docs.jsonl"))
     ap.add_argument("--out", type=Path)
     ap.add_argument("--out-dir", type=Path, default=GEN_DIR)
@@ -113,9 +121,10 @@ def main() -> None:
     ap.add_argument("--tpm", type=int)
     args = ap.parse_args()
     load_dotenv(".env")
-    out = args.out or args.out_dir / f"{slug(args.provider)}.jsonl"
+    suffix = "" if args.strategy == "faithful" else "__fields-json"
+    out = args.out or args.out_dir / f"{slug(args.provider)}{suffix}.jsonl"
     params = GenParams(args.temperature, args.top_p, args.max_tokens)
-    while run(args.provider, args.corpus, out, args.limit, args.workers, params, args.rpm, args.tpm) \
+    while run(args.provider, args.corpus, out, args.limit, args.workers, params, args.rpm, args.tpm, args.strategy) \
             and args.wait_on_quota:
         print(f"  sleeping {args.wait_on_quota} s for the quota ({time.strftime('%Y-%m-%d %H:%M')})", flush=True)
         time.sleep(args.wait_on_quota)

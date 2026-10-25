@@ -62,6 +62,8 @@ def main():  # vLLM starts its engine with spawn: nothing may run at import
     wlog(f"engine ready load_s={time.time() - t0:.1f}")
     p = cfg["params"]
     prompts = [json.loads(l) for l in open(cfg["prompts"])]
+    shard = cfg.get("shard", [0, 1])
+    prompts = [q for q in prompts if int(q["doc_id"][1:]) % shard[1] == shard[0]]
     for run in cfg["runs"]:
         out = f"{cfg['out_dir']}/{cfg['name']}__run{run}.jsonl"
         done = {json.loads(l)["doc_id"] for l in open(out)} if os.path.exists(out) else set()
@@ -101,7 +103,8 @@ open("/tmp/exp3_worker.py", "w").write(WORKER)
 for name in MODELS:
     stage(f"exp3:{name}")
     cfg = {"path": fetch_model(name), "name": name, "params": PARAMS, "chat_kwargs": MODELS[name]["chat_kwargs"],
-           "prompts": src[0], "runs": RUNS, "out_dir": OUT, "chunk": CHUNK, "max_model_len": MAX_MODEL_LEN}
+           "prompts": src[0], "runs": RUNS, "out_dir": OUT, "chunk": CHUNK, "max_model_len": MAX_MODEL_LEN,
+           "shard": SHARD}
     json.dump(cfg, open("/tmp/exp3_cfg.json", "w"))
     env = {**CLEAN, "NCCL_P2P_DISABLE": "1", "VLLM_WORKER_MULTIPROC_METHOD": "spawn", "PYTHONUNBUFFERED": "1"}
     def echo(l):
@@ -327,12 +330,16 @@ for pair in BENCH:
 stage("done")'''
 
 
-def prompts_file(corpus: Path, out: Path) -> int:
+def prompts_file(corpus: Path, out: Path, strategy: str = "faithful") -> int:
     docs = [json.loads(line) for line in corpus.open()]
     with out.open("w") as fh:
         for d in docs:
-            template, _ = sanitize(d["text"], d["pii"])
-            system, user = build_messages(template)
+            template, mapping = sanitize(d["text"], d["pii"])
+            if strategy == "fields-json":
+                from rcd.honeydata.processing import field_messages
+                system, user = field_messages(template, mapping)
+            else:
+                system, user = build_messages(template)
             fh.write(json.dumps({"doc_id": d["doc_id"], "system": system, "user": user}) + "\n")
     return len(docs)
 
@@ -342,12 +349,13 @@ def doc_ids(ds: Path) -> list[str]:
 
 
 def build(owner: str, models: list[str], runs: list[int], corpus: Path, out: Path, shard: tuple[int, int],
-          bench: bool = False, budget: int | None = None) -> None:
+          bench: bool = False, budget: int | None = None, strategy: str = "faithful") -> None:
     ds = out / "dataset"
     ds.mkdir(parents=True, exist_ok=True)
-    n = prompts_file(corpus, ds / "prompts.jsonl")
+    n = prompts_file(corpus, ds / "prompts.jsonl", strategy)
+    dataset_slug = DATASET_SLUG + ("-fields" if strategy == "fields-json" else "")
     (ds / "dataset-metadata.json").write_text(json.dumps(
-        {"title": DATASET_SLUG, "id": f"{owner}/{DATASET_SLUG}", "licenses": [{"name": "other"}]}, indent=2))
+        {"title": dataset_slug, "id": f"{owner}/{dataset_slug}", "licenses": [{"name": "other"}]}, indent=2))
     if bench:   # llama.cpp serving benchmark on the first BENCH_DOCS documents, prompts inside the notebook
         slug, k = "rcd-llamacpp-bench", out / "kernel-llamacpp-bench"
         rows = [json.loads(line) for line in (ds / "prompts.jsonl").open()][:BENCH_DOCS]
@@ -368,13 +376,18 @@ def build(owner: str, models: list[str], runs: list[int], corpus: Path, out: Pat
     else:
         assert "gpt-oss-20b" not in models, "gpt-oss-20b runs on llama.cpp in a kernel of its own"
         slug, k = "rcd-exp3-selfhosted", out / "kernel"
+        if shard[1] > 1:
+            slug += f"-s{shard[0]}"
         sel = {m: MODELS[m] for m in models}
         head = (f"MODELS_JSON = {json.dumps(json.dumps(sel))}\nPARAMS_JSON = {json.dumps(json.dumps(PARAMS))}\n"
-                f"HF_ALLOW = {HF_ALLOW!r}\nRUNS = {runs!r}\nCHUNK = {CHUNK}\nMAX_MODEL_LEN = {MAX_MODEL_LEN}\n"
+                f"HF_ALLOW = {HF_ALLOW!r}\nRUNS = {runs!r}\nSHARD = {shard!r}\nCHUNK = {CHUNK}\nMAX_MODEL_LEN = {MAX_MODEL_LEN}\n"
                 f"WORKER_TIMEOUT_S = {WORKER_TIMEOUT_S}\nWORKER = {WORKER!r}\n")
         cells = (LOG, ENV, VLLM_INSTALL, head + EXP3)
-        budget = budget or budget_min("vllm", len(runs) * len(models) * n)
+        count = sum(int(d[1:]) % shard[1] == shard[0] for d in doc_ids(ds))
+        budget = budget or budget_min("vllm", len(runs) * len(models) * count)
     nb = nbformat.v4.new_notebook()
+    if strategy == "fields-json":
+        slug += "-fields"
     cells = (cells[0], f"BUDGET_S = {budget * 60}\nSTALL_S = {STALL_S}\n" + GUARD, *cells[1:])
     nb.cells = [nbformat.v4.new_code_cell(c) for c in cells]
     nb.metadata.update({
@@ -389,16 +402,17 @@ def build(owner: str, models: list[str], runs: list[int], corpus: Path, out: Pat
         "id": f"{owner}/{slug}", "title": slug, "code_file": "notebook.ipynb",
         "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": True,
         "enable_internet": True, "machine_shape": "NvidiaTeslaT4", "docker_image": DOCKER_IMAGE,
-        "dataset_sources": [] if bench else [f"{owner}/{DATASET_SLUG}"], "kernel_sources": [], "competition_sources": [],
+        "dataset_sources": [] if bench else [f"{owner}/{dataset_slug}"], "kernel_sources": [], "competition_sources": [],
         "model_sources": [],
     }, indent=2))
     print(f"wrote {ds} ({n} prompts) and {k}; session budget {budget} min, stall {STALL_S // 60} min")
 
 
-def import_outputs(pulled: list[Path], results: Path) -> None:
+def import_outputs(pulled: list[Path], results: Path, strategy: str = "faithful", corpus: Path | None = None) -> None:
     """<model>__run<k>.jsonl from one or more kernels (gpt-oss: one per shard) ->
     results/official/exp3/v2/run<k>/generations/kaggle-<engine>__<model>.jsonl, sorted by document."""
     groups: dict[tuple[str, str], dict] = {}
+    docs = {d["doc_id"]: d for d in map(json.loads, corpus.open())} if strategy == "fields-json" else {}
     for d in pulled:
         for f in sorted(d.glob("*__run*.jsonl")):
             name, run = f.stem.rsplit("__run", 1)
@@ -407,14 +421,25 @@ def import_outputs(pulled: list[Path], results: Path) -> None:
                 groups.setdefault((name, run), {})[r["doc_id"]] = r
     for (name, run), rows in sorted(groups.items()):
         engine = "llamacpp" if name == "gpt-oss-20b" else "vllm"
-        out = results / f"run{run}" / "generations" / f"kaggle-{engine}__{name}.jsonl"
+        suffix = "__fields-json" if strategy == "fields-json" else ""
+        out = results / f"run{run}" / "generations" / f"kaggle-{engine}__{name}{suffix}.jsonl"
         out.parent.mkdir(parents=True, exist_ok=True)
         with out.open("w") as fh:
             for _, r in sorted(rows.items()):
+                output, error = clean_output(r["raw"]), None
+                if strategy == "fields-json":
+                    from rcd.honeydata.processing import render_fields
+                    doc = docs[r["doc_id"]]
+                    template, mapping = sanitize(doc["text"], doc["pii"])
+                    try:
+                        output = render_fields(r["raw"], template, mapping)
+                    except (ValueError, TypeError) as e:
+                        output, error = None, f"{type(e).__name__}: {e}"
                 fh.write(json.dumps({
-                    "doc_id": r["doc_id"], "provider": f"kaggle-{engine}:{MODELS[name]['hf']}", "prompt_version": PROMPT_VERSION,
-                    "params": PARAMS, "created_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "output": clean_output(r["raw"]),
-                    "raw": r["raw"], "usage": r["usage"], "finish": r["finish"], "error": None,
+                    "doc_id": r["doc_id"], "provider": f"kaggle-{engine}:{MODELS[name]['hf']}",
+                    "prompt_version": "v2-fields-json" if strategy == "fields-json" else PROMPT_VERSION,
+                    "params": PARAMS, "created_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "output": output,
+                    "raw": r["raw"], "usage": r["usage"], "finish": r["finish"], "error": error,
                     "latency_s": r["latency_s"]}, ensure_ascii=False) + "\n")
         print(f"{name} run {run}: {len(rows)} -> {out}")
 
@@ -423,20 +448,21 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--owner")
     ap.add_argument("--models", nargs="+", choices=sorted(MODELS), default=["llama-3-8b-instruct"])
+    ap.add_argument("--strategy", choices=["faithful", "fields-json"], default="faithful")
     ap.add_argument("--runs", nargs="+", type=int, default=[1, 2])
     ap.add_argument("--corpus", type=Path, default=ROOT / "data/corpus/docs_v2.jsonl")
     ap.add_argument("--out", type=Path, default=ROOT / "kaggle/build/exp3")
     ap.add_argument("--shard", nargs=2, type=int, default=[0, 1], metavar=("K", "N"),
-                    help="gpt-oss-20b: this kernel generates the documents whose number %% N == K")
+                    help="this kernel generates the documents whose number %% N == K")
     ap.add_argument("--bench", action="store_true", help="llama.cpp serving benchmark kernel (gpt-oss-20b)")
     ap.add_argument("--budget-min", type=int, help="session budget (default: set-up + documents at the measured rate x1.3)")
     ap.add_argument("--import-dir", type=Path, nargs="+", help="convert pulled kernel outputs instead of building")
     ap.add_argument("--results", type=Path, default=ROOT / "results/official/exp3/v2")
     a = ap.parse_args()
     if a.import_dir:
-        import_outputs(a.import_dir, a.results)
+        import_outputs(a.import_dir, a.results, a.strategy, a.corpus)
     else:
-        build(a.owner, a.models, a.runs, a.corpus, a.out, tuple(a.shard), a.bench, a.budget_min)
+        build(a.owner, a.models, a.runs, a.corpus, a.out, tuple(a.shard), a.bench, a.budget_min, a.strategy)
 
 
 if __name__ == "__main__":

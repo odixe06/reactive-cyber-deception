@@ -11,8 +11,10 @@ budget (GUARD, kaggle-notebook skill).
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import shutil
+import sys
 import tarfile
 from pathlib import Path
 
@@ -21,6 +23,9 @@ import nbformat
 from probe_notebook import DOCKER_IMAGE, ENV, GUARD, LOG
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from rcd.honeydata.generate import load_corpus, load_done
+
 DATASET_SLUG = "rcd-exp3-eval-v2"
 SLUG = "rcd-exp3-eval"
 BUDGET_MIN = 20   # 2026-10-22: two files per run (75k distinct sentences x 2 encoders) scored in 6.5 min
@@ -40,7 +45,8 @@ if importlib.util.find_spec("dotenv") is None:   # rcd.honeydata.generate import
 def score(i, run):
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(i % 2), "PYTHONPATH": SRC + ":" + os.environ.get("PYTHONPATH", "")}
     rc, _ = run_streamed([sys.executable, "-m", "rcd.honeydata.evaluate", "--corpus", f"{SRC}/corpus/docs_v2.jsonl",
-                          "--gen-dir", f"{SRC}/run{run}/generations", "--out-dir", f"{OUT}/run{run}"],
+                          "--gen-dir", f"{SRC}/run{run}/generations", "--out-dir", f"{OUT}/run{run}",
+                          "--require", str(REQUIRE)],
                          f"{OUT}/eval_run{run}.log", f"run{run}", max(60, DEADLINE - time.time()), env=env)
     log("scored", run=run, rc=rc, ok=os.path.exists(f"{OUT}/run{run}/summary.json"))
 
@@ -52,7 +58,11 @@ for t in threads:
 stage("done")'''
 
 
-def build(owner: str, runs: list[int], models: list[str], corpus: Path, results: Path, out: Path, budget: int) -> None:
+def build(owner: str, runs: list[int], models: list[str], corpus: Path, results: Path, out: Path, budget: int,
+          slug: str = SLUG, dataset_slug: str = DATASET_SLUG, require: int = 1000) -> None:
+    expected = {d["doc_id"] for d in load_corpus(corpus)}
+    if len(expected) != require:
+        raise ValueError(f"Exp3 corpus must contain {require} distinct documents")
     ds = out / "dataset"
     ds.mkdir(parents=True, exist_ok=True)
     with tarfile.open(ds / "bundle.tar.gz", "w:gz") as tar:
@@ -62,11 +72,17 @@ def build(owner: str, runs: list[int], models: list[str], corpus: Path, results:
         for run in runs:
             for m in models:
                 g = results / f"run{run}" / "generations" / f"{m}.jsonl"
-                assert sum(1 for _ in g.open()) == 1000, f"{g}: need 1000 documents"
-                tar.add(g, f"run{run}/generations/{g.name}")
+                records = load_done(g)
+                if set(records) != expected:
+                    raise ValueError(f"{g}: successful document IDs must match corpus; "
+                                     f"missing={len(expected - set(records))}, extra={len(set(records) - expected)}")
+                data = "".join(json.dumps(records[k], ensure_ascii=False) + "\n" for k in sorted(records)).encode()
+                member = tarfile.TarInfo(f"run{run}/generations/{g.name}")
+                member.size = len(data)
+                tar.addfile(member, io.BytesIO(data))
     (ds / "dataset-metadata.json").write_text(json.dumps(
-        {"title": DATASET_SLUG, "id": f"{owner}/{DATASET_SLUG}", "licenses": [{"name": "other"}]}, indent=2))
-    head = f"RUNS = {runs!r}\n"
+        {"title": dataset_slug, "id": f"{owner}/{dataset_slug}", "licenses": [{"name": "other"}]}, indent=2))
+    head = f"RUNS = {runs!r}\nREQUIRE = {require}\n"
     cells = (LOG, f"BUDGET_S = {budget * 60}\nSTALL_S = 0\n" + GUARD, ENV, head + EVAL)
     nb = nbformat.v4.new_notebook()
     nb.cells = [nbformat.v4.new_code_cell(c) for c in cells]
@@ -79,11 +95,13 @@ def build(owner: str, runs: list[int], models: list[str], corpus: Path, results:
     k = out / "kernel"
     k.mkdir(parents=True, exist_ok=True)
     nbformat.write(nb, k / "notebook.ipynb")
+    if slug == dataset_slug:
+        slug += "-scoring"
     (k / "kernel-metadata.json").write_text(json.dumps({
-        "id": f"{owner}/{SLUG}", "title": SLUG, "code_file": "notebook.ipynb",
+        "id": f"{owner}/{slug}", "title": slug, "code_file": "notebook.ipynb",
         "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": True,
         "enable_internet": True, "machine_shape": "NvidiaTeslaT4", "docker_image": DOCKER_IMAGE,
-        "dataset_sources": [f"{owner}/{DATASET_SLUG}"], "kernel_sources": [], "competition_sources": [],
+        "dataset_sources": [f"{owner}/{dataset_slug}"], "kernel_sources": [], "competition_sources": [],
         "model_sources": [],
     }, indent=2))
     print(f"wrote {ds} ({len(runs)} runs x {len(models)} files) and {k}; session budget {budget} min")
@@ -109,12 +127,16 @@ def main() -> None:
     ap.add_argument("--results", type=Path, default=ROOT / "results/official/exp3/v2")
     ap.add_argument("--out", type=Path, default=ROOT / "kaggle/build/exp3-eval")
     ap.add_argument("--budget-min", type=int, default=BUDGET_MIN)
+    ap.add_argument("--slug", default=SLUG)
+    ap.add_argument("--dataset-slug", default=DATASET_SLUG)
+    ap.add_argument("--require", type=int, default=1000)
     ap.add_argument("--import-dir", type=Path, help="copy a pulled kernel output into --results instead of building")
     a = ap.parse_args()
     if a.import_dir:
         import_outputs(a.import_dir, a.results)
     else:
-        build(a.owner, a.runs, a.models, a.corpus, a.results, a.out, a.budget_min)
+        build(a.owner, a.runs, a.models, a.corpus, a.results, a.out, a.budget_min,
+              a.slug, a.dataset_slug, a.require)
 
 
 if __name__ == "__main__":

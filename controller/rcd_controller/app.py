@@ -163,6 +163,7 @@ class RcdController(app_manager.RyuApp):
         self.migrating: set = set()
         self.pre: dict = {}              # key -> PreHandshake opened at alert time
         self.migrate_tried: set = set()  # flows already moved (or tried) with CRIU
+        self.fast_flows: set = set()     # trial: public flow stays on a permanent TCP frontend
         # SYN to the new backend when the alert arrives (authors' code) instead of at the cut;
         # RCD_HANDSHAKE_AT_ALERT=0 selects the earlier cut-time handshake for comparison
         env = os.environ.get("RCD_HANDSHAKE_AT_ALERT", "")
@@ -197,6 +198,27 @@ class RcdController(app_manager.RyuApp):
             if p["mac"] == dst_mac:
                 return [p["port"]]
         return [self.dp.ofproto.OFPP_FLOOD]
+
+    def stable_frontend_flows(self, key, f: Flow) -> None:
+        """Trial: OVS forwards an established public TCP flow and mirrors it to Snort.
+
+        Safe only for the stable frontend: public ports/sequence space never change.
+        The application backend still moves on the separate private switch.
+        """
+        if key in self.fast_flows:
+            return
+        dp = self.dp
+        ofp, parser = dp.ofproto, dp.ofproto_parser
+        for src, dst, in_port, out_port in ((f.client, f.server, f.client_port, f.backend_port),
+                                            (f.server, f.client, f.backend_port, f.client_port)):
+            match = parser.OFPMatch(in_port=in_port, eth_type=0x0800, ip_proto=6,
+                                    ipv4_src=src.ip, ipv4_dst=dst.ip, tcp_src=src.port, tcp_dst=dst.port)
+            actions = [parser.OFPActionOutput(out_port), parser.OFPActionOutput(self.ids_port)]
+            inst = [parser.OFPInstructionActions(ofp.OFPIT_APPLY_ACTIONS, actions)]
+            dp.send_msg(parser.OFPFlowMod(datapath=dp, priority=100, idle_timeout=120,
+                                         match=match, instructions=inst))
+        self.fast_flows.add(key)
+        self.rec.event("data_plane_flow_installed", key, frontend_port=f.backend_port)
 
     @set_ev_cls(ofp_event.EventOFPPacketIn, MAIN_DISPATCHER)
     def packet_in(self, ev):
@@ -265,6 +287,9 @@ class RcdController(app_manager.RyuApp):
                 self.out([self.ids_port], data)
                 return self.start_handover(key, f)
             if f.xlate == IDENTITY:
+                if (self.cfg.get("stable_frontend_fastpath") and self.cfg.get("migrate", {}).get("stable_frontend")
+                        and f.state == ESTABLISHED):
+                    self.stable_frontend_flows(key, f)
                 return self.out([f.backend_port, self.ids_port], data)
             frame = build_frame(f.client, f.server, f.xlate.to_backend(s), ip.ttl, ip.identification)
             return self.out([f.backend_port, self.ids_port], frame)
@@ -330,10 +355,13 @@ class RcdController(app_manager.RyuApp):
         paper gives no mechanism for this, docs/fidelity-audit.md). The controller holds the client's
         packets meanwhile, then points the flow at the honey port without translation."""
         port, m = sorted(self.honey_ports)[0], self.cfg["migrate"]
+        if m.get("stable_frontend"):
+            port = f.backend_port
         if key in self.migrate_tried:
             return  # one attempt per flow: the rule keeps alerting after packet 100
         self.migrate_tried.add(key)
-        f.state = HANDOVER
+        if not m.get("stable_frontend"):
+            f.state = HANDOVER
         self.rec.event("handover_start", key, port=port, reason="criu_migrate", c2s_pkts=f.c2s_data_pkts)
         info = {"ok": False}
         try:
@@ -362,7 +390,9 @@ class RcdController(app_manager.RyuApp):
             key = (ip.dst, t.dst_port, ip.src, t.src_port)
         f = self.flows.get(key)
         pillar = self.analyzer.classify(text)
-        self.rec.event("alert", key, msg=text, pillar=pillar, c2s_pkts=f.c2s_data_pkts if f else None)
+        self.rec.event("alert", key, msg=text, pillar=pillar,
+                       c2s_pkts=f.c2s_data_pkts if f and key not in self.fast_flows else None,
+                       alert_seq=t.seq, alert_ack=t.ack)
         if f is None or key in self.migrating or f.state != ESTABLISHED:
             return
         if not self.cfg.get("react", True):  # control runs: the alert is logged, the flow stays on the victim

@@ -21,7 +21,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(__file__))
 from exp1 import OFFLOADS, add_ids_port, no_offload, wait_connected  # noqa: E402
-from exp1_tls import RATE, serve_agent, workload  # noqa: E402
+from exp1_tls import RATE, serve_agent, shape_return_link, workload  # noqa: E402
 from mininet.link import Link, TCIntf  # noqa: E402
 from mininet.log import setLogLevel  # noqa: E402
 from mininet.net import Mininet  # noqa: E402
@@ -139,6 +139,7 @@ def main():
         no_offload(a1, "a1-eth0")
         subprocess.run(f"ethtool -K s1-eth3 {OFFLOADS} >/dev/null 2>&1", shell=True)
         a1.cmd(f"tc qdisc replace dev a1-eth0 root tbf rate {RATE[args.proto]} burst 64kb latency 400ms")
+        shape_return_link(args.proto, args.delay)
         if not wait_connected():
             sys.exit("switch did not connect to the controller")
         overlay = f"{RUN}/disk.qcow2"
@@ -157,6 +158,8 @@ def main():
         time.sleep(1)
         with open(f"{args.out}/meta.json", "w") as fh:
             json.dump({"proto": args.proto, "seconds": args.seconds, "delay": args.delay, "rate": RATE[args.proto],
+                       "h2_streams": int(os.environ.get("RCD_H2_STREAMS", "1")),
+                       "duplex_rate": os.environ.get("RCD_DUPLEX_RATE") == "1",
                        "t_start": t0, "t_end": time.time(), "client_exit": p.returncode,
                        "vm": {"profile": args.profile, "mem_mb": MEM_MB, "smp": prof["smp"],
                               "downtime_limit_ms": DOWNTIME_MS, "boot_s": boot_s}}, fh, indent=2)

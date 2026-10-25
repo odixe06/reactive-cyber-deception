@@ -18,6 +18,7 @@ import argparse
 import ctypes
 import json
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -57,29 +58,37 @@ SVC = "/dev/shm/rcd-svc"        # service configs, pid and log files (tmpfs: the
 IMG = "/dev/shm/rcd-criu"       # CRIU images
 
 
-def start_services(h, proto):
+def start_services(h, proto, service_ip="10.0.0.1"):
     """The protocol's service under one supervisor process tree (bound to 10.0.0.1) inside host h, so
     CRIU can move the whole tree. stunnel forwards to sshd over the host's own address."""
     subprocess.run(f"rm -rf {SVC} && mkdir -p {SVC}", shell=True, check=True)
     if proto == "ssh":
         with open(f"{SVC}/stunnel.conf", "w") as fh:
-            fh.write(f"pid =\nforeground = yes\noutput = {SVC}/stunnel.log\n[ssh]\naccept = 10.0.0.1:4433\nconnect = 10.0.0.1:22\n"
+            fh.write(f"pid =\nforeground = yes\noutput = {SVC}/stunnel.log\n[ssh]\naccept = {service_ip}:4433\nconnect = {service_ip}:22\n"
                      f"cert = {KEYS}/cert.pem\nkey = {KEYS}/key.pem\n")
-        cmds = [f"/usr/sbin/sshd -D -o ListenAddress=10.0.0.1 -o HostKey={KEYS}/ssh_host_ed25519_key "
+        cmds = [f"/usr/sbin/sshd -D -o ListenAddress={service_ip} -o HostKey={KEYS}/ssh_host_ed25519_key "
                 f"-o PidFile={SVC}/sshd.pid -o PasswordAuthentication=no -E {SVC}/sshd.log",
                 f"stunnel {SVC}/stunnel.conf"]
     elif proto == "h2":
         with open(f"{SVC}/nginx.conf", "w") as fh:
             fh.write(f"pid {SVC}/nginx.pid;\nerror_log {SVC}/nginx_error.log;\nevents {{}}\nhttp {{\n"
                      f"  access_log off;\n"
-                     f"  server {{ listen 10.0.0.1:8443 ssl http2; ssl_certificate {KEYS}/cert.pem; "
+                     f"  server {{ listen {service_ip}:8443 ssl http2; ssl_certificate {KEYS}/cert.pem; "
                      f"ssl_certificate_key {KEYS}/key.pem; root {KEYS}; keepalive_requests 100000; }}\n}}\n")
         cmds = [f"nginx -c {SVC}/nginx.conf -g 'daemon off;'"]
     else:
-        with open(f"{SVC}/mosquitto.conf", "w") as fh:
-            fh.write(f"user root\nlistener 1883 10.0.0.1\nallow_anonymous true\n"
-                     f"log_dest file {SVC}/mosquitto.log\nmax_keepalive 600\n")
-        cmds = [f"mosquitto -c {SVC}/mosquitto.conf"]
+        # Native Ubuntu's mosquitto AppArmor profile permits these standard paths.
+        with open("/etc/mosquitto/conf.d/rcd.conf", "w") as fh:
+            fh.write(f"user root\nlistener 1883 {service_ip}\nallow_anonymous true\n"
+                     "log_dest file /var/log/mosquitto/mosquitto.log\nmax_keepalive 600\n")
+        broker = "/usr/sbin/mosquitto"
+        if os.environ.get("RCD_MQTT_CRIU_COMPAT") == "1":
+            # Trial: dedicated lab executable inherits the container's unconfined profile.
+            # The host's path-attached mosquitto profile blocks CRIU's transport socket.
+            broker = "/usr/local/libexec/rcd-mosquitto"
+            os.makedirs(os.path.dirname(broker), exist_ok=True)
+            shutil.copy2("/usr/sbin/mosquitto", broker)
+        cmds = [f"{broker} -c /etc/mosquitto/conf.d/rcd.conf"]
     with open(f"{SVC}/supervisor.sh", "w") as fh:
         fh.write("".join(f"{c} &\n" for c in cmds) + "wait\n")
     # no shared stdout file: bash reports the killed jobs after the dump, and CRIU refuses to restore a
@@ -107,11 +116,12 @@ def migrate(victim, honey, root, out):
     t0 = time.time()
     d = subprocess.run(f"nsenter -t {victim.pid} -n -m criu dump -t {root} -D {IMG} --tcp-established "
                        f"-v4 -o dump.log", shell=True, capture_output=True, text=True)
-    for pid in pids:  # the killed tree must free its PIDs before the restore recreates them
-        try:
-            os.waitpid(pid, 0)
-        except ChildProcessError:
-            pass
+    if d.returncode == 0:  # only a successful dump kills the tree; failure leaves services alive
+        for pid in pids:  # free their PIDs before the restore recreates them
+            try:
+                os.waitpid(pid, 0)
+            except ChildProcessError:
+                pass
     t1 = time.time()
     r = subprocess.run(f"nsenter -t {honey.pid} -n -m criu restore -D {IMG} --tcp-established -d "
                        f"-v4 -o restore.log", shell=True, capture_output=True, text=True) if d.returncode == 0 else d
@@ -143,10 +153,12 @@ def serve_agent(do_migrate, out, port=8082):
     return srv
 
 
-def stop_services(root, out):
+def stop_services(root, out, proto=None):
     """The tree keeps its process group across the move (CRIU restores pgid/sid)."""
     subprocess.run(f"kill -TERM -{root} 2>/dev/null; sleep 1; kill -KILL -{root} 2>/dev/null; "
                    f"cp {SVC}/*.log {out}/ 2>/dev/null", shell=True)
+    if proto == "mqtt":
+        subprocess.run(f"cp /var/log/mosquitto/mosquitto.log {out}/mosquitto.log 2>/dev/null", shell=True)
 
 
 def workload(a, proto, out, seconds):
@@ -159,11 +171,19 @@ def workload(a, proto, out, seconds):
                f"-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=5 "
                f"corp@127.0.0.1 \"cat > /dev/null\"' > {out}/client.log 2>&1")
     elif proto == "h2":
-        cmd = (f"timeout {seconds} h2load -n 100000 -c 1 -m 1 --duration={seconds - 2} "
+        cmd = (f"timeout {seconds} h2load -n 100000 -c 1 -m {int(os.environ.get('RCD_H2_STREAMS', '1'))} --duration={seconds - 2} "
                f"https://10.0.0.1:8443/blob.bin > {out}/client.log 2>&1")
     else:
         cmd = f"timeout {seconds} python3 /work/rcd/netexp/mqtt_feed.py --seconds {seconds - 2} > {out}/client.log 2>&1"
     return a.popen(["bash", "-c", cmd])
+
+
+def shape_return_link(proto, delay):
+    """Opt-in trial: shape server-to-attacker traffic while retaining its netem delay."""
+    if os.environ.get("RCD_DUPLEX_RATE") != "1":
+        return
+    subprocess.run(f"tc qdisc replace dev s1-eth3 root handle 1: tbf rate {RATE[proto]} burst 64kb latency 400ms && "
+                   f"tc qdisc add dev s1-eth3 parent 1:1 handle 10: netem delay {delay}", shell=True, check=True)
 
 
 def main():
@@ -202,6 +222,7 @@ def main():
             subprocess.run(f"ethtool -K s1-eth{p} {OFFLOADS} >/dev/null 2>&1", shell=True)
         # rate of the attacker link, applied on the attacker side so netem stays on the switch side
         a1.cmd(f"tc qdisc replace dev a1-eth0 root tbf rate {RATE[args.proto]} burst 64kb latency 400ms")
+        shape_return_link(args.proto, args.delay)
         if not wait_connected():
             sys.exit("switch did not connect to the controller")
         root = start_services(h1, args.proto)   # the honey starts empty and receives the moved service
@@ -216,10 +237,12 @@ def main():
         time.sleep(1)
         with open(f"{args.out}/meta.json", "w") as fh:
             json.dump({"proto": args.proto, "seconds": args.seconds, "delay": args.delay, "rate": RATE[args.proto],
+                       "h2_streams": int(os.environ.get("RCD_H2_STREAMS", "1")),
+                       "duplex_rate": os.environ.get("RCD_DUPLEX_RATE") == "1",
                        "t_start": t0, "t_end": time.time(), "client_exit": p.returncode}, fh, indent=2)
     finally:
         if root:
-            stop_services(root, args.out)
+            stop_services(root, args.out, args.proto)
         if agent:
             agent.shutdown()
         net.stop()

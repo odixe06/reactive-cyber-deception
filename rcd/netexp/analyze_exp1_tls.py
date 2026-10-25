@@ -110,12 +110,27 @@ def analyse(run: Path, ctrl: Path) -> dict:
     proto = meta["proto"]
     ev = pd.read_csv(run / "controller" / "events.csv")
     df = read_flow(run / "a1.pcap", SERVER_PORT[proto])
+    alert = next((json.loads(x) for x in ev[ev.event == "alert"]["detail"]), {})
+    alert_pkt = alert.get("c2s_pkts")
+    if "alert_seq" in alert:
+        ps = df[df.c2s & (df.len > 0) & ((df["flags"] & 0x18) == 0x18)]
+        hits = np.flatnonzero(ps.seq.to_numpy() == alert["alert_seq"])
+        if len(hits):
+            alert_pkt = int(hits[0]) + 1
     out = {"run": run.name, "proto": proto,
-           "alert_pkt": next((json.loads(x).get("c2s_pkts") for x in ev[ev.event == "alert"]["detail"]), None),
+           "alert_pkt": alert_pkt,
+           "alert_controller_data_pkts": alert.get("c2s_pkts"),
            "rst_seen_by_attacker": int(((df["flags"] & dpkt.tcp.TH_RST) > 0).sum()),
            "client_exit": meta.get("client_exit")}
     mig = run / "migrate.json"
-    out["migrate_s"] = json.loads(mig.read_text().splitlines()[0])["wall_s"] if mig.exists() else None
+    out["migrate_s"] = None
+    if mig.exists():
+        transfer = json.loads(mig.read_text().splitlines()[0])
+        if "wall_s" in transfer:
+            out.update(migrate_s=transfer["wall_s"], migrate_time_source="agent_wall")
+        else:
+            out.update(migrate_s=transfer["dump_s"] + transfer["restore_s"],
+                       migrate_time_source="checkpoint_phases_excludes_path_switch")
     r = redirection(run, proto)
     out["redirected"] = r is not None
     if r is None:

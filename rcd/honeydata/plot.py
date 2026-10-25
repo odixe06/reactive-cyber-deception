@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 from .. import plotstyle
@@ -28,6 +29,7 @@ def main() -> None:
     ap.add_argument("--summary", type=Path, nargs="+",
                     default=sorted(Path("results/official/exp3/v2").glob("run*/summary.json")))
     ap.add_argument("--out", type=Path, default=Path("results/official/exp3/v2/fig6.png"))
+    ap.add_argument("--title", default="Exp3 honeydata credibility (gray: paper Fig. 6; corpus SS not reported)")
     a = ap.parse_args()
     runs = [json.loads(f.read_text()) for f in a.summary]
     s = runs[0]
@@ -40,7 +42,7 @@ def main() -> None:
         names, vals, colors = [], [], []
         for p, v in s["paper"].items():
             names.append(p.replace(" (paper)", "\n(paper)"))
-            vals.append(v[paper_key])
+            vals.append(float("nan") if key == "SS_corpus" else v[paper_key])
             colors.append(plotstyle.GRID)
         for i, m in enumerate(ours):
             sts = [r["models"][m] for r in runs]
@@ -50,13 +52,14 @@ def main() -> None:
         y = range(len(names))
         ax.barh(list(y), vals, height=0.55, color=colors)
         for yi, v in zip(y, vals):
-            ax.text(v + 0.01, yi, f"{v:.3f}", va="center", fontsize=7, color=plotstyle.TEXT2)
+            if math.isfinite(v):
+                ax.text(v + 0.01, yi, f"{v:.3f}", va="center", fontsize=7, color=plotstyle.TEXT2)
         ax.set_yticks(list(y), names, fontsize=7)
         ax.invert_yaxis()
         ax.set_xlim(0, 1.12)
         ax.set_title(title, loc="left")
         ax.grid(axis="y", visible=False)
-    fig.suptitle("Exp3 honeydata credibility (gray: values reported by the paper, Fig. 6)", x=0.01, ha="left",
+    fig.suptitle(a.title, x=0.01, ha="left",
                  fontsize=10, color=plotstyle.TEXT)
     fig.tight_layout()
     fig.savefig(a.out, dpi=150)

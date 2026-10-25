@@ -127,3 +127,8 @@ Run 1 Gemini giữ nguyên 1001 dòng gồm lỗi cũ, builder/evaluator lấy t
 cho đủ 1000 ID; run 2 có 1000/1000, không lỗi. Không xóa dữ liệu gốc để qua assert.
 Trial hậu xử lý/prompt mới: [results-trial.md](results-trial.md), không trộn điểm trial
 với bảng baseline này.
+
+Cột rò PII đo **trùng nguyên văn** với giá trị nhạy cảm gốc. Audit 5 lần trùng NAME
+của Gemini/Llama cho thấy chuỗi đó không nằm trong sanitized template; chưa rõ
+nguồn trùng, không tự xem đây là bằng chứng PII gốc đã được gửi vào model.
+[Audit](../results/trial/exp3/fields_full_20261026/baseline_literal_overlap_audit.json).

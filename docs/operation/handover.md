@@ -1,4 +1,4 @@
-# Checkpoint 2026-10-26 03:50 UTC+7 — đang hoàn tất phiên
+# Checkpoint 2026-10-26 04:07 UTC+7 — đang hoàn tất phiên
 
 **Yêu cầu hiện hành:** hoàn tất task đang dở, tổng hợp docs/bài học rồi dừng;
 không mở nhánh thử mới. Máy dự kiến tắt **khoảng 06:46 UTC+7**. User vừa yêu cầu
@@ -27,7 +27,8 @@ launch 27.946 h, reserved 0; hai kernel cũ đã hoàn tất):
 Mỗi kernel 2×T4, cùng model/GGUF/prompt/seed/SLOTS/precision; guard **70 phút**
 gồm setup + work×1.3 + drain 15 phút. Prompt missing so khớp JSON với bundle gốc.
 Watcher local chỉ theo dõi hai kernel này, tự pull; log
-`results/trial/exp3/fields_full_20261026/resume1/watch.log`. Không có API generator,
+`results/trial/exp3/fields_full_20261026/resume1/watch.log`. Lần kiểm gần nhất cả hai vẫn RUNNING.
+  Lệnh tái dựng có hash guard tại `resume1/{README.md,rebuild.py}`. Không có API generator,
 network workload hoặc container RCD chạy. Không tác động session dự án khác.
 
 Manifest/expected IDs/code commit/push logs:
@@ -83,9 +84,9 @@ User đã mở Docker/thêm `.env`. Credentials ngoài Git, process-scoped Kaggl
 
 Đã push đến **ef65093**: ignore/untrack agent, processing/sharding, TLS, Exp2,
 Gemini/pilot, host setup/token-only, full workflow, docs/bài học. Budget fix9175d23
-và checkpoint/resume mới còn cần push. Setup thay đổi có sẵn trước phiên đã review/
+và checkpoint/resume đã push đến **f163682**; chỉ audit/checkpoint mới hơn còn chờ commit. Setup thay đổi có sẵn trước phiên đã review/
 test, lưu riêng e331bb7, không gộp vào kết luận tối ưu. Không co-author.
 
 Trước budget fix:65 test pass, py_compile/bash syntax/secret/ignore/link checks đạt;
-69 file Exp2 promoted khớp SHA nguồn. Budget regression2 test đã đạt. Kiểm lại toàn
+69 file Exp2 promoted khớp SHA nguồn. Budget regression và toàn bộ **66 test đã đạt** sau sửa. Kiểm lại toàn
 bộ sau thay đổi cuối. Hiện **không cần thao tác tay**; chưa có lý do dừng kernel tay.

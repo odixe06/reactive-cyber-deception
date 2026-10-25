@@ -42,6 +42,16 @@ không xóa thất bại cũ hoặc chỉ giữ lượt đẹp.
 
 ## Vận hành / lưu bằng chứng
 
+- **Full gpt-oss báo COMPLETE nhưng thiếu 401 ID run 2:** guard 75 phút có
+  `draining(REQUEST_TIMEOUT_S=900)` nên ngừng nhận việc từ phút 60. Setup thực tế
+  ~31–33 phút, tốc độ full 26.66/28.74 docs/min, thấp hơn pilot 32.85; chỉ xong
+  799/800 trên 1000 job/kernel, errors=0. Đây là lỗi ước lượng ngân sách của phiên,
+  không phải model từ chối sinh và không được coi đủ coverage. **Cách tránh:**
+  ngân sách = setup + work/rate × 1.3 + 15 phút drain; default đã sửa và có
+  regression test. Kiểm unique ID + `left` trong RESULT, không chỉ trạng thái
+  COMPLETE. Chạy bù đúng 401 ID, seed/prompt/model không đổi; giữ nguyên output
+  ban đầu và audit mọi shard. [Manifest bù](../results/trial/exp3/fields_full_20261026/resume1/manifest.json).
+
 - Chạy phép đo mạng một mình; pause watcher/generator local và tự resume khi exit/lỗi.
   Remote GPU vẫn chạy. Giữ `conditions.json`, log và mọi lượt lỗi; không xóa dữ liệu
   nhiễu chỉ để chạy lại cùng tên. Tách Linux native khỏi WSL.

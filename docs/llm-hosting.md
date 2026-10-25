@@ -90,3 +90,21 @@ Chỉ dùng account trong phạm vi chủ sở hữu cho phép và điều kho�
 1. Kernel lên đúng 2×T4, load được model fp16 (hoặc phương án dự phòng) không OOM.
 2. Sinh 10 tài liệu đầu của corpus, output đúng schema, `clean_output` sạch.
 3. Đo throughput (tài liệu/phút) và thời gian khởi động model; ghi digest image đã chạy được.
+
+
+## Fields-json / ngân sách đo 26/10/2026
+
+Đổi output protocol làm tốc độ khác baseline toàn văn; không dùng số fields
+để thay tốc độ baseline trong mọi kế hoạch.
+
+| Cấu hình | Tốc độ đo | Ghi chú |
+|---|---:|---|
+| Llama fp16 TP2, fields pilot 2 × 100 | ~21 docs/min | chunk 294.4/274.3 s |
+| gpt-oss MXFP4, 2 × 16 slot, fields pilot 2 × 100 | 32.85 docs/min | setup source build ~27 phút |
+| gpt-oss cùng cấu hình, full hai shard | 26.66 / 28.74 docs/min | 799/800 output trước drain, chưa đủ 1000/kernel |
+
+Budget 75 phút cũ quên 15 phút `REQUEST_TIMEOUT_S` dành cho drain, nên COMPLETE
+vẫn thiếu ID. Công thức default đã cộng drain, explicit `--budget-min` cũng phải
+cộng phần này. Lô bù 201/200 ID dùng guard 70 phút; không đổi prompt/model/seed.
+[Bài học và nguyên nhân](lessons-learned.md#vận-hành--lưu-bằng-chứng),
+[thiết kế/manifest](../results/trial/exp3/fields_full_20261026/README.md).

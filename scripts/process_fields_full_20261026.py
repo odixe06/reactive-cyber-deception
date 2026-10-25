@@ -38,21 +38,29 @@ def main():
     docs = load_corpus(CORPUS)
     expected = {doc["doc_id"] for doc in docs}
     assert len(docs) == len(expected) == 1000
-    pulled, source_audit = [], []
+    pulled, source_audit, seen = [], [], {}
     for job in experiment["jobs"]:
         folder = ROOT / job["output_dir"]
         k, n = job["shard"]
         mine = {key for key in expected if int(key[1:]) % n == k}
-        for run in [1, 2]:
+        for run in job.get("runs", [1, 2]):
             path = folder / f"{job['model']}__run{run}.jsonl"
             rows = [json.loads(line) for line in path.open()]
             ids = [row["doc_id"] for row in rows]
-            if len(ids) != len(mine) or set(ids) != mine or any(row.get("raw") is None for row in rows):
+            planned = set(job.get("expected_doc_ids", {}).get(str(run), mine))
+            if len(ids) != len(planned) or set(ids) != planned or any(row.get("raw") is None for row in rows):
                 raise ValueError(f"{path}: incomplete, duplicate or wrong shard IDs/inference")
+            group = seen.setdefault((job["model"], run), set())
+            if group & set(ids):
+                raise ValueError(f"{path}: duplicate IDs across initial/resumed shards")
+            group.update(ids)
             source_audit.append({"kernel": job["kernel"], "file": str(path.relative_to(ROOT)),
                                  "n": len(rows), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                                  "finish": dict(Counter(row.get("finish") for row in rows))})
         pulled.append(folder)
+    for (model, run), ids in seen.items():
+        if ids != expected:
+            raise ValueError(f"{model} run {run}: source union misses {len(expected - ids)} IDs")
     (TRIAL / "source_audit.json").write_text(json.dumps(source_audit, indent=2))
     import_outputs(pulled, TRIAL / "raw", "fields-json", CORPUS)
     manifest = []

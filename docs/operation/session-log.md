@@ -1,5 +1,16 @@
 # Nhật ký phiên
 
+## 2026-10-26 03:46 — tiếp phiên trước hạn tắt máy
+
+- User yêu cầu hoàn tất phiên trước, máy tắt sau 3 giờ (~06:46 UTC+7); ghi checkpoint
+  khi context50%, áp giống nhau vào AGENTS.md/CLAUDE.md local và CONTEXT liên kết.
+- Full bốn kernel đã kết thúc; validation chặn thiếu401 ID gpt-oss run2 do budget
+  quên request-drain900s. Giữ thất bại/log/output cũ, sửa công thức budget + regression
+  test (9175d23), đã push hai kernel bù đúng201/200 ID, guard70 phút gồm drain.
+- Prompt missing khớp bundle gốc, không đổi model/GGUF/seed/precision hay fixed-rule
+  processing. Manifest ghi source IDs; union/giao và coverage1000 phải kiểm trước chấm.
+  Nguyên nhân/phòng tránh tại [bài học](../lessons-learned.md), trạng thái ở handover.
+
 ## 2026-10-25 → 26 — tối ưu, ghi bài học và kết thúc phiên
 
 - User cho bỏ tracking agent skills/instructions/context nhưng giữ local/lịch sử;

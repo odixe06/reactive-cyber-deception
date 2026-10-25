@@ -4,6 +4,7 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 
 | Chủ đề | Quyết định | Ngày |
 |---|---|---|
+| Checkpoint / hạn tắt máy | User yêu cầu hoàn tất trước khoảng **06:46 UTC+7 ngày 26/10** (máy tắt sau 3 giờ từ lúc tiếp phiên). Khi context window đạt 50%, cập nhật CONTEXT local và docs liên kết; quy tắc đã thêm giống nhau vào AGENTS.md/CLAUDE.md local, checkpoint thêm trước compaction/shutdown | 2026-10-26 |
 | Kết thúc phiên tối ưu | Hoàn tất công việc đang dở, không mở thêm nhánh thử; tổng hợp ngữ cảnh tập trung trong `docs/`, cập nhật bàn giao và dừng phiên. Gemini baseline đã đủ; full fields đang được hoàn tất/chấm trước khi dừng | 2026-10-26 |
 | Bài học rút ra | Ghi từng cách đã thử, thành công/thất bại, nguyên nhân có bằng chứng và cách tránh lặp lại trong [lessons-learned.md](lessons-learned.md); phần chưa rõ phải ghi chưa rõ, không suy đoán thành kết luận | 2026-10-26 |
 | Exp2 chính sau tối ưu | Chọn cold boot + qcow2 CoW bằng image `victim-no-honeydata.qcow2`: mask chờ ISO không dùng, offline convert/repack qcow2. 3 cặp full native đạt readiness gần/better Fig. 5 và đủ tiêu chí mạng; giữ 3 lượt tối ưu tại `results/official/exp2/no_honeydata_wait/`, không trộn 6 lượt WSL. Blocking/2048 MiB/1 vCPU/readiness hai dịch vụ giữ nguyên; đích vẫn 100. Base image ~1.1 GiB so 351 MiB gốc, đã bổ sung control repack; không quy toàn hiệu quả cho mask | 2026-10-26 |

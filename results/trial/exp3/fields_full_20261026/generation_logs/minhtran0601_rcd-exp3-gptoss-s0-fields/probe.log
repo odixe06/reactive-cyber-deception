@@ -1,0 +1,214 @@
+[17:54:03 +    0.0s] [start] notebook started python=3.12.13 pid=23
+[17:54:03 +    0.0s] [start] guard armed budget_min=75 stall_min=20
+[17:54:03 +    0.0s] [env] BEGIN
+[17:54:10 +    6.8s] [env] torch imported s=6.7 torch=2.10.0+cu128 cuda=12.8
+[17:54:11 +    7.5s] [env] nvidia-smi| Sun Oct 25 17:54:10 2026       
+[17:54:11 +    7.5s] [env] nvidia-smi| +-----------------------------------------------------------------------------------------+
+[17:54:11 +    7.5s] [env] nvidia-smi| | NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
+[17:54:11 +    7.5s] [env] nvidia-smi| +-----------------------------------------+------------------------+----------------------+
+[17:54:11 +    7.5s] [env] nvidia-smi| | GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+[17:54:11 +    7.5s] [env] nvidia-smi| | Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+[17:54:11 +    7.5s] [env] nvidia-smi| |                                         |                        |               MIG M. |
+[17:54:11 +    7.5s] [env] nvidia-smi| |=========================================+========================+======================|
+[17:54:11 +    7.5s] [env] nvidia-smi| |   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+[17:54:11 +    7.5s] [env] nvidia-smi| | N/A   43C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |
+[17:54:11 +    7.5s] [env] nvidia-smi| |                                         |                        |                  N/A |
+[17:54:11 +    7.5s] [env] nvidia-smi| +-----------------------------------------+------------------------+----------------------+
+[17:54:11 +    7.5s] [env] nvidia-smi| |   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+[17:54:11 +    7.5s] [env] nvidia-smi| | N/A   43C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |
+[17:54:11 +    7.5s] [env] nvidia-smi| |                                         |                        |                  N/A |
+[17:54:11 +    7.5s] [env] nvidia-smi| +-----------------------------------------+------------------------+----------------------+
+[17:54:11 +    7.5s] [env] nvidia-smi| 
+[17:54:11 +    7.5s] [env] nvidia-smi| +-----------------------------------------------------------------------------------------+
+[17:54:11 +    7.5s] [env] nvidia-smi| | Processes:                                                                              |
+[17:54:11 +    7.5s] [env] nvidia-smi| |  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+[17:54:11 +    7.5s] [env] nvidia-smi| |        ID   ID                                                               Usage      |
+[17:54:11 +    7.5s] [env] nvidia-smi| |=========================================================================================|
+[17:54:11 +    7.5s] [env] nvidia-smi| |  No running processes found                                                             |
+[17:54:11 +    7.5s] [env] nvidia-smi| +-----------------------------------------------------------------------------------------+
+[17:54:27 +   23.5s] [env] info python="3.12.13" torch="2.10.0+cu128" cuda="12.8" n_gpus=2 gpus=["Tesla T4 sm_75", "Tesla T4 sm_75"] cpus=4 disk_tmp_gb=1048.8 disk_working_gb=19.5 transformers="5.0.0" accelerate="1.13.0"
+[17:54:27 +   23.5s] [env] python env executable=/usr/bin/python3 PYTHONPATH=/kaggle/lib/kagglegym:/kaggle/lib PYTHONSTARTUP=None PYTHONUSERBASE=/root/.local LD_LIBRARY_PATH=/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/cuda/lib64
+[17:54:27 +   23.8s] [env] input path=/kaggle/input/datasets
+[17:54:27 +   23.8s] [env] hardware ok
+[17:54:27 +   23.9s] [llamacpp_setup] BEGIN
+[17:54:33 +   30.1s] [llamacpp_setup] heartbeat ram=2.0GB gpu=3MiB/0%;3MiB/0%
+[17:55:04 +   60.2s] [llamacpp_setup] heartbeat ram=3.4GB gpu=3MiB/0%;3MiB/0%
+[17:55:23 +   79.2s] [llamacpp_setup] gguf downloaded s=55.3 GB=11.28
+[17:55:34 +   90.2s] [llamacpp_setup] heartbeat ram=2.4GB gpu=3MiB/0%;3MiB/0%
+[17:56:04 +  120.3s] [llamacpp_setup] heartbeat ram=2.1GB gpu=3MiB/0%;3MiB/0%
+[17:56:22 +  139.1s] [llamacpp_setup] release binary rc=1 out=/tmp/llama.cpp/rel/llama-b11796/llama-server: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by /tmp/llama.cpp/rel/llama-b11796/libggml-base.so.0)
+[17:56:22 +  139.1s] [llamacpp_setup] binary how=release ok=False s=59.9
+[17:56:34 +  150.3s] [llamacpp_setup] heartbeat ram=2.4GB gpu=3MiB/0%;3MiB/0%
+[17:56:35 +  151.7s] [llamacpp_setup] build| [  1%] Built target llama-common-base
+[17:56:36 +  153.0s] [llamacpp_setup] build| -- UI: download dist.tar.gz.sha256 from b1 failed: "HTTP response code said error"
+[17:56:37 +  154.1s] [llamacpp_setup] build| [  3%] Built target vendor-hash
+[17:56:51 +  167.9s] [llamacpp_setup] build| [  4%] Built target llama-ui-assets
+[17:56:56 +  173.0s] [llamacpp_setup] build| [  4%] Built target ggml-base
+[17:57:02 +  178.1s] [llamacpp_setup] build| [  6%] Built target llama-ui
+[17:57:04 +  180.4s] [llamacpp_setup] heartbeat ram=3.2GB gpu=3MiB/0%;3MiB/0%
+[17:57:18 +  194.6s] [llamacpp_setup] build| [  9%] Built target cpp-httplib
+[17:57:34 +  210.5s] [llamacpp_setup] heartbeat ram=3.3GB gpu=3MiB/0%;3MiB/0%
+[17:57:58 +  235.0s] [llamacpp_setup] build| [ 12%] Built target ggml-cpu
+[17:58:04 +  240.6s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[17:58:34 +  270.7s] [llamacpp_setup] heartbeat ram=3.1GB gpu=3MiB/0%;3MiB/0%
+[17:59:04 +  300.8s] [llamacpp_setup] heartbeat ram=3.0GB gpu=3MiB/0%;3MiB/0%
+[17:59:34 +  330.9s] [llamacpp_setup] heartbeat ram=2.7GB gpu=3MiB/0%;3MiB/0%
+[18:00:04 +  361.0s] [llamacpp_setup] heartbeat ram=3.1GB gpu=3MiB/0%;3MiB/0%
+[18:00:34 +  391.1s] [llamacpp_setup] heartbeat ram=2.9GB gpu=3MiB/0%;3MiB/0%
+[18:01:05 +  421.2s] [llamacpp_setup] heartbeat ram=3.1GB gpu=3MiB/0%;3MiB/0%
+[18:01:35 +  451.3s] [llamacpp_setup] heartbeat ram=2.4GB gpu=3MiB/0%;3MiB/0%
+[18:02:05 +  481.3s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[18:02:35 +  511.4s] [llamacpp_setup] heartbeat ram=2.6GB gpu=3MiB/0%;3MiB/0%
+[18:03:05 +  541.5s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[18:03:35 +  571.6s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[18:04:05 +  601.7s] [llamacpp_setup] heartbeat ram=2.6GB gpu=3MiB/0%;3MiB/0%
+[18:04:35 +  631.8s] [llamacpp_setup] heartbeat ram=3.0GB gpu=3MiB/0%;3MiB/0%
+[18:05:05 +  661.9s] [llamacpp_setup] heartbeat ram=2.7GB gpu=3MiB/0%;3MiB/0%
+[18:05:35 +  692.0s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[18:06:05 +  722.1s] [llamacpp_setup] heartbeat ram=2.6GB gpu=3MiB/0%;3MiB/0%
+[18:06:36 +  752.2s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[18:07:06 +  782.3s] [llamacpp_setup] heartbeat ram=2.7GB gpu=3MiB/0%;3MiB/0%
+[18:07:36 +  812.4s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[18:08:06 +  842.5s] [llamacpp_setup] heartbeat ram=2.7GB gpu=3MiB/0%;3MiB/0%
+[18:08:36 +  872.6s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[18:09:06 +  902.7s] [llamacpp_setup] heartbeat ram=2.6GB gpu=3MiB/0%;3MiB/0%
+[18:09:36 +  932.8s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[18:10:06 +  962.9s] [llamacpp_setup] heartbeat ram=3.0GB gpu=3MiB/0%;3MiB/0%
+[18:10:36 +  993.0s] [llamacpp_setup] heartbeat ram=2.4GB gpu=3MiB/0%;3MiB/0%
+[18:11:06 + 1023.0s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[18:11:37 + 1053.1s] [llamacpp_setup] heartbeat ram=2.6GB gpu=3MiB/0%;3MiB/0%
+[18:12:07 + 1083.2s] [llamacpp_setup] heartbeat ram=2.9GB gpu=3MiB/0%;3MiB/0%
+[18:12:37 + 1113.3s] [llamacpp_setup] heartbeat ram=3.3GB gpu=3MiB/0%;3MiB/0%
+[18:13:07 + 1143.4s] [llamacpp_setup] heartbeat ram=2.5GB gpu=3MiB/0%;3MiB/0%
+[18:13:37 + 1173.5s] [llamacpp_setup] heartbeat ram=2.7GB gpu=3MiB/0%;3MiB/0%
+[18:14:07 + 1203.6s] [llamacpp_setup] heartbeat ram=3.0GB gpu=3MiB/0%;3MiB/0%
+[18:14:37 + 1233.7s] [llamacpp_setup] heartbeat ram=2.6GB gpu=3MiB/0%;3MiB/0%
+[18:15:07 + 1263.8s] [llamacpp_setup] heartbeat ram=2.9GB gpu=3MiB/0%;3MiB/0%
+[18:15:37 + 1293.9s] [llamacpp_setup] heartbeat ram=3.3GB gpu=3MiB/0%;3MiB/0%
+[18:16:07 + 1324.0s] [llamacpp_setup] heartbeat ram=2.5GB gpu=3MiB/0%;3MiB/0%
+[18:16:37 + 1354.1s] [llamacpp_setup] heartbeat ram=2.7GB gpu=3MiB/0%;3MiB/0%
+[18:17:08 + 1384.2s] [llamacpp_setup] heartbeat ram=2.4GB gpu=3MiB/0%;3MiB/0%
+[18:17:38 + 1414.3s] [llamacpp_setup] heartbeat ram=2.4GB gpu=3MiB/0%;3MiB/0%
+[18:18:08 + 1444.4s] [llamacpp_setup] heartbeat ram=2.6GB gpu=3MiB/0%;3MiB/0%
+[18:18:38 + 1474.5s] [llamacpp_setup] heartbeat ram=2.7GB gpu=3MiB/0%;3MiB/0%
+[18:19:08 + 1504.6s] [llamacpp_setup] heartbeat ram=3.1GB gpu=3MiB/0%;3MiB/0%
+[18:19:38 + 1534.7s] [llamacpp_setup] heartbeat ram=2.7GB gpu=3MiB/0%;3MiB/0%
+[18:20:08 + 1564.7s] [llamacpp_setup] heartbeat ram=2.5GB gpu=3MiB/0%;3MiB/0%
+[18:20:20 + 1576.5s] [llamacpp_setup] build| [ 50%] Built target ggml-cuda
+[18:20:22 + 1578.2s] [llamacpp_setup] build| [ 50%] Built target ggml
+[18:20:38 + 1594.8s] [llamacpp_setup] heartbeat ram=3.0GB gpu=3MiB/0%;3MiB/0%
+[18:21:08 + 1624.9s] [llamacpp_setup] heartbeat ram=2.9GB gpu=3MiB/0%;3MiB/0%
+[18:21:38 + 1655.0s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[18:21:41 + 1657.3s] [llamacpp_setup] build| [ 62%] Built target llama
+[18:22:08 + 1685.1s] [llamacpp_setup] heartbeat ram=3.2GB gpu=3MiB/0%;3MiB/0%
+[18:22:39 + 1715.1s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[18:23:09 + 1745.2s] [llamacpp_setup] heartbeat ram=3.1GB gpu=3MiB/0%;3MiB/0%
+[18:23:39 + 1775.3s] [llamacpp_setup] heartbeat ram=3.0GB gpu=3MiB/0%;3MiB/0%
+[18:23:39 + 1775.5s] [llamacpp_setup] build| [ 88%] Built target mtmd
+[18:24:09 + 1805.4s] [llamacpp_setup] heartbeat ram=2.7GB gpu=3MiB/0%;3MiB/0%
+[18:24:15 + 1812.0s] [llamacpp_setup] build| [ 95%] Built target llama-common
+[18:24:39 + 1835.5s] [llamacpp_setup] heartbeat ram=3.0GB gpu=3MiB/0%;3MiB/0%
+[18:24:53 + 1849.3s] [llamacpp_setup] build| [ 98%] Built target server-context
+[18:25:09 + 1865.5s] [llamacpp_setup] heartbeat ram=2.8GB gpu=3MiB/0%;3MiB/0%
+[18:25:12 + 1868.7s] [llamacpp_setup] build| [ 98%] Built target llama-server-impl
+[18:25:12 + 1868.9s] [llamacpp_setup] build| [100%] Built target llama-server
+[18:25:12 + 1868.9s] [llamacpp_setup] binary how=source ok=True s=1729.9
+[18:25:27 + 1884.0s] [llamacpp_setup] server ready dev=CUDA0 slots=16 load_s=15.0 gpu=14533MiB/0%;3MiB/0%
+[18:25:33 + 1890.0s] [llamacpp_setup] server ready dev=CUDA1 slots=16 load_s=6.0 gpu=14635MiB/0%;14533MiB/0%
+[18:25:33 + 1890.0s] [gptoss_gen] BEGIN
+[18:25:33 + 1890.1s] [gptoss_gen] prompts file hits=["/kaggle/input/datasets/minhtran0601/rcd-exp3-prompts-v2-fields/prompts.jsonl"]
+[18:25:34 + 1890.6s] [gptoss_gen] run run=1 shard=0/2 done=0 todo=500
+[18:25:34 + 1890.6s] [gptoss_gen] run run=2 shard=0/2 done=0 todo=500
+[18:25:39 + 1895.6s] [gptoss_gen] heartbeat ram=3.1GB gpu=14663MiB/100%;14569MiB/100%
+[18:26:09 + 1925.6s] [gptoss_gen] heartbeat ram=3.4GB gpu=14677MiB/82%;14583MiB/80%
+[18:26:39 + 1955.7s] [gptoss_gen] heartbeat ram=4.1GB gpu=14677MiB/100%;14583MiB/100%
+[18:26:57 + 1973.5s] [gptoss_gen] progress done=25/1000 docs_per_min=18.12 tok_per_s=95.5 errors=0 gpu=14677MiB/89%;14583MiB/100%
+[18:27:09 + 1985.7s] [gptoss_gen] heartbeat ram=5.4GB gpu=14677MiB/88%;14583MiB/85%
+[18:27:39 + 2015.8s] [gptoss_gen] heartbeat ram=5.8GB gpu=14677MiB/88%;14583MiB/99%
+[18:27:53 + 2029.2s] [gptoss_gen] progress done=50/1000 docs_per_min=21.66 tok_per_s=116.4 errors=0 gpu=14677MiB/92%;14583MiB/100%
+[18:28:09 + 2045.8s] [gptoss_gen] heartbeat ram=7.0GB gpu=14677MiB/86%;14583MiB/92%
+[18:28:39 + 2075.9s] [gptoss_gen] heartbeat ram=7.5GB gpu=14677MiB/65%;14583MiB/100%
+[18:28:51 + 2087.5s] [gptoss_gen] progress done=75/1000 docs_per_min=22.86 tok_per_s=122.9 errors=0 gpu=14677MiB/100%;14583MiB/87%
+[18:29:09 + 2105.9s] [gptoss_gen] heartbeat ram=8.8GB gpu=14677MiB/100%;14583MiB/100%
+[18:29:39 + 2136.0s] [gptoss_gen] heartbeat ram=9.3GB gpu=14677MiB/89%;14583MiB/90%
+[18:29:48 + 2144.5s] [gptoss_gen] progress done=100/1000 docs_per_min=23.64 tok_per_s=127.2 errors=0 gpu=14677MiB/88%;14583MiB/88%
+[18:30:09 + 2166.0s] [gptoss_gen] heartbeat ram=10.4GB gpu=14677MiB/66%;14583MiB/100%
+[18:30:33 + 2189.4s] [gptoss_gen] progress done=125/1000 docs_per_min=25.1 tok_per_s=135.5 errors=0 gpu=14677MiB/84%;14583MiB/88%
+[18:30:39 + 2196.1s] [gptoss_gen] heartbeat ram=11.1GB gpu=14677MiB/88%;14583MiB/87%
+[18:31:09 + 2226.1s] [gptoss_gen] heartbeat ram=11.9GB gpu=14677MiB/70%;14583MiB/88%
+[18:31:28 + 2244.6s] [gptoss_gen] progress done=150/1000 docs_per_min=25.43 tok_per_s=137.4 errors=0 gpu=14677MiB/86%;14583MiB/87%
+[18:31:40 + 2256.2s] [gptoss_gen] heartbeat ram=12.8GB gpu=14677MiB/71%;14583MiB/83%
+[18:32:10 + 2286.2s] [gptoss_gen] heartbeat ram=13.6GB gpu=14677MiB/100%;14583MiB/61%
+[18:32:22 + 2299.1s] [gptoss_gen] progress done=175/1000 docs_per_min=25.71 tok_per_s=139.1 errors=0 gpu=14677MiB/82%;14583MiB/100%
+[18:32:40 + 2316.3s] [gptoss_gen] heartbeat ram=14.6GB gpu=14677MiB/99%;14583MiB/84%
+[18:33:10 + 2346.3s] [gptoss_gen] heartbeat ram=15.2GB gpu=14677MiB/100%;14583MiB/100%
+[18:33:21 + 2357.5s] [gptoss_gen] progress done=200/1000 docs_per_min=25.7 tok_per_s=139.3 errors=0 gpu=14677MiB/92%;14583MiB/88%
+[18:33:40 + 2376.4s] [gptoss_gen] heartbeat ram=16.3GB gpu=14677MiB/61%;14583MiB/87%
+[18:34:10 + 2406.4s] [gptoss_gen] heartbeat ram=17.0GB gpu=14677MiB/100%;14583MiB/88%
+[18:34:15 + 2411.5s] [gptoss_gen] progress done=225/1000 docs_per_min=25.92 tok_per_s=144.8 errors=0 gpu=14677MiB/87%;14583MiB/90%
+[18:34:40 + 2436.5s] [gptoss_gen] heartbeat ram=17.9GB gpu=14677MiB/100%;14583MiB/88%
+[18:35:09 + 2466.1s] [gptoss_gen] progress done=250/1000 docs_per_min=26.07 tok_per_s=145.7 errors=0 gpu=14677MiB/58%;14583MiB/88%
+[18:35:10 + 2466.5s] [gptoss_gen] heartbeat ram=18.8GB gpu=14677MiB/100%;14583MiB/78%
+[18:35:40 + 2496.6s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/91%;14583MiB/83%
+[18:36:03 + 2519.5s] [gptoss_gen] progress done=275/1000 docs_per_min=26.24 tok_per_s=146.3 errors=0 gpu=14677MiB/87%;14583MiB/84%
+[18:36:10 + 2526.6s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/92%;14583MiB/99%
+[18:36:40 + 2556.7s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/87%;14583MiB/90%
+[18:36:55 + 2571.2s] [gptoss_gen] progress done=300/1000 docs_per_min=26.45 tok_per_s=147.0 errors=0 gpu=14677MiB/92%;14583MiB/100%
+[18:37:10 + 2586.7s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/100%;14583MiB/81%
+[18:37:40 + 2616.8s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/100%;14583MiB/88%
+[18:37:53 + 2629.9s] [gptoss_gen] progress done=325/1000 docs_per_min=26.38 tok_per_s=146.6 errors=0 gpu=14677MiB/87%;14583MiB/92%
+[18:38:10 + 2646.8s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/96%;14583MiB/88%
+[18:38:40 + 2676.9s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/100%;14583MiB/88%
+[18:38:50 + 2686.3s] [gptoss_gen] progress done=350/1000 docs_per_min=26.39 tok_per_s=148.4 errors=0 gpu=14677MiB/88%;14583MiB/88%
+[18:39:10 + 2706.9s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/87%;14583MiB/91%
+[18:39:40 + 2737.0s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/88%;14583MiB/88%
+[18:39:42 + 2739.1s] [gptoss_gen] progress done=375/1000 docs_per_min=26.52 tok_per_s=149.1 errors=0 gpu=14677MiB/88%;14583MiB/100%
+[18:40:10 + 2767.0s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/99%;14583MiB/100%
+[18:40:35 + 2791.4s] [gptoss_gen] progress done=400/1000 docs_per_min=26.65 tok_per_s=149.5 errors=0 gpu=14677MiB/88%;14583MiB/88%
+[18:40:40 + 2797.1s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/92%;14583MiB/85%
+[18:41:10 + 2827.1s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/90%;14583MiB/100%
+[18:41:26 + 2842.2s] [gptoss_gen] progress done=425/1000 docs_per_min=26.8 tok_per_s=151.6 errors=0 gpu=14677MiB/88%;14583MiB/89%
+[18:41:41 + 2857.2s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/88%;14583MiB/100%
+[18:42:11 + 2887.2s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/100%;14583MiB/100%
+[18:42:21 + 2897.9s] [gptoss_gen] progress done=450/1000 docs_per_min=26.81 tok_per_s=151.6 errors=0 gpu=14677MiB/84%;14583MiB/88%
+[18:42:41 + 2917.2s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/88%;14583MiB/100%
+[18:43:11 + 2947.3s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/76%;14583MiB/100%
+[18:43:16 + 2952.4s] [gptoss_gen] progress done=475/1000 docs_per_min=26.84 tok_per_s=151.3 errors=0 gpu=14677MiB/92%;14583MiB/88%
+[18:43:41 + 2977.3s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/87%;14583MiB/87%
+[18:44:11 + 3007.4s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/100%;14583MiB/92%
+[18:44:11 + 3008.0s] [gptoss_gen] progress done=500/1000 docs_per_min=26.85 tok_per_s=151.1 errors=0 gpu=14677MiB/100%;14583MiB/88%
+[18:44:41 + 3037.4s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/100%;14583MiB/100%
+[18:45:09 + 3065.3s] [gptoss_gen] progress done=525/1000 docs_per_min=26.82 tok_per_s=150.7 errors=0 gpu=14677MiB/88%;14583MiB/88%
+[18:45:11 + 3067.5s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/88%;14583MiB/100%
+[18:45:41 + 3097.5s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/88%;14583MiB/89%
+[18:45:58 + 3114.3s] [gptoss_gen] progress done=550/1000 docs_per_min=26.97 tok_per_s=153.3 errors=0 gpu=14677MiB/89%;14583MiB/88%
+[18:46:11 + 3127.6s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/90%;14583MiB/100%
+[18:46:41 + 3157.6s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/100%;14583MiB/90%
+[18:46:55 + 3171.2s] [gptoss_gen] progress done=575/1000 docs_per_min=26.94 tok_per_s=152.9 errors=0 gpu=14677MiB/100%;14583MiB/89%
+[18:47:11 + 3187.7s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/88%;14583MiB/88%
+[18:47:41 + 3217.7s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/94%;14583MiB/88%
+[18:47:51 + 3228.1s] [gptoss_gen] progress done=600/1000 docs_per_min=26.92 tok_per_s=152.5 errors=0 gpu=14677MiB/88%;14583MiB/85%
+[18:48:11 + 3247.8s] [gptoss_gen] heartbeat ram=19.3GB gpu=14677MiB/88%;14583MiB/90%
+[18:48:41 + 3277.8s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/91%;14583MiB/91%
+[18:48:51 + 3287.7s] [gptoss_gen] progress done=625/1000 docs_per_min=26.84 tok_per_s=151.9 errors=0 gpu=14677MiB/92%;14583MiB/88%
+[18:49:11 + 3307.9s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/68%;14583MiB/78%
+[18:49:41 + 3337.9s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/94%;14583MiB/91%
+[18:49:46 + 3342.7s] [gptoss_gen] progress done=650/1000 docs_per_min=26.86 tok_per_s=152.9 errors=0 gpu=14677MiB/88%;14583MiB/85%
+[18:50:11 + 3368.0s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/87%;14583MiB/61%
+[18:50:39 + 3395.6s] [gptoss_gen] progress done=675/1000 docs_per_min=26.91 tok_per_s=153.8 errors=0 gpu=14677MiB/100%;14583MiB/88%
+[18:50:41 + 3398.0s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/100%;14583MiB/100%
+[18:51:11 + 3428.1s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/100%;14583MiB/89%
+[18:51:31 + 3447.4s] [gptoss_gen] progress done=700/1000 docs_per_min=26.98 tok_per_s=153.7 errors=0 gpu=14677MiB/100%;14583MiB/63%
+[18:51:41 + 3458.1s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/85%;14583MiB/60%
+[18:52:12 + 3488.2s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/100%;14583MiB/100%
+[18:52:26 + 3502.3s] [gptoss_gen] progress done=725/1000 docs_per_min=26.99 tok_per_s=153.4 errors=0 gpu=14677MiB/87%;14583MiB/100%
+[18:52:42 + 3518.2s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/100%;14583MiB/66%
+[18:53:12 + 3548.3s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/92%;14583MiB/99%
+[18:53:21 + 3558.1s] [gptoss_gen] progress done=750/1000 docs_per_min=26.99 tok_per_s=153.0 errors=0 gpu=14677MiB/88%;14583MiB/88%
+[18:53:42 + 3578.3s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/88%;14583MiB/90%
+[18:54:12 + 3608.3s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/94%;14583MiB/93%
+[18:54:17 + 3613.5s] [gptoss_gen] progress done=775/1000 docs_per_min=26.99 tok_per_s=153.8 errors=0 gpu=14677MiB/94%;14583MiB/93%
+[18:54:42 + 3638.4s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/92%;14583MiB/0%
+[18:55:12 + 3668.4s] [gptoss_gen] heartbeat ram=19.4GB gpu=14677MiB/92%;14583MiB/0%
+[18:55:32 + 3688.7s] [gptoss_gen] RESULT binary="source" servers=[[8080, 16], [8081, 16]] docs=799 errors=0 left=201 gen_s=1798.1 docs_per_min=26.66 tok_per_s=154.2
+[18:55:32 + 3688.7s] [done] BEGIN

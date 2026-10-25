@@ -37,3 +37,20 @@ Source code ở commit `a797d70`, input/code SHA và kernel ledger trong
 Raw import tại `raw/run{1,2}/generations/`, output xử lý/chấm tại `run{1,2}/`.
 Chỉ chọn official khi đủ 2 × 1000/model và kiểm toàn bộ output, không dùng pilot
 100 mẫu thay thế kết quả chính thức.
+
+
+## Sự cố coverage và chạy bù
+
+Bốn kernel đầu đều COMPLETE và pull exit 0, nhưng gpt-oss chỉ sinh 799/800 trên
+1000 job/kernel: run 1 đủ 500/shard, run 2 chỉ 299/300. `RESULT left=201/200`,
+errors=0; guard 75 phút dừng nhận request từ phút 60 do drain 900 s. Budget ban đầu
+quên cộng cửa sổ drain; tốc độ full 26.66/28.74 docs/min cũng thấp hơn pilot 32.85.
+Không coi status COMPLETE là đủ và không chấm subset thiếu như full.
+
+Giữ nguyên 1599 output gpt-oss đã sinh. Chạy bù **đúng 401 ID run 2**, hai shard
+201/200 trên `minhtran0601`, prompt so khớp từng JSON với bundle ban đầu, cùng
+model/GGUF/seed/params/SLOTS, chỉ tăng ngân sách có tính drain. Mỗi kernel guard
+70 phút = đủ setup + work × 1.3 + drain 15 phút. Không xem output metric để chọn ID.
+Chi tiết tại `resume1/manifest.json`; mỗi source có expected IDs, union cuối phải
+đủ 1000/run, giao rỗng. Log ban đầu trong `generation_logs/`, lỗi validation đầu
+trong `process_initial_failed.log`, không xóa hoặc che sự cố. Kết luận chỉ sau khi ghép đủ/chấm đủ.

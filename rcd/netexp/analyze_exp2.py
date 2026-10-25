@@ -63,7 +63,7 @@ def load(d: Path) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", type=Path, default=Path("results/official/exp2"))
+    ap.add_argument("--root", type=Path, default=Path("results/official/exp2/no_honeydata_wait"))
     a = ap.parse_args()
     runs = {(m.group(1), int(m.group(2))): load(d) for d in sorted(a.root.iterdir())
             if (m := RUN_RE.match(d.name)) and (d / "meta.json").exists()}

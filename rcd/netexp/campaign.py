@@ -33,7 +33,7 @@ def runs(rep: int, legacy_reps: int, tls: bool):
     for env_name in ("nosat", "sat"):
         yield f"exp4 one_{env_name}", lambda e=env_name: run_exp1.run_one(
             "one", e, rep, 120, 10, 0, ROOT / "results/official/exp4", extra_env=RPI_ENV)
-    yield "exp2 blocking", lambda: run_exp2.run_one("blocking", rep, 125, ROOT / "results/official/exp2")
+    yield "exp2 blocking", lambda: run_exp2.run_one("blocking", rep, 125, run_exp2.OFFICIAL)
     if rep <= legacy_reps:
         for env_name in ("nosat", "sat"):
             yield f"exp1 one_{env_name}_hscut", lambda e=env_name: run_exp1.run_one(

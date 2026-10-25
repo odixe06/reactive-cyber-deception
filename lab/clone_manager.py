@@ -30,7 +30,7 @@ from pydantic import BaseModel
 
 IMAGES = Path(os.environ.get("RCD_IMAGES", "/work/lab/images"))
 RUNTIME = Path(os.environ.get("RCD_VM_RUNTIME", "/var/lib/rcd-vms"))
-GOLDEN = {"victim1": IMAGES / "victim-golden.qcow2"}
+GOLDEN = {"victim1": Path(os.environ.get("RCD_GOLDEN_IMAGE", str(IMAGES / "victim-golden.qcow2")))}
 VICTIM_MAC = "00:00:00:00:00:01"
 CLONE_PORTS = list(range(20, 30))
 VM_MEM_MB = int(os.environ.get("RCD_VM_MEM_MB", "2048"))   # authors' KVM code: 2048 MiB, 1 vCPU

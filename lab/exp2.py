@@ -81,7 +81,8 @@ def main():
             json.dump(insts, fh, indent=2)
         with open(f"{args.out}/meta.json", "w") as fh:
             json.dump({"count": args.count, "delay": args.delay, "finished": time.time(),
-                       "vm_mem_mb": int(os.environ.get("RCD_VM_MEM_MB", "2048"))}, fh, indent=2)
+                       "vm_mem_mb": int(os.environ.get("RCD_VM_MEM_MB", "2048")),
+                       "golden_image": os.environ.get("RCD_GOLDEN_IMAGE", "/work/lab/images/victim-golden.qcow2")}, fh, indent=2)
         # server-side logs of each VM, read through the management network
         key = "/work/results/keys/client_key"
         for name, i in insts.items():

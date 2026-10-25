@@ -8,15 +8,21 @@ from __future__ import annotations
 
 import argparse
 import os
+import shlex
 from pathlib import Path
 
 from .run_exp1 import ROOT, HostMonitor, fresh_run_dir, sh, start_stack
 
 CONFIG = {"async": "exp2.yaml", "blocking": "exp2_blocking.yaml", "honeydata": "exp2_honeydata.yaml"}
+OFFICIAL = ROOT / "results/official/exp2/no_honeydata_wait"
+EXP2_GOLDEN = "/work/lab/images/victim-no-honeydata.qcow2"
 
 
-def run_one(mode: str, rep: int, count: int, out_root: Path, extra_env: dict | None = None, tag: str = "") -> Path:
-    run = out_root / f"{mode}{tag}_r{rep}"
+def run_one(mode: str, rep: int, count: int, out_root: Path, extra_env: dict | None = None, tag: str = "",
+            golden_image: str | None = None) -> Path:
+    run = out_root.resolve() / f"{mode}{tag}_r{rep}"
+    if golden_image is None and mode == "blocking":
+        golden_image = EXP2_GOLDEN
     if not fresh_run_dir(run):
         return run
     env = {"RUN_DIR": f"./{run.relative_to(ROOT)}", "RCD_CONFIG": CONFIG[mode], **(extra_env or {})}
@@ -24,7 +30,8 @@ def run_one(mode: str, rep: int, count: int, out_root: Path, extra_env: dict | N
         return run
     mon = HostMonitor(run / "host_samples.csv")
     mon.start()
-    r = sh(f"docker exec rcd-lab python3 /work/lab/exp2.py --count {count} --out /work/{run.relative_to(ROOT)}",
+    vm_env = f"-e RCD_GOLDEN_IMAGE={shlex.quote(golden_image)} " if golden_image else ""
+    r = sh(f"docker exec {vm_env}rcd-lab python3 /work/lab/exp2.py --count {count} --out /work/{run.relative_to(ROOT)}",
            env, check=False, timeout=1200)
     mon.stop.set()
     (run / "lab_stdout.txt").write_text(r.stdout + r.stderr)
@@ -39,11 +46,12 @@ def main() -> None:
     ap.add_argument("--modes", nargs="+", default=["blocking"], help="blocking = paper text + authors' code (fidelity-audit)")
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--count", type=int, default=125, help="Fig. 5: ~125 packets")
-    ap.add_argument("--out", type=Path, default=ROOT / "results/official/exp2")
+    ap.add_argument("--out", type=Path, default=OFFICIAL)
+    ap.add_argument("--golden-image", help="golden image inside lab; blocking default skips unused honeydata wait")
     a = ap.parse_args()
     for rep in range(1, a.reps + 1):
         for mode in a.modes:
-            run_one(mode, rep, a.count, a.out)
+            run_one(mode, rep, a.count, a.out, golden_image=a.golden_image)
 
 
 if __name__ == "__main__":

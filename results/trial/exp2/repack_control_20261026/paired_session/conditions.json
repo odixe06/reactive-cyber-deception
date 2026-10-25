@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/home/odixe/Tools/miniconda3/envs/rcd/bin/python",
+    "-c",
+    "import subprocess; from pathlib import Path\nfor rep in range(1,4):\n branches=[(\"repack_control_20261026\",\"victim-repacked-control.qcow2\"),(\"no_honeydata_wait_20261025\",\"victim-no-honeydata.qcow2\")]\n if rep%2==0: branches.reverse()\n for name,image in branches:\n  subprocess.run([\"docker\",\"exec\",\"rcd-lab\",\"python3\",\"/work/lab/exp2_boot_bench.py\",\"--reps\",\"1\",\"--golden\",f\"/work/lab/images/{image}\",\"--out\",f\"/work/results/trial/exp2/{name}/paired_repack/r{rep}\"],check=True)"
+  ],
+  "started": 1792949450.8990955,
+  "host": "7.0.0-38-generic",
+  "clocksource": "tsc",
+  "ntp_changed": false,
+  "paused_generator_pids": [],
+  "finished": 1792949488.8381896,
+  "exit_code": 0,
+  "resumed_generator_pids": [],
+  "clock_steps": [],
+  "monotonic_vs_raw_error_pct": -0.0013845073365215121,
+  "clock_ok": true,
+  "host_cpu_mean": 8.05345744680851
+}

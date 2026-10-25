@@ -2,6 +2,9 @@
 
 Những điều đã đo hoặc thử ra, để không phải khám phá lại. Mỗi mục: hiện tượng → nguyên nhân / cách xử lý. Lựa chọn kỹ thuật kèm lý do nằm ở [deviations.md](deviations.md); chi tiết tự host LLM ở [llm-hosting.md](llm-hosting.md).
 
+Bài học thực hành, thất bại cần tránh và mức chắc chắn của nguyên nhân:
+[lessons-learned.md](lessons-learned.md).
+
 ## Mạng / controller
 
 - OpenFlow/OVS không set được `tcp_seq/ack` → dịch trong controller (code tác giả cũng vậy).
@@ -39,7 +42,40 @@ Những điều đã đo hoặc thử ra, để không phải khám phá lại. 
 
 - Exp2 KPI#2 nhạy với tải nền trên host (2026-10-23): lượt có phân tích/vẽ chạy song song (CPU host TB 9–77 %) cho KPI#2 11.8–17.2 s; lượt sạch (CPU 3–5 %) 7.2–9.7 s. Các lần đo khác của lượt 6 cũng có CPU host 40–81 %. → Khi campaign chạy **không chạy gì nặng song song** (kể cả phân tích, script đọc file lớn); lượt bị tải chuyển vào `results/trial/*/host_load/`. `rtt_max` = KPI#2 là đúng thiết kế: ở chế độ blocking, gói của attacker chờ VM boot.
 
+## TLS native — các nguyên nhân đã tách
+
+- Chuyển backend qua CRIU sau frontend TCP cố định giữ phiên; PCAP private kiểm
+  dịch vụ chuyển thực sự. H2 cần multiplex và shaping đúng chiều để tiến gần
+  throughput Table 2; OVS public forwarding giảm đường đi qua controller.
+- FQ pacing và CPU affinity không cải thiện bộ tiêu chí, đã giữ mọi lượt lỗi.
+  KS strict vẫn trượt cả control–control; chưa thể quy mọi lệch cho migration.
+  Kết quả và giới hạn tại [tổng hợp TLS](../results/trial/exp1_tls/comparison_20261026/README.md),
+  nguyên nhân đã biết/chưa biết và cách tránh lặp tại [bài học](lessons-learned.md).
+
+## Exp2 — boot guest
+
+- Trên host native 2026-10-25, `systemd-analyze blame` chỉ ra dịch vụ honeydata của
+  rebuild chờ ổ ISO không tồn tại, trong khi Exp2 không dùng LLM. Golden riêng mask
+  dịch vụ này giữ cold boot/CoW/readiness và qua 3 cặp full Exp2; đã chọn chính thức.
+  Số đo và provenance ở [results.md](results.md#exp2--phương-án-chính-từ-2026-10-25),
+  chi tiết boot ở [trial](../results/trial/exp2/boot_profile_20261025/README.md).
+  Dùng `blame` cạnh `critical-chain`, không cộng thời gian các unit chạy song song
+  ([systemd-analyze](https://www.freedesktop.org/software/systemd/man/258/systemd-analyze.html)).
+
 ## Exp3
+
+- JSON-field renderer tăng FC nhưng dấu chấm của tên/viết tắt giả làm lệch căn
+  câu, khiến CC index giảm dù CC best-match cao. Quy tắc định dạng theo phong
+  cách trường gốc tăng CC pilot; full giữ fixed-rule và thêm Faker-style control,
+  faithful chấm cùng runtime, 900 ID ngoài pilot. Đây là xử lý ngoài bài;
+  [trial](results-trial.md), [bài học](lessons-learned.md#exp3--honeydata).
+
+- **Trial hậu xử lý 2026-10-25:** bỏ wrapper không kéo CC lên, FC Llama còn giảm;
+  điền placeholder theo mapping bằng Faker giải quyết residue gpt-oss nhưng CC gần
+  như không đổi. Không chọn làm chính. Số đo đủ 2 × 1000/model và giới hạn ở
+  [wrappers](../results/trial/exp3/wrappers_20261025/README.md),
+  [residue](../results/trial/exp3/residue_20261025/README.md). Placeholder tự thêm
+  ngoài mapping được giữ để báo lỗi, không âm thầm bỏ tài liệu khó.
 
 - SS ≈ 1 − tỉ lệ từ bị thay (r = 0.94). Biến thể metric chính: CC = `CC_bert_text_idx`, SS = `SS_doc` (+ `SS_corpus`). Evaluate BERT trên CPU ~25 phút / ~47k câu (v2 dài gấp ~5) → chạy trên Kaggle GPU: 2 run × 2 file trong 6.5 phút (`kaggle/eval_notebook.py`).
 - Llama-3-8B v2: 530 / 504 trên 1000 tài liệu còn sót placeholder (`residue`), FC 0.823 (bài 0.905). Không phải bị cắt (mọi tài liệu `finish=stop`): model **chép nguyên một phần template** (`[[NAME_4]]`, `[[EMAIL_1]]`…; trung bình 5.6, tối đa 65 placeholder/tài liệu, nhiều nhất NAME/EMAIL/EMPLOYEE_ID). FC nhóm sót 0.783, nhóm đủ 0.868. gpt-oss chỉ sót ở 6 % tài liệu.
@@ -61,5 +97,5 @@ Những điều đã đo hoặc thử ra, để không phải khám phá lại. 
 ## Khác
 
 - pandas `df.flags` là thuộc tính → `df["flags"]`. File container tạo trong `/work` thuộc root → runner `chown` / xóa qua `docker exec rcd-lab`.
-- **Không chạy việc khác trên máy trong lúc campaign đo** (kể cả build image, phân tích, container thử): lần chạy trùng thời gian bị xóa để chạy lại. Muốn làm việc nặng → `touch results/campaign.stop`, đợi campaign dừng.
+- **Không chạy việc khác trên máy trong lúc campaign đo** (kể cả build image, phân tích, container thử): lần chạy trùng thời gian chuyển trial kèm lý do trước khi chạy lại trong thư mục mới. Muốn làm việc nặng → `touch results/campaign.stop`, đợi campaign dừng.
 - `pgrep -f <mẫu>` trong một vòng `bash -c` khớp chính dòng lệnh chứa mẫu → vòng chờ không bao giờ kết thúc; chờ theo PID.

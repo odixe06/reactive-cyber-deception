@@ -1,0 +1,54 @@
+# Bài học rút ra
+
+Ghi cả thành công và thất bại; phân biệt nguyên nhân đã kiểm chứng với giả thuyết.
+Số đo đầy đủ ở [results.md](results.md), [results-trial.md](results-trial.md),
+PCAP/log/manifest ở từng trial. Cơ chế ngoài bài được khai báo trong
+[deviations.md](deviations.md). Cập nhật mục tương ứng khi có bằng chứng mới,
+không xóa thất bại cũ hoặc chỉ giữ lượt đẹp.
+
+## TLS / đo mạng
+
+| Đã thử / kết quả | Nguyên nhân, mức chắc chắn | Lần sau thực hiện |
+|---|---|---|
+| Redirect TCP sang instance dịch vụ mới: phiên mã hóa gãy | **Đã xác nhận:** instance honey không có khóa/trạng thái TLS/SSH/HTTP2/MQTT của victim; rewrite seq/ack không đủ | Kiểm phiên tầng ứng dụng và traffic trên honey, không chỉ TCP/RST. Cơ chế chuyển trạng thái phải ghi ngoài bài; xem [trial trước audit](results-trial.md#exp1--giao-thức-mã-hóa--adaptive-window-423-table-2) |
+| CRIU direct giữ phiên nhưng RTT/Th/KS lệch | **Đã quan sát:** ACK pattern sau TCP_REPAIR khác đối chứng, delayed-ACK kernel không được giữ tương đương. Chưa chứng minh đây là toàn bộ nguyên nhân H2 giảm Th | Giữ matched/repeat control và phân tích ACK; tách dấu vết kernel socket khỏi trạng thái ứng dụng. [Findings CRIU](findings.md#criu-exp1-mã-hóa) |
+| Chuyển cả VM giữ phiên, vẫn chưa đạt KS/Th như bài | **Đã đo:** VM mang kernel nhưng workload và phép so giữa lượt vẫn gây lệch; control–control cũng trượt. Chưa đủ bằng chứng quy KS cho migration | Kiểm control noise trước đổi cơ chế chuyển; không xem live migration là bảo đảm toàn bộ Table 2. [VM native](../results/trial/exp1_tls/vm_native_20261025/README.md) |
+| H2 một stream chỉ ~11.9 Mbit/s; multiplex + return shaping tăng tải gần 50 Mbit/s | **Đã kiểm:** response 256 KiB/RTT ~150 ms giới hạn tải tuần tự khoảng 14 Mbit/s; TBF cũ nằm chiều upload, chưa shape trực tiếp download | Ghi concurrency/object size, hướng bulk và qdisc cả hai phía; so control cùng workload. Đừng quy tăng Th do đổi tải cho migration. [Multiplex](../results/trial/exp1_tls/duplex_multiplex_20261025/README.md) |
+| Frontend TCP cố định + backend CRIU + OVS/16 stream: Th/RTT gần bài, backend thực sự chuyển | **Đã kiểm:** giữ public socket, chuyển private service/socket; PCAP sau handover hết payload victim, có payload honey ở 8/8 lượt thành công. OVS giảm packet-in của public flow | Kiểm cả private PCAP và app session; ghi rõ relay/private switch/CRIU/OVS ngoài bài. Chưa chọn chính do KS. [Tổng hợp](../results/trial/exp1_tls/comparison_20261026/README.md) |
+| MQTT CRIU trên native lỗi; bản broker lab tương thích chuyển được | **Đã có log:** AppArmor chặn config `/dev/shm`, sau đó chặn UNIX seqpacket của CRIU parasite. Helper cũ còn chờ tiến trình không bị kill sau dump lỗi | Đọc log dump trước sửa giao thức. Dùng đường dẫn config chuẩn; executable copy riêng cùng binary dưới profile lab, ghi provenance. Chỉ waitpid sau dump thành công. [Trial](../results/trial/exp1_tls/tcp_proxy_mqtt_compat_20261025/README.md) |
+| Thêm fq pacing: trượt throughput và KS | **Đã đo:** ΔTh −2.99%, p min ~6.48e-142 dù kernel nhận qdisc. **Chưa xác định** nguyên nhân vi mô; chưa đủ kết luận microburst là nguồn lỗi chính | Qdisc được cài thành công chưa chứng minh hiệu quả; giữ matched control và bỏ phương án kém theo số đo. [Trial](../results/trial/exp1_tls/fq_pacing_20261026/README.md) |
+| Pin ứng dụng CPU 2: ΔRTT +4.42 ms, KS vẫn trượt | **Đã đo** cấu hình pin chung core; **chưa cô lập** đóng góp scheduler/OVS/contending processes | Không mặc định affinity giảm jitter. Kiểm RTT cùng Th/KS; không chọn khi một tiêu chí mới trượt. [Trial](../results/trial/exp1_tls/cpu_affinity_20261026/README.md) |
+| MQTT một lượt đạt KS, nhưng control–control vẫn trượt; H2 median p cao nhưng min thấp | **Đã kiểm:** kết quả nhạy pairing/windows; bài thiếu raw PCAP và cách aggregate. Nhiều phép thử làm tiêu chí “mọi p>0.10” rất nghiêm; IPI cũng có phụ thuộc | Không chọn N=1 may mắn, không thay min bằng median, không bỏ cửa sổ xấu/đổi ngưỡng. Cần artefact Table 2 của tác giả để đối chiếu định nghĩa, hiện KS vẫn mở. [Phân tích](../results/trial/exp1_tls/comparison_20261026/README.md) |
+| So trước/sau trong một phiên và đồng hồ WSL tạo kết luận sai | **Đã kiểm:** pre còn handshake/slow-start; WSL realtime nhảy giây dù process không đứng, tên clocksource đúng vẫn chưa đủ | Kiểm clock bằng probe và monitor suốt lô, tách cohort host, giữ trial bị nhiễu. Native `tsc` đã ổn; không áp workaround WSL lên native. [Findings](findings.md), [restart](operation/restart.md) |
+
+## Exp2 / khởi tạo VM
+
+| Đã thử / kết quả | Nguyên nhân, mức chắc chắn | Lần sau thực hiện |
+|---|---|---|
+| Golden Exp2 chậm vì chờ honeydata không dùng; mask + repack giảm thời gian, đã chọn | **Đã kiểm:** unit honeydata chờ ISO ~2.040 s trong Exp2 không LLM. 3 cặp full và control repack hỗ trợ bỏ overhead này | Đo `blame` cùng `critical-chain` và readiness cả hai port; không cộng thời gian unit chạy song song. Giữ image gốc cho demo LLM. [Boot profile](../results/trial/exp2/boot_profile_20261025/README.md) |
+| Sửa qua raw làm image 351 MiB → ~1.1 GiB, không chỉ thay mask | **Đã xác nhận:** layout/compression cũng đổi. Control repack-only có guest bytes giống golden gốc qua `qemu-img compare` | Ghi SHA/footprint và control tách biến; không quy toàn bộ giảm 33.8% cho mask hoặc nén image rồi gộp số cũ. [Control](../results/trial/exp2/repack_control_20261026/README.md) |
+| Boot nhanh hơn nhưng blocking vẫn làm attacker chờ | **Theo thiết kế đã kiểm:** gói alert bị giữ đến khi clone sẵn sàng; rtt_max đi cùng boot time | Báo KPI#2 riêng latency attacker; không gọi tái lập đường latency phẳng Fig. 5. Không dùng prewarm/snapshot thay cold boot mà không khai báo. [Kết quả](results.md#exp2--phương-án-chính-từ-2026-10-25) |
+
+## Exp3 / honeydata
+
+| Đã thử / kết quả | Nguyên nhân, mức chắc chắn | Lần sau thực hiện |
+|---|---|---|
+| Bỏ wrapper lồng nhau không cải thiện CC, FC Llama còn giảm | **Đã chấm 2 × 1000/model:** wrapper trước đó vô tình ảnh hưởng thống kê format; sửa biểu hiện không giải quyết nội dung/placeholder | Giữ raw và so paired mọi tài liệu; không thêm lại text rác chỉ để tăng FC. [Wrappers](../results/trial/exp3/wrappers_20261025/README.md) |
+| Điền residue bằng Faker: gpt-oss hết placeholder nhưng CC gần như không tăng | **Đã kiểm:** CC lệch do nhiều yếu tố ngoài placeholder. Placeholder do model tự thêm không có mapping để điền đúng nghĩa | Chỉ sửa placeholder có mapping; báo cả residue chưa xử lý và giới hạn nhất quán entity, không loại tài liệu khó. [Residue](../results/trial/exp3/residue_20261025/README.md) |
+| Prompt JSON-fields strict: Llama 0/100 hợp lệ mỗi run, gpt-oss 100/100 | **Raw xác nhận:** Llama sinh câu dẫn/fence/key khác hoặc thiếu; JSON hợp lệ cú pháp chưa đủ đúng schema. Chưa kiểm kiểu chất lượng giá trị chỉ qua strict success | Đếm cả inference coverage và schema/field validity, giữ raw/lỗi. Không chấm riêng mẫu qua parser để làm đẹp điểm. [Pilot](../results/trial/exp3/fields_json_20261025/README.md) |
+| Parser + renderer + typed fallback tăng FC nhưng giảm CC | **Đã kiểm:** tên/viết tắt giả thêm dấu kết câu; ví dụ 48→57 câu, lệch căn i↔i dù thân giữ nguyên và CC best-match cao | Đọc số câu/biến thể chẩn đoán trước kết luận model kém ngữ nghĩa. Ghi tỉ lệ model/fallback; renderer đảm bảo format không phải công lao riêng LLM. [Repaired](../results/trial/exp3/fields_repaired_20261025/README.md) |
+| Sentence-style tăng CC pilot ~0.95, FC ~0.987 | **Paired pilot xác nhận:** bỏ kết câu giả thêm khi trường gốc không có giúp giữ căn câu; metric/splitter/encoder không đổi. Full kiểm ở lô riêng | Cố định rule trước full, thêm Faker cùng renderer/style control, báo 900 ID ngoài 100 pilot. Không dùng pilot thay 1000 tài liệu hoặc quy mọi điểm tăng cho LLM. [Pilot](../results/trial/exp3/fields_sentence_style_20261026/README.md), [full](../results/trial/exp3/fields_full_20261026/README.md) |
+| Groq probe được nhưng pilot gặp TPM 429; Gemini resume còn dòng lỗi cũ | **Đã có log:** API vẫn có quota; số dòng JSONL không bằng số ID thành công duy nhất | Kiểm quota thực tế, resume theo successful ID; không xóa raw lỗi để đủ số dòng. Dùng self-host khi cần full batch, kiểm coverage trước scoring. [Gemini](results.md#exp3--honeydata), [Groq pilot](../results/trial/exp3/fields_json_20261025/README.md) |
+
+## Vận hành / lưu bằng chứng
+
+- Chạy phép đo mạng một mình; pause watcher/generator local và tự resume khi exit/lỗi.
+  Remote GPU vẫn chạy. Giữ `conditions.json`, log và mọi lượt lỗi; không xóa dữ liệu
+  nhiễu chỉ để chạy lại cùng tên. Tách Linux native khỏi WSL.
+- Kernel/dataset title trùng từng làm push trả 409: dùng slug khác cho scorer,
+  kiểm upload/status; push trả thành công chưa bằng score đủ coverage. Mọi kernel
+  cần guard theo tốc độ **đã đo**, ledger owner/slug và pull kiểm đủ file.
+- Raw output cùng slug trên account khác có thể ghi đè cache `kaggle/out/<slug>`:
+  import/copy log và hash provenance vào trial trước khi tái dùng slug/cache.
+- Chỉ dùng `docs/README.md` làm đầu mối; bàn giao mô tả trạng thái cuối thật sự,
+  kết quả trong results, bài học tại đây. Không để thông tin quan trọng chỉ trong chat.

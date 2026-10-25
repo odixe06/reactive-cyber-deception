@@ -2,6 +2,33 @@
 
 > Bản đồ thư mục (đợt nào thuộc thí nghiệm nào, sai/thử gì): [results/trial/README.md](../results/trial/README.md).
 
+## Trial tối ưu 25–26/10/2026
+
+Mỗi phương án có README ghi kỹ thuật ngoài bài, cấu hình, dữ liệu, lệnh, kết quả,
+quyết định. Chỉ phương án được kiểm và lựa chọn mới đưa vào official.
+
+- **Exp2:** [phân rã boot](../results/trial/exp2/boot_profile_20261025/README.md),
+  [mask chờ ISO + repack](../results/trial/exp2/no_honeydata_wait_20261025/README.md),
+  [control repack](../results/trial/exp2/repack_control_20261026/README.md).
+  Phương án thứ hai đã chọn sau 3 cặp full; số liệu tại [results.md](results.md).
+- **TLS:** [bảng tổng hợp mọi phương án](../results/trial/exp1_tls/comparison_20261026/README.md)
+  gồm VM, proxy/CRIU, multiplex/duplex, OVS 4/16 stream, MQTT compatibility,
+  FQ pacing, CPU affinity. Đã đo 1 redirect + 2 control/cấu hình; tốt nhất H2
+  ~49.733 Mbit/s, ΔTh 0%, nhưng KS trượt cả control–control. Chưa promote.
+- **Exp3 hậu xử lý:** [wrappers](../results/trial/exp3/wrappers_20261025/README.md),
+  [residue + Faker](../results/trial/exp3/residue_20261025/README.md) đủ 2 × 1000/model,
+  không chọn do CC không cải thiện.
+- **Exp3 prompt/renderer:** [JSON-fields](../results/trial/exp3/fields_json_20261025/README.md),
+  [parser + typed fallback](../results/trial/exp3/fields_repaired_20261025/README.md),
+  [sentence-style](../results/trial/exp3/fields_sentence_style_20261026/README.md).
+  Pilot đủ 2 × 100/model; parser strict Llama lỗi, repair tăng FC nhưng giảm CC;
+  style giữ căn câu giúp CC ~0.95. Không dùng pilot thay corpus chính.
+- **Exp3 full:** [2 × 1000/model + Faker-style control](../results/trial/exp3/fields_full_20261026/README.md),
+  giữ quy tắc pilot, báo tỉ lệ model/fallback và 900 ID ngoài tập thiết kế.
+  Trạng thái vận hành tại [handover](operation/handover.md), kết luận trong README.
+
+## Lượt trước rà soát 2026-10-21
+
 > **Chỉ để kiểm tra hệ thống hoạt động** (user, 2026-10-21). Các số dưới đây chạy với cấu hình *trước* khi rà soát độ trung thành ([fidelity-audit.md](fidelity-audit.md)): 3 lần/cấu hình, 300/400/299 gói, bắt tay honey lúc cắt, VM 512 MiB, Exp2 async + blocking, Exp3 trên corpus v1 với model ngoài bài. **Không dùng để so sánh với bài.** Kết quả chính thức: [results.md](results.md). Dữ liệu: `results/trial/`.
 
 Cập nhật 2026-10-21. Số liệu gốc: `results/trial/exp*/pre_audit/summary.csv|txt|json`; hình: `results/trial/exp1/pre_audit/fig4_controller.png`, `fig4_host.png`, `results/trial/exp2/pre_audit/fig5.png`, `results/trial/exp3/pre_audit/fig6.png`, `results/trial/exp4/pre_audit/fig4_controller.png`. Đánh giá lại Exp3 v1: `python -m rcd.honeydata.evaluate --gen-dir results/trial/exp3/pre_audit/generations --out-dir results/trial/exp3`. Lựa chọn khi bài bỏ ngỏ: [deviations.md](deviations.md).

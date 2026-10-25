@@ -4,6 +4,24 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 
 | Thư mục | Thí nghiệm | Thời gian | Sai / thử điều gì |
 |---|---|---|---|
+| `exp1_tls/cpu_affinity_20261026/` | TLS scheduling | 2026-10-26 | Pin process Mininet ứng dụng vào CPU 2, giữ OVS/16 stream/shaping/KS; pause watcher local, không đổi host governor |
+| `exp1_tls/comparison_20261026/` | Tổng hợp TLS native | 2026-10-26 | Bảng matched/repeat control qua 7 phương án; Th gần bài, KS strict vẫn mở, không promote |
+| `exp3/fields_full_20261026/` | Exp3 đầy đủ 2 × 1000/model | 2026-10-26 | Mở rộng pipeline pilot fixed-rule, 2 shard/model; giữ raw/fallback/provenance và thêm control Faker cùng định dạng |
+| `exp1_tls/fq_pacing_20261026/` | TLS packet pacing | 2026-10-26 | Giữ OVS proxy/16 stream/duplex TBF, thêm fq maxrate public frontend, matched + repeat control; không đổi KS |
+| `exp2/repack_control_20261026/` | Exp2 disk control | 2026-10-26 | Guest data giống golden gốc, chỉ convert/repack qcow2 để tách layout/compression khỏi mask chờ ISO; boot-only |
+| `exp3/fields_sentence_style_20261026/` | Exp3 formatting | 2026-10-26 | Cùng raw fields; bỏ kết câu do giá trị giả thêm khi trường gốc không có, giữ metric CC/index; đếm thay đổi/fallback |
+| `exp1_tls/tcp_proxy_mqtt_compat_20261025/` | MQTT runtime native | 2026-10-25 → 26 | Broker copy riêng cho lab dưới profile container để CRIU hoạt động; giữ bytecode phiên bản/QoS/rate, ghi rõ ngoài bài |
+| `exp1_tls/dataplane_proxy_20261025/` | TLS forwarding | 2026-10-25 | Sau bắt tay: 2 public OVS flow + IDS mirror, private backend vẫn CRIU; 4 H2 stream/shaping như trial trước |
+| `exp1_tls/dataplane_proxy16_20261025/` | TLS concurrency | 2026-10-25 | Cùng public OVS forwarding, tăng 4→16 H2 stream trên 1 kết nối, giữ shaper/metric |
+| `exp3/fields_repaired_20261025/` | Exp3 pilot 2 × 100/model | 2026-10-25 | JSON object extraction + canonical key + template renderer + typed Faker fallback; paired cùng 100 ID, báo tỉ lệ trường thực sự từ model |
+| `exp1_tls/vm_native_20261025/` | TLS baseline native | 2026-10-25 | VM migration basic trên cùng host với proxy; không gộp 6 lượt WSL cũ; repeat control |
+| `exp1_tls/duplex_multiplex_20261025/` | HTTP/2 workload | 2026-10-25 | 4 stream cùng kết nối + shaping return path; chi tiết workload ngoài bài, tách khỏi hiệu ứng proxy/migration |
+| `exp2/boot_profile_20261025/` | Exp2 boot-only | 2026-10-25 | Phân rã boot guest trên Linux native; ngoài bài: Debian/systemd/ISO; không phải full Exp2 |
+| `exp2/no_honeydata_wait_20261025/` | Exp2 tối ưu image | 2026-10-25 | Mask dịch vụ chờ honeydata 2 s + repack image riêng Exp2 không LLM; giữ cold boot/CoW/readiness/blocking, công khai chi phí base image |
+| `exp3/wrappers_20261025/` | Exp3 hậu xử lý | 2026-10-25 | Bỏ wrapper lồng nhau; kỹ thuật ngoài bài, chấm riêng baseline |
+| `exp3/residue_20261025/` | Exp3 hậu xử lý | 2026-10-25 | Wrapper + fallback Faker theo kiểu cho placeholder sót; báo giới hạn nhất quán entity |
+| `exp3/fields_json_20261025/` | Exp3 đổi prompt/output | 2026-10-25 | Model sinh JSON giá trị; renderer giữ template, pilot paired 100 tài liệu trước |
+| `exp1_tls/tcp_proxy_20261025/` | TLS, phương án mới | 2026-10-25 | TCP relay cố định + CRIU backend private; README ghi kỹ thuật ngoài bài và tiêu chí; chưa chọn chính thức |
 | `exp1/interrupted_for_git_20261024/` | Exp1 `two_nosat_r6` | 2026-10-24 ~01:34 | Service vừa sang lượt 6 khi dừng để commit/push theo user; workload trong container kết thúc sau khi NTP đã bật lại, host monitor bị ngắt. Giữ toàn bộ lượt trong trial; campaign sẽ chạy lại. Lý do tại `interruption.json` |
 | `exp4/host_load_20261024/`, `exp1/host_load_20261024/`, `exp1_tls/host_load_20261024/`, `exp1_tls_ctrl/host_load_20261024/` | 5 phép đo user chỉ định | chuyển 2026-10-24 | Bản gốc CPU host 21–35 %: Exp4 one_nosat/one_sat r2, Exp1 seq_sat r2, TLS mqtt r3, TLS control h2 r3. Đã chạy thay đúng tham số, có probe đồng hồ; 97 file gốc khớp SHA-256. Chi tiết [kết quả](../../docs/results.md), manifest `results/logs/measurement_20261024/rerun_manifest.json` |
 | `exp4/background_probe_20261024/` | Exp4 không bão hòa, 1 lần | 2026-10-24 00:53–00:54 | Thử cấu hình campaign cũ khi task nền vẫn chạy; CPU host 2.49 %, ΔRTT 1.731 ms. **Không hợp lệ để thay lượt chính thức**: probe phát hiện bước nhảy giờ +1.001 / +1.189 s dù clocksource đúng. So 5 lượt cũ: `comparison.csv`; điều kiện: `conditions.json` |

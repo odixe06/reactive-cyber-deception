@@ -1,5 +1,39 @@
 # Nhật ký phiên
 
+## 2026-10-25 → 26 — tối ưu, ghi bài học và kết thúc phiên
+
+- User cho bỏ tracking agent skills/instructions/context nhưng giữ local/lịch sử;
+  `587458d` đã push. `.gitignore` bao phủ secrets, env/cache và file agent lồng thư mục.
+- Khôi phục VM/key/PCAP cần thiết, kiểm SHA; Docker và `.env` do user mở/thêm.
+  Kiểm sau VS Code đóng: dữ liệu/kernel không mất. Xóa cache backup 13.29 GiB
+  theo phép user sau audit; Release private còn nguyên.
+- Exp2: profile boot, thử mask chờ ISO + repack, 3 cặp full và control repack-only;
+  chọn phương án cold boot vào root official riêng. Không gộp WSL; source/kết quả
+  commit `2096648`. Chi phí base image và blocking latency được công khai.
+- TLS: thử VM native, TCP frontend cố định/backend CRIU, multiplex/duplex,
+  OVS 4/16 stream, MQTT compatibility, fq pacing, CPU affinity. PCAP kiểm backend
+  thực sự chuyển; strict KS còn trượt cả control–control. Không promote TLS;
+  toàn bộ lô/lỗi/source ở commit `7ed4558` và [tổng hợp trial](../results-trial.md).
+- Gemini baseline đủ 2 × 1000, đã chấm/import/Fig6. Thử hậu xử lý wrappers/residue,
+  prompt JSON-fields, parser/renderer/Faker fallback và sentence-style; pilot chấm
+  paired. Tooling `a797d70`, baseline/pilot `89f0ddf` đã push; baseline không đổi.
+- Mở full 4 shard cho Llama/gpt-oss trên 2 account, guard và ledger; thêm faithful
+  chấm cùng runtime, Faker-style control và 900 ID ngoài pilot. Kết luận cuối ở
+  [results.md](../results.md), [trial](../results-trial.md), không lấy pilot thay full.
+- Review/test và lưu cấu hình host/helper token-only có sẵn từ bước setup thành
+  commit riêng `e331bb7`; không đổi đăng nhập global hoặc lộ credentials.
+- Theo yêu cầu mới: dừng mở nhánh thử, tổng hợp [bài học](../lessons-learned.md)
+  với nguyên nhân có bằng chứng/điều chưa rõ và cách tránh lặp. `docs/README.md`
+  làm đầu mối có version; cập nhật `CONTEXT.md` local với liên kết/thứ tự đọc.
+  Trạng thái dừng cuối, kiểm tra và việc còn mở ở [handover.md](handover.md).
+
+## 25/10/2026 — thiết lập host mới
+
+Clone repo, giữ env `rcd` (Python 3.11, torch CPU), cài dependency pinned; đồng bộ skill và sửa đường dẫn.
+Kiểm import runtime và 49 test PASS; không resume campaign/Gemini, không launch Kaggle.
+Token account-scoped dùng chung ngoài Git; user sẽ đăng nhập CLI sau. Cấu hình host: [setup](../setup.md).
+
+
 Mỗi phiên một mục (mới nhất ở trên): đã làm gì, kết quả chính. Trạng thái hiện tại và việc tiếp theo nằm ở [handover.md](handover.md), không ở đây.
 
 ## 2026-10-24 — dừng phiên và backup trước xóa local

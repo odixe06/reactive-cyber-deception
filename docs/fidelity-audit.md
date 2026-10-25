@@ -47,6 +47,7 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 | KVM, "victim machine image", CoW | §3.3, §4.3.1 | qcow2 overlay + QEMU-KVM | ✅ (QEMU trực tiếp thay libvirt: ⚙️ libvirtd không ổn định trong container WSL2) |
 | Cấu hình VM | không nói; code tác giả **2048 MiB, 1 vCPU** | 512 MiB, 1 vCPU | 🔧 **sửa → 2048 MiB** |
 | Sẵn sàng của clone | code tác giả `sleep(15)` cố định; bài đo KPI#2 | probe TCP → KPI#2 đo được | ✅ (bài định nghĩa KPI#2 là thời gian tới khi hoạt động) |
+| Boot chain guest | Không công bố image/systemd; Exp2 không LLM | Từ 2026-10-25 mask chờ ISO honeydata không dùng trong **image riêng Exp2**, giữ cold boot/CoW và hai probe | ⚙️ chi tiết ngoài bài được công khai; đã chọn sau 3 cặp native, [N19](deviations.md), [kết quả](results.md) |
 | Số gói | Fig. 5 trục x **~125** | 400 | 🔧 **sửa → 125** (đủ cho redirect ở gói 100) |
 | Chế độ giữ flow | chữ: "redirect ở gói 100", "spike khi tạo honeypot"; Fig. 5: latency attacker phẳng 154–156 ms, thời gian dựng honey ~4.8 s vẽ trên trục phụ; code tác giả **giữ flow (blocking)** | async + blocking | 🔧 **user chốt blocking** (2026-10-21): theo chữ + code tác giả; campaign chỉ chạy blocking |
 | Exp2 "không LLM" | §4.3 | chế độ `honeydata` là smoke riêng | ➖ không đưa vào đánh giá Exp2 |
@@ -64,6 +65,7 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 | Sinh tăng dần suốt vòng đời decoy | §3.3 (mô tả, **không đánh giá**) | chỉ bộ dữ liệu ban đầu | ➖ ngoài phạm vi thí nghiệm của bài |
 | FC (1), CC (2) BERT [43], SS (3) JSD | §4.4 | đúng công thức; biến thể chính `CC_bert_text_idx`, `SS_doc` | ✅ |
 | Metric phụ rò PII / placeholder sót | không có | có | ➖ chỉ để kiểm tra, không đưa vào bảng so với bài |
+| Trial prompt/renderer/fallback/sentence style | không công bố | phương án bổ sung theo yêu cầu 25/10, so riêng baseline faithful; không đổi metric | ⚙️ ngoài bài, báo coverage/tỉ lệ model/control Faker; [H12–H14](deviations.md) và [trial](results-trial.md) |
 | Cải tiến A1–A9 | không có | đã lên kế hoạch | ➖ **dừng** |
 
 ## Exp4 — Raspberry Pi 4 (§4.5, Fig. 7–8)

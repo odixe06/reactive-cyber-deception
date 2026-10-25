@@ -1,5 +1,13 @@
 # Tài liệu
 
+Đầu mối ngữ cảnh: đọc [bàn giao](operation/handover.md) trước, rồi
+[quyết định](decisions.md), [kết quả chính](results.md), [tổng hợp trial](results-trial.md).
+Trước khi thử lại: đọc [bài học rút ra](lessons-learned.md), gồm nguyên nhân lỗi
+đã biết, điều chưa xác định và cách tránh lặp lại.
+Trạng thái vận hành chỉ ghi tại `operation/`; số đo giữ tại bảng kết quả và
+artefact tương ứng, kỹ thuật ngoài bài tại [deviations.md](deviations.md).
+`CONTEXT.md`/agent instructions/skills là file local, không cần để đọc tài liệu dự án.
+
 | File | Nội dung |
 |---|---|
 | [operation/handover.md](operation/handover.md) | **Bàn giao**: trạng thái lúc dừng phiên, việc đang chạy, việc tiếp theo, việc tay |
@@ -10,7 +18,8 @@
 | [results.md](results.md) | **Kết quả chính thức** (trung bình qua các lần thử) so với bài |
 | [fidelity-audit.md](fidelity-audit.md) | Rà soát từng mục so với bài: giống / lệch bắt buộc / đã sửa / bỏ |
 | [findings.md](findings.md) | Phát hiện đã kiểm chứng (mạng, CRIU, Exp3, Kaggle) |
-| [results-trial.md](results-trial.md) | Lượt chạy thử trước khi rà soát — chỉ kiểm tra hệ thống, không so với bài |
+| [lessons-learned.md](lessons-learned.md) | Cách đã thử, thành công/thất bại, nguyên nhân có bằng chứng và cách tránh lặp lại |
+| [results-trial.md](results-trial.md) | Tổng hợp trial, phương án thử, kết luận chọn/không chọn và dữ liệu lịch sử |
 | [runbook.md](runbook.md) | Lệnh chạy lại mọi test + công cụ dùng để test |
 | [demo.md](demo.md) | Demo bằng tay từng thực nghiệm (để quay video) |
 | [setup.md](setup.md) | Cài môi trường: Docker, Compose plugin, conda `rcd`, image |

@@ -1,6 +1,6 @@
 # Runbook: chạy lại các thực nghiệm
 
-Mọi lệnh chạy từ thư mục repo `/home/odixe/reactive_cyber_deception`. `PY=/home/odixe/miniforge3/envs/rcd/bin/python` (hoặc `conda activate rcd` rồi dùng `python`).
+Mọi lệnh chạy từ thư mục repo `/home/odixe/project/reactive-cyber-deception`. `PY=/home/odixe/Tools/miniconda3/envs/rcd/bin/python` (hoặc `conda activate rcd` rồi dùng `python`).
 
 ## 0. Chuẩn bị (một lần)
 
@@ -13,9 +13,13 @@ Mọi lệnh chạy từ thư mục repo `/home/odixe/reactive_cyber_deception`.
 | Image | `docker compose build` (hoặc `docker build -t rcd/<x>:dev <x>` cho `lab`, `ids`, `controller`) | ~10 phút lần đầu |
 | Dataset Exp3 | tự tải bởi lệnh ở §3 nếu thiếu `data/raw/mendeley/*.xlsx` | Mendeley `tzrjx692jy` |
 
-**Không chạy thực nghiệm mạng song song với việc nặng CPU khác** (đánh giá BERT, build image, container thử, phân tích): CPU/RAM/latency của controller sẽ bị nhiễu. Lần chạy bị trùng thì xóa thư mục của nó để campaign chạy lại.
+**Không chạy thực nghiệm mạng song song với việc nặng CPU khác** (đánh giá BERT, build image, container thử, phân tích): CPU/RAM/latency của controller sẽ bị nhiễu. Lượt bị nhiễu giữ riêng trong `results/trial/` kèm lý do, chạy lại trong thư mục mới.
 
 ## Campaign chính thức (mọi thực nghiệm mạng)
+
+**Host native 25/10:** chưa resume campaign chung; các root Exp1/Exp4/TLS cũ là
+cohort WSL. Không chạy lệnh dưới rồi gộp host mới vào cùng cohort. Trial native
+chạy riêng như §7, trạng thái thực tế tại [operation/handover.md](operation/handover.md).
 
 Chạy **xen kẽ**: lượt k chạy mỗi cấu hình một lần, đích 100 lượt (user, 2026-10-22). Mỗi lượt: Exp1 3 ca × 2 môi trường (250 gói), Exp4 2 môi trường (120 gói), Exp2 blocking (125 gói), 10 lượt đầu thêm Exp1 "1 Attacker" bắt tay lúc cắt (`_hscut`, `RCD_HANDSHAKE_AT_ALERT=0`) để so, `--tls` thêm 3 giao thức mã hóa. Một lượt ~20 phút. Lần đã có `meta.json` được bỏ qua → chạy lại lệnh là chạy tiếp; lần lỗi để lại `error.txt`, campaign đi tiếp.
 ```bash
@@ -121,16 +125,25 @@ $PY -m rcd.netexp.analyze_exp1_tls --root results/official/exp1_tls --ctrl resul
 
 ```bash
 docker exec rcd-lab bash /work/lab/vm/build_golden.sh                  # một lần, ~2–3 phút
+docker exec rcd-lab bash /work/lab/vm/build_exp2_no_honeydata.sh        # image riêng Exp2 không LLM; giữ golden gốc
 $PY -m rcd.netexp.run_exp2 --reps 100                                # blocking, 125 gói, VM 2048 MiB / 1 vCPU
-$PY -m rcd.netexp.analyze_exp2 --root results/official/exp2                    # rounds.csv, aggregate.csv, fig5.png
+$PY -m rcd.netexp.analyze_exp2                                      # results/official/exp2/no_honeydata_wait/
 ```
 Chính thức chỉ chạy `blocking` (chữ của bài + code tác giả: flow bị giữ tới khi clone sẵn sàng). `--modes async` (victim phục vụ tiếp trong lúc clone boot) chỉ để so.
+
+Từ 2026-10-25: runner/campaign blocking dùng image `victim-no-honeydata.qcow2`,
+mask bước chờ honeydata 2 s ngoài bài, đồng thời repack image (~351 MiB→1.1 GiB);
+giữ cold boot, CoW và cả hai readiness probe. Hiệu quả cả phương án và control
+repack-only được báo riêng; không quy toàn bộ mức giảm cho mask unit.
+[Bằng chứng chọn phương án](../results/trial/exp2/no_honeydata_wait_20261025/README.md).
+Muốn tái lập baseline, dùng `--golden-image /work/lab/images/victim-golden.qcow2`
+và `--out results/trial/exp2/<thu-muc-moi>`; không trộn với kết quả chính.
 
 **Pipeline đầy đủ Fig. 1 (clone + honeydata LLM, pillar C/I):** service `rcd-honeydata` (**FastAPI** + `rcd.honeydata`, key từ `.env`) sinh bản giả cho các file nhạy cảm trong manifest `lab/images/assets/victim1.json`; clone-manager đóng gói thành ISO `HONEYDATA`, unit `rcd-honeydata.service` trong VM thay `/srv/corp` trước khi dịch vụ chạy.
 ```bash
 docker build -f services/honeydata/Dockerfile -t rcd/honeydata:dev .
-HONEYDATA_PROVIDER=gemini:gemini-3.5-flash-lite $PY -m rcd.netexp.run_exp2 --modes honeydata --reps 1
-$PY -m rcd.netexp.analyze_exp2 --root results/official/exp2     # cột hd_*: số file, trùng gốc, rò PII, FC, SS, llm_s
+HONEYDATA_PROVIDER=gemini:gemini-3.5-flash-lite $PY -m rcd.netexp.run_exp2 --modes honeydata --reps 1 --out results/trial/exp2/honeydata_demo
+$PY -m rcd.netexp.analyze_exp2 --root results/trial/exp2/honeydata_demo  # cột hd_*: số file, trùng gốc, rò PII, FC, SS, llm_s
 ```
 
 ## 6. Exp4 — Raspberry Pi 4 giả lập
@@ -146,3 +159,35 @@ Không có Pi thật → controller chạy trong **cgroup** kiểu Pi 4: RAM 4 G
 $PY -m rcd.netexp.run_exp4 --reps 100                                # 120 gói, 10 host bão hòa
 $PY -m rcd.netexp.analyze_exp1 --root results/official/exp4 --cpu-fraction 0.30   # CPU báo theo % core Pi giả lập
 ```
+
+
+## 7. Trial native 25–26/10/2026
+
+Mỗi kỹ thuật có folder mới và README ghi phần ngoài bài; bảng kết quả/chọn phương
+án tại [results-trial.md](results-trial.md). Không build/chấm BERT/phân tích PCAP
+trong khi đo mạng. `isolated_trial.py` tạm pause generator/watcher của checkout,
+resume khi kết thúc; remote GPU vẫn chạy. Không đổi NTP/clocksource native.
+
+```bash
+PYTHONPATH=. $PY scripts/isolated_trial.py --out results/trial/exp1_tls/dataplane_proxy16_20261025/session -- $PY scripts/run_tls_comparison_20261025.py --branches dataplane_proxy16
+$PY -m rcd.netexp.analyze_exp1_tls --root results/trial/exp1_tls/dataplane_proxy16_20261025/redirect --ctrl results/trial/exp1_tls/dataplane_proxy16_20261025/control
+PYTHONPATH=. $PY scripts/isolated_trial.py --out results/trial/exp2/no_honeydata_wait_20261025/full_session -- $PY scripts/run_boot_comparison_20261025.py
+```
+
+Các lệnh trên resume/bỏ lượt đã có; giữ output lô cũ, sửa tên root trong helper
+khi tạo lô mới. Không dùng lại cùng folder để ghi đè phép đo.
+
+Exp3 full fields/sentence-style: thiết kế, hash, kernel và lệnh push trong
+`results/trial/exp3/fields_full_20261026/experiment.json`. Khi 4 shard đã pull đủ:
+
+```bash
+$PY scripts/process_fields_full_20261026.py
+$PY scripts/kaggle/kaggle_as.py accanniez -- kaggle datasets create -p kaggle/build/eval-fields-full-20261026/dataset
+$PY scripts/kaggle/kaggle_as.py accanniez -- kaggle kernels push -p kaggle/build/eval-fields-full-20261026/kernel
+$PY scripts/kaggle_watch.py accanniez/rcd-fields-full-sentence-style-eval
+$PY kaggle/eval_notebook.py --import-dir kaggle/out/rcd-fields-full-sentence-style-eval --results results/trial/exp3/fields_full_20261026
+$PY scripts/summarize_fields_full_20261026.py
+```
+
+Kiểm quota/slot trước push, guard 45 phút. Giữ baseline faithful độc lập; báo thêm
+Faker cùng renderer/style và 900 ID ngoài pilot, không đổi metric sau khi xem điểm.

@@ -2,6 +2,10 @@
 
 Nguồn: `github.com/pedrobeltranl/Reacting-through-Deception-TCP-Stealth-Redirection-to-on-demand-Honeypots` (clone 2026-10-21, ~1600 dòng). Không copy vào repo; chỉ dùng làm tham chiếu hành vi. Hai thư mục gần như giống nhau: `mininet-experiment/` và `kvm-experiment/` (mỗi cái có `tcp_redirection.py`, `tcp_util.py`, `topology.py|topo.py`, `client.py`, `server.py`, `local.rules`).
 
+Kiểm lại GitHub API **2026-10-26**: `main`, `pushed_at=2024-02-08T15:04:21Z`;
+tree chỉ README và hai bộ TCP migration, vẫn không có TLS/HTTP2/MQTT/KS/honeydata
+benchmark. [Repo nguồn](https://github.com/pedrobeltranl/Reacting-through-Deception-TCP-Stealth-Redirection-to-on-demand-Honeypots).
+
 ## Có gì
 | File | Vai trò |
 |---|---|

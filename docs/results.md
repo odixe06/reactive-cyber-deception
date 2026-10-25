@@ -1,6 +1,10 @@
 # Kết quả chính thức
 
-Chỉ các lượt chạy theo cấu hình đã rà soát độ trung thành với bài ([fidelity-audit.md](fidelity-audit.md), chốt 2026-10-21) là kết quả chính thức. Các lượt trước đó chỉ kiểm tra hệ thống hoạt động: [results-trial.md](results-trial.md) (dữ liệu `results/trial/`).
+Kết quả chính thức gồm baseline đã rà soát độ trung thành với bài
+([fidelity-audit.md](fidelity-audit.md)) và phương án cải tiến được chọn theo yêu
+cầu 25/10. Mỗi phương án có cohort/root riêng, ghi rõ kỹ thuật ngoài bài; không
+trộn điểm với baseline. Toàn bộ thử nghiệm và cách chọn tại
+[results-trial.md](results-trial.md) (dữ liệu `results/trial/`).
 
 Mỗi bảng báo **giá trị trung bình** qua các lần thử, kèm độ lệch chuẩn và tỉ lệ lần thử đạt từng tiêu chí của bài; số liệu từng lần nằm cạnh dữ liệu thô (`results/official/exp*/rounds.csv`). Cách chạy lại: [runbook.md](runbook.md).
 
@@ -12,23 +16,57 @@ Mọi kết quả chính thức nằm trong **`results/official/`** (bản đồ
 |---|---|---|
 | Exp1 không mã hóa (Fig. 4) | `results/official/exp1/` | — (ca `_hscut`: bắt tay lúc cắt, so sánh nội bộ) |
 | Exp1 mã hóa (Table 2) | `results/official/exp1_tls/` (redirect, live migration VM) | `results/official/exp1_tls_ctrl/` (alert chỉ ghi): "pre" của Table 2, ghép theo `<proto>_r<k>` |
-| Exp2 (Fig. 5) | `results/official/exp2/` | — |
+| Exp2 (Fig. 5), phương án chính 2026-10-25 | `results/official/exp2/no_honeydata_wait/` | baseline native: `results/trial/exp2/boot_profile_20261025/full/`; 6 lượt WSL cũ giữ tại `results/official/exp2/` |
 | Exp3 (Fig. 6) | `results/official/exp3/v2/run{1,2}/` | `baseline__faker` (không LLM) |
 | Exp4 (Fig. 8) | `results/official/exp4/` | — |
 
 ## Tiến độ
 
-| Thực nghiệm | Cấu hình chính thức | Số lần | Trạng thái |
+| Thực nghiệm | Cấu hình chính thức | Đích | Trạng thái |
 |---|---|---|---|
 | Exp1 không mã hóa (Fig. 4) | 3 ca × 2 môi trường, 250 gói, bắt tay honey lúc alert | 100 / cấu hình | **7 lượt / cấu hình** khi dừng 2026-10-24 02:15; 13–14 lượt cũ → `results/trial/exp1/pre_clockfix/` |
 | Exp1 mã hóa (Table 2) | SSH-in-TLS, HTTP/2, MQTT; phiên chuyển bằng **live migration VM**; mỗi lượt 1 redirect + 1 đối chứng; RTT trung vị, cửa sổ [r, r+20 s] | 100 / giao thức | **6 lượt / giao thức** (bảng dưới). KS theo bài (mọi cửa sổ 500 IPI p > 0.10); ssh/h2 trượt cả giữa 2 lần đối chứng (trial `t2_clean`) |
-| Exp2 (Fig. 5) | KVM, blocking, VM 2048 MiB / 1 vCPU, 125 gói | 100 | **6 lượt** (13 lượt cũ: KPI#2 7.31 s → `results/trial/exp2/pre_clockfix/`) |
-| Exp3 (Fig. 6) | corpus v2 (PII ≈ 8.5 % số từ), 2 lần sinh × 1000 tài liệu / model | 2 / model | sinh: Llama-3-8B, gpt-oss-20b xong 2 × 1000; Gemini run 1 1000 (1 lỗi), run 2 500 / 1000 (hết quota ngày 2026-10-23, chạy tiếp sau 14:00 VN). Chấm: Faker, Llama-3, gpt-oss xong (bảng dưới) |
+| Exp2 (Fig. 5) | KVM cold boot, blocking, VM 2048 MiB / 1 vCPU, 125 gói, image không chờ honeydata | 100 | **3 lượt phương án mới**; 6 lượt WSL gốc giữ riêng, không gộp |
+| Exp3 (Fig. 6) | corpus v2 (PII ≈ 8.5 % số từ), 2 lần sinh × 1000 tài liệu / model | 2 / model | **Đủ sinh/chấm Faker, Llama-3, gpt-oss, Gemini 2 × 1000**. Gemini hoàn tất 2026-10-25; chấm/import và cập nhật Fig. 6 xong 2026-10-26. Trial cải tiến báo riêng |
 | Exp4 (Fig. 8) | cgroup kiểu Pi 4, 120 gói, 10 host bão hòa | 100 / môi trường | **6 lượt / môi trường** |
 
 Trạng thái chi tiết, việc đang chạy: [operation/handover.md](operation/handover.md).
 
 2026-10-24: đã thay đúng **5 lượt user chỉ định** sau khi xử lý đồng hồ; bản cũ giữ trong `results/trial/<exp>/host_load_20261024/`. Xem bảng bên dưới. Phép thử ban đầu trượt đồng hồ vẫn chỉ ở trial. Trạng thái campaign tiếp: [operation/handover.md](operation/handover.md).
+
+## Exp2 — phương án chính từ 2026-10-25
+
+3 cặp full Exp2 chạy xen kẽ trên cùng host Linux native, cùng controller/workload,
+KVM 2048 MiB/1 vCPU, cold boot qcow2 CoW và probe cả hai dịch vụ. Phương án mới
+mask `rcd-honeydata.service` trong image dành riêng Exp2 **không LLM**, loại
+bước chờ ISO không tồn tại. Đây là chi tiết guest/systemd ngoài bài; không dùng
+prewarm/suspended snapshot. [Trial và lệnh tái lập](../results/trial/exp2/no_honeydata_wait_20261025/README.md).
+
+Quy trình sửa offline convert qua raw rồi repack qcow2, làm base image tăng từ
+351 MiB lên khoảng 1.1 GiB; đây là chi phí lưu trữ ngoài bảng overlay/RSS dưới đây.
+Ba cặp full đo hiệu quả cả phương án; control boot-only tách bổ sung bên dưới.
+
+Đối chứng bổ sung 2026-10-26: guest bytes giữ nguyên qua `qemu-img compare`, chỉ
+repack; sau đó 3 cặp boot-only cùng phiên cho **5.291 ±0.036 s** (repack, còn chờ)
+vs **3.581 ±0.558 s** (repack, bỏ chờ). Đây là đối chứng boot-only, không cộng vào
+N=3 full Exp2. [Dữ liệu kiểm yếu tố repack](../results/trial/exp2/repack_control_20261026/README.md).
+
+| Chỉ tiêu | Golden gốc, native (N=3) | Không chờ honeydata (N=3) |
+|---|---|---|
+| KPI#2, TB ± SD | 5.859 ± 0.094 s | **3.877 ± 0.575 s** |
+| RSS đỉnh TB | 336.8 MiB | 329.3 MiB |
+| Đủ gói / không loss / không RST | 3/3 | 3/3 |
+| Alert / handover | 100 / 101, 3/3 | 100 / 101, 3/3 |
+
+Giảm readiness **33.8%**, cả 3 lượt mới dưới khoảng 4.8 s của Fig. 5.
+Clock monitor toàn lô: 0 bước nhảy, lệch monotonic/raw −0.00150%, CPU host TB 3.90%;
+Gemini tạm dừng khi đo rồi tự tiếp tục. Giữ mọi lượt, không lọc lượt 3.213 s nhanh nhất.
+Số đo WSL trước đây không được dùng tính hiệu quả tối ưu.
+
+Chọn image này làm chính cho runner/campaign Exp2; cả 3 lượt chuyển vào
+`results/official/exp2/no_honeydata_wait/`, có manifest hash nguồn trial. **N mới 3/100**,
+chưa hoàn tất campaign. Blocking vẫn khiến gói attacker chờ boot (rtt_max TB ~3.991 s);
+không tuyên bố tái lập đường latency phẳng của Fig. 5.
 
 ## Mạng: snapshot khi dừng 2026-10-24 02:15
 
@@ -75,9 +113,17 @@ Trung bình 2 lần sinh × 1000 tài liệu (`results/official/exp3/v2/run{1,2}
 | Model | FC | CC | SS_doc | SS_corpus | Rò PII | Tài liệu còn placeholder |
 |---|---|---|---|---|---|---|
 | Llama3 8B (bài) | 0.905 | 0.891 | 0.933 | | | |
-| Llama-3-8B-Instruct (Kaggle vLLM) | 0.823 | 0.818 (0.820/0.817) | 0.919 | 0.944 | 0.000 | 530 / 504 |
+| Llama-3-8B-Instruct (Kaggle vLLM) | 0.823 | 0.818 (0.820/0.817) | 0.919 | 0.944 | 5.88e-5 | 530 / 504 |
 | GPT-3.5 (bài) | 0.881 | 0.859 | 0.897 | | | |
 | gpt-oss-20b (Kaggle llama.cpp, thay GPT-3.5) | 0.906 | 0.747 (0.751/0.744) | 0.925 | 0.946 | 0.000 | 59 / 63 |
+| Gemini 1.5 Pro (bài) | 0.897 | 0.881 | 0.921 | | | |
+| Gemini 3.5 Flash-Lite (thay Gemini 1.5 Pro) | 0.955 | 0.883 (0.882/0.885) | 0.922 | 0.942 | 9.38e-5 | 16 / 11 |
 | Faker (đối chứng) | 0.990 | 0.915 | 0.929 | 0.980 | 0.000 | 0 |
 
-Fig. 6 (trung bình 2 run): `results/official/exp3/v2/fig6.png`. Llama-3 thấp hơn bài ~0.08 FC / ~0.07 CC: hơn nửa tài liệu model chép nguyên một phần template ([findings.md](findings.md)). gpt-oss: FC và SS cao hơn GPT-3.5 của bài, CC thấp hơn ~0.11. Gemini chưa đủ 2 × 1000.
+Fig. 6 đã cập nhật đủ model (trung bình 2 run); không vẽ SS_doc bài thành SS_corpus: `results/official/exp3/v2/fig6.png`.
+Llama-3 thấp hơn bài ~0.08 FC / ~0.07 CC; gpt-oss CC thấp hơn ~0.11. Gemini thay thế
+có CC/SS gần bài và FC cao hơn; không coi là tái chạy cùng model Gemini 1.5 Pro.
+Run 1 Gemini giữ nguyên 1001 dòng gồm lỗi cũ, builder/evaluator lấy thành công cuối
+cho đủ 1000 ID; run 2 có 1000/1000, không lỗi. Không xóa dữ liệu gốc để qua assert.
+Trial hậu xử lý/prompt mới: [results-trial.md](results-trial.md), không trộn điểm trial
+với bảng baseline này.

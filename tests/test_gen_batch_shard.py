@@ -5,6 +5,15 @@ from pathlib import Path
 from types import SimpleNamespace
 
 
+def test_llamacpp_budget_leaves_full_work_estimate_before_request_drain(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "kaggle"))
+    import gen_batch_notebook as gen
+
+    for docs in [1, 200, 1000]:
+        available = gen.budget_min("llamacpp", docs) - gen.REQUEST_TIMEOUT_S / 60
+        assert available >= gen.SETUP_MIN["llamacpp"] + docs / gen.DOCS_PER_MIN["llamacpp"] * 1.3
+
+
 def test_vllm_worker_shards_cover_every_document_once_per_run(tmp_path, monkeypatch):
     root = Path(__file__).resolve().parents[1]
     monkeypatch.syspath_prepend(str(root / "kaggle"))

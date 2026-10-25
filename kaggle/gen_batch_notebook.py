@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -37,7 +38,8 @@ MAX_MODEL_LEN = 8192
 CHUNK = 100                   # documents per vLLM call; each chunk is appended to the output file
 WORKER_TIMEOUT_S = 6 * 3600
 # Session budget (user, 2026-10-22: unattended runs must not waste GPU quota): set-up plus the documents at the
-# measured rate, x1.3. Past it, or STALL_S without a finished document, the notebook stops itself (GUARD).
+# measured rate, x1.3, plus llama.cpp's request-drain window. Past it, or STALL_S without a finished
+# document, the notebook stops itself (GUARD). Explicit --budget-min must include the drain window too.
 SETUP_MIN = {"vllm": 15, "llamacpp": 30}      # vLLM install + weights; llama.cpp source build 27 min + GGUF + load
 DOCS_PER_MIN = {"vllm": 11.5, "llamacpp": 11.3}  # Llama-3 TP2: 2 x 1000 in 3 h; gpt-oss 2 x 16 slots: 11.3-12.1 (2026-10-22)
 STALL_S = 20 * 60
@@ -45,7 +47,8 @@ REQUEST_TIMEOUT_S = 900       # one v2 document at 4096 tokens takes ~6 min on a
 
 
 def budget_min(engine: str, docs: int) -> int:
-    return round(SETUP_MIN[engine] + docs / DOCS_PER_MIN[engine] * 1.3)
+    drain = REQUEST_TIMEOUT_S / 60 if engine == "llamacpp" else 0
+    return math.ceil(SETUP_MIN[engine] + docs / DOCS_PER_MIN[engine] * 1.3 + drain)
 
 
 WORKER = r'''import json, os, sys, time

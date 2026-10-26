@@ -1,7 +1,7 @@
 """Analyse Exp2 runs: Fig. 5 equivalent (attacker latency while the clone is created) and KPI#1/#2.
 
     python -m rcd.netexp.analyze_exp2 --root results/official/exp2
-Reads results/official/exp2/<mode>_r<k>/ (mode = blocking | async | honeydata) and writes rounds.csv (every round,
+Reads results/official/exp2/<mode>_r<k>/ (mode = blocking_ack | blocking | async | honeydata) and writes rounds.csv (every round,
 every measure and the paper's criteria), aggregate.csv (mean / SD / min / max, pass rates) and fig5.png.
 """
 from __future__ import annotations
@@ -17,11 +17,11 @@ from .. import plotstyle
 from .aggregate import write as write_aggregate
 from .analyze_exp1 import TTL, VICTIM_MAC, stealth
 
-RUN_RE = re.compile(r"^(async|blocking|honeydata)_r(\d+)$")
+RUN_RE = re.compile(r"^(async|blocking|blocking_ack|honeydata)_r(\d+)$")
 MEASURES = ["kpi2_ready_s", "boot_s", "kpi1_rss_mb_peak", "kpi1_overlay_mb", "kpi1_host_cpu_pct_mean_boot",
-            "rtt_median", "rtt_max", "rtt_max_during_cloning", "alert_pkt", "handover_pkt", "lost", "rst_seen"]
+            "rtt_median", "rtt_max", "rtt_max_during_cloning", "alert_pkt", "handover_pkt", "lost", "rst_seen", "server_retrans"]
 CRITERIA = ["alert_at_100", "redirected_at_paper_pkt", "no_loss", "no_rst", "same_ip_mac", "no_extra_hop",
-            "size_unchanged"]
+            "size_unchanged", "no_server_retrans"]  # additional diagnostic, not a new paper threshold
 
 
 def honeydata_check(d: Path) -> dict:
@@ -63,7 +63,7 @@ def load(d: Path) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", type=Path, default=Path("results/official/exp2/no_honeydata_wait"))
+    ap.add_argument("--root", type=Path, default=Path("results/official/exp2/ack_during_clone"))
     a = ap.parse_args()
     runs = {(m.group(1), int(m.group(2))): load(d) for d in sorted(a.root.iterdir())
             if (m := RUN_RE.match(d.name)) and (d / "meta.json").exists()}
@@ -79,6 +79,7 @@ def main() -> None:
                      "kpi1_host_cpu_pct_mean_boot": c.get("kpi1_host_cpu_pct_mean_boot"),
                      "server_msgs": r["servers"], "server_macs": r["stealth"].get("server_macs"),
                      "server_ttls": r["stealth"].get("server_ttls"), "rst_seen": r["stealth"].get("rst_seen"),
+                     "server_retrans": r["stealth"].get("server_retrans"),
                      "llm_s": (c.get("honeydata") or {}).get("llm_s"), "llm": (c.get("honeydata") or {}).get("provider"),
                      **r["hd"]})
         st, row = r["stealth"], rows[-1]
@@ -90,6 +91,7 @@ def main() -> None:
             "same_ip_mac": st.get("server_macs") == [VICTIM_MAC] and st.get("server_ips") == ["10.0.0.1"],
             "no_extra_hop": st.get("server_ttls") == [TTL],
             "size_unchanged": len(st.get("server_hdr_sizes") or []) == 1,
+            "no_server_retrans": st.get("server_retrans") == 0,
         })
     write_aggregate(pd.DataFrame(rows), a.root, ["mode"], MEASURES, CRITERIA)
 

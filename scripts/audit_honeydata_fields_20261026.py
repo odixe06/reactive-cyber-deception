@@ -1,11 +1,14 @@
 """Audit rendered hybrid field validity/diversity without exposing values or changing scores."""
-import hashlib,json,re
+import argparse,hashlib,json,re
 from collections import Counter,defaultdict
 from pathlib import Path
 from rcd.honeydata.sanitize import sanitize,PLACEHOLDER_RE
 
 ROOT=Path(__file__).resolve().parents[1]
-trial=ROOT/'results/trial/exp3/field_validity_audit_20261026';trial.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser(description=__doc__)
+ap.add_argument('--results',type=Path,default=ROOT/'results/official/exp3/fields_sentence_style')
+ap.add_argument('--out',type=Path,default=ROOT/'results/trial/exp3/field_validity_audit_20261026/field_audit.json')
+args=ap.parse_args();args.out.parent.mkdir(parents=True,exist_ok=True)
 docs={d['doc_id']:d for d in map(json.loads,(ROOT/'data/corpus/docs_v2.jsonl').open())}
 
 def extract(template,output):
@@ -34,7 +37,7 @@ def valid(typ,value):
 
 rows=[]
 for run in [1,2]:
-    folder=ROOT/f'results/official/exp3/fields_sentence_style/run{run}/generations'
+    folder=args.results/f'run{run}/generations'
     for source in sorted(folder.glob('*.jsonl')):
         if 'faithful' in source.stem:continue
         values=defaultdict(list);checks=defaultdict(list);fail=0
@@ -53,4 +56,4 @@ for run in [1,2]:
                         'validity':{'n':len(checks[typ]),'unchecked_fields':len(vv)-len(checks[typ]),'pass_fraction':sum(checks[typ])/len(checks[typ])} if checks[typ] else None}
         row={'run':run,'model':source.stem,'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'extraction_failed_docs':fail,'types':stats};rows.append(row)
         print(run,source.stem,'extraction_fail',fail, json.dumps({k:v for k,v in stats.items() if k in ['EMAIL','PHONE','CREDIT_CARD']}),flush=True)
-(trial/'field_audit.json').write_text(json.dumps({'note':'Only template-preserving hybrids; no raw values. PHONE digits7..15 after optional extension removal is broad plausibility, not country validation; card requires identifiable13..19digit candidate/Luhn, unmatched formats are unchecked rather than invalid. Distinct counts do not prove attacker credibility.','results':rows},indent=2))
+args.out.write_text(json.dumps({'note':'Only template-preserving hybrids; no raw values. PHONE digits7..15 after optional extension removal is broad plausibility, not country validation; card requires identifiable13..19digit candidate/Luhn, unmatched formats are unchecked rather than invalid. Distinct counts do not prove attacker credibility.','results':rows},indent=2))

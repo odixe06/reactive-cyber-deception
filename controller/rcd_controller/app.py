@@ -27,7 +27,7 @@ from ryu.lib.packet import arp, ether_types, ethernet, ipv4, packet, tcp
 from ryu.ofproto import ofproto_v1_3
 
 from .analyzer import Analyzer
-from .tcpstate import ACK, ESTABLISHED, HANDOVER, RST, SYN, Endpoint, Flow, Handover, PreHandshake, Seg, Translator, add
+from .tcpstate import ACK, ESTABLISHED, HANDOVER, PSH, RST, SYN, Endpoint, Flow, Handover, PreHandshake, Seg, Translator, add
 
 IDENTITY = Translator()
 
@@ -244,6 +244,20 @@ class RcdController(app_manager.RyuApp):
             return self.handle_tcp(ip, t, bytes(payload), eth, in_port, backend, msg.data)
         if in_port in self.honey_ports:
             return  # a decoy never talks outside a redirected flow
+        if (ip and ip.proto == 1 and self.cfg.get("icmp_flow_cache") and in_port != self.ids_port
+                and (ip.src in self.protected or ip.dst in self.protected)):
+            ports = self.l2_ports(eth.dst, in_port)
+            if len(ports) == 1 and ports[0] < self.dp.ofproto.OFPP_MAX:
+                # Trial: learn an exact ICMP route, keeping every packet visible to IDS.
+                parser = self.dp.ofproto_parser
+                match = parser.OFPMatch(in_port=in_port, eth_type=0x0800, ip_proto=1,
+                                        ipv4_src=ip.src, ipv4_dst=ip.dst, eth_dst=eth.dst)
+                actions = [parser.OFPActionOutput(ports[0]), parser.OFPActionOutput(self.ids_port)]
+                inst = [parser.OFPInstructionActions(self.dp.ofproto.OFPIT_APPLY_ACTIONS, actions)]
+                self.dp.send_msg(parser.OFPFlowMod(datapath=self.dp, priority=50, idle_timeout=30,
+                                                 match=match, instructions=inst))
+                self.rec.event("icmp_flow_cached", source=ip.src, target=ip.dst, in_port=in_port, out_port=ports[0])
+                return self.out([ports[0], self.ids_port], msg.data)
         self.out(self.l2_ports(eth.dst, in_port), msg.data)
 
     def handle_arp(self, a, eth, in_port, backend, data):
@@ -278,6 +292,18 @@ class RcdController(app_manager.RyuApp):
                 self.flows[key] = f
                 self.rec.event("flow_new", key)
             if f.state == HANDOVER:
+                if (self.cfg.get("clone", {}).get("ack_during_clone") and key in self.migrating
+                        and key not in self.handovers and t.bits in (ACK, ACK | PSH)):
+                    # Trial: release only ACKs of bytes the client already received; keep
+                    # application requests buffered until the cold clone is ready.
+                    ack = seg_from_ryu(t, b"")
+                    ack.flags = ACK
+                    f.on_client(ack)
+                    if payload:
+                        self.buffers.setdefault(key, []).append(data)
+                    self.rec.event("clone_wait_ack_forwarded", key, buffered_payload=bool(payload))
+                    return self.out([f.backend_port, self.ids_port],
+                                    build_frame(f.client, f.server, f.xlate.to_backend(ack), ip.ttl, ip.identification))
                 self.buffers.setdefault(key, []).append(data)
                 return
             f.on_client(s)

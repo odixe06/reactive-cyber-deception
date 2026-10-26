@@ -2,7 +2,7 @@
 
     python -m rcd.netexp.campaign --reps 100 [--tls]
 Rep k runs once each: Exp1 3 cases x 2 environments (250 packets), Exp4 2 environments (120), Exp2
-blocking (125), the first --legacy-reps reps also Exp1 '1 Attacker' with the handshake at the cut
+blocking_ack (125; selected ACK-splitting improvement), the first --legacy-reps reps also Exp1 '1 Attacker' with the handshake at the cut
 (RCD_HANDSHAKE_AT_ALERT=0, tag _hscut) for comparison, and with --tls the 3 encrypted protocols, each as a
 redirected run (QEMU live migration of the victim VM) and a control run where the alert is only logged
 (user, 2026-10-23: Table 2 compares the two on the same windows, docs/deviations.md N14/N17). A session
@@ -33,7 +33,7 @@ def runs(rep: int, legacy_reps: int, tls: bool):
     for env_name in ("nosat", "sat"):
         yield f"exp4 one_{env_name}", lambda e=env_name: run_exp1.run_one(
             "one", e, rep, 120, 10, 0, ROOT / "results/official/exp4", extra_env=RPI_ENV)
-    yield "exp2 blocking", lambda: run_exp2.run_one("blocking", rep, 125, run_exp2.OFFICIAL)
+    yield "exp2 blocking_ack", lambda: run_exp2.run_one("blocking_ack", rep, 125, run_exp2.OFFICIAL)
     if rep <= legacy_reps:
         for env_name in ("nosat", "sat"):
             yield f"exp1 one_{env_name}_hscut", lambda e=env_name: run_exp1.run_one(

@@ -1,0 +1,19 @@
+# Exp2 (blocking variant): stealth redirection + copy on-demand (KVM clone of the victim machine image), no LLM.
+mode: reactive
+protected:
+  - {ip: 10.0.0.1, mac: "00:00:00:00:00:01", port: 1, asset: victim1}
+honey_ports: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]   # clone manager pool
+ids_port: 4
+on_repeat_alert: ignore
+handover_wait_quiescent_s: 2.0
+cia_map: {MIGRATE: C}
+default_pillar: C
+clone:
+  enabled: true
+  ack_during_clone: true   # trial: ACK-only forwarding; application bytes stay buffered
+  blocking: true           # hold the flow until the clone is ready (authors KVM code)
+  honeydata: false         # Exp2 runs without LLM data
+  manager_url: http://lab:8081
+  timeout_s: 200
+metrics_dir: /data/metrics
+sample_period_s: 0.2

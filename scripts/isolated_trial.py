@@ -18,6 +18,7 @@ import psutil
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--profile-processes", action="store_true", help="trial: top process CPU once/second, names only (no args/secrets)")
     ap.add_argument("command", nargs=argparse.REMAINDER)
     args = ap.parse_args()
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
@@ -35,14 +36,32 @@ def main():
 
     def monitor():
         psutil.cpu_percent()
+        previous, last_profile = {}, time.monotonic()
         while not stop.wait(.05):
             samples.append((time.time(), time.monotonic(), time.clock_gettime(time.CLOCK_MONOTONIC_RAW),
                             psutil.cpu_percent()))
+            now = time.monotonic()
+            if args.profile_processes and now - last_profile >= 1:
+                current, rows = {}, []
+                for proc in psutil.process_iter(["pid", "name", "ppid", "cpu_times", "create_time"], ad_value=None):
+                    info = proc.info
+                    if info["cpu_times"] is None or info["create_time"] is None:
+                        continue
+                    key = (info["pid"], info["create_time"])
+                    current[key] = info["cpu_times"].user + info["cpu_times"].system
+                    if key in previous:
+                        rows.append({"pid": info["pid"], "name": info["name"], "ppid": info["ppid"],
+                            "cpu_one_core_pct": 100 * (current[key] - previous[key]) / (now - last_profile)})
+                rows.sort(key=lambda row: row["cpu_one_core_pct"], reverse=True)
+                with (args.out / "process_cpu.jsonl").open("a") as fh:
+                    fh.write(json.dumps({"t": time.time(), "interval_s": now-last_profile, "top": rows[:10]}) + "\n")
+                previous, last_profile = current, now
 
     status = 1
     metadata = {"command": command, "started": time.time(), "host": os.uname().release,
                 "clocksource": Path("/sys/devices/system/clocksource/clocksource0/current_clocksource").read_text().strip(),
                 "ntp_changed": False}
+    metadata["process_profile"] = args.profile_processes
     thread = threading.Thread(target=monitor, daemon=True)
     try:
         for proc in psutil.process_iter(["pid", "cmdline", "cwd"]):

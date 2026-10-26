@@ -40,6 +40,10 @@ def main():
     ap.add_argument("--delay", default="150ms")
     ap.add_argument("--out", required=True)
     ap.add_argument("--pin-cpu", type=int, help="trial: pin Mininet application process trees to one CPU")
+    ap.add_argument("--single-segment", action="store_true", help="trial: limit frontend TCP GSO to one segment before fq")
+    ap.add_argument("--packet-return", action="store_true", help="trial: one-frame TBF above receiver-side netem")
+    ap.add_argument("--packet-diagnostics", action="store_true", help="trial: capture frontend egress and verify link/offload/qdisc state")
+    ap.add_argument("--mqtt-nodelay", action="store_true", help="trial: disable Nagle only at MQTT publisher")
     cc = ap.add_mutually_exclusive_group()
     cc.add_argument("--bbr", action="store_true", help="trial: BBR congestion control on all endpoint namespaces")
     cc.add_argument("--bbr-public-only", action="store_true", help="trial: BBR only on fixed frontend and attacker; restored backend CC unchanged")
@@ -48,6 +52,11 @@ def main():
     shaping.add_argument("--fq-source-only", action="store_true", help="trial: pace frontend flow without a second return TBF")
     shaping.add_argument("--cake-source-only", action="store_true", help="trial: CAKE deficit shaper/GSO splitting at frontend")
     args = ap.parse_args()
+    if (args.single_segment or args.packet_return) and not (args.proto == "h2" and args.fq_source_only):
+        ap.error("packet trials require H2 and --fq-source-only")
+    if args.mqtt_nodelay and args.proto != "mqtt":
+        ap.error("--mqtt-nodelay requires MQTT")
+    os.environ["RCD_MQTT_NODELAY"] = str(int(args.mqtt_nodelay))
     os.environ["RCD_SERIAL_RATE"] = str(int(args.serial_rate))
     if args.serial_rate:
         os.environ["RCD_DUPLEX_RATE"] = "1"
@@ -109,6 +118,18 @@ def main():
         private_path(1)
         attacker.cmd(f"tc qdisc replace dev a1-eth0 root tbf rate {RATE[args.proto]} burst 64kb latency 400ms")
         shape_return_link(args.proto, args.delay)
+        if args.packet_return:
+            # TBF asks its child for packets whose netem delay has expired, then
+            # gates their departure with a bucket holding about one full frame.
+            # 1540 avoids tc's integer rate/time rounding below a 1514-byte frame.
+            subprocess.run(["tc", "qdisc", "replace", "dev", "s1-eth3", "root", "handle", "1:",
+                            "tbf", "rate", RATE[args.proto], "burst", "1540", "limit", "2600000"], check=True)
+            subprocess.run(["tc", "qdisc", "add", "dev", "s1-eth3", "parent", "1:1", "handle", "10:",
+                            "netem", "delay", args.delay, "limit", "1000"], check=True)
+        if args.single_segment:
+            _, error, code = front.pexec(["ip", "link", "set", "dev", "front-eth0", "gso_max_segs", "1"])
+            if code:
+                raise RuntimeError(f"frontend GSO limit failed: {error}")
         if args.serial_rate or args.fq_source_only or args.cake_source_only:
             with open(f"{args.out}/return_qdisc.txt", "w") as fh:
                 fh.write(subprocess.check_output(["tc", "-s", "qdisc", "show", "dev", "s1-eth3"], text=True))
@@ -130,6 +151,17 @@ def main():
                 raise RuntimeError(f"frontend fq pacing failed: {error}")
             with open(f"{args.out}/fq_qdisc.txt", "w") as fh:
                 fh.write(front.cmd("tc -s qdisc show dev front-eth0"))
+        if args.packet_diagnostics:
+            link = json.loads(front.cmd("ip -d -j link show dev front-eth0"))
+            if args.single_segment and link[0]["gso_max_segs"] != 1:
+                raise RuntimeError(f"frontend GSO limit not applied: {link}")
+            with open(f"{args.out}/packet_config.json", "w") as fh:
+                json.dump({"frontend_link": link, "return_qdisc": json.loads(subprocess.check_output(
+                    ["tc", "-j", "qdisc", "show", "dev", "s1-eth3"], text=True))}, fh, indent=2)
+            with open(f"{args.out}/offload_features.txt", "w") as fh:
+                for host in (front, attacker):
+                    intf = f"{host.name}-eth0"
+                    fh.write(intf + "\n" + host.cmd(f"ethtool -k {intf}"))
         if not wait_connected():
             sys.exit("switch did not connect to controller")
         root = start_services(victim, args.proto, service_ip="172.16.0.1")
@@ -148,7 +180,10 @@ def main():
 
         agent = serve_agent(move_backend, args.out)
         time.sleep(3)
-        attacker.cmd(f"tcpdump -i a1-eth0 -s 96 -U -w {args.out}/a1.pcap 'host 10.0.0.1 and tcp' >/dev/null 2>&1 &")
+        capture_log = f"{args.out}/attacker_capture.log" if args.packet_diagnostics else "/dev/null"
+        attacker.cmd(f"tcpdump -i a1-eth0 -s 96 -U -w {args.out}/a1.pcap 'host 10.0.0.1 and tcp' >{capture_log} 2>&1 &")
+        if args.packet_diagnostics:
+            front.cmd(f"tcpdump -i front-eth0 -s 96 -U -w {args.out}/front.pcap 'tcp port {PORT[args.proto]}' >{args.out}/front_capture.log 2>&1 &")
         for host in (victim, honey):
             host.cmd(f"tcpdump -i {host.name}-eth0 -s 96 -U -w {args.out}/{host.name}.pcap 'tcp port {PORT[args.proto]}' >/dev/null 2>&1 &")
         time.sleep(1)
@@ -160,6 +195,8 @@ def main():
                 fh.write("return link\n" + subprocess.check_output(["tc", "-s", "qdisc", "show", "dev", "s1-eth3"], text=True))
                 fh.write("frontend\n" + front.cmd("tc -s qdisc show dev front-eth0"))
         attacker.cmd("pkill -INT tcpdump; kill $(cat /tmp/a1_stunnel.pid 2>/dev/null) 2>/dev/null")
+        if args.packet_diagnostics:
+            front.cmd("pkill -INT tcpdump")
         for host in (victim, honey):
             host.cmd("pkill -INT tcpdump")
         time.sleep(1)
@@ -175,8 +212,14 @@ def main():
                        "fq_source_only": args.fq_source_only,
                        "cake_source_only": args.cake_source_only,
                        "bbr": args.bbr, "bbr_public_only": args.bbr_public_only,
+                       "single_segment": args.single_segment, "packet_return": args.packet_return,
+                       "packet_diagnostics": args.packet_diagnostics,
+                       "mqtt_nodelay": args.mqtt_nodelay,
                        "client_exit": client.returncode, "method": "stable_tcp_proxy_criu",
-                       "outside_paper": ["permanent TCP relay", "private switch", "CRIU backend transfer"]}, fh, indent=2)
+                       "outside_paper": ["permanent TCP relay", "private switch", "CRIU backend transfer"]
+                           + (["frontend gso_max_segs=1"] if args.single_segment else [])
+                           + (["receiver TBF 52mbit burst1540 before delayed child dequeue"] if args.packet_return else [])
+                           + (["MQTT publisher TCP_NODELAY"] if args.mqtt_nodelay else [])}, fh, indent=2)
     finally:
         if relay:
             try:

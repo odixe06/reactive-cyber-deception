@@ -174,7 +174,8 @@ def workload(a, proto, out, seconds):
         cmd = (f"timeout {seconds} h2load -n 100000 -c 1 -m {int(os.environ.get('RCD_H2_STREAMS', '1'))} --duration={seconds - 2} "
                f"https://10.0.0.1:8443/blob.bin > {out}/client.log 2>&1")
     else:
-        cmd = f"timeout {seconds} python3 /work/rcd/netexp/mqtt_feed.py --seconds {seconds - 2} > {out}/client.log 2>&1"
+        nodelay = " --nodelay" if os.environ.get("RCD_MQTT_NODELAY") == "1" else ""
+        cmd = f"timeout {seconds} python3 /work/rcd/netexp/mqtt_feed.py --seconds {seconds - 2}{nodelay} > {out}/client.log 2>&1"
     return a.popen(["bash", "-c", cmd])
 
 

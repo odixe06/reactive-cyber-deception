@@ -5,6 +5,8 @@
 host (paho-mqtt 1.6 from the lab image).
 """
 import argparse
+import json
+import socket
 import time
 
 import paho.mqtt.client as mqtt
@@ -16,8 +18,21 @@ def main():
     ap.add_argument("--rate", type=float, default=150.0)
     ap.add_argument("--size", type=int, default=1000)
     ap.add_argument("--seconds", type=float, default=58.0)
+    ap.add_argument("--nodelay", action="store_true", help="trial: disable Nagle on MQTT publisher TCP socket")
     a = ap.parse_args()
     c = mqtt.Client(client_id="sensor-feed-01", clean_session=True)
+
+    def socket_open(client, userdata, sock):
+        before = sock.getsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY)
+        if a.nodelay:
+            sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        after = sock.getsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY)
+        if a.nodelay and after != 1:
+            raise RuntimeError("TCP_NODELAY not applied")
+        print(json.dumps({"event": "publisher_socket", "nodelay_requested": a.nodelay,
+                          "before": before, "after": after, "rate": a.rate, "size": a.size}), flush=True)
+
+    c.on_socket_open = socket_open
     c.connect(a.host, 1883, keepalive=30)
     c.loop_start()
     payload = b"x" * a.size

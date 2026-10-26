@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import os
+import shlex
 import socket
 import subprocess
 import threading
@@ -83,7 +84,15 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
     tap, mtap, mgmt_ip = f"vm{idx}d", f"vm{idx}m", f"10.99.0.{idx}"
     pidfile = RUNTIME / f"{name}.pid"
     hd = f"-drive file={iso},if=virtio,format=raw,readonly=on" if iso else ""
+    direct_boot = os.environ.get("RCD_VM_DIRECT_BOOT")
+    kernel_args = ""
+    if direct_boot:
+        boot_dir = Path(direct_boot)
+        kernel_args = (f"-kernel {shlex.quote(str(boot_dir / 'vmlinuz'))} "
+                       f"-initrd {shlex.quote(str(boot_dir / 'initrd.img'))} "
+                       f"-append {shlex.quote((boot_dir / 'cmdline').read_text().strip())} ")
     sh(f"qemu-system-x86_64 -enable-kvm -cpu host -m {VM_MEM_MB} -smp 1 -display none -daemonize "
+       f"{kernel_args}"
        f"-pidfile {pidfile} -serial file:{RUNTIME}/{name}.console.log "
        f"-drive file={overlay},if=virtio,format=qcow2 {hd} "
        f"-netdev tap,id=d0,ifname={tap},script=no,downscript=no -device virtio-net-pci,netdev=d0,mac={VICTIM_MAC} "
@@ -104,6 +113,7 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
         time.sleep(0.05)
     t_ready = time.time()
     info = {"name": name, "asset": asset, "port": port, "mgmt_ip": mgmt_ip, "pid": proc.pid,
+            "direct_boot": direct_boot,
             "honeydata_files": len(files or {}),
             "t_request": t0, "t_ready": t_ready,
             "kpi2_ready_s": round(t_ready - t0, 3),

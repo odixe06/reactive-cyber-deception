@@ -74,7 +74,7 @@ class HostMonitor(threading.Thread):
 
 def run_one(case: str, env_name: str, rep: int, count: int, saturators: int, sat_interval: float,
             out_root: Path, extra_env: dict | None = None, tag: str = "", sat_mode: str = "closed",
-            sat_preload: int = 25) -> Path:
+            sat_preload: int = 25, icmp_fastpath: bool = False) -> Path:
     run = out_root / f"{case}_{env_name}{tag}_r{rep}"
     if not fresh_run_dir(run):
         return run
@@ -86,7 +86,8 @@ def run_one(case: str, env_name: str, rep: int, count: int, saturators: int, sat
     mon = HostMonitor(run / "host_samples.csv")
     mon.start()
     r = sh(f"docker exec rcd-lab python3 /work/lab/exp1.py --case {case} --count {count} "
-           f"--saturators {sats} --sat-interval {sat_interval} --sat-mode {sat_mode} --sat-preload {sat_preload} --out /work/{run.relative_to(ROOT)}",
+           f"--saturators {sats} --sat-interval {sat_interval} --sat-mode {sat_mode} --sat-preload {sat_preload} "
+           f"{'--icmp-fastpath ' if icmp_fastpath else ''}--out /work/{run.relative_to(ROOT)}",
            env, check=False, timeout=1200)
     if r.returncode == 124:
         sh("docker exec rcd-lab mn -c", check=False)

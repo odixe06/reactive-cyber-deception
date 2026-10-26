@@ -40,7 +40,19 @@ def main():
     ap.add_argument("--delay", default="150ms")
     ap.add_argument("--out", required=True)
     ap.add_argument("--pin-cpu", type=int, help="trial: pin Mininet application process trees to one CPU")
+    ap.add_argument("--bbr", action="store_true", help="trial: BBR congestion control on all endpoint namespaces")
+    shaping = ap.add_mutually_exclusive_group()
+    shaping.add_argument("--serial-rate", action="store_true", help="trial: netem packet-size-based return-link rate")
+    shaping.add_argument("--fq-source-only", action="store_true", help="trial: pace frontend flow without a second return TBF")
+    shaping.add_argument("--cake-source-only", action="store_true", help="trial: CAKE deficit shaper/GSO splitting at frontend")
     args = ap.parse_args()
+    os.environ["RCD_SERIAL_RATE"] = str(int(args.serial_rate))
+    if args.serial_rate:
+        os.environ["RCD_DUPLEX_RATE"] = "1"
+    if args.fq_source_only:
+        os.environ.update(RCD_DUPLEX_RATE="0", RCD_FRONT_FQ="1")
+    if args.cake_source_only:
+        os.environ.update(RCD_DUPLEX_RATE="0", RCD_FRONT_FQ="0")
     os.makedirs(args.out, exist_ok=True)
     ctypes.CDLL("libc.so.6", use_errno=True).prctl(36, 1)
     setLogLevel("warning")
@@ -65,6 +77,20 @@ def main():
     try:
         net.start()
         add_ids_port()
+        congestion = {}
+        for host in (front, victim, honey, attacker):
+            before = host.cmd("sysctl -n net.ipv4.tcp_congestion_control").strip()
+            use_bbr = args.bbr
+            if use_bbr:
+                output, error, code = host.pexec(["sysctl", "-w", "net.ipv4.tcp_congestion_control=bbr"])
+                if code:
+                    raise RuntimeError(f"BBR failed for {host.name}: {output} {error}")
+            after = host.cmd("sysctl -n net.ipv4.tcp_congestion_control").strip()
+            if use_bbr and after != "bbr":
+                raise RuntimeError(f"BBR not active for {host.name}: {after}")
+            congestion[host.name] = {"before": before, "after": after}
+        with open(f"{args.out}/congestion_control.json", "w") as fh:
+            json.dump(congestion, fh, indent=2)
         if args.pin_cpu is not None:
             for host in (front, victim, honey, attacker):
                 os.sched_setaffinity(host.pid, {args.pin_cpu})
@@ -81,6 +107,20 @@ def main():
         private_path(1)
         attacker.cmd(f"tc qdisc replace dev a1-eth0 root tbf rate {RATE[args.proto]} burst 64kb latency 400ms")
         shape_return_link(args.proto, args.delay)
+        if args.serial_rate or args.fq_source_only or args.cake_source_only:
+            with open(f"{args.out}/return_qdisc.txt", "w") as fh:
+                fh.write(subprocess.check_output(["tc", "-s", "qdisc", "show", "dev", "s1-eth3"], text=True))
+        if args.cake_source_only:
+            _, error, code = front.pexec(["tc", "qdisc", "replace", "dev", "front-eth0", "root", "cake",
+                                         "bandwidth", RATE[args.proto], "besteffort", "flowblind", "raw",
+                                         "rtt", "150ms", "split-gso", "no-ack-filter"])
+            if code:
+                raise RuntimeError(f"frontend CAKE failed: {error}")
+            with open(f"{args.out}/source_qdisc.txt", "w") as fh:
+                fh.write(front.cmd("tc -s qdisc show dev front-eth0"))
+            with open(f"{args.out}/offload_features.txt", "w") as fh:
+                for intf in front.intfNames():
+                    fh.write(intf + "\n" + front.cmd(f"ethtool -k {intf}"))
         if os.environ.get("RCD_FRONT_FQ") == "1":
             _, error, code = front.pexec(["tc", "qdisc", "replace", "dev", "front-eth0", "root",
                                          "fq", "maxrate", RATE[args.proto]])
@@ -113,6 +153,10 @@ def main():
         t0 = time.time()
         client = workload(attacker, args.proto, args.out, args.seconds)
         client.wait()
+        if args.serial_rate or args.fq_source_only or args.cake_source_only:
+            with open(f"{args.out}/qdisc_after.txt", "w") as fh:
+                fh.write("return link\n" + subprocess.check_output(["tc", "-s", "qdisc", "show", "dev", "s1-eth3"], text=True))
+                fh.write("frontend\n" + front.cmd("tc -s qdisc show dev front-eth0"))
         attacker.cmd("pkill -INT tcpdump; kill $(cat /tmp/a1_stunnel.pid 2>/dev/null) 2>/dev/null")
         for host in (victim, honey):
             host.cmd("pkill -INT tcpdump")
@@ -125,6 +169,10 @@ def main():
                        "mqtt_criu_compat": os.environ.get("RCD_MQTT_CRIU_COMPAT") == "1",
                        "fq_pacing": os.environ.get("RCD_FRONT_FQ") == "1",
                        "pin_cpu": args.pin_cpu,
+                       "serial_rate": args.serial_rate,
+                       "fq_source_only": args.fq_source_only,
+                       "cake_source_only": args.cake_source_only,
+                       "bbr": args.bbr,
                        "client_exit": client.returncode, "method": "stable_tcp_proxy_criu",
                        "outside_paper": ["permanent TCP relay", "private switch", "CRIU backend transfer"]}, fh, indent=2)
     finally:

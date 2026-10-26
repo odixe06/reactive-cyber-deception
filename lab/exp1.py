@@ -78,6 +78,7 @@ def main():
     ap.add_argument("--saturators", type=int, default=0)
     ap.add_argument("--sat-interval", type=float, default=0.01, help="ping interval per saturator (s)")
     ap.add_argument("--sat-preload", type=int, default=25, help="closed mode: echo requests kept in flight per host")
+    ap.add_argument("--icmp-fastpath", action="store_true", help="trial: forward background ICMP in OVS and mirror it to IDS")
     ap.add_argument("--sat-mode", choices=["ping", "flood", "closed"], default="closed",
                     help="ping: iputils ping -i; flood: hping3 --icmp -i u<sat-interval in us> (open loop, "
                          "sat-interval 0 = --flood); closed: ping -f -l <sat-preload> (closed loop, "
@@ -103,6 +104,12 @@ def main():
                 no_offload(s1, peer.name)
         if not wait_connected():
             sys.exit("switch did not connect to the controller")
+        if args.icmp_fastpath:
+            for k, host in enumerate(sats):
+                for match, port in ((f"in_port={10+k},ip,nw_proto=1,nw_dst=10.0.0.1", 1),
+                                    (f"in_port=1,ip,nw_proto=1,nw_src=10.0.0.1,nw_dst={host.IP()}", 10+k)):
+                    subprocess.run(["ovs-ofctl", "-O", "OpenFlow13", "add-flow", "s1",
+                                    f"priority=50,{match},actions=output:{port},output:4"], check=True)
         h1.cmd(f"python3 {TOOLS}/echo_server.py --bind 10.0.0.1 --log {args.out}/victim.csv &")
         h2.cmd(f"python3 {TOOLS}/echo_server.py --bind 10.0.0.1 --log {args.out}/honey.csv &")
         time.sleep(3)  # servers listening, Snort attached to ids0
@@ -131,6 +138,7 @@ def main():
             a.cmd("pkill -INT tcpdump")
         time.sleep(1)
         meta = {"case": args.case, "count": args.count, "saturators": args.saturators,
+                "icmp_fastpath": args.icmp_fastpath,
                 "sat_mode": args.sat_mode, "sat_preload": args.sat_preload, "sat_interval": args.sat_interval, "delay": args.delay, "controller_ip": ctrl_ip,
                 "attackers": [a.name for a in attackers], "finished": time.time()}
         with open(f"{args.out}/meta.json", "w") as fh:

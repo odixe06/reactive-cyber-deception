@@ -13,13 +13,21 @@ args = parser.parse_args()
 
 for branch in args.branches:
     proxy = branch != "vm_native"
-    fq = branch == "fq_pacing"
+    fq = branch in ("fq_pacing", "fq_source_only")
     pinned = branch == "cpu_affinity"
-    fast = branch.startswith("dataplane_proxy") or fq or pinned
+    serial = branch == "netem_serialization"
+    cake = branch == "cake_source_only"
+    fast = branch.startswith("dataplane_proxy") or fq or pinned or serial or cake
     script = "exp1_tls_proxy.py" if proxy else "exp1_tls_vm.py --profile basic"
     if pinned:
         script += " --pin-cpu 2"
-    stamp = "20261026" if fq or pinned else "20261025"
+    if serial:
+        script += " --serial-rate"
+    if branch == "fq_source_only":
+        script += " --fq-source-only"
+    if cake:
+        script += " --cake-source-only"
+    stamp = "20261026" if fq or pinned or serial or cake else "20261025"
     root = Path(f"results/trial/exp1_tls/{branch}_{stamp}")
     protos = ["ssh", "h2", "mqtt"] if branch in ("tcp_proxy", "dataplane_proxy") else ["h2"]
     if args.protos:
@@ -30,7 +38,7 @@ for branch in args.branches:
         for proto in protos:
             seconds = 60 if proto == "mqtt" else 45 if proto == "h2" else 35
             streams, duplex = (4, True) if branch == "duplex_multiplex" or fast else (1, False)
-            if branch.endswith("16") or fq or pinned:
+            if branch.endswith("16") or fq or pinned or serial or cake:
                 streams = 16
             config = "exp1_tls_proxy_fast.yaml" if fast else "exp1_tls_proxy.yaml" if proxy else "exp1_tls.yaml"
             control = "exp1_tls_proxy_fast_ctrl.yaml" if fast else "exp1_tls_ctrl.yaml"

@@ -80,7 +80,7 @@ def load_run(d: Path) -> dict:
         if host is not None and len(host):
             r = pd.concat([r, nearest(host, t, ["host_cpu_pct", "host_mem_used_mb"])], axis=1)
         rtts[f.stem.replace("rtt_", "")] = r
-    return {"rtts": rtts, "events": ev,
+    return {"rtts": rtts, "events": ev, "expected_msgs": int(json.loads((d / "meta.json").read_text())["count"]),
             "stealth": {a: stealth(d / f"{a}.pcap") for a in rtts if (d / f"{a}.pcap").exists()},
             "victim_msgs": sum(1 for _ in open(d / "victim.csv")), "honey_msgs": sum(1 for _ in open(d / "honey.csv"))}
 
@@ -89,11 +89,12 @@ def summarize(runs: dict) -> pd.DataFrame:
     rows = []
     for (case, env, rep), r in sorted(runs.items()):
         for att, df in r["rtts"].items():
-            rtt = df["rtt_ms"].astype(float)
+            rtt = df["rtt_ms"].astype(float).where(df["reply"].fillna("").ne("") & df["reply"].ne("TIMEOUT"))
             base = rtt[(df.i >= 50) & (df.i < 95)].median()
             near = rtt[df.i.isin(list(range(98, 106)) + list(range(198, 206)) if case == "seq" else range(98, 106))]
-            s_i = df.set_index("i")["rtt_ms"].astype(float)
-            ctrl = [(s_i.loc[x:x + 7] - base).abs().max() for x in range(20, int(df.i.max()) - 8, 10)
+            s_i = pd.Series(rtt.to_numpy(), index=df["i"])
+            last_i = int(df.i.max()) if len(df) else 0
+            ctrl = [(s_i.loc[x:x + 7] - base).abs().max() for x in range(20, last_i - 8, 10)
                     if all(abs(x - a) > 10 for a in ATTACKS[case])]   # same-size windows away from the attacks
             st = r["stealth"].get(att, {})
             ev = r["events"][r["events"]["flow"].astype(str).str.contains(f"'{ATTACKER_IP[att]}'")]
@@ -103,7 +104,8 @@ def summarize(runs: dict) -> pd.DataFrame:
             n_ho = min(len(t0), len(t1))
             rows.append({
                 "case": case, "env": env, "rep": rep, "attacker": att, "n_msgs": int(rtt.notna().sum()),
-                "lost": int(rtt.isna().sum()), "rtt_mean": rtt.mean(), "rtt_min": rtt.min(), "rtt_max": rtt.max(),
+                "lost": max(0, r.get("expected_msgs", len(df)) - int(rtt.notna().sum())),
+                "rtt_mean": rtt.mean(), "rtt_min": rtt.min(), "rtt_max": rtt.max(),
                 "rtt_base_median": base, "rtt_dev_at_attack": (near - base).abs().max(),
                 "ctrl_rss_min": df.proc_rss_mb.min(), "ctrl_rss_max": df.proc_rss_mb.max(),
                 "ctrl_cpu_mean": df.proc_cpu_pct.mean(), "ctrl_cpu_max": df.proc_cpu_pct.max(),
@@ -113,7 +115,7 @@ def summarize(runs: dict) -> pd.DataFrame:
                 "alerts_at_pkt": alerts, "handovers": n_ho,
                 "handover_ms": float(np.mean((t1[:n_ho] - t0[:n_ho]) * 1000)) if n_ho else np.nan,
                 "cut_pkt": starts[0].get("c2s_pkts") if starts else np.nan,
-                "prehandshake": [x.get("prehandshake") for x in starts], "rtt_dev_control": float(np.median(ctrl)),
+                "prehandshake": [x.get("prehandshake") for x in starts], "rtt_dev_control": float(np.median(ctrl)) if ctrl else np.nan,
                 "victim_msgs": r["victim_msgs"], "honey_msgs": r["honey_msgs"],
                 "server_macs": st.get("server_macs"), "server_ttls": st.get("server_ttls"),
                 "rst_seen": st.get("rst_seen"), "server_retrans": st.get("server_retrans"),

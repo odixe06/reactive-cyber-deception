@@ -1,8 +1,9 @@
 """Exp4 (paper §4.5): the Exp1 '1 Attacker' case on Raspberry Pi 4-class resources.
 
-No physical Pi (user decision 2026-10-21): the controller and IDS containers get a cgroup budget
+No physical Pi (user decision 2026-10-21): the controller container gets a cgroup budget
 modelled on a Pi 4 (4 GB RAM; one Cortex-A72 1.5 GHz core ~ RPI_CPU_FRACTION of one host core for
 the single-threaded Ryu loop). A short CFS period keeps throttling bursts small.
+IDS/OVS remain outside that budget; this is not a whole-Pi resource measurement.
 
     python -m rcd.netexp.run_exp4 --reps 3
     python -m rcd.netexp.analyze_exp1 --root results/official/exp4

@@ -182,6 +182,10 @@ def shape_return_link(proto, delay):
     """Opt-in trial: shape server-to-attacker traffic while retaining its netem delay."""
     if os.environ.get("RCD_DUPLEX_RATE") != "1":
         return
+    if os.environ.get("RCD_SERIAL_RATE") == "1":
+        subprocess.run(f"tc qdisc replace dev s1-eth3 root handle 10: netem limit 4096 "
+                       f"delay {delay} rate {RATE[proto]}", shell=True, check=True)
+        return
     subprocess.run(f"tc qdisc replace dev s1-eth3 root handle 1: tbf rate {RATE[proto]} burst 64kb latency 400ms && "
                    f"tc qdisc add dev s1-eth3 parent 1:1 handle 10: netem delay {delay}", shell=True, check=True)
 

@@ -52,10 +52,11 @@ def main() -> None:
         states = {k: status(k) for k in live}
         print(time.strftime("%H:%M:%S"), " ".join(f"{k.split('/')[1]}={s}" for k, s in states.items()), flush=True)
         for k, s in states.items():
-            if s not in ("RUNNING", "QUEUED", "TIMEOUT"):
-                live.remove(k)
-                if not a.no_pull:
-                    print(f"{k}: {s}, pull exit {pull(k)}", flush=True)
+            if s in ("COMPLETE", "ERROR", "CANCELED", "CANCELLED", "CANCEL_ACKNOWLEDGED"):
+                rc = 0 if a.no_pull else pull(k)
+                print(f"{k}: {s}, pull exit {rc}", flush=True)
+                if rc == 0:
+                    live.remove(k)
         if live:
             time.sleep(a.interval)
 

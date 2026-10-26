@@ -37,6 +37,9 @@ def read_flow(pcap: Path, port: int):
     """Packets of the longest-lived connection to `port`: (t, from_client, seq, len, flags, tsval, tsecr)."""
     rows = []
     with pcap.open("rb") as fh:
+        magic = fh.read(4)
+        fh.seek(0)
+        resolution = 10**9 if magic in (b"\x4d\x3c\xb2\xa1", b"\xa1\xb2\x3c\x4d") else 10**6
         for ts, buf in dpkt.pcap.Reader(fh):
             ip = dpkt.ethernet.Ethernet(buf).data
             if not isinstance(ip, dpkt.ip.IP) or not isinstance(ip.data, dpkt.tcp.TCP):
@@ -50,10 +53,13 @@ def read_flow(pcap: Path, port: int):
                     tsval, tsecr = int.from_bytes(data[:4], "big"), int.from_bytes(data[4:], "big")
             cport = t.sport if t.dport == port else t.dport
             ip_len = ip.len - ip.hl * 4 - t.off * 4  # payload length from headers (capture is truncated)
-            rows.append((ts, t.dport == port, cport, t.seq, ip_len, int(t.flags), tsval, tsecr))
-    df = pd.DataFrame(rows, columns=["t", "c2s", "cport", "seq", "len", "flags", "tsval", "tsecr"])
+            rows.append((float(ts), t.dport == port, cport, t.seq, ip_len, int(t.flags), tsval, tsecr,
+                         round(ts * resolution)))
+    df = pd.DataFrame(rows, columns=["t", "c2s", "cport", "seq", "len", "flags", "tsval", "tsecr", "t_ticks"])
     main = df.groupby("cport")["t"].agg(lambda s: s.max() - s.min()).idxmax()
-    return df[df.cport == main].reset_index(drop=True)
+    flow = df[df.cport == main].reset_index(drop=True)
+    flow.attrs["timestamp_resolution"] = resolution
+    return flow
 
 
 def rtt_samples(df: pd.DataFrame) -> pd.DataFrame:
@@ -83,7 +89,10 @@ def window(run: Path, proto: str, r: float, w: float) -> dict:
     # median: a few samples wait for the receiver's delayed-ACK timer and move the mean of a run by up to
     # 30 ms, while the median stays within 1 ms of the path RTT in every run (2026-10-23)
     return {"rtt": rtt[(rtt.t >= lo) & (rtt.t <= hi)].rtt_ms.median(), "th": b.len.sum() * 8 / w / 1e6,
-            "retrans": retrans_rate(b), "ipi": np.diff(b.t.to_numpy())}
+            "retrans": retrans_rate(b),
+            # Subtract native integer ticks before converting to seconds. Epoch-float subtraction
+            # otherwise splits equal microsecond intervals and destroys sub-microsecond precision.
+            "ipi": np.diff(b.t_ticks.to_numpy(np.int64)) / df.attrs["timestamp_resolution"]}
 
 
 def redirection(run: Path, proto: str) -> float | None:

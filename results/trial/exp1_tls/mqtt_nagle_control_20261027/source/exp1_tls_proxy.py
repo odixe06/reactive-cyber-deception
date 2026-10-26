@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Trial: stable TCP relay outside the victim; CRIU moves only the private backend.
+
+The relay preserves the attacker's kernel TCP state without decrypting TLS/SSH. Backend
+processes, keys and private TCP sockets move to the honey namespace. Unlike the paper,
+the public flow continues through a permanent frontend and a second, private switch.
+"""
+import argparse
+import ctypes
+import json
+import os
+import signal
+import socket
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(__file__))
+from exp1 import OFFLOADS, add_ids_port, no_offload, wait_connected
+from exp1_tls import RATE, migrate, prepare_keys, serve_agent, shape_return_link, start_services, stop_services, workload
+from mininet.link import Link, TCIntf
+from mininet.log import setLogLevel
+from mininet.net import Mininet
+from mininet.node import OVSBridge, OVSSwitch, RemoteController
+
+PORT = {"ssh": 4433, "h2": 8443, "mqtt": 1883}
+
+
+def private_path(port):
+    # Atomic bundle replacement: exactly one private backend receives frontend packets.
+    flows = f"in_port=3,actions=output:{port}\nin_port={port},actions=output:3\n"
+    subprocess.run(["ovs-ofctl", "-O", "OpenFlow13", "--bundle", "replace-flows", "s2", "-"],
+                   input=flows, text=True, check=True)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--proto", choices=sorted(PORT), required=True)
+    ap.add_argument("--seconds", type=int, default=60)
+    ap.add_argument("--delay", default="150ms")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--pin-cpu", type=int, help="trial: pin Mininet application process trees to one CPU")
+    ap.add_argument("--single-segment", action="store_true", help="trial: limit frontend TCP GSO to one segment before fq")
+    ap.add_argument("--packet-return", action="store_true", help="trial: one-frame TBF above receiver-side netem")
+    ap.add_argument("--packet-diagnostics", action="store_true", help="trial: capture frontend egress and verify link/offload/qdisc state")
+    ap.add_argument("--mqtt-nodelay", action="store_true", help="trial: disable Nagle only at MQTT publisher")
+    cc = ap.add_mutually_exclusive_group()
+    cc.add_argument("--bbr", action="store_true", help="trial: BBR congestion control on all endpoint namespaces")
+    cc.add_argument("--bbr-public-only", action="store_true", help="trial: BBR only on fixed frontend and attacker; restored backend CC unchanged")
+    shaping = ap.add_mutually_exclusive_group()
+    shaping.add_argument("--serial-rate", action="store_true", help="trial: netem packet-size-based return-link rate")
+    shaping.add_argument("--fq-source-only", action="store_true", help="trial: pace frontend flow without a second return TBF")
+    shaping.add_argument("--cake-source-only", action="store_true", help="trial: CAKE deficit shaper/GSO splitting at frontend")
+    args = ap.parse_args()
+    if (args.single_segment or args.packet_return) and not (args.proto == "h2" and args.fq_source_only):
+        ap.error("packet trials require H2 and --fq-source-only")
+    if args.mqtt_nodelay and args.proto != "mqtt":
+        ap.error("--mqtt-nodelay requires MQTT")
+    os.environ["RCD_MQTT_NODELAY"] = str(int(args.mqtt_nodelay))
+    os.environ["RCD_SERIAL_RATE"] = str(int(args.serial_rate))
+    if args.serial_rate:
+        os.environ["RCD_DUPLEX_RATE"] = "1"
+    if args.fq_source_only:
+        os.environ.update(RCD_DUPLEX_RATE="0", RCD_FRONT_FQ="1")
+    if args.cake_source_only:
+        os.environ.update(RCD_DUPLEX_RATE="0", RCD_FRONT_FQ="0")
+    os.makedirs(args.out, exist_ok=True)
+    ctypes.CDLL("libc.so.6", use_errno=True).prctl(36, 1)
+    setLogLevel("warning")
+    prepare_keys()
+    subprocess.run("mn -c >/dev/null 2>&1", shell=True)
+    net = Mininet(controller=None, switch=OVSSwitch, build=False, autoSetMacs=False, cleanup=True)
+    net.addController("c0", controller=RemoteController, ip=socket.gethostbyname("controller"), port=6653)
+    s1 = net.addSwitch("s1", protocols="OpenFlow13", failMode="secure", dpid="0000000000000001")
+    s2 = net.addSwitch("s2", cls=OVSBridge, protocols="OpenFlow13", dpid="0000000000000002")
+    front = net.addHost("front", ip="10.0.0.1/24", mac="00:00:00:00:00:01")
+    victim = net.addHost("h1", ip="172.16.0.1/24", mac="02:00:00:00:00:01")
+    honey = net.addHost("h2", ip="172.16.0.1/24", mac="02:00:00:00:00:01")
+    attacker = net.addHost("a1", ip="10.0.0.3/24", mac="00:00:00:00:00:03")
+    net.addLink(front, s1, port2=1)
+    net.addLink(attacker, s1, port2=3, cls=Link, cls2=TCIntf, params2={"delay": args.delay, "bw": None})
+    net.addLink(victim, s2, port2=1)
+    net.addLink(honey, s2, port2=2)
+    net.addLink(front, s2, port2=3, intfName1="front-private", addr1="02:00:00:00:00:03",
+                params1={"ip": "172.16.0.3/24"})
+    net.build()
+    root = agent = relay = None
+    try:
+        net.start()
+        add_ids_port()
+        congestion = {}
+        for host in (front, victim, honey, attacker):
+            before = host.cmd("sysctl -n net.ipv4.tcp_congestion_control").strip()
+            use_bbr = args.bbr or (args.bbr_public_only and host in (front, attacker))
+            if use_bbr:
+                output, error, code = host.pexec(["sysctl", "-w", "net.ipv4.tcp_congestion_control=bbr"])
+                if code:
+                    raise RuntimeError(f"BBR failed for {host.name}: {output} {error}")
+            after = host.cmd("sysctl -n net.ipv4.tcp_congestion_control").strip()
+            if use_bbr and after != "bbr":
+                raise RuntimeError(f"BBR not active for {host.name}: {after}")
+            congestion[host.name] = {"before": before, "after": after}
+        with open(f"{args.out}/congestion_control.json", "w") as fh:
+            json.dump(congestion, fh, indent=2)
+        if args.pin_cpu is not None:
+            for host in (front, victim, honey, attacker):
+                os.sched_setaffinity(host.pid, {args.pin_cpu})
+        for host in (front, victim, honey, attacker):
+            for intf in host.intfNames():
+                no_offload(host, intf)
+        for sw, ports in (("s1", (1, 3)), ("s2", (1, 2, 3))):
+            for port in ports:
+                subprocess.run(f"ethtool -K {sw}-eth{port} {OFFLOADS} >/dev/null 2>&1", shell=True)
+        front.cmd("ip addr replace 172.16.0.3/24 dev front-private; "
+                  "ip neigh replace 172.16.0.1 lladdr 02:00:00:00:00:01 nud permanent dev front-private")
+        for host in (victim, honey):
+            host.cmd(f"ip neigh replace 172.16.0.3 lladdr 02:00:00:00:00:03 nud permanent dev {host.name}-eth0")
+        private_path(1)
+        attacker.cmd(f"tc qdisc replace dev a1-eth0 root tbf rate {RATE[args.proto]} burst 64kb latency 400ms")
+        shape_return_link(args.proto, args.delay)
+        if args.packet_return:
+            # TBF asks its child for packets whose netem delay has expired, then
+            # gates their departure with a bucket holding about one full frame.
+            # 1540 avoids tc's integer rate/time rounding below a 1514-byte frame.
+            subprocess.run(["tc", "qdisc", "replace", "dev", "s1-eth3", "root", "handle", "1:",
+                            "tbf", "rate", RATE[args.proto], "burst", "1540", "limit", "2600000"], check=True)
+            subprocess.run(["tc", "qdisc", "add", "dev", "s1-eth3", "parent", "1:1", "handle", "10:",
+                            "netem", "delay", args.delay, "limit", "1000"], check=True)
+        if args.single_segment:
+            _, error, code = front.pexec(["ip", "link", "set", "dev", "front-eth0", "gso_max_segs", "1"])
+            if code:
+                raise RuntimeError(f"frontend GSO limit failed: {error}")
+        if args.serial_rate or args.fq_source_only or args.cake_source_only:
+            with open(f"{args.out}/return_qdisc.txt", "w") as fh:
+                fh.write(subprocess.check_output(["tc", "-s", "qdisc", "show", "dev", "s1-eth3"], text=True))
+        if args.cake_source_only:
+            _, error, code = front.pexec(["tc", "qdisc", "replace", "dev", "front-eth0", "root", "cake",
+                                         "bandwidth", RATE[args.proto], "besteffort", "flowblind", "raw",
+                                         "rtt", "150ms", "split-gso", "no-ack-filter"])
+            if code:
+                raise RuntimeError(f"frontend CAKE failed: {error}")
+            with open(f"{args.out}/source_qdisc.txt", "w") as fh:
+                fh.write(front.cmd("tc -s qdisc show dev front-eth0"))
+            with open(f"{args.out}/offload_features.txt", "w") as fh:
+                for intf in front.intfNames():
+                    fh.write(intf + "\n" + front.cmd(f"ethtool -k {intf}"))
+        if os.environ.get("RCD_FRONT_FQ") == "1":
+            _, error, code = front.pexec(["tc", "qdisc", "replace", "dev", "front-eth0", "root",
+                                         "fq", "maxrate", RATE[args.proto]])
+            if code:
+                raise RuntimeError(f"frontend fq pacing failed: {error}")
+            with open(f"{args.out}/fq_qdisc.txt", "w") as fh:
+                fh.write(front.cmd("tc -s qdisc show dev front-eth0"))
+        if args.packet_diagnostics:
+            link = json.loads(front.cmd("ip -d -j link show dev front-eth0"))
+            if args.single_segment and link[0]["gso_max_segs"] != 1:
+                raise RuntimeError(f"frontend GSO limit not applied: {link}")
+            with open(f"{args.out}/packet_config.json", "w") as fh:
+                json.dump({"frontend_link": link, "return_qdisc": json.loads(subprocess.check_output(
+                    ["tc", "-j", "qdisc", "show", "dev", "s1-eth3"], text=True))}, fh, indent=2)
+            with open(f"{args.out}/offload_features.txt", "w") as fh:
+                for host in (front, attacker):
+                    intf = f"{host.name}-eth0"
+                    fh.write(intf + "\n" + host.cmd(f"ethtool -k {intf}"))
+        if not wait_connected():
+            sys.exit("switch did not connect to controller")
+        root = start_services(victim, args.proto, service_ip="172.16.0.1")
+        relay = front.popen(["socat", f"TCP4-LISTEN:{PORT[args.proto]},bind=10.0.0.1,reuseaddr,fork,nodelay",
+                             f"TCP4:172.16.0.1:{PORT[args.proto]},nodelay"],
+                            stdout=open(f"{args.out}/relay.log", "w"), stderr=subprocess.STDOUT,
+                            start_new_session=True)
+
+        def move_backend():
+            started = time.monotonic()
+            info = migrate(victim, honey, root, args.out)
+            if info["ok"]:
+                private_path(2)
+            return {**info, "backend_port": 2 if info["ok"] else 1, "stable_frontend": True,
+                    "wall_s": round(time.monotonic() - started, 3)}
+
+        agent = serve_agent(move_backend, args.out)
+        time.sleep(3)
+        capture_log = f"{args.out}/attacker_capture.log" if args.packet_diagnostics else "/dev/null"
+        attacker.cmd(f"tcpdump -i a1-eth0 -s 96 -U -w {args.out}/a1.pcap 'host 10.0.0.1 and tcp' >{capture_log} 2>&1 &")
+        if args.packet_diagnostics:
+            front.cmd(f"tcpdump -i front-eth0 -s 96 -U -w {args.out}/front.pcap 'tcp port {PORT[args.proto]}' >{args.out}/front_capture.log 2>&1 &")
+        for host in (victim, honey):
+            host.cmd(f"tcpdump -i {host.name}-eth0 -s 96 -U -w {args.out}/{host.name}.pcap 'tcp port {PORT[args.proto]}' >/dev/null 2>&1 &")
+        time.sleep(1)
+        t0 = time.time()
+        client = workload(attacker, args.proto, args.out, args.seconds)
+        client.wait()
+        if args.serial_rate or args.fq_source_only or args.cake_source_only:
+            with open(f"{args.out}/qdisc_after.txt", "w") as fh:
+                fh.write("return link\n" + subprocess.check_output(["tc", "-s", "qdisc", "show", "dev", "s1-eth3"], text=True))
+                fh.write("frontend\n" + front.cmd("tc -s qdisc show dev front-eth0"))
+        attacker.cmd("pkill -INT tcpdump; kill $(cat /tmp/a1_stunnel.pid 2>/dev/null) 2>/dev/null")
+        if args.packet_diagnostics:
+            front.cmd("pkill -INT tcpdump")
+        for host in (victim, honey):
+            host.cmd("pkill -INT tcpdump")
+        time.sleep(1)
+        with open(f"{args.out}/meta.json", "w") as fh:
+            json.dump({"proto": args.proto, "seconds": args.seconds, "delay": args.delay,
+                       "rate": RATE[args.proto], "t_start": t0, "t_end": time.time(),
+                       "h2_streams": int(os.environ.get("RCD_H2_STREAMS", "1")),
+                       "duplex_rate": os.environ.get("RCD_DUPLEX_RATE") == "1",
+                       "mqtt_criu_compat": os.environ.get("RCD_MQTT_CRIU_COMPAT") == "1",
+                       "fq_pacing": os.environ.get("RCD_FRONT_FQ") == "1",
+                       "pin_cpu": args.pin_cpu,
+                       "serial_rate": args.serial_rate,
+                       "fq_source_only": args.fq_source_only,
+                       "cake_source_only": args.cake_source_only,
+                       "bbr": args.bbr, "bbr_public_only": args.bbr_public_only,
+                       "single_segment": args.single_segment, "packet_return": args.packet_return,
+                       "packet_diagnostics": args.packet_diagnostics,
+                       "mqtt_nodelay": args.mqtt_nodelay,
+                       "client_exit": client.returncode, "method": "stable_tcp_proxy_criu",
+                       "outside_paper": ["permanent TCP relay", "private switch", "CRIU backend transfer"]
+                           + (["frontend gso_max_segs=1"] if args.single_segment else [])
+                           + (["receiver TBF 52mbit burst1540 before delayed child dequeue"] if args.packet_return else [])
+                           + (["MQTT publisher TCP_NODELAY"] if args.mqtt_nodelay else [])}, fh, indent=2)
+    finally:
+        if relay:
+            try:
+                os.killpg(relay.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+        if root:
+            stop_services(root, args.out, args.proto)
+        if agent:
+            agent.shutdown()
+        net.stop()
+        subprocess.run("ip link del ids0 2>/dev/null", shell=True)
+
+
+if __name__ == "__main__":
+    main()

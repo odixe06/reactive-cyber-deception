@@ -37,3 +37,5 @@ artefact tương ứng, kỹ thuật ngoài bài tại [deviations.md](deviation
 Checkpoint compact: đọc [bàn giao hiện hành](operation/handover.md) trước tiếp tục; Qwen chi tiết trong [trial README](../results/trial/exp3/qwen3_full_20261026/README.md).
 
 Phân tích nguyên nhân và ma trận test phân biệt: [performance-root-causes.md](analysis/performance-root-causes.md).
+
+Thông số Pi4/1.5–1.8GHz và giới hạn mô phỏng: [pi4-hardware-profile](paper/pi4-hardware-profile.md).

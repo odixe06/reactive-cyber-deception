@@ -12,7 +12,7 @@ Mỗi dòng: chỗ bài bỏ ngỏ hoặc không làm được → lựa chọn 
 | N4 | Listing 1: `track by_dst, count 100` | `track by_src, count 100, seconds 60` | Ca "2 Attackers, cả hai ở gói 100" cần đếm theo nguồn; code tác giả cũng dùng by_src |
 | N5 | KVM qua libvirt `createXML` | QEMU-KVM gọi trực tiếp (`-enable-kvm`), overlay qcow2 từ image vàng | libvirtd trong container trên WSL2/cgroup v2 kém ổn định; vẫn là KVM |
 | N6 | RAM/CPU "tại SDN Controller" (không rõ phạm vi) | Ghi cả process `ryu-manager` (RSS, CPU%) và cgroup container controller | Bài không nói; 660 MB gợi ý đo toàn máy/VM |
-| N7 | Raspberry Pi 4 thật | Giới hạn cgroup (CPU quota, RAM 4 GB) cho controller/lab | Không có thiết bị; user chọn 2026-10-21 |
+| N7 | Raspberry Pi 4 thật | Giới hạn cgroup (CPU quota giả định0.30, RAM4GiB) chỉcontroller; IDS/lab ngoài budget | Không có thiết bị; user chọn 2026-10-21 |
 | N8 | Mininet trực tiếp trên host | Mininet + OVS trong container `lab` privileged | User yêu cầu dựng mọi module bằng Docker |
 | N9 | "Nhiều kết nối ICMP song song" làm bão hòa (không nêu cường độ) | 30 host `ping -f -l 25` (vòng kín) → RTT attacker ~300 ms, CPU Ryu ~100 % 1 core | Hiệu chỉnh 2026-10-21: `ping -i` (≤40 host) chỉ +9 ms; tải mở `hping3` ở/qua ngưỡng (~8–10k packet-in/s) cho kết quả hai trạng thái hoặc làm OVS mất kết nối controller. Vòng kín giữ hàng đợi cố định → nằm trong dải 200–500 ms của bài |
 | N10 | Analyzer phân loại CIA (không nói cách) | Theo **message** của rule (`MIGRATE`→C, tiền tố `RCD-C/I/A`) | `ryu.lib.snortlib` giải mã struct Alertpkt sai endian/padding → `sig_id` không dùng được |
@@ -86,3 +86,8 @@ không chứng minh Pi thật hay thêm padding CPU/RAM.
 - BBRendpoint cốđịnh: giữ CCvictim/honey, chỉ front/a1BBR; frontprivate cũng
   chịuCCnamespace. Nhằm tách backendrestore khỏi pacing, chưa quy lỗi bindcũ
   choBBR. [Trial và tiêu chí](../results/trial/exp1_tls/public_bbr_20261026/README.md).
+
+- Pi4publicbenchmark CPUbudget (2026-10-27) **bịbácbỏ** vì actualworkers4vs1;
+  4networkrun chỉ quan sátquotaIntel0.46/0.50, khôngPi1.5/1.8GHz. CPUaffinity,
+  quotaCFS/4GiB/no-swap/IDSoutsidebudget là kỹthuậtngoàibài. Không chọn4hostcore
+  hayquota0.30/.36làhiệuchuẩnPi. [Nguồn và guard](../results/trial/exp4/pi4_indirect_calibration_20261026/README.md).

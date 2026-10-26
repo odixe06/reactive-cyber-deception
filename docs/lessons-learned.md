@@ -128,3 +128,17 @@ repeat .274/.168: nền khácbiệt đángkể, chưa quy riêng migration. BBR�
 nhưng Th49.73→47.49Mbps; giữtrial. Mộtredirect/phươngán/timeorderconfound không
 đủ kếtluận BBRtốt hơn hoặc lỗibindcũ doCCbackend. Không mởfullchỉvìpminlớnhơn.
 Lần sau đo nhiềurepeatcontrols/capturepoint trước tuning, giữprimary/khônglọcwindow.
+
+## Pi4 reference calibration: CPUusage100% không có nghĩa một worker — 2026-10-27
+
+[Trial đãbácbỏ](../results/trial/exp4/pi4_indirect_calibration_20261026/README.md):
+đãkiểm p7zip16.02 vàdict24chung nhưng đọc thiếu actualworkerheader. Reference
+1500 taskset1core/4worker,1800 là1worker; aggregateMIPSkhớpkhôngkhôi phục
+comparisonhợp lệ. Nguồn1GB/armhf khácpaper4GB vàx86host, componentcompress/
+decompresscũnglệch. Đây là nguyênnhân từchối mapping quota0.46/0.50→PiGHz,
+khôngphải lỗivận hành/khônggọi 4lượtmạng làbằngchứng frequency.
+
+Đãthêmrawheaderguard cho cảcalibrator/networkrunner,82testspass cóactualrawreject
+vàfixturematchingaccept. Lần sau kiểm **version, workers, affinity, bitness,
+dict, ratingwall/RU, clockactual, nhiệt/OS** trước benchmark tốnthờigian. Không
+fitquota từlatency/CPU/RAMhình. Giữmọi log vàđánh dấuđủrawkhôngđồngnghĩađủfidelity.

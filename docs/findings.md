@@ -144,3 +144,13 @@ BBRnamespace front/a1 với backendCUBIC chuyểnCRIU thànhcông; không táihi
 trong1lượt, chưa chứngminh nguyênnhân lỗicũ. CUBIC49.734Mbps/delta0%, BBR47.490/
 delta−.020729%, cảhaiKSfail và repeatcontrol cũngfail. Dmedianrepeat lớn hơn
 primary; chưa đủ quy riêng migration. [Raw/giớihạn](../results/trial/exp1_tls/public_bbr_20261026/README.md).
+
+## Pi4 hardware mapping — 2026-10-27
+
+Nguồnchínhthức cóPi4CortexA72bốncore/4GB,1.5và1.8GHztùybo/firmware;
+paperkhôngnêurevision/xung. KhôngsuyCPUquotaInteltừGHz.
+[Thông số/nguồn](paper/pi4-hardware-profile.md).
+
+Reference7zip1500/1800đãthửkhácactualworkers4/1, mappingbịbácbỏ dùmedianmean
+khớpmốc. 4runquota0.46/0.50đủ120reply/cut101/noRST/retrans nhưng không thể dùng
+kếtluậnPiGHzgầnpaperhơn. Raw vàguard ở [trial](../results/trial/exp4/pi4_indirect_calibration_20261026/README.md).

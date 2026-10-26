@@ -161,3 +161,17 @@ KS p > 0.10 trượt cả giữa 2 lần đối chứng với luồng bulk (ssh,
   đủCUBIC/publicBBR, mỗi1redirect+2control; KSvẫnfail, BBRThgiảm, giữtrial. Không đổi CCbackend
   đượcrestore, nhưng socketprivate phíafront cũng chịuBBRnamespace. Toàn cơchế
   ngoài paper được ghi trongREADME; không gọi đây là BBRchỉpublicsocket.
+
+## Pi4 hardware / indirect CPU reference — 2026-10-27, dừng phiên
+
+- [Rolelimitsprobe](../results/trial/exp4/pi4_role_limits_20261026/README.md):
+  verifiedCompose+actualcgroup4hostcores/4GiB/no-swap; khôngRyu/khôngfullExp4,
+  khônghiệuchuẩnPi, khôngpromote.
+- [Indirectreference](../results/trial/exp4/pi4_indirect_calibration_20261026/README.md):
+  10CPUbenchmarks (1base+9capped), 4networkrun (mỗiquota1normal+1sat).
+  Reference actualworkers4vs1 nênmappingPiGHzbịbácbỏ. Chặncalibrator/runner;
+  khôngresumehairoot [1500label](../results/trial/exp4/pi4_1500_indirect_20261026/README.md),
+  [1800label](../results/trial/exp4/pi4_1800_indirect_20261026/README.md).
+  Đủ120reply/cut101/0loss/RST/retrans cả4 chỉ chứngminh cácbudgetIntelquan sát,
+  khôngđủ so haiPi haychọn gầnpaper. Lastsatresourcesampling cógap43s,
+  markedirregular; controller/RTTrawcomplete. Giữtrial, khôngcherry-pick/promote.

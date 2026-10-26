@@ -72,7 +72,7 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 
 | Mục | Bài | Rebuild | Trạng thái → hành động |
 |---|---|---|---|
-| Phần cứng | RPi 4 4 GB | cgroup: 30 % một core, 4 GB | ⚙️ không có thiết bị |
+| Phần cứng | RPi4/4GB, paperkhôngnêuxung/revision | cgroupcontroller0.30coregiảđịnh/4GiB, IDS/labngoài budget | ⚙️ khôngcóthiếtbị; publicreferencecalibrationbịbácbỏ vìworkers4vs1, xem [hardwareprofile](paper/pi4-hardware-profile.md) |
 | Số gói | Fig. 8 trục x **0–120** | 299 | 🔧 **sửa → 120** |
 | Ca, rule, attack gói 100 | §4.5.1 | ca "1 Attacker", rule Listing 1 | ✅ |
 | Bão hòa với tải thấp hơn Exp1 | §4.5.1 | 10 host thay 30 | ✅ |

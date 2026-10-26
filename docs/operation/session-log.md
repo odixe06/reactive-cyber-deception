@@ -1,5 +1,27 @@
 # Nhật ký phiên
 
+## 2026-10-26 23:20 → 2026-10-27 00:07 UTC+7 — Pi4 nguồn/cấu hình và dừng phiên
+
+- UserkhôngcóPi, muốn phươngánPCbámsátpaper vàso1.5/1.8GHz; tra officialRaspberryPi/
+  Docker/QEMU, lưu docs/paper/pi4-hardware-profile. Chuẩn bịresourceenvelope4hostcore/
+  4GiB/no-swap, chỉCompose/runtimeprobe, khôngfullExp4/Pi tươngđương.
+- Thử CPUbenchmarkpublic sbc-bench/7zip16.02dict24 để thayquota tùyý:10CPUbench
+  (1base+9capped), budgets0.46/0.50;4networkrun (mỗiprofile1normal+1sat).
+  Phát hiện actualworkerheader1500=4/1800=1, nênmappingbịbácbỏ. CPUusage100%/
+  tasksetkhôngsuyra1worker. Khôngfitquota theoFig8/khôngpromote.
+- Cả4TCPđủ120reply/alert100/cut101/0loss/RST/retrans; chỉbudgetIntel observations,
+  khôngkếtluậnPiGHzgầnpaperhơn. Giữmọiraw/log/failure. Methodstopchủđích sauchildrun
+  xong; sat0.50resource samplinggap43sđượcflag. Không sự cố vận hành ngoài.
+- Useryêucầukếtthúc: đãchốtsummary4run/README, guardchặncảcalibration/network,
+  frozenrootskhôngresume. 82testpass2.25s; actualguards exit1 đúng, summaryexit0.
+  Archive test duplicatebasenameđãđổitên, giữfailurelog; khôngbỏtestthật.
+- Hashreference/image/sourcepre+final, rawPCAP/evidence14filemỗiprofile, local
+  linksPASS/staged137fileskhôngsecretpattern/oversize. Containers/jobđãdừng.
+  KhôngGPUjobnew, khôngthayofficial. Khôngcầnmanualaction.
+- Source71b762e, evidencedc40294; docs/push cuối bằnggitlog/HEADsoorigin.
+  Handoverrewritten, CONTEXTindexhardwarelink; checkpoint50%/trướcdừngđủ.
+
+
 ## 2026-10-26 22:45–23:09 UTC+7 — nguyên nhân tiêu chí và15lượt kiểm tiếp
 
 - Đọc CONTEXT/handover/results/measurementclarifications/lessons; lập bảng

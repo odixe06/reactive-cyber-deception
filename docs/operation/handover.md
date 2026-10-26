@@ -1,59 +1,71 @@
-# Bàn giao — 2026-10-26 23:09 UTC+7
+# Bàn giao — dừng theo yêu cầu user, 2026-10-27 00:07 UTC+7
 
-User yêu cầu rà tiêu chí chưa đạt, phân tích dựa kinh nghiệm rồi chạy trial
-khắc phục. Hoàn tất đợt15lượt mạng; không có job tiếp tục, containerlab/IDS/
-controller đã dừng. Dockerdaemon giữ. Không cần thao tác tay hiện tại.
+**Không còn job chạy.** User yêu cầu hoàn tất việc đangdở, tổng hợp context rồi
+kếtthúc phiên. Đã chốt báo cáo/guards/test/raw cho đợtPi4; không mở trialmới.
+Lab/controller/IDS đãdừng, Dockerdaemon giữ. Không cần thao tác tay hiện tại.
 
-## Đã thực hiện
+## Ngữ cảnh phải giữ
 
-1. [Bảng tiêu chí/nguyên nhân](../analysis/performance-root-causes.md): tách
-   chưađạtKS/throughput/Exp3baseline khỏi chưa tương đương CPU/RAM/Pi;
-   không coi diagnostic3ms khi sat là acceptancepaper. Exp2boot đã dưới mốc
-   hình nhưng blockingpause còn, ACKsplitofficial trước vẫn giữ.
-2. [ICMP processprofile](../../results/trial/exp4/icmp_process_profile_20261026/README.md):
-   đủ3nhánh×3, clockOK. Cache+pingCPUlab527.15%mộtcore (ping~514.75%),
-   cache+hping3:15.66% (hping~10.83%); rate2000→1968echo/s/IP84B.
-   Cache6/6đủ120reply/alert100/cut101/0retrans, control0/3 giữloss116/120/120.
-   Jitter/IDSCPU không tốt đồng đều, scopePC; giữtrial.
-3. [TLS fixedendpointBBR](../../results/trial/exp1_tls/public_bbr_20261026/README.md):
-   đủCUBIC/BBRmỗi1redirect+2control, clockOK, backend migrateok/0RST/retrans.
-   Th49.734Mbps/delta0% vs47.490/delta−.020729%; KSfail156/171 vs125/163.
-   Repeatcontrolcũngfail152/171 vs125/164; Dmedianrepeat lớn hơn primary.
-   BBRgiảmDtrongscoutnhưngThgiảm/N1/orderconfound; giữtrial, khôngpromote.
-4. 80tests pass2.67s, runner/analyzerrunexit0. RawPCAP localignored, SHA trong
-   evidence_manifest.json63/42file; sourceđầu/source_final tách giữ.
-   Lỗi setupPYTHONPATH và reportnumpyserialization giữ log/đãsửa; không chạy
-   lại mạng để sửa báo cáo. Khôngsự cố suspend/mạng ngoài cần ghi đợt này.
+UserkhôngcóPi, yêu cầu tìm cấu hình trênPC càngbám bài càngtốt, muốn so hai mức
+1.5/1.8GHz. [Thông số chínhthức/khả năng mô phỏng](../paper/pi4-hardware-profile.md):
+Pi4bốnCortexA72/4GB, xungtùyrevision/firmware; bài không nêuxung. Không quyđổi
+GHz thẳngsangquotaIntel hoặc coiTCG làcycleaccurate.
 
-## Source / tái lập
+Đợt hiệu chuẩnpublicbenchmark **bịbácbỏ** doactualworkers4vs1. Không có cấu hình
+Pi1.5/1.8GHz đãhiệuchuẩnhợp lệ và không đủcăn cứ xếpprofilenào gầnpaperhơn.
+Không tiếp tục bằngquota0.30/.36 nhưGHzthật. Không thay official.
 
-- `scripts/run_icmp_process_profile_20261026.py`, summarycùngtênprefixedsummarize:
-  PIDCPU(starttime để tránhreuse), cgroupsampler, 3armxoay; hpingpayload56B
-  injectrõràng, defaultflood0Bgiữ để không đổi nhữngtrialcũ.
-- `scripts/run_public_bbr_trial_20261026.py` và summarize_public_bbr:
-  --bbr-public-only chỉfront/a1namespace; frontprivate cũngBBR, backendrestore
-  giữCUBIC. DiagnosticD/quantiles/lag1 bêncạnhprimarykhôngđổi.
-- NativeUbuntu7.0.0-38/tsc, không đổiNTP/clocksource. Python
-  `/home/odixe/Tools/miniconda3/envs/rcd/bin/python`, chạy scripts vớiPYTHONPATH=.
-- Official trước giữ nguyên: Exp2ACK N3, Exp3hybridLlama/gpt/Qwen2×1000;
-  Gemini baselineđủ, constrainedpilotđãchấm/khôngchọn. Không sinh/chấm lặp.
+## Artefact đã hoàn tất
 
-## Bước tiếp theo, theo bằng chứng
+- [Rolelimitsprobe](../../results/trial/exp4/pi4_role_limits_20261026/README.md):
+  Compose/runtimeprobe4hostcore/4GiB/no-swap đạt, chưaRyu/networkExp4,
+  không thểgọilà4coreARM/PiOS. Khôngápdefaultstack.
+- [Sharedtrialbịbácbỏ](../../results/trial/exp4/pi4_indirect_calibration_20261026/README.md):
+  10CPUbenchmarks (1baseline+9capped), 4networkrun giữraw. sbc-bench3EgS/3Gia
+  Pi4Rev1.1/1GB/armhf/Buster/7zip16.02, firstworkers4vs1; taskset/100%CPU
+  khôngchứngminh1worker. Đãkiểmdict24chung nhưng thiếuheaderworker trước chạy.
+  Compression/decompressioncũngkhôngkhớp. reference_validation.valid=false.
+- Frozenprofileownroots
+  [1500label](../../results/trial/exp4/pi4_1500_indirect_20261026/README.md),
+  [1800label](../../results/trial/exp4/pi4_1800_indirect_20261026/README.md):
+  thựcquota0.46/0.50/Ecore8/4GiB/no-swap, lab+IDS12–15ngoàiRAMbudget.
+  Mỗiroot1normal+1sat, khôngđủ3/case. Cả4đủ120reply/alert100/cut101/0loss/
+  RST/retrans/IP-MAC-TTL-header giữ. RTTnormal155.536/155.758ms,
+  sat345.413/328.265ms; không dùngsoPiGHz. Userdừngsau4, khôngresume12cũ.
+- Khi phát hiệnmethodflaw, dừngmởrộng/đểchildrunhiệntạixong rồi interruptparent;
+  network_sessionexit−2 cóchủđích, clockOK/0step. Lượtsatquota0.50 cósamplergap43s,
+  resourceprofilemarked irregular/incomplete; controller/RTTraw vẫnđủ.
+  Đây khôngphải sự cố suspend/mạngngoài, không ghi incidents.
+- Sourcepre-network ởsource/, finalguard ởsource_final/. RawPCAP localignored,
+  evidence14filehash/mỗiprofile; reference/raw hash/imageID đủ.
 
-1. TLS: nhiều repeatcontrol/capturepoint theo cùngworkload để tách nềnnhiễu;
-   giữ500IPI/minp/ngưỡng. Hoàn tất khi báo allwindows/pairedD/Th/session và
-   có N độc lập; cần tác giả đặc tả sampling để gọi tương đương Table2.
-   Không fullBBR chỉ vìpminlớnhơn; restorebindcũ chưa cóloopquynguyênnhân.
-2. ICMP: matched achievedrate +timingdistribution, thêm normal/no-redirect
-   cùng nguồn phát; giảm generatorcost nhưng không tăngjitter, đoDAQcountersthật.
-   Chưa cócallstackspin, chỉsource+PIDcanthiệphỗtrợ. KhôngclaimPiCPU/RAM.
-3. Exp3: trialriêngvalidator type/entity/crossdocdiversity, kiểmPHONE và giữ
-   Fakercontrol/holdout; đủFC/CC/SS rồi mớichọn. JSONschema đãkhôngđạtđồngđều.
-4. Exp2: tăngN rootACK/modeblocking_ack nếu chạycampaign; không trộncohortWSL/
-   mask/repack/native. Pausecoldboot cần chính sáchkhác (async từngcutmuộn);
-   prewarm/snapshot phải trialngoàibài, không tựđổi faithful thànhđạt.
+## Guard / kiểm cuối
 
-User xácnhận không cóPi4/4GB, tiếpPC/cgroup và côngkhaigiới hạn. Giánđoạn ngoài
-hệthống nếu có chỉghi [incidents](incidents.md), không lẫn failurekỹthuật.
-ChốtGit/validation cuối xem [session-log](session-log.md). CONTEXT là chỉmục;
-checkpoint50%/trướccompact đã cập nhật trong phiên.
+- `scripts/validate_pi4_references_20261026.py` rejectactualworkers4vs1,
+  testsactualrawreject/fixturematchedaccept. Guard chỉcheckworker, khôngthay
+  việc ràtoànmetadata khi tìmsource mới.
+- `scripts/calibrate_pi4_cpu_20261026.py` và
+  `scripts/run_pi4_indirect_trials_20261026.py` cốýexit1 trước tạoCPUbenchmark/
+  stack với referencecũ. Không bỏguard/sửaheaderraw/đổiN đểresume.
+- `scripts/summarize_pi4_indirect_20261026.py` đọc4runhiệntại, đánh dấuinvalid
+  frequency mapping vàsamplingcoverage; exit0. Khônglaunchnetwork.
+- **82tests pass2.25s**. Đãsửaarchivebasename gâypytestimport-file-mismatch,
+  giữfailurelog; snapshot không còn tênpytestcollect. LocalMarkdownlinksPASS,
+  staged137evidencefiles không>45MiB/secretpattern. Không `.env`/credentials.
+- Sourcecommit71b762e, evidence dc40294; docs/push cuối xemgitlog vàHEAD/origin.
+  CONTEXTlocal làindex, AGENTS/CLAUDE đãcórulecheckpoint50%/trướccompact.
+
+## Phiên sau chỉ tiếp khi user yêu cầu
+
+1. Tìmrawbenchmark mới cùngversion/actualworkers/affinity/bitness/dictionary/
+   clockverified cho1.5/1.8; đối chiếucomponent vàpacketpathnếucó. Không đủ
+   sourcephảighi thiếu, khôngfitquota bằngFig8. UserkhôngcóPi, khôngyêucầulại.
+2. Chỉ khisource hợp lệ tạotrialrootmới/matchedplanmới, khôngresume4runfrozen.
+   Khớpbenchmarkchung vẫn không chứngminhPiRyu/wholeOS/NIC/memory/thermal.
+3. Các vấnđề chung vẫn ở [analysis](../analysis/performance-root-causes.md):
+   TLSKS/controlnoise; ICMPgeneratorcost/jitter; Exp2blockingpause/Ncampaign;
+   Exp3entity/diversity. Đợttrước15networkrun ởsessionlog, khôngchạy lại.
+
+Officialđanggiữ: Exp2ACK N3; hybridLlama/gpt/Qwen2×1000; Geminibaselineđủ;
+constrainedkhôngchọn. Full100networkcampaignvẫnchưađủ. KhôngGPUjobmới/kerneldangdở
+trong phiênPi4; khôngchấm/sinh lại cácLLMcohortđãđủ.

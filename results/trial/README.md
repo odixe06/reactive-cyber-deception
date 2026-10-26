@@ -69,3 +69,10 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 |---|---|---|
 | Exp4 | [icmp_process_profile_20261026](exp4/icmp_process_profile_20261026/README.md) | 3nhánh×3, processping gâyCPUlab cao; hpinggiảmCPU nhưngrate/jitterkhác, giữtrial |
 | TLS | [public_bbr_20261026](exp1_tls/public_bbr_20261026/README.md) | Đủ6lượt, KSfail kểcảrepeatcontrol; BBRđổiIPI nhưngThgiảm, giữtrial |
+
+| Trial | Trạng thái |
+|---|---|
+| [pi4_role_limits_20261026](exp4/pi4_role_limits_20261026/README.md) | Chỉprobe4hostcore/4GiB; khôngPi/khôngfullExp4 |
+| [pi4_indirect_calibration_20261026](exp4/pi4_indirect_calibration_20261026/README.md) | Mappingpublicreferencebịbácbỏ do4vs1workers;10CPUbench/4networkrun giữraw; guardchặnresume |
+| [pi4_1500_indirect_20261026](exp4/pi4_1500_indirect_20261026/README.md) | Frozenlabel, thựcquotaIntel0.46;1normal+1sat, khôngđại diệnPiGHz |
+| [pi4_1800_indirect_20261026](exp4/pi4_1800_indirect_20261026/README.md) | Frozenlabel, thựcquotaIntel0.50;1normal+1sat, khôngđại diệnPiGHz |

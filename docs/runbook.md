@@ -235,3 +235,15 @@ source/manifest tại README từngtrial:
 Scripts cần `PYTHONPATH=.` và conda rcd. Đo mạng tuần tự với isolated_trial+
 systemd-inhibit; không đổiNTP/clocksource. Mặcđịnh hpingpayload0B giữ cho lệnhcũ,
 trialprofile inject56B; BBRnamespacefront cũng đổi socketprivatephíafront.
+
+## Guard Pi4 reference (2026-10-27)
+
+Hai script `scripts/calibrate_pi4_cpu_20261026.py` và
+`scripts/run_pi4_indirect_trials_20261026.py` **cố ý từchối referencehiệntại**.
+Không bỏguard/resume campaign12lượt cũ. Chạy kiểm tra thamchiếu:
+```bash
+PYTHONPATH=. /home/odixe/Tools/miniconda3/envs/rcd/bin/python scripts/validate_pi4_references_20261026.py
+```
+Exit1/reference_validation.valid=false làkếtquảđúng: workers4vs1. Summarychỉđọcraw
+bằng `scripts/summarize_pi4_indirect_20261026.py`, khônglaunchstack.
+[Nguồn/phạmvi/hướnghiệuchuẩn](paper/pi4-hardware-profile.md).

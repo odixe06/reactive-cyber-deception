@@ -1,9 +1,9 @@
 # Exp3 Qwen3-8B: faithful và fields/sentence-style
 
-**Checkpoint 2026-10-26 13:45 UTC+7: đã push4 kernel, lần kiểm gần nhất cả4 RUNNING.**
-DatasetREADY, guards/metadata kiểm trước push; owner/thời gian/log trong
-`experiment.json`, ledger và `watch.log`. User cho phép cloud tiếp tục sau khi
-máy local tắt, pull khi xong. Chưa có kết quả full Qwen để kết luận.
+Sinh/pull/import đã đủ cả hai nhánh, mỗi nhánh2×1000. Phiên tiếp tục chỉ
+chấm output hiện có cùng faithful/control; không sinh lại. Trạng thái scorer
+hiện hành tại [ledger](../../../../docs/operation/kaggle-runs.md) và
+[handover](../../../../docs/operation/handover.md); manifest `scoring_build.json`.
 
 ## Phạm vi / khác bài
 
@@ -42,16 +42,13 @@ cho promptv2, không phải thông lượng Qwenv2 đã đo; phải ghi throughp
 `build.py` tái dựng, `experiment.json` giữ corpus/code hashes, params, ID,
 output dirs và budget. `launch_quota.json` là quota **trước build**, cần kiểm
 lại trước launch. Log upload: `dataset_{faithful,fields}.log`; cảhai upload
-thành công nhưng READY chưa kiểm. Không đổi global login; process-scoped helper.
+thành công và READY đã kiểm trước push (lịch sử tại ledger). Không đổi global login; process-scoped helper.
 
 ## Tiếp tục / tiêu chí hoàn tất
 
-1. Kiểm READY hai dataset trong manifest, quota/slot tối đa2/account; kiểm guard
-   và metadata private/2×T4. Push đúng builddir, ghi ledger ngay từng push.
-2. Watch/pull chỉ4kernel trên; watcher local dừng không hủy cloud. Pull bằng
-   helper có kiểm exit0; nếu ERROR đọc log trước sửa, giữ output partial.
-3. Kiểm mỗi shard đúng500ID/run, giao rỗng, union1000 mỗi nhánh/run. Import
-   vào trial, không dùng default import destination official.
+1. Sinh/pull/coverage/import đã hoàn tất; không push lại bốn generator.
+2. Kiểm `scoring_build.json`: source/hash/IDs/control, fullrequire1000.
+3. Watch/pull hai scorer theo ledger bằng helper kiểm exit0; ERROR đọc log trước sửa.
 4. Render fields với processing cố định; copy faithful/control nguyên byte,
    hash provenance. Chấm require1000 trên Kaggle cùng runtime, có guard/ledger.
 5. Báo đủ FC/CC/SSdoc/SScorpus, coverage/errors/finish, field-source/fallback,
@@ -59,7 +56,7 @@ thành công nhưng READY chưa kiểm. Không đổi global login; process-scop
    lượng; còn thiếu giữtrial, không gọi partial là full.
 
 Bài học từ lần gpt-oss trước: budget phải tính startup, work×1.3 và drain;
-không chấm thiếu ID. Chưa có thành công/thất bại Qwenfull để kết luận.
+không chấm thiếu ID. Generation và scoring đều đủ coverage; kết quả ở phần chấm bên dưới.
 Trạng thái vận hành cập nhật tại [handover](../../../../docs/operation/handover.md),
 sổ push tại [ledger](../../../../docs/operation/kaggle-runs.md).
 
@@ -73,9 +70,38 @@ run1/run2/generations chứa faithful và fields-sentence-style.
 Fields strict lỗi8/1000(run1),3/1000(run2); hybrid lấy model94.38%/94.26%field,
 phần còn lại typedFaker. Không đồng nhất lỗi strict với mất inference.
 
-**CHƯA CHẤM FC/CC/SS, khôngpromote.** User yêu cầu dừng nên không mở scorer
-kernel mới. Phiên sau chỉ cần chấm dữ liệu đã pull, không sinh lại.
-Watcher trước đó gặp DNS và bỏjob unknown/pullfailed; đã sửa terminal-state/
+Phiên trước dừng khi đã đủ sinh/import; phiên tiếp tục đã chấm output có sẵn, không sinh lại. Kết quả bên dưới.
+Watcher trước đó bỏjob unknown/pullfailed; đã sửa terminal-state/
 retry, regression đỏ→xanh. Không có cloudkernel/watcher dự án còn chạy khi đóng.
 Source/log/hash/processing_manifest đủ tái lập; import bằng
 `PYTHONPATH=. python scripts/import_qwen_close_20261026.py` (khônglaunchGPU).
+
+## Chấm tiếp sau bàn giao
+
+Builder `scripts/build_pending_exp3_scoring_20261026.py` thêm năm control frozen
+của full trước (Llama/gpt hybrid/faithful, Faker-style) và Qwenhai nhánh: bảy
+phương án/run, hai run, matched1000ID, không sửa output/rule/metric. Scorer guard35phút,
+encoder/runtime cùng notebook; báo thêm900ID ngoài pilot thiết kế cũ. Các nguồn
+và SHA từng file trong `scoring_build.json`, validation/import/pairedsummary bằng
+`scripts/summarize_pending_exp3_scoring_20261026.py`. Không tựpromote từ statusCOMPLETE.
+
+## Kết quả chấm đủ2×1000
+
+Hai scorer COMPLETE/pull exit0; summaries/CSV đủID và codehashđạt. Kết quả ở
+`scoring/run{1,2}/`, có generations đúng nhãn cạnh summary/metrics, tách khỏi
+file generationgốc. `comparison_mean.csv` là trung bình hai run, không gộp
+Fakerdeterministic thành hai replicate độc lập.
+
+| Qwen3-8B | FC | CC | SS_doc | Còn placeholder, TB/run |
+|---|---:|---:|---:|---:|
+| Faithful |0.733350|0.914873|0.942107|853.5|
+| Fields + pipeline |0.986380|0.945884|0.925162|0|
+
+Delta hybrid−faithful: FC+0.253030, CC+0.031011, **SS−0.016945**.
+Ngoài100ID thiết kế: hybridFC0.986306/CC0.945536/SS0.925203; khônglọcID.
+Hybrid0literaloverlap; faithfulkhôngthayhếtplaceholder nên SScao khôngđủ nói
+honeydatađạt. Tỷ lệ fieldmodel94.38/94.26%, còn lại typedfallback.
+Faker-style cùngruntimeFC0.990568/CC0.950698/SS0.929181, ngang/hơnhybrid;
+không chứng minh ưu thế LLM. PHONEunique chỉ9.55/9.25% trên2000field/run;
+không gọi macro cao là đa dạng/thực tế. `field_audit.json` dùng heuristic giữnguyên,
+không phải validatorcountry hay đánhgiá attacker. Chọn cohort/mứcgiớihạn tại docs/results.

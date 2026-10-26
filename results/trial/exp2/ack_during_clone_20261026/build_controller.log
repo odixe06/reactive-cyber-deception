@@ -1,0 +1,45 @@
+time="2026-10-26T21:28:40+07:00" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [controller internal] load build definition from Dockerfile
+#1 transferring dockerfile: 490B done
+#1 DONE 0.0s
+
+#2 [controller internal] load metadata for docker.io/library/python:3.9-slim
+#2 DONE 0.0s
+
+#3 [controller internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [controller internal] load build context
+#4 transferring context: 74.57kB done
+#4 DONE 0.0s
+
+#5 [controller 1/4] FROM docker.io/library/python:3.9-slim@sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b
+#5 resolve docker.io/library/python:3.9-slim@sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b 0.0s done
+#5 DONE 0.0s
+
+#6 [controller 2/4] RUN pip install --no-cache-dir "setuptools<58" wheel     && pip install --no-cache-dir ryu==4.34 eventlet==0.30.2 pyyaml==6.0.1 scapy==2.5.0
+#6 CACHED
+
+#7 [controller 3/4] WORKDIR /app
+#7 CACHED
+
+#8 [controller 4/4] COPY rcd_controller/ /app/rcd_controller/
+#8 DONE 0.2s
+
+#9 [controller] exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:2c4cd634d974a6bd8548681ad204dc292be9f54553d40168eaafc066c29e984b done
+#9 exporting config sha256:827d0d1766c7c72ba1036bfd7918d4381493b4aede616e0db05342fa804a221d done
+#9 exporting attestation manifest sha256:3aa4834c824dda2de4f18350d9c26eee81cb21d8a289a8dd129c4e023d955a69 0.0s done
+#9 exporting manifest list sha256:7924adead277beed664cf8eca0a74eb88ea62f704657188cc08df1991f32b2cd done
+#9 naming to docker.io/rcd/controller:dev
+#9 naming to docker.io/rcd/controller:dev done
+#9 unpacking to docker.io/rcd/controller:dev 0.0s done
+#9 DONE 0.2s
+
+#10 [controller] resolving provenance for metadata file
+#10 DONE 0.0s
+ controller  Built

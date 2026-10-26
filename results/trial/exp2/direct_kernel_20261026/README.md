@@ -30,15 +30,10 @@ Boot-only5cặp, clock_ok=true: control4.0274±0.4536s,
 direct3.1886±0.0186s, giảm20.83%; cả5paired delta âm, không lọc controlr4
 nhanh3.218s. Dữ liệu tại boot_summary.json và boot_only/.
 
-Full3cặp blocking125packet đã kết thúc: treatment readiness3.2167±0.0157s,
-alert100/cut101, đủ125reply/noRST/loss. **Toàn lô không đủ điều kiện promote:**
-full_session/conditions.json clock_ok=false, realtime−monotonic nhảy4181.069s.
-Journal xác nhận host suspend14:05:52→15:15:37; controlr2 RTTmax4,184,746ms.
-Đây là suspend thật, không phải quay lại lỗi NTP/WSL; không sửaclocksource/NTP.
-Giữ mọi6lượt/CSV, không dùng nhóm không bị ngủ để ghép chọn riêng kết quả.
-Số full chỉ mô tả raw, không dùng làm hiệu quả paired đã xác nhận.
+Full ba cặp đã hoàn tất nhưng không đủ điều kiện vận hành để kết luận paired
+hoặc promote. Giữ đủ raw/CSV, không chọn riêng lượt đẹp. Chi tiết loại lô và
+bằng chứng tại [hồ sơ vận hành](../../../../docs/operation/incidents.md).
+Đây không phải bằng chứng phương pháp direct boot thất bại kỹ thuật.
 
-**Giữtrial, official cũ giữ nguyên.** Muốn chọn phải rerun fullpaired trong
-phiên không suspend (có thể dùng systemd-inhibit theo quyền phù hợp).
-Kernel/initramfs ngoàiimage tăng footprint, không đổi guestkernel/rootfs.
-Bài học: kiểm monitor và journal trước nhận số; boot-only nhanh không thay full.
+**Giữ trial, official cũ giữ nguyên.** Cần cohort full paired hợp lệ trước chọn.
+Kernel/initramfs ngoài image tăng footprint, không đổi guestkernel/rootfs.

@@ -1,0 +1,45 @@
+{
+  "prepared_at": "2026-10-26T21:17:40+07:00",
+  "arms": [
+    "control",
+    "proactive",
+    "treatment"
+  ],
+  "order": [
+    [
+      "control",
+      "proactive",
+      "treatment"
+    ],
+    [
+      "proactive",
+      "treatment",
+      "control"
+    ],
+    [
+      "treatment",
+      "control",
+      "proactive"
+    ]
+  ],
+  "reps": 3,
+  "count": 120,
+  "saturators": 10,
+  "nominal_interval_s": 0.005,
+  "controller_cpu_period": 10000,
+  "controller_cpu_quota": 3000,
+  "controller_memory": "4g",
+  "outside_paper": "Reactive exact ICMP flow caching after L2 route known, priority50 idle30s; mirror IDS, no prior saturator topology. TCP/translator unchanged. Proactive arm uses fixed known topology OVS routes. Baseline ICMP normally not mirrored; offload adds IDS ICMP visibility, so not a single-variable mirror comparison.",
+  "code_sha256": {
+    "controller/rcd_controller/app.py": "81540996ecaa9f32b36a65dd8a988045dc04f61b4fd9e5ef395c0bde3274e513",
+    "controller/config/exp1_icmp_cache.yaml": "321d03adc1f4c881c390d1c3561224e97a66b223801f9a03e139e9765f8f1931",
+    "scripts/run_reactive_icmp_cache_trial_20261026.py": "ea1a0f5d4409b12d3d3c3545c8de76e5aeab8080e89c9bcf07b98592ca4d91dc",
+    "rcd/netexp/resource_scopes.py": "634a05fc2ca16dd18c701c641c15ef3e779b9c7f58ce4e2f2551425abf27f842",
+    "lab/exp1.py": "f656cc8866d9f7d54a1295dfbbe81973c3bafd165d1c4de6a992e0caa54d2ad6"
+  },
+  "controller_image": "sha256:50a971f4f574d06bea95868c33ab99da6d1ac2e5e2d72253368d7f2fef73c77e",
+  "instruments": "ScopeMonitor controller/IDS/lab cgroups; HostMonitor; Snort SIGUSR1 after workload; OVS ports/flows; PCAP; ping summaries",
+  "snort_stats_source": "https://snort-org-site.s3.amazonaws.com/production/document_files/files/000/000/249/original/snort_manual.pdf",
+  "status": "COMPLETE_ANALYZED",
+  "promotion": "none: host/lab CPU increase, DAQ unknown"
+}

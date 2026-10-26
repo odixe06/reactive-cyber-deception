@@ -1,0 +1,132 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_split_ack_keeps_request_buffered _____________________
+
+handler = <function handle_tcp at 0x7808fc6e6700>
+
+    def test_split_ack_keeps_request_buffered(handler):
+>       flow, buffered, sent = drive(handler)
+                               ^^^^^^^^^^^^^^
+
+tests/test_clone_wait_ack.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+handler = <function handle_tcp at 0x7808fc6e6700>, enabled = True
+payload = b'request101', flags = 24, cutting = False
+
+    def drive(handler, enabled=True, payload=b"request101", flags=T.ACK | T.PSH, cutting=False):
+        client = T.Endpoint("10.0.0.3", 33333, "00:00:00:00:00:03")
+        server = T.Endpoint("10.0.0.1", 11111, "00:00:00:00:00:01")
+        key = (client.ip, client.port, server.ip, server.port)
+        flow = T.Flow(client=client, server=server, client_port=3, victim_port=1, backend_port=1,
+>                     c_syn=T.Seg(seq=100, flags=T.SYN))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Seg.__init__() missing 1 required positional argument: 'ack'
+
+tests/test_clone_wait_ack.py:33: TypeError
+__________________ test_pure_ack_does_not_enter_replay_buffer __________________
+
+handler = <function handle_tcp at 0x7808fc796e80>
+
+    def test_pure_ack_does_not_enter_replay_buffer(handler):
+>       flow, buffered, sent = drive(handler, payload=b"", flags=T.ACK)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_clone_wait_ack.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+handler = <function handle_tcp at 0x7808fc796e80>, enabled = True, payload = b''
+flags = 16, cutting = False
+
+    def drive(handler, enabled=True, payload=b"request101", flags=T.ACK | T.PSH, cutting=False):
+        client = T.Endpoint("10.0.0.3", 33333, "00:00:00:00:00:03")
+        server = T.Endpoint("10.0.0.1", 11111, "00:00:00:00:00:01")
+        key = (client.ip, client.port, server.ip, server.port)
+        flow = T.Flow(client=client, server=server, client_port=3, victim_port=1, backend_port=1,
+>                     c_syn=T.Seg(seq=100, flags=T.SYN))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Seg.__init__() missing 1 required positional argument: 'ack'
+
+tests/test_clone_wait_ack.py:33: TypeError
+________ test_baseline_and_active_cut_keep_existing_buffering[options0] ________
+
+handler = <function handle_tcp at 0x7808fc7972e0>, options = {'enabled': False}
+
+    @pytest.mark.parametrize("options", [{"enabled": False}, {"cutting": True}, {"flags": T.ACK | T.FIN}])
+    def test_baseline_and_active_cut_keep_existing_buffering(handler, options):
+>       flow, buffered, sent = drive(handler, **options)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_clone_wait_ack.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+handler = <function handle_tcp at 0x7808fc7972e0>, enabled = False
+payload = b'request101', flags = 24, cutting = False
+
+    def drive(handler, enabled=True, payload=b"request101", flags=T.ACK | T.PSH, cutting=False):
+        client = T.Endpoint("10.0.0.3", 33333, "00:00:00:00:00:03")
+        server = T.Endpoint("10.0.0.1", 11111, "00:00:00:00:00:01")
+        key = (client.ip, client.port, server.ip, server.port)
+        flow = T.Flow(client=client, server=server, client_port=3, victim_port=1, backend_port=1,
+>                     c_syn=T.Seg(seq=100, flags=T.SYN))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Seg.__init__() missing 1 required positional argument: 'ack'
+
+tests/test_clone_wait_ack.py:33: TypeError
+________ test_baseline_and_active_cut_keep_existing_buffering[options1] ________
+
+handler = <function handle_tcp at 0x7808fc797920>, options = {'cutting': True}
+
+    @pytest.mark.parametrize("options", [{"enabled": False}, {"cutting": True}, {"flags": T.ACK | T.FIN}])
+    def test_baseline_and_active_cut_keep_existing_buffering(handler, options):
+>       flow, buffered, sent = drive(handler, **options)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_clone_wait_ack.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+handler = <function handle_tcp at 0x7808fc797920>, enabled = True
+payload = b'request101', flags = 24, cutting = True
+
+    def drive(handler, enabled=True, payload=b"request101", flags=T.ACK | T.PSH, cutting=False):
+        client = T.Endpoint("10.0.0.3", 33333, "00:00:00:00:00:03")
+        server = T.Endpoint("10.0.0.1", 11111, "00:00:00:00:00:01")
+        key = (client.ip, client.port, server.ip, server.port)
+        flow = T.Flow(client=client, server=server, client_port=3, victim_port=1, backend_port=1,
+>                     c_syn=T.Seg(seq=100, flags=T.SYN))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Seg.__init__() missing 1 required positional argument: 'ack'
+
+tests/test_clone_wait_ack.py:33: TypeError
+________ test_baseline_and_active_cut_keep_existing_buffering[options2] ________
+
+handler = <function handle_tcp at 0x7808fc797e20>, options = {'flags': 17}
+
+    @pytest.mark.parametrize("options", [{"enabled": False}, {"cutting": True}, {"flags": T.ACK | T.FIN}])
+    def test_baseline_and_active_cut_keep_existing_buffering(handler, options):
+>       flow, buffered, sent = drive(handler, **options)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_clone_wait_ack.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+handler = <function handle_tcp at 0x7808fc797e20>, enabled = True
+payload = b'request101', flags = 17, cutting = False
+
+    def drive(handler, enabled=True, payload=b"request101", flags=T.ACK | T.PSH, cutting=False):
+        client = T.Endpoint("10.0.0.3", 33333, "00:00:00:00:00:03")
+        server = T.Endpoint("10.0.0.1", 11111, "00:00:00:00:00:01")
+        key = (client.ip, client.port, server.ip, server.port)
+        flow = T.Flow(client=client, server=server, client_port=3, victim_port=1, backend_port=1,
+>                     c_syn=T.Seg(seq=100, flags=T.SYN))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Seg.__init__() missing 1 required positional argument: 'ack'
+
+tests/test_clone_wait_ack.py:33: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_clone_wait_ack.py::test_split_ack_keeps_request_buffered - ...
+FAILED tests/test_clone_wait_ack.py::test_pure_ack_does_not_enter_replay_buffer
+FAILED tests/test_clone_wait_ack.py::test_baseline_and_active_cut_keep_existing_buffering[options0]
+FAILED tests/test_clone_wait_ack.py::test_baseline_and_active_cut_keep_existing_buffering[options1]
+FAILED tests/test_clone_wait_ack.py::test_baseline_and_active_cut_keep_existing_buffering[options2]
+5 failed in 0.09s

@@ -55,10 +55,12 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 | exp1_tls/cubic_fq_20261026 | CUBICcontrolcùngphiên, KSfail |
 | exp1_tls/bbr_fq_20261026 | BBRallendpoints, CRIUrestorefail |
 | exp2/async_no_honeydata_20261026 | AsyncRTTgiảm nhưng cutmuộn122–128 |
-| exp2/direct_kernel_20261026 | Boot-onlynhanh20.83%, fullinvalidsuspend |
-| exp3/qwen3_full_20261026 | Faithful/hybridđủ2×1000/nhánh, chưachấmmacro |
-| exp3/constrained_json_20261026 | Pilot2×100/model, schema/truncationtradeoff, chưachấmmacro |
+| exp2/direct_kernel_20261026 | Boot-onlynhanh20.83%, full chưa đủ điều kiện vận hành |
+| exp3/qwen3_full_20261026 | Faithful/hybridđủ2×1000/nhánh, đãchấm; chọnhybridQwen riêng |
+| exp3/constrained_json_20261026 | Pilot2×100/model đãchấm; LlamaCCgiảm/Qwentăngnhỏ, khôngchọn |
 | exp3/field_validity_audit_20261026 | Auditdiversity/type, khôngthaymetricpaper |
 | exp4/native_calibration_20261026 | CFS/loadcalibration, functionalfailed |
 | exp4/icmp_offload_20261026 |3cặp cải thiệnfunctional/RTT, costscopechưađủ |
-| exp4/reactive_icmp_cache_20261026 | Prototypepatchchưachạy, khônggộpcontrollercore |
+| exp4/reactive_icmp_cache_20261026 | Ba nhánh×3run, reactivecacheđạtRTT/chức năng, labCPUtăng; giữtrial |
+| exp2/direct_kernel_resumed_20261026 | Full paired directboot/control, cohort mới; chi tiết và trạng thái tại README/manifest |
+| exp2/ack_during_clone_20261026 | ACKsplit khi chờcoldclone, ba cặp4→0retrans; chọnofficial, giữbufferpayload/blocking |

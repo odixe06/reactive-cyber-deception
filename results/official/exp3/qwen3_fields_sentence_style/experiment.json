@@ -1,0 +1,126 @@
+{
+  "model": {
+    "hf": "Qwen/Qwen3-8B",
+    "kaggle": "qwen-lm/qwen-3/transformers/8b/1",
+    "chat_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "precision": "fp16 vLLM TP2",
+  "thinking": false,
+  "params": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 4096
+  },
+  "chunk": 50,
+  "runs": [
+    1,
+    2
+  ],
+  "docs_per_strategy_per_run": 1000,
+  "corpus": "data/corpus/docs_v2.jsonl",
+  "corpus_sha256": "2d80cb8835690999544ec7520b60d763cc80b6b5d5272d2b081e18194b75f72b",
+  "head_commit": "d2ff49c5b751d4a8f375dd3203ac1a650fc1c483",
+  "code_sha256": {
+    "kaggle/gen_batch_notebook.py": "791792f4722d64a16b01569ea7fa77d608a23cc5030f85cb32e8028727e8d804",
+    "rcd/honeydata/processing.py": "11690929019994b8a89ccb6912165143ca90a15446e90414d75b635823b8d115",
+    "rcd/honeydata/ablation.py": "fed01ba7a5023b8ced250dea89066bab43cd96b76af19aae30bbf82546cdedfa"
+  },
+  "shutdown_policy": "User explicitly allows these cloud jobs to continue after local shutdown; pull when complete.",
+  "budget_basis": "Conservative v2 estimate, faithful180min/fields140min incl setup; not measured Qwen v2 speed. Stall20min; chunk50 reduces progress gaps.",
+  "jobs": [
+    {
+      "kernel": "odixe0502/rcd-qwen3-faithful-s0-20261026",
+      "strategy": "faithful",
+      "shard": [
+        0,
+        2
+      ],
+      "runs": [
+        1,
+        2
+      ],
+      "build_dir": "kaggle/build/qwen3-faithful-20261026/kernel-s0",
+      "dataset_dir": "kaggle/build/qwen3-faithful-20261026/dataset",
+      "dataset": "odixe0502/rcd-qwen3-faithful-v2-20261026",
+      "budget_min": 180,
+      "output_dir": "kaggle/out/rcd-qwen3-faithful-s0-20261026",
+      "expected_docs_per_run": 500,
+      "pushed_at": "2026-10-26T13:35:31+07:00",
+      "push_returncode": 0,
+      "status": "COMPLETE",
+      "pull_exit_code": 0,
+      "coverage_validated": true
+    },
+    {
+      "kernel": "odixe0502/rcd-qwen3-faithful-s1-20261026",
+      "strategy": "faithful",
+      "shard": [
+        1,
+        2
+      ],
+      "runs": [
+        1,
+        2
+      ],
+      "build_dir": "kaggle/build/qwen3-faithful-20261026/kernel-s1",
+      "dataset_dir": "kaggle/build/qwen3-faithful-20261026/dataset",
+      "dataset": "odixe0502/rcd-qwen3-faithful-v2-20261026",
+      "budget_min": 180,
+      "output_dir": "kaggle/out/rcd-qwen3-faithful-s1-20261026",
+      "expected_docs_per_run": 500,
+      "pushed_at": "2026-10-26T13:35:35+07:00",
+      "push_returncode": 0,
+      "status": "COMPLETE",
+      "pull_exit_code": 0,
+      "coverage_validated": true
+    },
+    {
+      "kernel": "minhtran0601/rcd-qwen3-fields-s0-20261026",
+      "strategy": "fields-json",
+      "shard": [
+        0,
+        2
+      ],
+      "runs": [
+        1,
+        2
+      ],
+      "build_dir": "kaggle/build/qwen3-fields-20261026/kernel-s0",
+      "dataset_dir": "kaggle/build/qwen3-fields-20261026/dataset",
+      "dataset": "minhtran0601/rcd-qwen3-fields-v2-20261026",
+      "budget_min": 140,
+      "output_dir": "kaggle/out/rcd-qwen3-fields-s0-20261026",
+      "expected_docs_per_run": 500,
+      "pushed_at": "2026-10-26T13:35:39+07:00",
+      "push_returncode": 0,
+      "status": "COMPLETE",
+      "pull_exit_code": 0,
+      "coverage_validated": true
+    },
+    {
+      "kernel": "minhtran0601/rcd-qwen3-fields-s1-20261026",
+      "strategy": "fields-json",
+      "shard": [
+        1,
+        2
+      ],
+      "runs": [
+        1,
+        2
+      ],
+      "build_dir": "kaggle/build/qwen3-fields-20261026/kernel-s1",
+      "dataset_dir": "kaggle/build/qwen3-fields-20261026/dataset",
+      "dataset": "minhtran0601/rcd-qwen3-fields-v2-20261026",
+      "budget_min": 140,
+      "output_dir": "kaggle/out/rcd-qwen3-fields-s1-20261026",
+      "expected_docs_per_run": 500,
+      "pushed_at": "2026-10-26T13:35:49+07:00",
+      "push_returncode": 0,
+      "status": "COMPLETE",
+      "pull_exit_code": 0,
+      "coverage_validated": true
+    }
+  ]
+}

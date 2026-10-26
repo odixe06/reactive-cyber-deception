@@ -1,0 +1,29 @@
+FF...                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_split_ack_keeps_request_buffered _____________________
+
+handler = <function handle_tcp at 0x7628426a2700>
+
+    def test_split_ack_keeps_request_buffered(handler):
+        flow, buffered, sent = drive(handler)
+>       assert len(sent) == 1, "ACK of old server bytes starved while clone boots"
+E       AssertionError: ACK of old server bytes starved while clone boots
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/test_clone_wait_ack.py:49: AssertionError
+__________________ test_pure_ack_does_not_enter_replay_buffer __________________
+
+handler = <function handle_tcp at 0x762842752de0>
+
+    def test_pure_ack_does_not_enter_replay_buffer(handler):
+        flow, buffered, sent = drive(handler, payload=b"", flags=T.ACK)
+>       assert len(sent) == 1 and not buffered and flow.c_ack == 532
+E       assert (0 == 1)
+E        +  where 0 = len([])
+
+tests/test_clone_wait_ack.py:59: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_clone_wait_ack.py::test_split_ack_keeps_request_buffered - ...
+FAILED tests/test_clone_wait_ack.py::test_pure_ack_does_not_enter_replay_buffer
+2 failed, 3 passed in 0.08s

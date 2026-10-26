@@ -45,5 +45,32 @@ trùng value hoặc overlapgiá trịgốc, những điều schema chưa ràng b
 macro; Qwen còn giảm tỷ lệ fieldmodel ~7.5điểm%. Chunk25 khác fullQwen50,
 fullLlama100; seedgiữ nhưng batchingkhác là hạn chế khi quy mọi thayđổi value
 cho schema. JSONschema không thay validatornghĩa/quan hệ/đa dạng.
-CHƯA chấmFC/CC/SS; khônglaunchscorer vì user yêu cầu dừng. Paired/schemaaudit
+Phiên trước chưa chấmFC/CC/SS; phiên này chấm lại từ output đã lưu, không sinh lại. Paired/schemaaudit
 ở paired_schema_audit.json. Không dùng pilot thay full1000.
+
+## Chấm tiếp sau bàn giao
+
+Scorer ghép đúng100ID đãkhóa của cả hai constrainedmodel với unconstrainedhybrid,
+faithful và Faker-style: chín phương án/run, hai run, require100, guard20phút.
+Không sinh lại hoặc sửa pipeline. Manifest `scoring_build.json`; trạng thái tại
+[ledger](../../../../docs/operation/kaggle-runs.md), kếtquả import/pairedsummary
+bằng `scripts/summarize_pending_exp3_scoring_20261026.py`. Pilot không thay full1000.
+
+## Kết quả paired scoring, 2×100ID
+
+Đủ9phương án/run,100ID/run, summaries/CSV/encoderprimary/codehashđạt.
+`scoring/run{1,2}/generations` giữ đúng tên constrained và control khớp metric;
+`run{1,2}/generations` gốc vẫn là output constrained ban đầu, không đổi nhãn nguồn.
+Mọi ID retained, scoring không dùng subset chỉparserpass.
+
+| Model | FC trước→sau | CC trước→sau | SS_doc trước→sau |
+|---|---:|---:|---:|
+| Llama |0.988383→0.985077|0.953405→0.945810|0.924321→0.927008|
+| Qwen |0.985879→0.989234|0.951904→0.952745|0.925269→0.925902|
+
+LlamaFC−0.003306/CC−0.007595 dù schema tốt hơn; Qwencải thiện nhỏ nhưng
+model-fieldfractiongiảm~7.5điểm%. PHONEunique Qwen trên200fieldpilot/run:
+28.5%→27.5%(r1),28.5%→26.5%(r2); không so trực tiếp tỷ lệ này với cohort2000field.
+Ba truncationfinishlength/duplicatevalue/originaloverlap vẫn là giới hạn.
+**Không chọn constrained làm chính, không mở rộng full chỉ vì JSON đẹp hơn.**
+Raw/pipeline/controlcode không đổi; batching khácfull vẫn là confound đã công bố.

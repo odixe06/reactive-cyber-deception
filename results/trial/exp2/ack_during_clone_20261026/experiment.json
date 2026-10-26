@@ -1,0 +1,33 @@
+{
+  "prepared_at": "2026-10-26T21:28:57.736546+07:00",
+  "pairs": 3,
+  "order": [
+    "control,treatment",
+    "treatment,control",
+    "control,treatment"
+  ],
+  "mode": "blocking",
+  "count": 125,
+  "golden_image": "/work/lab/images/victim-no-honeydata.qcow2",
+  "golden_sha256": "b11a6baca8c110d6e402bd255532667c387c078e836fd3626e385db1f0e53932",
+  "direct_boot": false,
+  "memory_mib": 2048,
+  "vcpus": 1,
+  "cold_boot": true,
+  "outside_paper": "Split genuine ACK from buffered client request while cold clone boots; forward ACK-only to old backend and mirror IDS; hold application bytes until handover. No ACK for unacknowledged client bytes, no prewarm, no change to TCP translation.",
+  "controller_image": "sha256:7924adead277beed664cf8eca0a74eb88ea62f704657188cc08df1991f32b2cd",
+  "code_sha256": {
+    "controller/rcd_controller/app.py": "2f1fb6f80998dc179b688aa190a36cf5748a07df3c8f4ffb9d169d0ec643d5c7",
+    "controller/config/exp2_blocking.yaml": "2ef455ab6c94a2e2b081ccd42acc0f77973b7ef3665f32339ac7b6f35606f9a3",
+    "controller/config/exp2_blocking_ack.yaml": "dbbe30e5ad7ba32188fd4745e3fe0ace12af55535ff06d108ceb4d74a174827f",
+    "scripts/run_clone_ack_trial_20261026.py": "97fd3fe57a8f38c569a1ad2910ab626af95575c2025c4ac4725ffd2ea3816e5c",
+    "lab/clone_manager.py": "37bf5f8410a551b80e1eb9471fa45bfeb3c3065ae75e7c59eca2d76d19174af0",
+    "tests/test_clone_wait_ack.py": "98bd29cbc64addd7c8d146f550d04b7a5d7141af1902b09b061eb8d4bc796694"
+  },
+  "status": "COMPLETE_ANALYZED",
+  "promotion": "results/official/exp2/ack_during_clone",
+  "runner_at_measurement_commit": "cbb2243",
+  "runner_at_measurement_sha256": "472227c3a3ebc5a6e74dfc99a32ac3fe9c96b003df6fd20349fd44e7918b82e6",
+  "mode_at_measurement": "blocking with explicit exp2_blocking_ack.yaml treatment override",
+  "post_selection_mode": "blocking_ack; same treatment config, new cohort root"
+}

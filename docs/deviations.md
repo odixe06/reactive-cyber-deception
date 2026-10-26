@@ -29,6 +29,22 @@ Mỗi dòng: chỗ bài bỏ ngỏ hoặc không làm được → lựa chọn 
 | N21 | Table 2 không công bố HTTP/2 concurrency/object size/shaper | **Trial:** `h2load -c 1 -m 4`, response 256 KiB, TBF return path giữ netem 150 ms; tách khỏi proxy `m=1` | `m=1` có giới hạn response/RTT ~14 Mbit/s, TBF attacker cũ không shape trực tiếp download. [Trial](../results/trial/exp1_tls/duplex_multiplex_20261025/README.md); giữ nguyên phép đo KS/throughput |
 | N22 | Rule forwarding cụ thể và cấu hình host không công bố | **Trial riêng:** OVS public flow + IDS mirror trên frontend cố định; thêm nhánh 16 stream, fq pacing hoặc CPU affinity; MQTT dùng binary copy cùng phiên bản dưới profile container tương thích CRIU | Tách bottleneck packet-in, BDP, burst, scheduler và AppArmor. Mỗi nhánh giữ matched/repeat control; không đổi ngưỡng/KS. [Tổng hợp và giới hạn](../results/trial/exp1_tls/comparison_20261026/README.md); chưa promote TLS |
 
+Các trial tiếp26/10: [KS definition/precision audit](../results/trial/exp1_tls/ks_definition_audit_20261026/README.md),
+[netem serialization](../results/trial/exp1_tls/netem_serialization_20261026/README.md),
+[FQ một bottleneck](../results/trial/exp1_tls/fq_source_only_20261026/README.md),
+[CAKE tại nguồn](../results/trial/exp1_tls/cake_source_only_20261026/README.md).
+Mỗi README ghi chính xác qdisc/rate/queue/GSO/AQM, topology và cơ chế; không có
+các kỹ thuật này trong benchmark công bố. Công thức KS không đổi; decoder sửa
+tick timestamp gốc để tránh mất độ chính xác epoch-float. Chọn mẫu/aggregate vẫn
+là quy ước N14 chưa được tác giả xác nhận, xem [đối chiếu PDF](paper/measurement-clarifications.md).
+
+Exp2 [async + image tối ưu](../results/trial/exp2/async_no_honeydata_20261026/README.md)
+là trial riêng: victim tiếp tục phục vụ khi cold clone boot, handover sau readiness,
+175packet để đủ hậu boot; không mặc định thay official blocking/125packet.
+Exp4 [calibration native](../results/trial/exp4/native_calibration_20261026/README.md)
+thử CFS3334/1000 thay10000/3000 và nhánh thêm ICMPpreload40, đo scope từng cgroup;
+không chứng minh Pi thật hay thêm padding CPU/RAM.
+
 ## Honeydata (Exp3)
 
 | # | Bài | Rebuild | Lý do |
@@ -46,4 +62,13 @@ Mỗi dòng: chỗ bài bỏ ngỏ hoặc không làm được → lựa chọn 
 | H10 | — | Thêm metric phụ (không có trong bài): tỉ lệ rò PII gốc, tỉ lệ placeholder sót | Bộ ba FC/CC/SS cho điểm tối đa khi chép nguyên bản gốc; cần kiểm tra honeydata có thật sự thay dữ liệu nhạy cảm |
 | H12 | Bài không công bố cleaner/hậu xử lý | **Trial:** cleaner lặp bỏ wrapper, nhánh khác thêm fallback Faker cho placeholder có trong mapping | Cùng output gốc, cùng corpus/metric; đã chấm 2 × 1000 trên Llama/gpt-oss, chưa chọn chính vì CC không cải thiện. [Wrappers](../results/trial/exp3/wrappers_20261025/README.md), [residue](../results/trial/exp3/residue_20261025/README.md) |
 | H13 | Reference-based generation không quy định output protocol | **Trial:** model trả JSON giá trị giả, phần mềm render template; prompt thêm kiểu/độ dài/số dòng, không PII | Giảm việc model chép/viết lại toàn tài liệu. Phải ghi là LLM + renderer; kiểm đủ key/khác giá trị/no leakage, báo coverage/error. [Pilot](../results/trial/exp3/fields_json_20261025/README.md) |
-| H14 | Parser/fallback/phong cách giá trị không công bố | **Trial:** lấy JSON object, chuẩn hóa key, typed Faker fallback, renderer và bỏ kết câu giả thêm khi trường gốc không có; giữ nguyên metric. Báo tỉ lệ trường model/fallback, lỗi nguồn, control Faker cùng định dạng và 900 ID ngoài pilot | CC index nhạy việc dấu chấm trong tên/công ty làm lệch căn câu; đây là phần mềm xử lý ngoài bài, không quy mọi tăng điểm cho LLM. [Thiết kế full](../results/trial/exp3/fields_full_20261026/README.md) |
+| H14 | Parser/fallback/phong cách giá trị không công bố | **Đã chọn cohort cải tiến riêng:** lấy JSON object, chuẩn hóa key, typed Faker fallback, renderer và bỏ kết câu giả thêm khi trường gốc không có; giữ nguyên metric. Báo tỉ lệ trường model/fallback, lỗi nguồn, control Faker cùng định dạng và 900 ID ngoài pilot | CC index nhạy việc dấu chấm trong tên/công ty làm lệch căn câu; đây là phần mềm xử lý ngoài bài, không quy mọi tăng điểm cho LLM. [Thiết kế full](../results/trial/exp3/fields_full_20261026/README.md) |
+
+## Bổ sung trial 2026-10-26, không thay baseline
+
+- ICMP proactiveOVS+IDS và fixednominalinterval5ms: [cơ chế/phạmvi/cost](../results/trial/exp4/icmp_offload_20261026/README.md).
+- BBR+FQ trên permanentrelay/privateCRIU: [thấtbại restore và giới hạn](../results/trial/exp1_tls/bbr_fq_20261026/README.md).
+- QEMU -kernel/-initrd/-append từkernelimagecũ: [coldboot/footprint/suspend](../results/trial/exp2/direct_kernel_20261026/README.md).
+- Qwen thêm ngoài paper, faithful/hybrid đủ2×1000, chưachấm: [trial](../results/trial/exp3/qwen3_full_20261026/README.md).
+- Schema-constraineddecoding và fielddiversity là kỹ thuật/đánhgiá bổ sung, khôngmetricpaper: [pilot](../results/trial/exp3/constrained_json_20261026/README.md), [audit](../results/trial/exp3/field_validity_audit_20261026/README.md).
+- ReactiveICMPcache mới là prototypepatch **chưa chạy**, đã gỡ khỏi controllercore: [trạng thái](../results/trial/exp4/reactive_icmp_cache_20261026/README.md).

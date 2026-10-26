@@ -99,3 +99,17 @@ Bài học thực hành, thất bại cần tránh và mức chắc chắn của
 - pandas `df.flags` là thuộc tính → `df["flags"]`. File container tạo trong `/work` thuộc root → runner `chown` / xóa qua `docker exec rcd-lab`.
 - **Không chạy việc khác trên máy trong lúc campaign đo** (kể cả build image, phân tích, container thử): lần chạy trùng thời gian chuyển trial kèm lý do trước khi chạy lại trong thư mục mới. Muốn làm việc nặng → `touch results/campaign.stop`, đợi campaign dừng.
 - `pgrep -f <mẫu>` trong một vòng `bash -c` khớp chính dòng lệnh chứa mẫu → vòng chờ không bao giờ kết thúc; chờ theo PID.
+
+## Phiên 2026-10-26: đối chứng mới và giới hạn
+
+- [ICMP offload](../results/trial/exp4/icmp_offload_20261026/README.md): OVS+IDS
+  khôi phục TCP/alert/cut3/3 dưới cùng nominalICMPschedule, control3/3connectfail.
+  RTT151.711ms, Δ1.188ms; hostCPU63.92% nên chưa kết luận giảm toàn platform.
+- [Directboot](../results/trial/exp2/direct_kernel_20261026/README.md): boot-only
+  N5 giảm20.83%; full bị suspend4181s, không chọn dù treatmentreadiness~3.217s.
+- [ConstrainedJSON](../results/trial/exp3/constrained_json_20261026/README.md):
+  format tốt hơn nhưng max_tokens vẫn tạo JSONdở, Qwenmodel-fields giảm; chưachấmmacro.
+- [Fieldaudit](../results/trial/exp3/field_validity_audit_20261026/README.md):
+  PHONE Llama unique4.6–5.95%, gpt14.85–16.30%, Faker100%; metricmacro không đủ realism.
+- Hai lỗi tooling tái hiện/sửa/regression: analyzerconnectfailed/earlyEOF/loss,
+  watcher bỏunknownstatus/pullfailed. Full72tests pass trước đóng phiên.

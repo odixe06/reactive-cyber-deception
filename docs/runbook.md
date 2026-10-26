@@ -191,3 +191,15 @@ $PY scripts/summarize_fields_full_20261026.py
 
 Kiểm quota/slot trước push, guard 45 phút. Giữ baseline faithful độc lập; báo thêm
 Faker cùng renderer/style và 900 ID ngoài pilot, không đổi metric sau khi xem điểm.
+
+## Tiếp kết quả đã pull sau phiên26/10
+
+`PYTHONPATH=. python scripts/import_qwen_close_20261026.py` kiểmshard/ID/hash,
+import/render hai trialQwen/constrained; **khônglaunchGPU/khôngpromote**.
+`PYTHONPATH=. python scripts/audit_honeydata_fields_20261026.py` audit typedfield/
+diversity trên hybrid đã chọn, không sửaoutput/metric.
+
+Bước chưa làm: buildscorer Kaggle cho fullQwenrequire1000 và pilotrequire100,
+pairedcontrol cùngID/runtime; đọc READMEtrial và ledger, không sinh lại.
+Mọi đo mạng phải kiểm clock/suspend; không dùng directkernel fullclockinvalid
+để promote. Lab/IDS/controller đãdừng, phải mở lại theo restart khi usercho tiếp.

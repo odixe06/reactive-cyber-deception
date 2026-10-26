@@ -6,6 +6,11 @@ cầu 25/10. Mỗi phương án có cohort/root riêng, ghi rõ kỹ thuật ngo
 trộn điểm với baseline. Toàn bộ thử nghiệm và cách chọn tại
 [results-trial.md](results-trial.md) (dữ liệu `results/trial/`).
 
+**Chưa tái lập đầy đủ mọi experiment.** Exp2 có phương án startup gần/tốt hơn
+mốc hình; Gemini có bộ điểm gần bài. TLS còn trượt KS; CPU/RAM tuyệt đối của
+Exp1/Exp4 chưa đối chiếu tương đương, Exp4 là cgroup thay Pi thật. Exp1 không mã
+hóa/Exp4 vẫn dùng snapshot WSL cũ; chưa hoàn tất đích100 lượt/cấu hình.
+
 Mỗi bảng báo **giá trị trung bình** qua các lần thử, kèm độ lệch chuẩn và tỉ lệ lần thử đạt từng tiêu chí của bài; số liệu từng lần nằm cạnh dữ liệu thô (`results/official/exp*/rounds.csv`). Cách chạy lại: [runbook.md](runbook.md).
 
 ## Dữ liệu
@@ -88,6 +93,11 @@ không tuyên bố tái lập đường latency phẳng của Fig. 5.
 
 **Exp4 (Fig. 8):** ΔRTT ≤3 ms không bão hòa / bão hòa: 1.00 / 0.00. ΔRTT TB ± SD: 1.314 ± 0.403 / 99.813 ± 142.041 ms, N=6 mỗi môi trường.
 
+Ngưỡng3 ms ở cột analyzer của **Exp1 không mã hóa/Exp4 bão hòa** chỉ là chỉ số
+chẩn đoán: bài mô tả spike/dao động khi bão hòa, không yêu cầu đường này phẳng
+≤3 ms. Không lấy riêng cột đó để kết luận bão hòa thất bại; phải so cả latency,
+CPU/RAM và tải. Table2 mã hóa vẫn giữ đầy đủ tiêu chí đã nêu, gồm mọi KS p>0.10.
+
 ### Lô chạy thay 2026-10-24
 
 Giữ code/config workload, số gói, quota giả lập Pi, VM profile basic; không build/pull image, không pin CPU, không dừng task nền dự án khác. Thay đổi vận hành đã được user duyệt: NTP guest dừng trong phiên đo, giữ Hyper-V + `hyperv_clocksource_tsc_page`, chờ ổn định 60 s và kiểm 120 s trước đo. Cả 5 lượt mới có probe đồng hồ suốt lượt: 0 bước nhảy, tốc độ đạt gate vận hành ([findings.md](findings.md)). NTP tự bật lại khi lô kết thúc.
@@ -132,3 +142,35 @@ Cột rò PII đo **trùng nguyên văn** với giá trị nhạy cảm gốc. A
 của Gemini/Llama cho thấy chuỗi đó không nằm trong sanitized template; chưa rõ
 nguồn trùng, không tự xem đây là bằng chứng PII gốc đã được gửi vào model.
 [Audit](../results/trial/exp3/fields_full_20261026/baseline_literal_overlap_audit.json).
+
+## Exp3 — cohort cải tiến được chọn 2026-10-26
+
+Nguồn chính: [README và cơ chế ngoài bài](../results/official/exp3/fields_sentence_style/README.md),
+[trial đầy đủ](../results/trial/exp3/fields_full_20261026/README.md).
+Chọn JSON-fields + parser + exact template renderer + typed Faker fallback +
+quy tắc kết câu theo trường gốc; **không phải điểm LLM thuần**, không trộn với
+bảng faithful phía trên. Hai model đều2×1000, không bỏ ID; đủ kiểm900 ID ngoài pilot.
+
+| Phương án | FC | CC | SS_doc | CC trên900 ID ngoài pilot |
+|---|---:|---:|---:|---:|
+| Llama faithful, chấm lại | 0.823 | 0.818 | 0.919 | 0.819 |
+| Llama + pipeline | **0.988** | **0.950** | **0.925** | **0.950** |
+| gpt-oss faithful, chấm lại | 0.906 | 0.747 | 0.925 | 0.747 |
+| gpt-oss + pipeline | **0.987** | **0.950** | 0.922 | **0.950** |
+| Faker + cùng renderer/style | 0.991 | 0.951 | 0.929 | 0.951 |
+
+Hybrid không còn placeholder/literal PII overlap. Model fields Llama85.83/86.04%,
+gpt-oss99.07/99.19%; còn lại fallback công khai. GPT SS giảm0.003208 so faithful.
+Faker-style control ngang/hơn, nên không có bằng chứng LLM tốt hơn control trên
+bộ metric này. Thân/template/căn câu là đóng góp quan trọng của phần mềm.
+Faker là một control deterministic lặp hai file, không phải hai replicate độc lập.
+Giới hạn đa dạng trường giả/quan hệ nghiệp vụ không được bộ điểm này chứng minh.
+
+## Checkpoint đóng phiên 2026-10-26
+
+Không promote trial mới trong phiên13:33. Qwenfaithful/hybrid mỗi nhánh2×1000
+đãsinh/pull/import; constrainedpilotLlama/Qwen2×100/model đãsinh/pull/import.
+**FC/CC/SS mới chưa chấm**, không đưa vào bảng official. [Chi tiết](results-trial.md).
+ICMPoffload N3 chức năng/latency cải thiện nhưng costscope chưađủ; directboot
+N5boot-only nhanh hơn20.83% nhưng fullN3 bịsuspend, không dùng kết luậnpaired.
+Baselineofficial/Exp3hybridđãchọn trước phiên này giữ nguyên.

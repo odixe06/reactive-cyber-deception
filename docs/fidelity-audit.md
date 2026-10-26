@@ -76,3 +76,12 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 | Số gói | Fig. 8 trục x **0–120** | 299 | 🔧 **sửa → 120** |
 | Ca, rule, attack gói 100 | §4.5.1 | ca "1 Attacker", rule Listing 1 | ✅ |
 | Bão hòa với tải thấp hơn Exp1 | §4.5.1 | 10 host thay 30 | ✅ |
+
+## Tình trạng bổ sung khi dừng 2026-10-26
+
+Đối chiếu [phép đoPDF](paper/measurement-clarifications.md) và
+[phân tích nguyênnhân](analysis/performance-root-causes.md) trước kết luận giống bài.
+KS integer-tick đã sửa, chưa giải quyết mọi window; thiếu sampledefinition tác giả.
+Exp2withoutLLM đúng §4.3, bootpath mới chỉtrial vì full bịsuspend. Exp4 OVSICMP
+là cải tiến ngoàipaper, không tái lậpPi thật. Qwen là modelthêm, đã sinh nhưng
+chưa chấmmacro; constrainedJSONpilot không thayfullbaseline. Chưa đạt campaign100.

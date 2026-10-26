@@ -29,5 +29,10 @@ artefact tương ứng, kỹ thuật ngoài bài tại [deviations.md](deviation
 | [improvements.md](improvements.md) | Đề xuất cải tiến (A honeydata, B redirect, C tầng ứng dụng, D clone) — chỉ tham khảo |
 | [paper/summary.md](paper/summary.md) | Dossier bài báo: phương pháp, công thức, số liệu cần tái lập |
 | [paper/upstream-code-analysis.md](paper/upstream-code-analysis.md) | Phân tích code GitHub của tác giả |
+| [paper/measurement-clarifications.md](paper/measurement-clarifications.md) | Đối chiếu PDF: KS/sample chưa rõ, Exp2 without LLM, số Exp4 và scope CPU/RAM |
 
 - [Khôi phục backup 2026-10-24](operation/backup-20261024/RESTORE.md): tải, SHA-256, setup/build và resume; kết quả xác minh ở cùng thư mục.
+
+Checkpoint compact: đọc [bàn giao hiện hành](operation/handover.md) trước tiếp tục; Qwen chi tiết trong [trial README](../results/trial/exp3/qwen3_full_20261026/README.md).
+
+Phân tích nguyên nhân và ma trận test phân biệt: [performance-root-causes.md](analysis/performance-root-causes.md).

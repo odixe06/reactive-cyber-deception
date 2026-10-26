@@ -1,5 +1,21 @@
 # Nhật ký phiên
 
+## 2026-10-26T16:09:04+07:00 — hoàn tất lô đang chạy và dừng
+
+- SáuKagglekernel COMPLETE/pull exit0/coverageđủ; Qwen2×1000/nhánh và constrained2×100/model đãimport/render, chưachấmmacro/khôngpromote.
+- ICMP3cặp chức năng/RTTcải thiện, giữtrial vìhostcost; CUBICstillKSfail, BBRrestorebindfail. DirectbootN5boot-only nhanh20.83%, fullN3bịsuspend4181s nênkhông chọn.
+- AuditfullPHONEđa dạngthấp, schema vẫntruncation/khôngđảm bảonghĩa; lưu nguyênnhân/phépđối chứng vàviệcchưabiết.
+- Analyzerfailedrun vàwatcherDNS/pullfail đãfix/regression;72testpass. Prototypecachechưachạy đãlưu patchriêng/gỡcore.
+- Dừngmọi containerRCD, khôngcònwatcher/generator/GPUjob dựán. Chi tiết việc tiếp khiusercho phép tại [handover](handover.md).
+
+## 2026-10-26 10:04 — checkpoint trước compact
+
+- Viết lại handover thay trạng thái cũ04:07/08:53; ghi Git còn uncommitted, deadline10:38 và runtime thực.
+- Full Exp3 đã promote d2ff49c; Gemini không còn thiếu. KS tick precision sửa/regression đạt; TLS mới vẫn fail KS.
+- Async Exp2 giảm RTT nhưng chuyển muộn122–128; Exp4 calibration quá tải mấtgói/khôngcut. Cảhai giữtrial, chưa phân tích sâu counters Exp4.
+- Qwen đãbuild4notebook/upload2dataset; **chưa push**. User cho cloud chạy quá tắt máy. Bướcđầu saucompact: datasetREADY/quota/push/ledger/watcher.
+- Chi tiết trạng thái/lệnh/nextsteps tại [handover](handover.md), nguyênnhân/giớihạn tại lessons/trialREADMEs.
+
 ## 2026-10-26 03:46 — tiếp phiên trước hạn tắt máy
 
 - User yêu cầu hoàn tất phiên trước, máy tắt sau 3 giờ (~06:46 UTC+7); ghi checkpoint

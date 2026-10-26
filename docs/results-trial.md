@@ -4,6 +4,15 @@
 
 ## Trial tối ưu 25–26/10/2026
 
+Checkpoint trước compact: trạng thái chạy/Git và thứ tự tiếp tục tại
+[handover](operation/handover.md). Các trial mới:
+
+- [Qwen3 full](../results/trial/exp3/qwen3_full_20261026/README.md): faithful và cải tiến2×1000/nhánh; đã build/upload dataset, chưa launch tại checkpoint10:07.
+- [KS sampling/precision audit](../results/trial/exp1_tls/ks_definition_audit_20261026/): công thức đúng, đã sửa epochfloat; chưa làm TLS đạt KS tổng thể.
+- [Exp2 async](../results/trial/exp2/async_no_honeydata_20261026/README.md): giảm pause nhưng handover122–128; giữtrial.
+- [Exp4 calibration](../results/trial/exp4/native_calibration_20261026/README.md): đổi CFSperiod/kết hợp tải, sat còn mấtgói/khôngcut; giữtrial.
+
+
 Mỗi phương án có README ghi kỹ thuật ngoài bài, cấu hình, dữ liệu, lệnh, kết quả,
 quyết định. Chỉ phương án được kiểm và lựa chọn mới đưa vào official.
 
@@ -119,3 +128,13 @@ CPU báo theo % một core Pi giả lập (30 % core host).
 | 2 lần đối chứng lệch nhau | ±0.3 / 0–10 % | ±1 / ±4 % | ±0 / ±0 % |
 
 KS p > 0.10 trượt cả giữa 2 lần đối chứng với luồng bulk (ssh, h2; p trung vị 0.003–0.13); mqtt p trung vị 0.6–0.8. Các thử trước khi sửa đồng hồ (`results/trial/exp1_tls/ctrl_pre_clockfix`, `exp1_tls_vm*`, `freeze_test`) chỉ còn giá trị chẩn đoán.
+
+## Kết luận phiên13:33 → dừng theo yêu cầu user
+
+- [ICMP offload](../results/trial/exp4/icmp_offload_20261026/README.md):3cặp, treatment3/3đạt, control3/3connectfail; giữtrial vì costscope/rate.
+- [CUBIC/FQ](../results/trial/exp1_tls/cubic_fq_20261026/README.md):functional/Thđạt, KSfail; [BBR/FQ](../results/trial/exp1_tls/bbr_fq_20261026/README.md):restorebindfail, chưađủnhânquảBBR.
+- [Directkernel](../results/trial/exp2/direct_kernel_20261026/README.md):boot-only5cặp nhanh20.83%, full3cặpclockinvalidsuspend, khôngpromote.
+- [Qwenfull](../results/trial/exp3/qwen3_full_20261026/README.md):đủ2×1000 mỗi nhánh, importxong, chưachấm.
+- [ConstrainedJSON](../results/trial/exp3/constrained_json_20261026/README.md):đủ2×100/model, Qwenfieldfractiongiảm, chưachấm; giữtrial.
+- [Fieldvalidity/diversity](../results/trial/exp3/field_validity_audit_20261026/README.md):auditfullcũ, khôngsinh/chấmmacro mới.
+- [ReactiveICMPcache](../results/trial/exp4/reactive_icmp_cache_20261026/README.md):prototypeCHƯA CHẠY, không cóclaimthànhcông.

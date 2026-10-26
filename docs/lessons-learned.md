@@ -40,6 +40,7 @@ không xóa thất bại cũ hoặc chỉ giữ lượt đẹp.
 | Sentence-style tăng CC pilot ~0.95, FC ~0.987 | **Paired pilot xác nhận:** bỏ kết câu giả thêm khi trường gốc không có giúp giữ căn câu; metric/splitter/encoder không đổi. Full kiểm ở lô riêng | Cố định rule trước full, thêm Faker cùng renderer/style control, báo 900 ID ngoài 100 pilot. Không dùng pilot thay 1000 tài liệu hoặc quy mọi điểm tăng cho LLM. [Pilot](../results/trial/exp3/fields_sentence_style_20261026/README.md), [full](../results/trial/exp3/fields_full_20261026/README.md) |
 | Groq probe được nhưng pilot gặp TPM 429; Gemini resume còn dòng lỗi cũ | **Đã có log:** API vẫn có quota; số dòng JSONL không bằng số ID thành công duy nhất | Kiểm quota thực tế, resume theo successful ID; không xóa raw lỗi để đủ số dòng. Dùng self-host khi cần full batch, kiểm coverage trước scoring. [Gemini](results.md#exp3--honeydata), [Groq pilot](../results/trial/exp3/fields_json_20261025/README.md) |
 | Metric leak baseline có 5 lần trùng NAME nguyên văn | **Audit xác nhận:** chuỗi gốc không có trong sanitized template ở cả 5 trường hợp. Chưa xác định vì sao model sinh trùng; metric overlap không tự chứng minh model đã được gửi PII gốc | Giữ điểm leak như công thức, phân biệt trùng chuỗi với bằng chứng luồng dữ liệu. Pipeline mới từ chối giá trị gốc trên toàn output. [Audit không chứa chuỗi PII](../results/trial/exp3/fields_full_20261026/baseline_literal_overlap_audit.json) |
+| Điểm macro có thể tăng dù trường giả khuôn mẫu | **Bốn ID định trước** cho thấy phone555 và test-card4111 lặp trong raw gpt-oss; đây là quan sát định tính, chưa phải ước lượng toàn corpus | Báo Faker cùng định dạng để tách tác dụng renderer; không gọi FC/CC/SS cao là bằng chứng đa dạng trường hay đánh lừa attacker. [Phạm vi review](../results/trial/exp3/fields_full_20261026/qualitative_review.json) |
 
 ## Vận hành / lưu bằng chứng
 
@@ -63,3 +64,27 @@ không xóa thất bại cũ hoặc chỉ giữ lượt đẹp.
   import/copy log và hash provenance vào trial trước khi tái dùng slug/cache.
 - Chỉ dùng `docs/README.md` làm đầu mối; bàn giao mô tả trạng thái cuối thật sự,
   kết quả trong results, bài học tại đây. Không để thông tin quan trọng chỉ trong chat.
+
+## Checkpoint 2026-10-26: precision, async và calibration
+
+| Thử | Kết quả | Nguyên nhân đã biết / chưa biết | Tránh lặp |
+|---|---|---|---|
+| KS IPI bằng epochfloat | Sai lượng tử microsecond; 8/513window đổi ngưỡng, cả3case vẫnfail | Float không biểu diễn chính xác epoch+1us; regression PCAPUS/NS tái hiện | Trừ integer timestamp ticks trước đổi đơn vị; giữ CSV cũ và version phân tích. Không gọi fixprecision là fixKS tổng thể |
+| Exp2 async clone | RTTmax~159ms thay~4278ms; handover122–128, sai đích101 | Victim tiếp tục xử lý khi cloneboot nên khôngpause nhưng redirect trễ; chênhboot giữa nhóm chưa đủ chứng minhcausal | Báo latency và điểmcut cùng nhau; không chọn đường latency đẹp để thay officialblocking |
+| Exp4 short CFSperiod/preload40 | Satmean giảm8.62→3.86→1.09s nhưng mọi nhánh mấtgói/khôngcut; khôngpromote | Đãquan sát overload; nguyênnhânchiphối chưa phân tích từcounter/rate. CFSperiod không bảo đảm RTTbound hoặc tươngđươngPi | Kiểm loss/cut trước promote; phân tích scope/counters/tảithực. Không padRSS/CPU hoặc ép mean500ms |
+
+Chi tiết kỹ thuật và raw: [KS audit](../results/trial/exp1_tls/ks_definition_audit_20261026/),
+[async](../results/trial/exp2/async_no_honeydata_20261026/README.md),
+[calibration](../results/trial/exp4/native_calibration_20261026/README.md).
+
+## Đóng phiên 2026-10-26
+
+| Thử / kết quả | Nguyên nhân xác nhận / giới hạn | Lần sau |
+|---|---|---|
+| ICMP OVS+mirror3/3 chức năngđạt, control3/3khôngconnect | Giảm perpacketRyu hỗ trợ giả thuyết queuecontroller; achievedrate và hostCPU cònkhác, chưa táchIDS/generator | Đo costtừngscope/DAQdrop, không gán CPUcontroller giảm thành CPUwholeplatform giảm |
+| BBRtrial dumpđạt/restorefail | Log xác nhận bindAddressalreadyinuse, chưa cô lập BBR hay race | Kiểm migrate.ok và PCAPbackend; thử scopepublic/replicate sau, không gọi noRST là migrationđạt |
+| Directbootonly giảm20.83%, full invalidclock | Journal xác nhận suspend~70phút, không phải NTPnative; controlr2RTT~4184s | Giữtrial/khônglọclượt; tránhsuspend trong phiênđo, kiểm conditions trước promote |
+| Constrainedschema vẫn có3JSONdở/400 | Cả3 finishlength; schema không đảm bảo uniquevalue/privacy/type nghĩa | Ghi finish/coverage/fallback; không tuyên bố JSONvalid100% hay chỉ tăngmax_tokens vôđiều kiện |
+| PHONE outputhybrid rất lặp | Audit1000doc mở rộng review4ID, Faker đa dạnghơn; chưa đo attackercredibility | Báo diversity/typechecks bêncạnhFC/CC/SS, không tối ưu chỉmacro |
+| Analyzer crash/đếmthiếu khi connectfail/EOF | int(NaN), chỉđếm dòngtimeout thay planned−successful | 3regressioncase, thấtbại vẫn vàoaggregate/loss; khôngNaN→0RTT |
+| Watcher mấtjob khi DNSlỗi/pullfail | Mọi statuskhácRUNNING bịcoi terminal và remove dùpullfail | Chỉterminal rõràng; retryunknown/pullfail, regressionđỏ→xanh; kiểmreceipt/coverage trước đóng |

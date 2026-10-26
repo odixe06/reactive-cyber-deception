@@ -1,0 +1,100 @@
+[06:59:32 +    0.0s] [start] notebook started python=3.12.13 pid=22
+[06:59:32 +    0.0s] [start] guard armed budget_min=35 stall_min=20
+[06:59:32 +    0.0s] [env] BEGIN
+[06:59:38 +    6.0s] [env] torch imported s=6.0 torch=2.10.0+cu128 cuda=12.8
+[06:59:39 +    6.7s] [env] nvidia-smi| Mon Oct 26 06:59:38 2026       
+[06:59:39 +    6.7s] [env] nvidia-smi| +-----------------------------------------------------------------------------------------+
+[06:59:39 +    6.7s] [env] nvidia-smi| | NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
+[06:59:39 +    6.7s] [env] nvidia-smi| +-----------------------------------------+------------------------+----------------------+
+[06:59:39 +    6.7s] [env] nvidia-smi| | GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+[06:59:39 +    6.7s] [env] nvidia-smi| | Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+[06:59:39 +    6.7s] [env] nvidia-smi| |                                         |                        |               MIG M. |
+[06:59:39 +    6.7s] [env] nvidia-smi| |=========================================+========================+======================|
+[06:59:39 +    6.7s] [env] nvidia-smi| |   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+[06:59:39 +    6.7s] [env] nvidia-smi| | N/A   38C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |
+[06:59:39 +    6.7s] [env] nvidia-smi| |                                         |                        |                  N/A |
+[06:59:39 +    6.7s] [env] nvidia-smi| +-----------------------------------------+------------------------+----------------------+
+[06:59:39 +    6.7s] [env] nvidia-smi| |   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+[06:59:39 +    6.7s] [env] nvidia-smi| | N/A   40C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |
+[06:59:39 +    6.7s] [env] nvidia-smi| |                                         |                        |                  N/A |
+[06:59:39 +    6.7s] [env] nvidia-smi| +-----------------------------------------+------------------------+----------------------+
+[06:59:39 +    6.7s] [env] nvidia-smi| 
+[06:59:39 +    6.7s] [env] nvidia-smi| +-----------------------------------------------------------------------------------------+
+[06:59:39 +    6.7s] [env] nvidia-smi| | Processes:                                                                              |
+[06:59:39 +    6.7s] [env] nvidia-smi| |  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+[06:59:39 +    6.7s] [env] nvidia-smi| |        ID   ID                                                               Usage      |
+[06:59:39 +    6.7s] [env] nvidia-smi| |=========================================================================================|
+[06:59:39 +    6.7s] [env] nvidia-smi| |  No running processes found                                                             |
+[06:59:39 +    6.7s] [env] nvidia-smi| +-----------------------------------------------------------------------------------------+
+[06:59:52 +   20.2s] [env] info python="3.12.13" torch="2.10.0+cu128" cuda="12.8" n_gpus=2 gpus=["Tesla T4 sm_75", "Tesla T4 sm_75"] cpus=4 disk_tmp_gb=1048.8 disk_working_gb=19.5 transformers="5.0.0" accelerate="1.13.0"
+[06:59:52 +   20.2s] [env] python env executable=/usr/bin/python3 PYTHONPATH=/kaggle/lib/kagglegym:/kaggle/lib PYTHONSTARTUP=None PYTHONUSERBASE=/root/.local LD_LIBRARY_PATH=/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/cuda/lib64
+[06:59:52 +   20.5s] [env] input path=/kaggle/input/datasets
+[06:59:52 +   20.5s] [env] hardware ok
+[06:59:52 +   20.5s] [vllm_install] BEGIN
+[06:59:57 +   25.4s] [vllm_install] uv| Using CPython 3.12.13 interpreter at: /usr/bin/python3
+[06:59:58 +   26.5s] [vllm_install] uv| Resolved 199 packages in 876ms
+[07:00:02 +   30.1s] [vllm_install] heartbeat ram=1.8GB gpu=3MiB/0%;3MiB/0%
+[07:00:32 +   60.1s] [vllm_install] heartbeat ram=1.9GB gpu=3MiB/0%;3MiB/0%
+[07:00:51 +   79.0s] [vllm_install] uv| Prepared 199 packages in 52.47s
+[07:00:51 +   79.6s] [vllm_install] uv| Installed 199 packages in 626ms
+[07:00:51 +   79.6s] [vllm_install] uv|  + torch==2.13.0
+[07:00:51 +   79.6s] [vllm_install] uv|  + torch-c-dlpack-ext==0.1.5
+[07:00:51 +   79.6s] [vllm_install] uv|  + torchaudio==2.11.0
+[07:00:51 +   79.6s] [vllm_install] uv|  + torchcodec==0.17.0
+[07:00:51 +   79.6s] [vllm_install] uv|  + torchvision==0.28.0
+[07:00:51 +   79.6s] [vllm_install] uv|  + vllm==0.32.0
+[07:01:02 +   90.2s] [vllm_install] heartbeat ram=2.1GB gpu=3MiB/0%;3MiB/0%
+[07:01:07 +   95.1s] [vllm_install] vllm install finished s=59.1 rc=0 versions=0.32.0 2.13.0+cu130 13.0
+[07:01:07 +   95.1s] [exp3] BEGIN
+[07:01:07 +   95.1s] [exp3] prompts file hits=["/kaggle/input/datasets/khanhmay0304/rcd-constrained-llama-data-20261026/prompts.jsonl"]
+[07:01:07 +   95.1s] [exp3:llama-3-8b-instruct] BEGIN
+[07:01:07 +   95.1s] [exp3:llama-3-8b-instruct] download start repo=NousResearch/Meta-Llama-3-8B-Instruct
+[07:02:04 +  151.9s] [exp3:llama-3-8b-instruct] heartbeat ram=5.1GB gpu=3MiB/0%;3MiB/0%
+[07:02:16 +  164.2s] [exp3:llama-3-8b-instruct] download done repo=NousResearch/Meta-Llama-3-8B-Instruct GB=14.97 s=69.1 MBps=221.9
+[07:02:34 +  181.9s] [exp3:llama-3-8b-instruct] heartbeat ram=2.1GB gpu=3MiB/0%;3MiB/0%
+[07:03:04 +  212.0s] [exp3:llama-3-8b-instruct] heartbeat ram=2.7GB gpu=3MiB/0%;3MiB/0%
+[07:03:34 +  242.0s] [exp3:llama-3-8b-instruct] heartbeat ram=6.2GB gpu=3MiB/0%;105MiB/0%
+[07:03:41 +  248.9s] [exp3:llama-3-8b-instruct] vllm| (Worker_TP1 pid=244) ERROR 10-26 07:03:41 [fa_utils.py:212] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+[07:03:41 +  248.9s] [exp3:llama-3-8b-instruct] vllm| (Worker_TP0 pid=243) ERROR 10-26 07:03:41 [fa_utils.py:212] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+[07:04:04 +  272.1s] [exp3:llama-3-8b-instruct] heartbeat ram=5.7GB gpu=7869MiB/0%;7869MiB/3%
+[07:04:34 +  302.2s] [exp3:llama-3-8b-instruct] heartbeat ram=6.0GB gpu=13097MiB/0%;13097MiB/0%
+[07:04:36 +  303.8s] [exp3:llama-3-8b-instruct] vllm| WORKER 07:04:36 engine ready load_s=108.2
+[07:04:36 +  304.1s] [exp3:llama-3-8b-instruct] vllm| WORKER 07:04:36 run 1: 0 done, 100 to generate
+[07:05:04 +  332.2s] [exp3:llama-3-8b-instruct] heartbeat ram=6.3GB gpu=14353MiB/100%;14353MiB/100%
+[07:05:34 +  362.2s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14353MiB/100%;14353MiB/100%
+[07:06:04 +  392.3s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14353MiB/100%;14353MiB/49%
+[07:06:34 +  422.4s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14353MiB/52%;14353MiB/100%
+[07:07:04 +  452.4s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14353MiB/100%;14353MiB/55%
+[07:07:34 +  482.5s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14353MiB/54%;14353MiB/100%
+[07:08:04 +  512.5s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14353MiB/100%;14353MiB/55%
+[07:08:34 +  542.6s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14353MiB/58%;14353MiB/100%
+[07:09:04 +  572.6s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14353MiB/59%;14353MiB/100%
+[07:09:35 +  602.7s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14353MiB/58%;14353MiB/100%
+[07:10:05 +  632.7s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14353MiB/56%;14353MiB/100%
+[07:10:18 +  646.1s] [exp3:llama-3-8b-instruct] vllm| WORKER 07:10:18 run 1: 25/100 chunk_s=341.9 tok_per_s=31.5
+[07:10:35 +  662.8s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14353MiB/100%;14353MiB/100%
+[07:11:05 +  692.8s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14353MiB/100%;14353MiB/100%
+[07:11:31 +  718.9s] [exp3:llama-3-8b-instruct] vllm| WORKER 07:11:31 run 1: 50/100 chunk_s=72.8 tok_per_s=96.0
+[07:11:35 +  722.9s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:12:05 +  752.9s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:12:35 +  783.0s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:12:39 +  787.3s] [exp3:llama-3-8b-instruct] vllm| WORKER 07:12:39 run 1: 75/100 chunk_s=68.4 tok_per_s=101.0
+[07:13:05 +  813.0s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:13:35 +  843.1s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:13:48 +  856.5s] [exp3:llama-3-8b-instruct] vllm| WORKER 07:13:48 run 1: 100/100 chunk_s=69.2 tok_per_s=99.5
+[07:13:48 +  856.5s] [exp3:llama-3-8b-instruct] vllm| WORKER 07:13:48 run 2: 0 done, 100 to generate
+[07:14:05 +  873.1s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:14:35 +  903.2s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:14:58 +  926.6s] [exp3:llama-3-8b-instruct] vllm| WORKER 07:14:58 run 2: 25/100 chunk_s=70.1 tok_per_s=98.9
+[07:15:05 +  933.2s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:15:35 +  963.3s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:16:05 +  993.3s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:16:08 +  995.7s] [exp3:llama-3-8b-instruct] vllm| WORKER 07:16:08 run 2: 50/100 chunk_s=69.1 tok_per_s=101.8
+[07:16:35 + 1023.4s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:17:05 + 1053.4s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:17:17 + 1065.0s] [exp3:llama-3-8b-instruct] vllm| WORKER 07:17:17 run 2: 75/100 chunk_s=69.2 tok_per_s=100.0
+[07:17:35 + 1083.5s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:18:05 + 1113.5s] [exp3:llama-3-8b-instruct] heartbeat ram=6.4GB gpu=14355MiB/100%;14355MiB/100%
+[07:18:26 + 1133.9s] [exp3:llama-3-8b-instruct] vllm| WORKER 07:18:26 run 2: 100/100 chunk_s=68.9 tok_per_s=99.9
+[07:18:33 + 1140.8s] [exp3:llama-3-8b-instruct] worker finished rc=0 ok=True
+[07:18:33 + 1140.8s] [done] BEGIN

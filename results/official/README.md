@@ -15,4 +15,5 @@ Mọi kỹ thuật ngoài bài được ghi trong README phương án. Lượt t
 | `exp2/no_honeydata_wait/` | **Exp2 chính từ 2026-10-25**: KVM cold boot, không chờ ISO honeydata không dùng, blocking 125 gói; N=3 | trial baseline native `results/trial/exp2/boot_profile_20261025/full/` | `python -m rcd.netexp.analyze_exp2` |
 | `exp2/` (các `blocking_r<k>` trực tiếp) | Snapshot WSL cũ, image có chờ ISO, N=6; giữ riêng | — | `python -m rcd.netexp.analyze_exp2 --root results/official/exp2` |
 | `exp3/v2/` | Exp3 (Fig. 6): `run<1\|2>/generations/*.jsonl`, `run<k>/summary.json`, `metrics/` | Faker = đối chứng không LLM | `python -m rcd.honeydata.evaluate` hoặc `kaggle/eval_notebook.py` |
+| `exp3/fields_sentence_style/` | Cohort cải tiến2×1000/model; JSON fields + renderer + typed fallback + sentence style, khác bài | Faithful chấm lại cùng runtime và Faker cùng định dạng;900 ID ngoài pilot | README/promotion.json/comparison.csv/fig6.png; baseline v2 giữ riêng |
 | `exp4/` | Exp4 (Fig. 8, kiểu Pi 4): `one_<nosat\|sat>_r<k>` | — | `python -m rcd.netexp.analyze_exp1 --root results/official/exp4 --cpu-fraction 0.30` |

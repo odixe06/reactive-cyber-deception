@@ -1,0 +1,112 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_failed_probe_does_not_crash_or_hide_unfinished_messages[0,10,,CONNECT_FAILED timed out\n-0] _
+
+tmp_path = PosixPath('/tmp/pytest-of-odixe/pytest-0/test_failed_probe_does_not_cra0')
+probe = '0,10,,CONNECT_FAILED timed out\n', completed = 0
+
+    @pytest.mark.parametrize('probe,completed', [
+        ('0,10,,CONNECT_FAILED timed out\n', 0),
+        ('1,10,151,Hello server1\n2,11,,TIMEOUT\n', 1),
+        ('1,10,151,Hello server1\n2,11,2,\n', 1),
+    ])
+    def test_failed_probe_does_not_crash_or_hide_unfinished_messages(tmp_path, probe, completed):
+        (tmp_path/'controller').mkdir()
+        (tmp_path/'controller/samples.csv').write_text(
+            't,proc_rss_mb,proc_cpu_pct,cg_mem_mb,cg_cpu_pct,packet_in\n10,50,1,45,1,0\n')
+        (tmp_path/'controller/events.csv').write_text('t,event,flow,detail\n')
+        (tmp_path/'meta.json').write_text(json.dumps({'count':120}))
+        (tmp_path/'rtt_a1.csv').write_text('i,t_send,rtt_ms,reply\n'+probe)
+        (tmp_path/'victim.csv').write_text('')
+        (tmp_path/'honey.csv').write_text('')
+>       result=summarize({('one','sat',1):load_run(tmp_path)}).iloc[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_failed_network_runs.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runs = {('one', 'sat', 1): {'rtts': {'a1': Empty DataFrame
+Columns: [i, t_send, rtt_ms, reply, proc_rss_mb, proc_cpu_pct, cg_...dex: []}, 'events': Empty DataFrame
+Columns: [t, event, flow, detail]
+Index: [], 'stealth': {}, 'victim_msgs': 0, ...}}
+
+    def summarize(runs: dict) -> pd.DataFrame:
+        rows = []
+        for (case, env, rep), r in sorted(runs.items()):
+            for att, df in r["rtts"].items():
+                rtt = df["rtt_ms"].astype(float)
+                base = rtt[(df.i >= 50) & (df.i < 95)].median()
+                near = rtt[df.i.isin(list(range(98, 106)) + list(range(198, 206)) if case == "seq" else range(98, 106))]
+                s_i = df.set_index("i")["rtt_ms"].astype(float)
+>               ctrl = [(s_i.loc[x:x + 7] - base).abs().max() for x in range(20, int(df.i.max()) - 8, 10)
+                                                                                 ^^^^^^^^^^^^^^^
+                        if all(abs(x - a) > 10 for a in ATTACKS[case])]   # same-size windows away from the attacks
+E               ValueError: cannot convert float NaN to integer
+
+rcd/netexp/analyze_exp1.py:96: ValueError
+_ test_failed_probe_does_not_crash_or_hide_unfinished_messages[1,10,151,Hello server1\n2,11,,TIMEOUT\n-1] _
+
+tmp_path = PosixPath('/tmp/pytest-of-odixe/pytest-0/test_failed_probe_does_not_cra1')
+probe = '1,10,151,Hello server1\n2,11,,TIMEOUT\n', completed = 1
+
+    @pytest.mark.parametrize('probe,completed', [
+        ('0,10,,CONNECT_FAILED timed out\n', 0),
+        ('1,10,151,Hello server1\n2,11,,TIMEOUT\n', 1),
+        ('1,10,151,Hello server1\n2,11,2,\n', 1),
+    ])
+    def test_failed_probe_does_not_crash_or_hide_unfinished_messages(tmp_path, probe, completed):
+        (tmp_path/'controller').mkdir()
+        (tmp_path/'controller/samples.csv').write_text(
+            't,proc_rss_mb,proc_cpu_pct,cg_mem_mb,cg_cpu_pct,packet_in\n10,50,1,45,1,0\n')
+        (tmp_path/'controller/events.csv').write_text('t,event,flow,detail\n')
+        (tmp_path/'meta.json').write_text(json.dumps({'count':120}))
+        (tmp_path/'rtt_a1.csv').write_text('i,t_send,rtt_ms,reply\n'+probe)
+        (tmp_path/'victim.csv').write_text('')
+        (tmp_path/'honey.csv').write_text('')
+        result=summarize({('one','sat',1):load_run(tmp_path)}).iloc[0]
+        assert result['n_msgs']==completed
+>       assert result['lost']==120-completed
+E       assert np.int64(1) == (120 - 1)
+
+tests/test_failed_network_runs.py:25: AssertionError
+_ test_failed_probe_does_not_crash_or_hide_unfinished_messages[1,10,151,Hello server1\n2,11,2,\n-1] _
+
+tmp_path = PosixPath('/tmp/pytest-of-odixe/pytest-0/test_failed_probe_does_not_cra2')
+probe = '1,10,151,Hello server1\n2,11,2,\n', completed = 1
+
+    @pytest.mark.parametrize('probe,completed', [
+        ('0,10,,CONNECT_FAILED timed out\n', 0),
+        ('1,10,151,Hello server1\n2,11,,TIMEOUT\n', 1),
+        ('1,10,151,Hello server1\n2,11,2,\n', 1),
+    ])
+    def test_failed_probe_does_not_crash_or_hide_unfinished_messages(tmp_path, probe, completed):
+        (tmp_path/'controller').mkdir()
+        (tmp_path/'controller/samples.csv').write_text(
+            't,proc_rss_mb,proc_cpu_pct,cg_mem_mb,cg_cpu_pct,packet_in\n10,50,1,45,1,0\n')
+        (tmp_path/'controller/events.csv').write_text('t,event,flow,detail\n')
+        (tmp_path/'meta.json').write_text(json.dumps({'count':120}))
+        (tmp_path/'rtt_a1.csv').write_text('i,t_send,rtt_ms,reply\n'+probe)
+        (tmp_path/'victim.csv').write_text('')
+        (tmp_path/'honey.csv').write_text('')
+        result=summarize({('one','sat',1):load_run(tmp_path)}).iloc[0]
+>       assert result['n_msgs']==completed
+E       assert np.int64(2) == 1
+
+tests/test_failed_network_runs.py:24: AssertionError
+=============================== warnings summary ===============================
+tests/test_failed_network_runs.py::test_failed_probe_does_not_crash_or_hide_unfinished_messages[1,10,151,Hello server1\n2,11,,TIMEOUT\n-1]
+tests/test_failed_network_runs.py::test_failed_probe_does_not_crash_or_hide_unfinished_messages[1,10,151,Hello server1\n2,11,2,\n-1]
+  /home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/site-packages/numpy/_core/fromnumeric.py:3824: RuntimeWarning: Mean of empty slice
+    return _methods._mean(a, axis=axis, dtype=dtype,
+
+tests/test_failed_network_runs.py::test_failed_probe_does_not_crash_or_hide_unfinished_messages[1,10,151,Hello server1\n2,11,,TIMEOUT\n-1]
+tests/test_failed_network_runs.py::test_failed_probe_does_not_crash_or_hide_unfinished_messages[1,10,151,Hello server1\n2,11,2,\n-1]
+  /home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+    ret = ret.dtype.type(ret / rcount)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_failed_network_runs.py::test_failed_probe_does_not_crash_or_hide_unfinished_messages[0,10,,CONNECT_FAILED timed out\n-0]
+FAILED tests/test_failed_network_runs.py::test_failed_probe_does_not_crash_or_hide_unfinished_messages[1,10,151,Hello server1\n2,11,,TIMEOUT\n-1]
+FAILED tests/test_failed_network_runs.py::test_failed_probe_does_not_crash_or_hide_unfinished_messages[1,10,151,Hello server1\n2,11,2,\n-1]
+3 failed, 4 warnings in 0.97s

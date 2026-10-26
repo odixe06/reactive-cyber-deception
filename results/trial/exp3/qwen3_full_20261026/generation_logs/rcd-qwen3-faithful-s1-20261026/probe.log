@@ -1,0 +1,304 @@
+[06:35:51 +    0.0s] [start] notebook started python=3.12.13 pid=22
+[06:35:51 +    0.0s] [start] guard armed budget_min=180 stall_min=20
+[06:35:51 +    0.0s] [env] BEGIN
+[06:35:59 +    7.4s] [env] torch imported s=7.3 torch=2.10.0+cu128 cuda=12.8
+[06:35:59 +    8.1s] [env] nvidia-smi| Mon Oct 26 06:35:59 2026       
+[06:35:59 +    8.1s] [env] nvidia-smi| +-----------------------------------------------------------------------------------------+
+[06:35:59 +    8.1s] [env] nvidia-smi| | NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
+[06:35:59 +    8.1s] [env] nvidia-smi| +-----------------------------------------+------------------------+----------------------+
+[06:35:59 +    8.1s] [env] nvidia-smi| | GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+[06:35:59 +    8.1s] [env] nvidia-smi| | Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+[06:35:59 +    8.1s] [env] nvidia-smi| |                                         |                        |               MIG M. |
+[06:35:59 +    8.1s] [env] nvidia-smi| |=========================================+========================+======================|
+[06:35:59 +    8.1s] [env] nvidia-smi| |   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+[06:35:59 +    8.1s] [env] nvidia-smi| | N/A   46C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |
+[06:35:59 +    8.1s] [env] nvidia-smi| |                                         |                        |                  N/A |
+[06:35:59 +    8.1s] [env] nvidia-smi| +-----------------------------------------+------------------------+----------------------+
+[06:35:59 +    8.1s] [env] nvidia-smi| |   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+[06:35:59 +    8.1s] [env] nvidia-smi| | N/A   47C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |
+[06:35:59 +    8.1s] [env] nvidia-smi| |                                         |                        |                  N/A |
+[06:35:59 +    8.1s] [env] nvidia-smi| +-----------------------------------------+------------------------+----------------------+
+[06:35:59 +    8.1s] [env] nvidia-smi| 
+[06:35:59 +    8.1s] [env] nvidia-smi| +-----------------------------------------------------------------------------------------+
+[06:35:59 +    8.1s] [env] nvidia-smi| | Processes:                                                                              |
+[06:35:59 +    8.1s] [env] nvidia-smi| |  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+[06:35:59 +    8.1s] [env] nvidia-smi| |        ID   ID                                                               Usage      |
+[06:35:59 +    8.1s] [env] nvidia-smi| |=========================================================================================|
+[06:35:59 +    8.1s] [env] nvidia-smi| |  No running processes found                                                             |
+[06:35:59 +    8.1s] [env] nvidia-smi| +-----------------------------------------------------------------------------------------+
+[06:36:16 +   25.0s] [env] info python="3.12.13" torch="2.10.0+cu128" cuda="12.8" n_gpus=2 gpus=["Tesla T4 sm_75", "Tesla T4 sm_75"] cpus=4 disk_tmp_gb=1048.8 disk_working_gb=19.5 transformers="5.0.0" accelerate="1.13.0"
+[06:36:16 +   25.0s] [env] python env executable=/usr/bin/python3 PYTHONPATH=/kaggle/lib/kagglegym:/kaggle/lib PYTHONSTARTUP=None PYTHONUSERBASE=/root/.local LD_LIBRARY_PATH=/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/cuda/lib64
+[06:36:16 +   25.1s] [env] input path=/kaggle/input/datasets
+[06:36:16 +   25.1s] [env] hardware ok
+[06:36:16 +   25.2s] [vllm_install] BEGIN
+[06:36:21 +   30.0s] [vllm_install] heartbeat ram=1.7GB gpu=3MiB/0%;3MiB/0%
+[06:36:21 +   30.3s] [vllm_install] uv| Using CPython 3.12.13 interpreter at: /usr/bin/python3
+[06:36:23 +   31.9s] [vllm_install] uv| Resolved 199 packages in 1.43s
+[06:36:51 +   60.1s] [vllm_install] heartbeat ram=1.9GB gpu=3MiB/0%;3MiB/0%
+[06:37:21 +   90.2s] [vllm_install] heartbeat ram=1.9GB gpu=3MiB/0%;3MiB/0%
+[06:37:51 +  120.2s] [vllm_install] heartbeat ram=1.8GB gpu=3MiB/0%;3MiB/0%
+[06:38:21 +  150.2s] [vllm_install] heartbeat ram=1.8GB gpu=3MiB/0%;3MiB/0%
+[06:38:36 +  164.8s] [vllm_install] uv| Prepared 199 packages in 2m 12s
+[06:38:36 +  165.3s] [vllm_install] uv| Installed 199 packages in 542ms
+[06:38:36 +  165.3s] [vllm_install] uv|  + torch==2.13.0
+[06:38:36 +  165.3s] [vllm_install] uv|  + torch-c-dlpack-ext==0.1.5
+[06:38:36 +  165.3s] [vllm_install] uv|  + torchaudio==2.11.0
+[06:38:36 +  165.3s] [vllm_install] uv|  + torchcodec==0.17.0
+[06:38:36 +  165.3s] [vllm_install] uv|  + torchvision==0.28.0
+[06:38:36 +  165.3s] [vllm_install] uv|  + vllm==0.32.0
+[06:38:48 +  177.2s] [vllm_install] vllm install finished s=140.2 rc=0 versions=0.32.0 2.13.0+cu130 13.0
+[06:38:48 +  177.3s] [exp3] BEGIN
+[06:38:48 +  177.3s] [exp3] prompts file hits=["/kaggle/input/datasets/odixe0502/rcd-qwen3-faithful-v2-20261026/prompts.jsonl"]
+[06:38:48 +  177.3s] [exp3:qwen3-8b] BEGIN
+[06:38:48 +  177.3s] [exp3:qwen3-8b] download start repo=Qwen/Qwen3-8B
+[06:38:52 +  180.4s] [exp3:qwen3-8b] heartbeat ram=2.7GB gpu=3MiB/0%;3MiB/0%
+[06:39:59 +  247.6s] [exp3:qwen3-8b] download done repo=Qwen/Qwen3-8B GB=15.27 s=70.3 MBps=222.3
+[06:40:10 +  259.0s] [exp3:qwen3-8b] heartbeat ram=4.9GB gpu=3MiB/0%;3MiB/0%
+[06:40:40 +  289.0s] [exp3:qwen3-8b] heartbeat ram=2.9GB gpu=3MiB/0%;3MiB/0%
+[06:41:10 +  319.1s] [exp3:qwen3-8b] heartbeat ram=6.4GB gpu=3MiB/0%;105MiB/0%
+[06:41:18 +  327.1s] [exp3:qwen3-8b] vllm| (Worker_TP0 pid=249) ERROR 10-26 06:41:18 [fa_utils.py:212] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+[06:41:18 +  327.1s] [exp3:qwen3-8b] vllm| (Worker_TP1 pid=250) ERROR 10-26 06:41:18 [fa_utils.py:212] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+[06:41:40 +  349.2s] [exp3:qwen3-8b] heartbeat ram=6.0GB gpu=8067MiB/5%;8067MiB/4%
+[06:42:10 +  379.2s] [exp3:qwen3-8b] heartbeat ram=6.3GB gpu=13039MiB/0%;13039MiB/0%
+[06:42:11 +  379.7s] [exp3:qwen3-8b] vllm| WORKER 06:42:11 engine ready load_s=104.0
+[06:42:11 +  380.1s] [exp3:qwen3-8b] vllm| WORKER 06:42:11 run 1: 0 done, 500 to generate
+[06:42:40 +  409.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13833MiB/100%;13833MiB/100%
+[06:43:10 +  439.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:43:41 +  469.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:44:11 +  499.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:44:41 +  529.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:45:11 +  559.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:45:41 +  589.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:46:11 +  619.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:46:41 +  649.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:47:11 +  679.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:47:41 +  709.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/53%
+[06:47:45 +  713.8s] [exp3:qwen3-8b] vllm| WORKER 06:47:45 run 1: 50/500 chunk_s=333.7 tok_per_s=151.1
+[06:48:11 +  739.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:48:41 +  769.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:49:11 +  799.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:49:41 +  830.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:50:11 +  860.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:50:41 +  890.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:51:11 +  920.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:51:41 +  950.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:52:11 +  980.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:52:41 + 1010.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:53:11 + 1040.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/47%
+[06:53:14 + 1042.8s] [exp3:qwen3-8b] vllm| WORKER 06:53:14 run 1: 100/500 chunk_s=328.9 tok_per_s=155.7
+[06:53:42 + 1070.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:54:12 + 1100.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:54:42 + 1130.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:55:12 + 1160.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:55:42 + 1190.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:56:12 + 1220.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:56:42 + 1250.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:57:12 + 1280.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:57:42 + 1310.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:58:12 + 1340.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/77%
+[06:58:42 + 1370.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/47%
+[06:59:06 + 1394.4s] [exp3:qwen3-8b] vllm| WORKER 06:59:06 run 1: 150/500 chunk_s=351.7 tok_per_s=143.7
+[06:59:12 + 1400.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[06:59:42 + 1430.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:00:12 + 1461.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:00:42 + 1491.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:01:12 + 1521.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:01:42 + 1551.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:02:12 + 1581.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:02:42 + 1611.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:03:12 + 1641.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:03:43 + 1671.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:04:13 + 1701.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/57%
+[07:04:29 + 1717.9s] [exp3:qwen3-8b] vllm| WORKER 07:04:29 run 1: 200/500 chunk_s=323.4 tok_per_s=156.6
+[07:04:43 + 1731.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:05:13 + 1761.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:05:43 + 1791.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:06:13 + 1821.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:06:43 + 1851.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:07:13 + 1881.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:07:43 + 1911.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:08:13 + 1941.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:08:43 + 1971.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:09:13 + 2001.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:09:43 + 2032.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/54%;13835MiB/100%
+[07:09:46 + 2035.1s] [exp3:qwen3-8b] vllm| WORKER 07:09:46 run 1: 250/500 chunk_s=317.2 tok_per_s=160.2
+[07:10:13 + 2062.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:10:43 + 2092.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:11:13 + 2122.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:11:43 + 2152.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:12:13 + 2182.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:12:43 + 2212.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:13:14 + 2242.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:13:44 + 2272.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:14:14 + 2302.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:14:44 + 2332.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/64%;13835MiB/100%
+[07:14:48 + 2336.5s] [exp3:qwen3-8b] vllm| WORKER 07:14:48 run 1: 300/500 chunk_s=301.5 tok_per_s=165.6
+[07:15:14 + 2362.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:15:44 + 2392.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:16:14 + 2422.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:16:44 + 2452.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:17:14 + 2482.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:17:44 + 2512.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:18:14 + 2542.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:18:44 + 2572.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:19:14 + 2602.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:19:44 + 2633.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/83%
+[07:20:12 + 2660.7s] [exp3:qwen3-8b] vllm| WORKER 07:20:12 run 1: 350/500 chunk_s=324.2 tok_per_s=157.0
+[07:20:14 + 2663.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:20:44 + 2693.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:21:14 + 2723.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:21:44 + 2753.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:22:14 + 2783.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:22:44 + 2813.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:23:14 + 2843.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:23:45 + 2873.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:24:15 + 2903.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:24:45 + 2933.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/98%
+[07:25:15 + 2963.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/64%;13835MiB/100%
+[07:25:45 + 2993.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/49%
+[07:26:04 + 3012.4s] [exp3:qwen3-8b] vllm| WORKER 07:26:04 run 1: 400/500 chunk_s=351.7 tok_per_s=142.8
+[07:26:15 + 3023.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:26:45 + 3053.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:27:15 + 3083.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:27:45 + 3113.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:28:15 + 3143.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:28:45 + 3173.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:29:15 + 3203.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:29:45 + 3234.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:30:15 + 3264.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:30:45 + 3294.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/69%;13835MiB/100%
+[07:31:08 + 3316.8s] [exp3:qwen3-8b] vllm| WORKER 07:31:08 run 1: 450/500 chunk_s=304.4 tok_per_s=162.1
+[07:31:15 + 3324.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:31:45 + 3354.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:32:15 + 3384.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:32:45 + 3414.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:33:15 + 3444.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:33:46 + 3474.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:34:16 + 3504.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:34:46 + 3534.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:35:16 + 3564.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:35:46 + 3594.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:36:16 + 3624.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/74%
+[07:36:46 + 3654.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/50%;13835MiB/100%
+[07:37:03 + 3672.0s] [exp3:qwen3-8b] vllm| WORKER 07:37:03 run 1: 500/500 chunk_s=355.2 tok_per_s=144.8
+[07:37:03 + 3672.0s] [exp3:qwen3-8b] vllm| WORKER 07:37:03 run 2: 0 done, 500 to generate
+[07:37:16 + 3684.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:37:46 + 3714.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:38:16 + 3744.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:38:46 + 3774.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:39:16 + 3804.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:39:46 + 3835.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:40:16 + 3865.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:40:46 + 3895.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:41:16 + 3925.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:41:46 + 3955.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:42:15 + 3983.9s] [exp3:qwen3-8b] vllm| WORKER 07:42:15 run 2: 50/500 chunk_s=311.9 tok_per_s=161.3
+[07:42:16 + 3985.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:42:46 + 4015.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:43:16 + 4045.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:43:47 + 4075.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:44:17 + 4105.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:44:47 + 4135.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:45:17 + 4165.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:45:47 + 4195.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:46:17 + 4225.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:46:47 + 4255.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:47:17 + 4285.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:47:45 + 4314.3s] [exp3:qwen3-8b] vllm| WORKER 07:47:45 run 2: 100/500 chunk_s=330.4 tok_per_s=155.1
+[07:47:47 + 4315.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:48:17 + 4345.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:48:47 + 4375.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:49:17 + 4405.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:49:47 + 4435.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:50:17 + 4466.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:50:47 + 4496.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:51:17 + 4526.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:51:47 + 4556.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:52:17 + 4586.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:52:47 + 4616.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/62%;13835MiB/100%
+[07:53:17 + 4646.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/46%;13835MiB/100%
+[07:53:40 + 4669.3s] [exp3:qwen3-8b] vllm| WORKER 07:53:40 run 2: 150/500 chunk_s=355.0 tok_per_s=142.5
+[07:53:48 + 4676.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:54:18 + 4706.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:54:48 + 4736.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:55:18 + 4766.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:55:48 + 4796.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:56:18 + 4826.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:56:48 + 4856.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:57:18 + 4886.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:57:48 + 4916.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:58:18 + 4946.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:58:48 + 4976.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/46%;13835MiB/100%
+[07:58:57 + 4985.7s] [exp3:qwen3-8b] vllm| WORKER 07:58:57 run 2: 200/500 chunk_s=316.4 tok_per_s=159.4
+[07:59:18 + 5006.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[07:59:48 + 5036.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:00:18 + 5067.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:00:48 + 5097.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:01:18 + 5127.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:01:48 + 5157.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:02:18 + 5187.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:02:48 + 5217.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:03:18 + 5247.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:03:49 + 5277.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:04:13 + 5302.3s] [exp3:qwen3-8b] vllm| WORKER 08:04:13 run 2: 250/500 chunk_s=316.6 tok_per_s=160.4
+[08:04:19 + 5307.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:04:49 + 5337.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:05:19 + 5367.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:05:49 + 5397.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:06:19 + 5427.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:06:49 + 5457.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:07:19 + 5487.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:07:49 + 5517.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:08:19 + 5547.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:08:49 + 5577.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:09:15 + 5603.5s] [exp3:qwen3-8b] vllm| WORKER 08:09:15 run 2: 300/500 chunk_s=301.2 tok_per_s=165.6
+[08:09:19 + 5607.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:09:49 + 5637.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:10:19 + 5668.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:10:49 + 5698.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:11:19 + 5728.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:11:49 + 5758.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:12:19 + 5788.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:12:49 + 5818.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:13:19 + 5848.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:13:49 + 5878.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:14:20 + 5908.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/68%;13835MiB/100%
+[08:14:40 + 5928.6s] [exp3:qwen3-8b] vllm| WORKER 08:14:40 run 2: 350/500 chunk_s=325.1 tok_per_s=156.6
+[08:14:50 + 5938.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:15:20 + 5968.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:15:50 + 5998.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:16:20 + 6028.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:16:50 + 6058.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:17:20 + 6088.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:17:50 + 6118.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:18:20 + 6148.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:18:50 + 6178.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:19:20 + 6208.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:19:50 + 6238.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/48%;13835MiB/100%
+[08:20:20 + 6269.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/49%;13835MiB/100%
+[08:20:26 + 6275.1s] [exp3:qwen3-8b] vllm| WORKER 08:20:26 run 2: 400/500 chunk_s=346.5 tok_per_s=144.5
+[08:20:50 + 6299.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:21:20 + 6329.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:21:50 + 6359.1s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:22:20 + 6389.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:22:50 + 6419.2s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:23:20 + 6449.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:23:50 + 6479.3s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:24:21 + 6509.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:24:51 + 6539.4s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:25:21 + 6569.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/61%;13835MiB/100%
+[08:25:26 + 6574.8s] [exp3:qwen3-8b] vllm| WORKER 08:25:26 run 2: 450/500 chunk_s=299.7 tok_per_s=164.8
+[08:25:51 + 6599.5s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:26:21 + 6629.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:26:51 + 6659.6s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:27:21 + 6689.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:27:51 + 6719.7s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:28:21 + 6749.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:28:51 + 6779.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:29:21 + 6809.8s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:29:51 + 6839.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:30:21 + 6869.9s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/100%
+[08:30:51 + 6900.0s] [exp3:qwen3-8b] heartbeat ram=6.5GB gpu=13835MiB/100%;13835MiB/57%
+[08:31:03 + 6911.6s] [exp3:qwen3-8b] vllm| WORKER 08:31:03 run 2: 500/500 chunk_s=336.7 tok_per_s=152.0
+[08:31:10 + 6918.5s] [exp3:qwen3-8b] worker finished rc=0 ok=True
+[08:31:10 + 6918.5s] [done] BEGIN

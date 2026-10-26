@@ -1,0 +1,10 @@
+return link
+qdisc netem 10: root refcnt 17 limit 1000 delay 150ms
+ Sent 269626085 bytes 178103 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 978044b 646p requeues 0
+frontend
+qdisc fq 8007: root refcnt 17 limit 10000p flow_limit 100p buckets 1024 orphan_mask 1023 quantum 3028b initial_quantum 15140b maxrate 52Mbit low_rate_threshold 550Kbit refill_delay 40ms timer_slack 10us horizon 10s horizon_drop 
+ Sent 270629935 bytes 178767 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 25738b 1p requeues 0
+  flows 7 (inactive 6 throttled 1) next_packet_delay 1.59ms
+  gc 0 highprio 0 throttled 10873 latency 16.3us

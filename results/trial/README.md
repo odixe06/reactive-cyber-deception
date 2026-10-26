@@ -43,3 +43,22 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 | `exp1_tls/clock_diag/` | Exp1 mã hóa | 2026-10-23 01:30 → 10:20 | Chẩn đoán "đứng" 3 s mỗi 35 s → tìm ra nhảy giờ; `freeze_test/h2_r*` chạy sau khi đổi clocksource (đã sạch) |
 | `exp1_tls/t2_clean/` | Exp1 mã hóa | 2026-10-23 10:30 → 12:50 | So sánh **sau khi sửa đồng hồ**, 5 lượt: `criu` vs `ctrl`, `vm` (lowjitter) vs `vm_ctrl`, `vm_basic` vs `vm_basic_ctrl` → chọn VM basic + đối chứng (`compare_*.txt`, `*/compare.csv`) |
 | `exp1/host_load/`, `exp1_tls/host_load/`, `exp1_tls_ctrl/host_load/`, `exp2/host_load/`, `exp4/host_load/` | Exp1, Exp1 mã hóa, Exp2, Exp4 | 2026-10-23 13:1x (Exp2 r1–r2), 16:35 → 16:54 (lượt 6) | Lượt chính thức bị **tải nền trên host** (phân tích/vẽ chạy song song với campaign, CPU host 17–81 % so với 1–17 % bình thường): Exp2 KPI#2 11.8–17.2 s so với 7–10 s. Đã chạy lại (Exp2 r1–r2) hoặc campaign sẽ chạy lại (lượt 6) |
+
+## Bổ sung ngày26/10
+
+| Thư mục | Loại / quyết định |
+|---|---|
+| exp1_tls/ks_definition_audit_20261026 | Sampling/precisionaudit; sửa ticks, primaryTLS vẫnfail |
+| exp1_tls/netem_serialization_20261026 | Qdiscserialization, KSfail/RTT365ms |
+| exp1_tls/fq_source_only_20261026 | FQsourceonly, KSfail |
+| exp1_tls/cake_source_only_20261026 | CAKE, Th/RTTđạt KSfail |
+| exp1_tls/cubic_fq_20261026 | CUBICcontrolcùngphiên, KSfail |
+| exp1_tls/bbr_fq_20261026 | BBRallendpoints, CRIUrestorefail |
+| exp2/async_no_honeydata_20261026 | AsyncRTTgiảm nhưng cutmuộn122–128 |
+| exp2/direct_kernel_20261026 | Boot-onlynhanh20.83%, fullinvalidsuspend |
+| exp3/qwen3_full_20261026 | Faithful/hybridđủ2×1000/nhánh, chưachấmmacro |
+| exp3/constrained_json_20261026 | Pilot2×100/model, schema/truncationtradeoff, chưachấmmacro |
+| exp3/field_validity_audit_20261026 | Auditdiversity/type, khôngthaymetricpaper |
+| exp4/native_calibration_20261026 | CFS/loadcalibration, functionalfailed |
+| exp4/icmp_offload_20261026 |3cặp cải thiệnfunctional/RTT, costscopechưađủ |
+| exp4/reactive_icmp_cache_20261026 | Prototypepatchchưachạy, khônggộpcontrollercore |

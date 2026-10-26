@@ -1,0 +1,25 @@
+diff --git a/controller/rcd_controller/app.py b/controller/rcd_controller/app.py
+index c59336c..434e59e 100644
+--- a/controller/rcd_controller/app.py
++++ b/controller/rcd_controller/app.py
+@@ -244,6 +244,20 @@ class RcdController(app_manager.RyuApp):
+             return self.handle_tcp(ip, t, bytes(payload), eth, in_port, backend, msg.data)
+         if in_port in self.honey_ports:
+             return  # a decoy never talks outside a redirected flow
++        if (ip and ip.proto == 1 and self.cfg.get("icmp_flow_cache") and in_port != self.ids_port
++                and (ip.src in self.protected or ip.dst in self.protected)):
++            ports = self.l2_ports(eth.dst, in_port)
++            if len(ports) == 1 and ports[0] < self.dp.ofproto.OFPP_MAX:
++                # Trial: learn an exact ICMP route, keeping every packet visible to IDS.
++                parser = self.dp.ofproto_parser
++                match = parser.OFPMatch(in_port=in_port, eth_type=0x0800, ip_proto=1,
++                                        ipv4_src=ip.src, ipv4_dst=ip.dst, eth_dst=eth.dst)
++                actions = [parser.OFPActionOutput(ports[0]), parser.OFPActionOutput(self.ids_port)]
++                inst = [parser.OFPInstructionActions(self.dp.ofproto.OFPIT_APPLY_ACTIONS, actions)]
++                self.dp.send_msg(parser.OFPFlowMod(datapath=self.dp, priority=50, idle_timeout=30,
++                                                 match=match, instructions=inst))
++                self.rec.event("icmp_flow_cached", source=ip.src, target=ip.dst, in_port=in_port, out_port=ports[0])
++                return self.out([ports[0], self.ids_port], msg.data)
+         self.out(self.l2_ports(eth.dst, in_port), msg.data)
+ 
+     def handle_arp(self, a, eth, in_port, backend, data):

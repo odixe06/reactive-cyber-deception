@@ -1,0 +1,30 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_watcher_retries_unknown_status_and_failed_pull ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a5951f32550>
+
+    def test_watcher_retries_unknown_status_and_failed_pull(monkeypatch):
+        states=iter(['UNKNOWN','COMPLETE','COMPLETE'])
+        pulls=[]
+        monkeypatch.setattr(sys,'argv',['kaggle_watch','owner/job','--interval','0'])
+        monkeypatch.setattr(watch,'status',lambda ref:next(states))
+        monkeypatch.setattr(watch.time,'sleep',lambda seconds:None)
+        def pull(ref):
+            pulls.append(ref)
+            return 1 if len(pulls)==1 else 0
+        monkeypatch.setattr(watch,'pull',pull)
+        watch.main()
+>       assert pulls==['owner/job','owner/job']
+E       AssertionError: assert ['owner/job'] == ['owner/job', 'owner/job']
+E         
+E         Right contains one more item: 'owner/job'
+E         Use -v to get more diff
+
+tests/test_kaggle_watcher_recovery.py:21: AssertionError
+----------------------------- Captured stdout call -----------------------------
+15:56:21 job=UNKNOWN
+owner/job: UNKNOWN, pull exit 1
+=========================== short test summary info ============================
+FAILED tests/test_kaggle_watcher_recovery.py::test_watcher_retries_unknown_status_and_failed_pull
+1 failed in 0.03s

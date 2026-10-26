@@ -46,7 +46,8 @@ def main() -> None:
             colors.append(plotstyle.GRID)
         for i, m in enumerate(ours):
             sts = [r["models"][m] for r in runs]
-            names.append(f"{LABELS[m]}\n(n={len(sts)}x{sts[0]['n']})")
+            count = f"n={sts[0]['n']}; fixed" if m == "baseline__faker" else f"n={len(sts)}x{sts[0]['n']}"
+            names.append(f"{LABELS[m]}\n({count})")
             vals.append(sum(value(st, key) for st in sts) / len(sts))
             colors.append(plotstyle.SERIES[i])
         y = range(len(names))

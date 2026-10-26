@@ -54,3 +54,27 @@ model/GGUF/seed/params/SLOTS, chỉ tăng ngân sách có tính drain. Mỗi ker
 Chi tiết tại `resume1/manifest.json`; mỗi source có expected IDs, union cuối phải
 đủ 1000/run, giao rỗng. Log ban đầu trong `generation_logs/`, lỗi validation đầu
 trong `process_initial_failed.log`, không xóa hoặc che sự cố. Kết luận chỉ sau khi ghép đủ/chấm đủ.
+
+## Giới hạn chất lượng trường giả
+
+Kiểm định tính run1 trên bốn ID định trước d0000/d0123/d0500/d0999, trước khi có
+điểm full: tên/công ty nhìn như trường doanh nghiệp, nhưng raw model dùng nhiều
+phone555 và cả bốn credit-card candidate gpt-oss dùng cùng pattern4111. Llama card
+thường một dòng nên có thể bị thay bởi typed fallback. `qualitative_review.json`
+ghi quan sát/phạm vi; không dùng mẫu này làm ước lượng đa dạng trên1000 tài liệu.
+FC/CC/SS cao không tự chứng minh đa dạng giữa tài liệu, quan hệ nghiệp vụ hay khả
+năng đánh lừa attacker. Không đổi rule hoặc chọn bỏ tài liệu sau quan sát này.
+
+## Kết quả full / lựa chọn
+
+Đủ2×1000/model sau bù401 ID, source union/giao và scoring coverage đều qua.
+Llama FC/CC/SS_doc **0.987524/0.950272/0.925133**; gpt-oss
+**0.986767/0.950350/0.921705**. Holdout900: Llama0.987529/0.950042/0.925198,
+gpt-oss0.986850/0.950255/0.921794. Mọi hybrid0 residue/literal overlap.
+Faker-style control0.990568/0.950698/0.929181, deterministic lặp hai file.
+
+Đã chọn **cohort cải tiến riêng**, toàn bộ2×1000 và control/faithful chấm lại được
+copy/hash tại [official](../../../official/exp3/fields_sentence_style/README.md).
+Không thay bảng baseline LLM thuần, không quy tăng điểm hoàn toàn cho LLM;
+Faker-style ngang/hơn hybrid, GPT SS giảm nhẹ so faithful. Toàn bộ lỗi/bù vẫn giữ
+trong trial này, xem promotion.json bên official và comparison/processing manifests.

@@ -1,0 +1,26 @@
+one_nosat_r1: exit=0
+one_nosat_r1: exit=0
+one_sat_r1: exit=0
+Traceback (most recent call last):
+  File "/home/odixe/project/reactive-cyber-deception/scripts/run_pi4_indirect_trials_20261026.py", line 41, in <module>
+    folder=R.run_one('one',regime,rep,120,10,0,root,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/project/reactive-cyber-deception/rcd/netexp/run_exp1.py", line 88, in run_one
+    r = sh(f"docker exec rcd-lab python3 /work/lab/exp1.py --case {case} --count {count} "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/project/reactive-cyber-deception/rcd/netexp/run_exp1.py", line 25, in sh
+    return subprocess.run(cmd, shell=True, cwd=ROOT, env={**os.environ, **(env or {})}, check=check,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/subprocess.py", line 2115, in _communicate
+    ready = selector.select(timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

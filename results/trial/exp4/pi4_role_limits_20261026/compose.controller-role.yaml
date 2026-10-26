@@ -1,0 +1,14 @@
+# Controller-role host resource envelope, NOT calibrated Raspberry Pi CPU speed.
+# Current i5-12500H mapping: logical CPUs8..11 are four distinct non-SMT cores.
+# Generator/OVS/IDS use12..15; they do NOT share a 4GiB Pi memory envelope.
+services:
+  controller:
+    cpuset: "8-11"
+    cpu_period: 10000
+    cpu_quota: 40000
+    mem_limit: 4g
+    memswap_limit: 4g
+  lab:
+    cpuset: "12-15"
+  ids:
+    cpuset: "12-15"

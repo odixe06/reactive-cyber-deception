@@ -1,0 +1,419 @@
+{
+  "reference_validation": {
+    "valid": false,
+    "references": [
+      {
+        "reference_mhz": "1500",
+        "first_benchmark_threads": 4,
+        "expected_host_benchmark_threads": 1,
+        "matches_host_worker_count": false,
+        "note": "Taskset or100%CPU usage does not prove one benchmark worker."
+      },
+      {
+        "reference_mhz": "1800",
+        "first_benchmark_threads": 1,
+        "expected_host_benchmark_threads": 1,
+        "matches_host_worker_count": true,
+        "note": "Taskset or100%CPU usage does not prove one benchmark worker."
+      }
+    ],
+    "decision": "Reject frequency comparison if any actual worker count differs; prior aggregate score matching is insufficient."
+  },
+  "note": "Reference pair REJECTED after hidden worker-count mismatch. Four measured runs are only0.46/0.50host-core budget observations; planned12stopped. Last1800sat scope sampler has43s gap during intentional method-stop; resource profile marked incomplete/irregular, raw controller/RTT metrics remain. Labels1500/1800 identify public CPU benchmark references, not emulated ARM clocks. Normal150ms is also configured netem baseline; proximity alone cannot validate CPU calibration. Saturated500ms is a qualitative paper reference, not a mean target/acceptance gate. CPU/RAM scope differs; no overall hardware-fidelity ranking. All failures retained.",
+  "runs": [
+    {
+      "reference_mhz": "1500",
+      "reference_valid": false,
+      "actual_host_cpu_quota": 0.46,
+      "case": "one",
+      "env": "nosat",
+      "rep": 1,
+      "attacker": "a1",
+      "n_msgs": 120,
+      "lost": 0,
+      "rtt_mean": 155.53625000000002,
+      "rtt_min": 152.097,
+      "rtt_max": 157.883,
+      "rtt_base_median": 155.675,
+      "rtt_dev_at_attack": 1.924999999999983,
+      "ctrl_rss_min": 49.6,
+      "ctrl_rss_max": 49.6,
+      "ctrl_cpu_mean": 3.2590000000000003,
+      "ctrl_cpu_max": 9.9,
+      "host_mem_min": 7670,
+      "host_mem_max": 7749,
+      "host_cpu_mean": 2.7175,
+      "alerts_at_pkt": "[100]",
+      "handovers": 1,
+      "handover_ms": 0.6442070007324219,
+      "cut_pkt": 101,
+      "prehandshake": "[True]",
+      "rtt_dev_control": 2.271000000000015,
+      "victim_msgs": 100,
+      "honey_msgs": 20,
+      "server_macs": "['00:00:00:00:00:01']",
+      "server_ttls": "[64]",
+      "rst_seen": 0,
+      "server_retrans": 0,
+      "data_frame_sizes": "[98]",
+      "server_hdr_sizes": "[52]",
+      "server_ips": "['10.0.0.1']",
+      "alert_at_paper_pkts": true,
+      "redirected_as_paper": true,
+      "no_loss": true,
+      "no_rst": true,
+      "same_ip_mac": true,
+      "no_extra_hop": true,
+      "size_unchanged": true,
+      "latency_dev_le_3ms": true,
+      "cgroup_scopes": {
+        "controller": {
+          "cpu_one_host_core_pct": 1.9178770457796839,
+          "memory_peak_mib": 53.234375
+        },
+        "ids": {
+          "cpu_one_host_core_pct": 0.29296773703473733,
+          "memory_peak_mib": 29.5390625
+        },
+        "lab": {
+          "cpu_one_host_core_pct": 2.5372818775789607,
+          "memory_peak_mib": 100.01171875
+        }
+      },
+      "scope_profiling_covers_workload_end": true,
+      "scope_sampling_max_gap_s": 0.5023379325866699,
+      "scope_samples_regular": true,
+      "controller_pct_of_assigned_quota": 4.169297925608008,
+      "closed_loop_sources": [],
+      "echo_sent_per_s_sum": 0,
+      "reply_rtt_over_500ms_fraction": 0.0,
+      "normal_distance_to_paper_150ms": 5.536250000000024
+    },
+    {
+      "reference_mhz": "1500",
+      "reference_valid": false,
+      "actual_host_cpu_quota": 0.46,
+      "case": "one",
+      "env": "sat",
+      "rep": 1,
+      "attacker": "a1",
+      "n_msgs": 120,
+      "lost": 0,
+      "rtt_mean": 345.41299999999995,
+      "rtt_min": 332.915,
+      "rtt_max": 367.775,
+      "rtt_base_median": 341.272,
+      "rtt_dev_at_attack": 18.727000000000032,
+      "ctrl_rss_min": 49.8,
+      "ctrl_rss_max": 49.8,
+      "ctrl_cpu_mean": 45.67666666666666,
+      "ctrl_cpu_max": 49.63,
+      "host_mem_min": 7062,
+      "host_mem_max": 8206,
+      "host_cpu_mean": 8.32,
+      "alerts_at_pkt": "[100]",
+      "handovers": 1,
+      "handover_ms": 0.6289482116699219,
+      "cut_pkt": 101,
+      "prehandshake": "[True]",
+      "rtt_dev_control": 9.376000000000031,
+      "victim_msgs": 100,
+      "honey_msgs": 20,
+      "server_macs": "['00:00:00:00:00:01']",
+      "server_ttls": "[64]",
+      "rst_seen": 0,
+      "server_retrans": 0,
+      "data_frame_sizes": "[98]",
+      "server_hdr_sizes": "[52]",
+      "server_ips": "['10.0.0.1']",
+      "alert_at_paper_pkts": true,
+      "redirected_as_paper": true,
+      "no_loss": true,
+      "no_rst": true,
+      "same_ip_mac": true,
+      "no_extra_hop": true,
+      "size_unchanged": true,
+      "latency_dev_le_3ms": false,
+      "cgroup_scopes": {
+        "controller": {
+          "cpu_one_host_core_pct": 32.246504877968,
+          "memory_peak_mib": 41.09765625
+        },
+        "ids": {
+          "cpu_one_host_core_pct": 0.14037433613006145,
+          "memory_peak_mib": 26.7890625
+        },
+        "lab": {
+          "cpu_one_host_core_pct": 14.61842486838329,
+          "memory_peak_mib": 110.796875
+        }
+      },
+      "scope_profiling_covers_workload_end": true,
+      "scope_sampling_max_gap_s": 0.5013418197631836,
+      "scope_samples_regular": true,
+      "controller_pct_of_assigned_quota": 70.1010975608,
+      "closed_loop_sources": [
+        {
+          "sent": 6300,
+          "received": 6275,
+          "duration_ms": 48464,
+          "sent_per_s": 129.99339716077912
+        },
+        {
+          "sent": 6301,
+          "received": 6275,
+          "duration_ms": 48467,
+          "sent_per_s": 130.0059834526585
+        },
+        {
+          "sent": 6300,
+          "received": 6274,
+          "duration_ms": 48465,
+          "sent_per_s": 129.9907149489322
+        },
+        {
+          "sent": 6297,
+          "received": 6272,
+          "duration_ms": 48462,
+          "sent_per_s": 129.93685774421195
+        },
+        {
+          "sent": 6297,
+          "received": 6272,
+          "duration_ms": 48462,
+          "sent_per_s": 129.93685774421195
+        },
+        {
+          "sent": 6295,
+          "received": 6270,
+          "duration_ms": 48461,
+          "sent_per_s": 129.8982687109222
+        },
+        {
+          "sent": 6290,
+          "received": 6265,
+          "duration_ms": 48459,
+          "sent_per_s": 129.80044986483418
+        },
+        {
+          "sent": 6295,
+          "received": 6270,
+          "duration_ms": 48460,
+          "sent_per_s": 129.90094923648368
+        },
+        {
+          "sent": 6295,
+          "received": 6270,
+          "duration_ms": 48459,
+          "sent_per_s": 129.90362987267585
+        },
+        {
+          "sent": 6288,
+          "received": 6263,
+          "duration_ms": 48459,
+          "sent_per_s": 129.7591778616975
+        }
+      ],
+      "echo_sent_per_s_sum": 1299.126286597407,
+      "reply_rtt_over_500ms_fraction": 0.0,
+      "normal_distance_to_paper_150ms": null
+    },
+    {
+      "reference_mhz": "1800",
+      "reference_valid": false,
+      "actual_host_cpu_quota": 0.5,
+      "case": "one",
+      "env": "nosat",
+      "rep": 1,
+      "attacker": "a1",
+      "n_msgs": 120,
+      "lost": 0,
+      "rtt_mean": 155.75790833333335,
+      "rtt_min": 152.187,
+      "rtt_max": 161.432,
+      "rtt_base_median": 155.777,
+      "rtt_dev_at_attack": 5.655000000000001,
+      "ctrl_rss_min": 49.5,
+      "ctrl_rss_max": 49.5,
+      "ctrl_cpu_mean": 3.2567500000000007,
+      "ctrl_cpu_max": 14.79,
+      "host_mem_min": 7728,
+      "host_mem_max": 7774,
+      "host_cpu_mean": 2.7725,
+      "alerts_at_pkt": "[100]",
+      "handovers": 1,
+      "handover_ms": 2.231121063232422,
+      "cut_pkt": 101,
+      "prehandshake": "[True]",
+      "rtt_dev_control": 1.8799999999999957,
+      "victim_msgs": 100,
+      "honey_msgs": 20,
+      "server_macs": "['00:00:00:00:00:01']",
+      "server_ttls": "[64]",
+      "rst_seen": 0,
+      "server_retrans": 0,
+      "data_frame_sizes": "[98]",
+      "server_hdr_sizes": "[52]",
+      "server_ips": "['10.0.0.1']",
+      "alert_at_paper_pkts": true,
+      "redirected_as_paper": true,
+      "no_loss": true,
+      "no_rst": true,
+      "same_ip_mac": true,
+      "no_extra_hop": true,
+      "size_unchanged": true,
+      "latency_dev_le_3ms": false,
+      "cgroup_scopes": {
+        "controller": {
+          "cpu_one_host_core_pct": 1.9907262960020535,
+          "memory_peak_mib": 40.97265625
+        },
+        "ids": {
+          "cpu_one_host_core_pct": 0.28784045812055015,
+          "memory_peak_mib": 27.02734375
+        },
+        "lab": {
+          "cpu_one_host_core_pct": 2.557468276636481,
+          "memory_peak_mib": 100.67578125
+        }
+      },
+      "scope_profiling_covers_workload_end": true,
+      "scope_sampling_max_gap_s": 0.5020797252655029,
+      "scope_samples_regular": true,
+      "controller_pct_of_assigned_quota": 3.981452592004107,
+      "closed_loop_sources": [],
+      "echo_sent_per_s_sum": 0,
+      "reply_rtt_over_500ms_fraction": 0.0,
+      "normal_distance_to_paper_150ms": 5.757908333333347
+    },
+    {
+      "reference_mhz": "1800",
+      "reference_valid": false,
+      "actual_host_cpu_quota": 0.5,
+      "case": "one",
+      "env": "sat",
+      "rep": 1,
+      "attacker": "a1",
+      "n_msgs": 120,
+      "lost": 0,
+      "rtt_mean": 328.265025,
+      "rtt_min": 314.206,
+      "rtt_max": 357.438,
+      "rtt_base_median": 330.408,
+      "rtt_dev_at_attack": 10.687000000000012,
+      "ctrl_rss_min": 49.6,
+      "ctrl_rss_max": 49.7,
+      "ctrl_cpu_mean": 49.89458333333334,
+      "ctrl_cpu_max": 54.62,
+      "host_mem_min": 6636,
+      "host_mem_max": 7184,
+      "host_cpu_mean": 7.623333333333332,
+      "alerts_at_pkt": "[100]",
+      "handovers": 1,
+      "handover_ms": 0.8180141448974609,
+      "cut_pkt": 101,
+      "prehandshake": "[True]",
+      "rtt_dev_control": 16.471000000000004,
+      "victim_msgs": 100,
+      "honey_msgs": 20,
+      "server_macs": "['00:00:00:00:00:01']",
+      "server_ttls": "[64]",
+      "rst_seen": 0,
+      "server_retrans": 0,
+      "data_frame_sizes": "[98]",
+      "server_hdr_sizes": "[52]",
+      "server_ips": "['10.0.0.1']",
+      "alert_at_paper_pkts": true,
+      "redirected_as_paper": true,
+      "no_loss": true,
+      "no_rst": true,
+      "same_ip_mac": true,
+      "no_extra_hop": true,
+      "size_unchanged": true,
+      "latency_dev_le_3ms": false,
+      "cgroup_scopes": {
+        "controller": {
+          "cpu_one_host_core_pct": 28.100936098056245,
+          "memory_peak_mib": 40.91796875
+        },
+        "ids": {
+          "cpu_one_host_core_pct": 0.1752813515945327,
+          "memory_peak_mib": 26.45703125
+        },
+        "lab": {
+          "cpu_one_host_core_pct": 12.28132970865063,
+          "memory_peak_mib": 111.4140625
+        }
+      },
+      "scope_profiling_covers_workload_end": false,
+      "scope_sampling_max_gap_s": 43.08030128479004,
+      "scope_samples_regular": false,
+      "controller_pct_of_assigned_quota": null,
+      "closed_loop_sources": [
+        {
+          "sent": 6641,
+          "received": 6616,
+          "duration_ms": 46410,
+          "sent_per_s": 143.09416074121958
+        },
+        {
+          "sent": 6641,
+          "received": 6616,
+          "duration_ms": 46409,
+          "sent_per_s": 143.09724406903834
+        },
+        {
+          "sent": 6638,
+          "received": 6613,
+          "duration_ms": 46409,
+          "sent_per_s": 143.03260143506648
+        },
+        {
+          "sent": 6634,
+          "received": 6609,
+          "duration_ms": 46407,
+          "sent_per_s": 142.95257181028725
+        },
+        {
+          "sent": 6627,
+          "received": 6602,
+          "duration_ms": 46406,
+          "sent_per_s": 142.80480972288066
+        },
+        {
+          "sent": 6627,
+          "received": 6602,
+          "duration_ms": 46405,
+          "sent_per_s": 142.8078870811335
+        },
+        {
+          "sent": 6625,
+          "received": 6600,
+          "duration_ms": 46403,
+          "sent_per_s": 142.77094153395254
+        },
+        {
+          "sent": 6624,
+          "received": 6599,
+          "duration_ms": 46402,
+          "sent_per_s": 142.75246756605318
+        },
+        {
+          "sent": 6624,
+          "received": 6599,
+          "duration_ms": 46402,
+          "sent_per_s": 142.75246756605318
+        },
+        {
+          "sent": 6625,
+          "received": 6600,
+          "duration_ms": 46402,
+          "sent_per_s": 142.77401836127754
+        }
+      ],
+      "echo_sent_per_s_sum": 1428.8391698869623,
+      "reply_rtt_over_500ms_fraction": 0.0,
+      "normal_distance_to_paper_150ms": null
+    }
+  ]
+}

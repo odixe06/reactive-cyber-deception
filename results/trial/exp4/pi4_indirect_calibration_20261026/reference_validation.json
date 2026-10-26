@@ -1,0 +1,20 @@
+{
+  "valid": false,
+  "references": [
+    {
+      "reference_mhz": "1500",
+      "first_benchmark_threads": 4,
+      "expected_host_benchmark_threads": 1,
+      "matches_host_worker_count": false,
+      "note": "Taskset or100%CPU usage does not prove one benchmark worker."
+    },
+    {
+      "reference_mhz": "1800",
+      "first_benchmark_threads": 1,
+      "expected_host_benchmark_threads": 1,
+      "matches_host_worker_count": true,
+      "note": "Taskset or100%CPU usage does not prove one benchmark worker."
+    }
+  ],
+  "decision": "Reject frequency comparison if any actual worker count differs; prior aggregate score matching is insufficient."
+}

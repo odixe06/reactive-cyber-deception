@@ -83,8 +83,24 @@ Chi tiết kỹ thuật và raw: [KS audit](../results/trial/exp1_tls/ks_definit
 |---|---|---|
 | ICMP OVS+mirror3/3 chức năngđạt, control3/3khôngconnect | Giảm perpacketRyu hỗ trợ giả thuyết queuecontroller; achievedrate và hostCPU cònkhác, chưa táchIDS/generator | Đo costtừngscope/DAQdrop, không gán CPUcontroller giảm thành CPUwholeplatform giảm |
 | BBRtrial dumpđạt/restorefail | Log xác nhận bindAddressalreadyinuse, chưa cô lập BBR hay race | Kiểm migrate.ok và PCAPbackend; thử scopepublic/replicate sau, không gọi noRST là migrationđạt |
-| Directbootonly giảm20.83%, full invalidclock | Journal xác nhận suspend~70phút, không phải NTPnative; controlr2RTT~4184s | Giữtrial/khônglọclượt; tránhsuspend trong phiênđo, kiểm conditions trước promote |
 | Constrainedschema vẫn có3JSONdở/400 | Cả3 finishlength; schema không đảm bảo uniquevalue/privacy/type nghĩa | Ghi finish/coverage/fallback; không tuyên bố JSONvalid100% hay chỉ tăngmax_tokens vôđiều kiện |
 | PHONE outputhybrid rất lặp | Audit1000doc mở rộng review4ID, Faker đa dạnghơn; chưa đo attackercredibility | Báo diversity/typechecks bêncạnhFC/CC/SS, không tối ưu chỉmacro |
 | Analyzer crash/đếmthiếu khi connectfail/EOF | int(NaN), chỉđếm dòngtimeout thay planned−successful | 3regressioncase, thấtbại vẫn vàoaggregate/loss; khôngNaN→0RTT |
-| Watcher mấtjob khi DNSlỗi/pullfail | Mọi statuskhácRUNNING bịcoi terminal và remove dùpullfail | Chỉterminal rõràng; retryunknown/pullfail, regressionđỏ→xanh; kiểmreceipt/coverage trước đóng |
+| Watcher mấtjob khi status chưa rõ/pullfail | Mọi statuskhácRUNNING bịcoi terminal và remove dùpullfail | Chỉterminal rõràng; retryunknown/pullfail, regressionđỏ→xanh; kiểmreceipt/coverage trước đóng |
+
+## Phiên tiếp tục — kết luận đã kiểm
+
+| Thử | Kết quả / nguyên nhân được kiểm | Lần sau |
+|---|---|---|
+| Blocking chỉ kiểm noRST/noappLoss | PCAP vẫn có cùng response lặp trước cut; ACK bị giữ trong buffer lúc clone boot | Báo retrans riêng, không dùng noRST thay TCPstealth. Exp2analyzer thêm chẩn đoán no_server_retrans, không đổi ngưỡng paper |
+| Tách ACK thật khỏi request đang giữ | Handler đỏ→xanh; full ba cặp4→0retrans, payload vẫn chờ clone | Giới hạn lúc clonewait, giữ SYN/FIN/RST và handshake; kiểm TCPstack/cut/đủreply. Không suy đã xóa blockingpause |
+| Directboot full hợp lệ | TB nhanh hơn nhưng mộtcặp bằngnhau, RSS tăng; cùng4retrans nhưcontrol | Tách bootpath khỏi ACKstarvation, báo từngpair vàcost. Không chọn riêng hai lượt nhanh |
+| ReactiveICMP + IDS | Chức năng/RTT tốt, controllerCPU giảm; lab/hostCPU tăng, actualrate cũng tăng | Profile perprocesslab trước quy CPU cho Snort/cache; không gộp costscope hoặc gọi tiếtkiệm toànhost |
+| SnortSIGUSR1 trong cấu hình-q | Signalexit0 nhưng logkhông cóDAQstats | Đánh unknown; collectorPCAP/OVScounter không chứng minh IDS phân tích đủ/khôngdrop |
+| ConstrainedJSON | LlamaFC/CC giảm; Qwentăngnhỏ, fallbacknhiềuhơn/PHONEdiversitygiảm | Không chọn bằng JSONparse alone, không dùng pilot100 thayfull1000 |
+| Qwenhybrid full | FC/CC tăng và hếtplaceholder; SS giảm, Faker ngang/hơn, PHONElặp | Báo đủmetric/tradeoff/fallback/diversity; không coi SSfaithfulcao với nhiềuplaceholder là outputđạt |
+| Nhãn generationpilot/scoring | Constrained output ban đầu dùng stem thường, scorer thêm suffix để so control | Lưu scoring/runN/generations đúng stem cạnh metric; giữ nguồn gốc riêng, tránh summary trỏ nhầm constrained thành control |
+
+Sự cố ngoại cảnh và cách xử lý chỉ ở [hồ sơ vận hành](operation/incidents.md),
+không quy thành nguyên nhân kỹ thuật của phương pháp. Chi tiết số đo/raw trong
+[trialmap](results-trial.md), phương án đã chọn tại [results](results.md).

@@ -82,6 +82,10 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 Đối chiếu [phép đoPDF](paper/measurement-clarifications.md) và
 [phân tích nguyênnhân](analysis/performance-root-causes.md) trước kết luận giống bài.
 KS integer-tick đã sửa, chưa giải quyết mọi window; thiếu sampledefinition tác giả.
-Exp2withoutLLM đúng §4.3, bootpath mới chỉtrial vì full bịsuspend. Exp4 OVSICMP
-là cải tiến ngoàipaper, không tái lậpPi thật. Qwen là modelthêm, đã sinh nhưng
-chưa chấmmacro; constrainedJSONpilot không thayfullbaseline. Chưa đạt campaign100.
+Exp2withoutLLM đúng §4.3; thêm ACKsplitting ngoài paper, payload vẫn blocking.
+Ba cặp full4→0retrans/đủ chức năng, chọncohort riêng; không gọi đã tái lập
+đường latency phẳng Fig.5. Directbootfull mới hợp lệ nhưng giữtrial vìcost/
+độ ổn định và chưa xử lý retrans; không dùng lô cũ thiếu điều kiện vận hành.
+Exp4 reactiveOVSICMP ngoài paper, chưa có tiếtkiệmwholehost hoặc Pi thật.
+Qwen modelthêm đã sinh/chấm đủ; chọnhybrid, faithful chỉđốichứng. Constrained
+pilot không thayfullbaseline và khôngchọn. Campaign100 vẫn chưa hoàn tất.

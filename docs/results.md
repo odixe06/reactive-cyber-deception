@@ -21,7 +21,7 @@ Mọi kết quả chính thức nằm trong **`results/official/`** (bản đồ
 |---|---|---|
 | Exp1 không mã hóa (Fig. 4) | `results/official/exp1/` | — (ca `_hscut`: bắt tay lúc cắt, so sánh nội bộ) |
 | Exp1 mã hóa (Table 2) | `results/official/exp1_tls/` (redirect, live migration VM) | `results/official/exp1_tls_ctrl/` (alert chỉ ghi): "pre" của Table 2, ghép theo `<proto>_r<k>` |
-| Exp2 (Fig. 5), phương án chính 2026-10-25 | `results/official/exp2/no_honeydata_wait/` | baseline native: `results/trial/exp2/boot_profile_20261025/full/`; 6 lượt WSL cũ giữ tại `results/official/exp2/` |
+| Exp2 (Fig. 5), cải tiến chính 2026-10-26 | `results/official/exp2/ack_during_clone/` | ba control cùng phiên tại `results/trial/exp2/ack_during_clone_20261026/control/`; mask/repack cũ và WSL giữ riêng |
 | Exp3 (Fig. 6) | `results/official/exp3/v2/run{1,2}/` | `baseline__faker` (không LLM) |
 | Exp4 (Fig. 8) | `results/official/exp4/` | — |
 
@@ -31,7 +31,7 @@ Mọi kết quả chính thức nằm trong **`results/official/`** (bản đồ
 |---|---|---|---|
 | Exp1 không mã hóa (Fig. 4) | 3 ca × 2 môi trường, 250 gói, bắt tay honey lúc alert | 100 / cấu hình | **7 lượt / cấu hình** khi dừng 2026-10-24 02:15; 13–14 lượt cũ → `results/trial/exp1/pre_clockfix/` |
 | Exp1 mã hóa (Table 2) | SSH-in-TLS, HTTP/2, MQTT; phiên chuyển bằng **live migration VM**; mỗi lượt 1 redirect + 1 đối chứng; RTT trung vị, cửa sổ [r, r+20 s] | 100 / giao thức | **6 lượt / giao thức** (bảng dưới). KS theo bài (mọi cửa sổ 500 IPI p > 0.10); ssh/h2 trượt cả giữa 2 lần đối chứng (trial `t2_clean`) |
-| Exp2 (Fig. 5) | KVM cold boot, blocking, VM 2048 MiB / 1 vCPU, 125 gói, image không chờ honeydata | 100 | **3 lượt phương án mới**; 6 lượt WSL gốc giữ riêng, không gộp |
+| Exp2 (Fig. 5) | KVM cold boot + mask/repack + ACK splitting, blocking 125, 2048MiB/1vCPU | 100 | **3 lượt ACK mới**; cohort mask/repack trước và WSL không gộp |
 | Exp3 (Fig. 6) | corpus v2 (PII ≈ 8.5 % số từ), 2 lần sinh × 1000 tài liệu / model | 2 / model | **Đủ sinh/chấm Faker, Llama-3, gpt-oss, Gemini 2 × 1000**. Gemini hoàn tất 2026-10-25; chấm/import và cập nhật Fig. 6 xong 2026-10-26. Trial cải tiến báo riêng |
 | Exp4 (Fig. 8) | cgroup kiểu Pi 4, 120 gói, 10 host bão hòa | 100 / môi trường | **6 lượt / môi trường** |
 
@@ -39,7 +39,7 @@ Trạng thái chi tiết, việc đang chạy: [operation/handover.md](operation
 
 2026-10-24: đã thay đúng **5 lượt user chỉ định** sau khi xử lý đồng hồ; bản cũ giữ trong `results/trial/<exp>/host_load_20261024/`. Xem bảng bên dưới. Phép thử ban đầu trượt đồng hồ vẫn chỉ ở trial. Trạng thái campaign tiếp: [operation/handover.md](operation/handover.md).
 
-## Exp2 — phương án chính từ 2026-10-25
+## Exp2 — cohort mask/repack đã chọn 2026-10-25
 
 3 cặp full Exp2 chạy xen kẽ trên cùng host Linux native, cùng controller/workload,
 KVM 2048 MiB/1 vCPU, cold boot qcow2 CoW và probe cả hai dịch vụ. Phương án mới
@@ -68,10 +68,32 @@ Clock monitor toàn lô: 0 bước nhảy, lệch monotonic/raw −0.00150%, CPU
 Gemini tạm dừng khi đo rồi tự tiếp tục. Giữ mọi lượt, không lọc lượt 3.213 s nhanh nhất.
 Số đo WSL trước đây không được dùng tính hiệu quả tối ưu.
 
-Chọn image này làm chính cho runner/campaign Exp2; cả 3 lượt chuyển vào
+Image này tiếp tục dùng cho runner/campaign Exp2; cả 3 lượt chuyển vào
 `results/official/exp2/no_honeydata_wait/`, có manifest hash nguồn trial. **N mới 3/100**,
 chưa hoàn tất campaign. Blocking vẫn khiến gói attacker chờ boot (rtt_max TB ~3.991 s);
 không tuyên bố tái lập đường latency phẳng của Fig. 5.
+
+## Exp2 — cải tiến chính 2026-10-26: ACK khi chờ clone
+
+[Official/manifest](../results/official/exp2/ack_during_clone/README.md),
+[ba cặp control/treatment và cơ chế ngoài bài](../results/trial/exp2/ack_during_clone_20261026/README.md).
+Chỉ đổi xử lý ACK: payload vẫn chờ clone cold boot, ACK thật được chuyển tới
+victim; nếu piggyback, tách segment ACK-only, giữ request trong buffer. Không
+ACK hộ byte chưa được client xác nhận, không prewarm, không LLM. Giữ image
+mask/repack, CoW, 2048MiB/1vCPU, hai probe, 125request.
+
+| Chỉ tiêu, N=3/nhánh | Blocking gốc, cùng phiên | ACK splitting |
+|---|---:|---:|
+| Readiness, TB±SD (s) |3.902±0.576|3.906±0.581|
+| Server payload retransmission/lượt |4/4/4|**0/0/0**|
+| RTTmax TB (ms) |3938.20|3933.00|
+| RSSpeak TB (MiB) |333.73|326.23|
+| Đủ125reply/alert100/cut101/noRST/IP-MAC-TTL-header giữ |3/3|3/3|
+
+Chọn cả ba treatment; không quy chênh boot/RSS cho ACK vớiN3. Cải thiện xác
+nhận là retransmission, không xóa blockingpause. `no_server_retrans` là chẩn
+đoán bổ sung ngoài paper. Runner/campaign dùngmode `blocking_ack`, mode
+`blocking` giữ buffering gốc; mỗi cohort/root/N riêng, chưa đủ100.
 
 ## Mạng: snapshot khi dừng 2026-10-24 02:15
 
@@ -166,11 +188,29 @@ bộ metric này. Thân/template/căn câu là đóng góp quan trọng của ph
 Faker là một control deterministic lặp hai file, không phải hai replicate độc lập.
 Giới hạn đa dạng trường giả/quan hệ nghiệp vụ không được bộ điểm này chứng minh.
 
-## Checkpoint đóng phiên 2026-10-26
+## Exp3 — Qwen3-8B bổ sung, cohort cải tiến được chọn
 
-Không promote trial mới trong phiên13:33. Qwenfaithful/hybrid mỗi nhánh2×1000
-đãsinh/pull/import; constrainedpilotLlama/Qwen2×100/model đãsinh/pull/import.
-**FC/CC/SS mới chưa chấm**, không đưa vào bảng official. [Chi tiết](results-trial.md).
-ICMPoffload N3 chức năng/latency cải thiện nhưng costscope chưađủ; directboot
-N5boot-only nhanh hơn20.83% nhưng fullN3 bịsuspend, không dùng kết luậnpaired.
-Baselineofficial/Exp3hybridđãchọn trước phiên này giữ nguyên.
+[Official](../results/official/exp3/qwen3_fields_sentence_style/README.md),
+[trial/raw/paired audit](../results/trial/exp3/qwen3_full_20261026/README.md).
+Qwen là model thêm ngoài paper, đủ hai run×1000 cho cả faithful và hybrid;
+chỉ chọn hybrid làm cohort cải tiến Qwen, faithful là đối chứng. Cùng frozen
+processing/parser/typedfallback/sentence-style, metric/encoder không đổi,
+faithful và năm control chấm cùng runtime.
+
+| Qwen3-8B, TB hai run | FC | CC | SS_doc | Placeholder còn, run1/run2 |
+|---|---:|---:|---:|---:|
+| Faithful (đối chứng) |0.733350|0.914873|0.942107|845/862|
+| Pipeline hybrid được chọn |**0.986380**|**0.945884**|**0.925162**|0/0|
+
+Ngoài100ID thiết kế: hybrid0.986306/0.945536/0.925203. Tỷ lệ model94.38/94.26%,
+còn lại typedFaker;0literaloverlap. SSgiảm0.016945, không che tradeoff;
+faithful còn nhiều placeholder nên SS cao không đủ chứng minh thay PII đạt.
+Faker-style cùngruntime0.990568/0.950698/0.929181 ngang/hơn, chưa có ưu thếLLM.
+PHONEunique9.55/9.25% trên2000field/run; không coi macro cao là realism/diversity.
+Không có mốc Qwen trong bài để gọi tái lập cùng model.
+
+Constrainedpilot2×100/model đã chấm, **không chọn**: LlamaCC giảm0.007595;
+QwenCC tăng0.000841 nhưng fallback tăng, diversityPHONE giảm. Chi tiết ở
+[trial](../results/trial/exp3/constrained_json_20261026/README.md).
+Directbootfull mới vẫntrial (RSS tăng, mộtcặp khôngnhanhhơn, TCP retranscòn);
+ICMPcache mới vẫntrial vì CPUlab/host tăng và chưa cóDAQdrop. [Bản đồ](results-trial.md).

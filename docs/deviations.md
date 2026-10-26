@@ -68,7 +68,13 @@ không chứng minh Pi thật hay thêm padding CPU/RAM.
 
 - ICMP proactiveOVS+IDS và fixednominalinterval5ms: [cơ chế/phạmvi/cost](../results/trial/exp4/icmp_offload_20261026/README.md).
 - BBR+FQ trên permanentrelay/privateCRIU: [thấtbại restore và giới hạn](../results/trial/exp1_tls/bbr_fq_20261026/README.md).
-- QEMU -kernel/-initrd/-append từkernelimagecũ: [coldboot/footprint/suspend](../results/trial/exp2/direct_kernel_20261026/README.md).
-- Qwen thêm ngoài paper, faithful/hybrid đủ2×1000, chưachấm: [trial](../results/trial/exp3/qwen3_full_20261026/README.md).
+- QEMU -kernel/-initrd/-append từkernelimagecũ: [coldboot/footprint](../results/trial/exp2/direct_kernel_20261026/README.md).
+- Qwen thêm ngoài paper, faithful/hybrid đủ2×1000 đãchấm, chọncohort hybrid: [trial](../results/trial/exp3/qwen3_full_20261026/README.md).
 - Schema-constraineddecoding và fielddiversity là kỹ thuật/đánhgiá bổ sung, khôngmetricpaper: [pilot](../results/trial/exp3/constrained_json_20261026/README.md), [audit](../results/trial/exp3/field_validity_audit_20261026/README.md).
-- ReactiveICMPcache mới là prototypepatch **chưa chạy**, đã gỡ khỏi controllercore: [trạng thái](../results/trial/exp4/reactive_icmp_cache_20261026/README.md).
+- ReactiveICMPcache đã apply/chạy ba nhánh×3run, chưa chọn vì lab/hostcost: [cơ chế/kết quả](../results/trial/exp4/reactive_icmp_cache_20261026/README.md).
+
+- ACKsplitting trong lúc chờ clone: ACK thật chuyển về victim, payload giữ đến
+  handover; noLLM/coldboot/blocking giữ nguyên. Chọn ba treatment riêng,
+  [cơ chế/giới hạn](../results/trial/exp2/ack_during_clone_20261026/README.md).
+  Runner/campaign modeblocking_ack là nhánh cải tiến chính, modeblocking giữ
+  bufferinggốc. Thêm retrans diagnostic trong analyzer, không thay metric paper.

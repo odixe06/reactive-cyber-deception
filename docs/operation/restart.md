@@ -22,7 +22,7 @@ trong trial, xử lý trước khi nhận số liệu. Không chạy việc nặ
 Docker chưa chạy → user cần `sudo systemctl start docker` nếu sudo hỏi mật khẩu.
 Lab cần dùng tiếp: `docker compose up -d --no-build lab`. Không tự resume campaign
 WSL trên host native: Exp1/Exp4/TLS cần cohort/root mới, không trộn môi trường.
-Exp2 đã có root native riêng `results/official/exp2/no_honeydata_wait/`.
+Exp2 cải tiến chính native: `results/official/exp2/ack_during_clone/`; cohortmask/repack trước ở `no_honeydata_wait/`, không gộp.
 
 ## Exp3 / Kaggle
 

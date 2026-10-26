@@ -12,6 +12,7 @@ artefact tương ứng, kỹ thuật ngoài bài tại [deviations.md](deviation
 |---|---|
 | [operation/handover.md](operation/handover.md) | **Bàn giao**: trạng thái lúc dừng phiên, việc đang chạy, việc tiếp theo, việc tay |
 | [operation/kaggle-runs.md](operation/kaggle-runs.md) | Sổ kernel Kaggle dự án đã push |
+| [operation/incidents.md](operation/incidents.md) | Sự cố vận hành; tách khỏi lỗi kỹ thuật |
 | [operation/restart.md](operation/restart.md) | Lệnh kiểm tra / khởi động lại |
 | [operation/session-log.md](operation/session-log.md) | Nhật ký các phiên |
 | [decisions.md](decisions.md) | Quyết định đã chốt với user |

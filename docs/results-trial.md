@@ -7,7 +7,7 @@
 Checkpoint trước compact: trạng thái chạy/Git và thứ tự tiếp tục tại
 [handover](operation/handover.md). Các trial mới:
 
-- [Qwen3 full](../results/trial/exp3/qwen3_full_20261026/README.md): faithful và cải tiến2×1000/nhánh; đã build/upload dataset, chưa launch tại checkpoint10:07.
+- [Qwen3 full](../results/trial/exp3/qwen3_full_20261026/README.md): faithful và cải tiến2×1000/nhánh đã chấm; chọn hybridQwen làm cohort bổ sung, đầy đủ giới hạn trong README.
 - [KS sampling/precision audit](../results/trial/exp1_tls/ks_definition_audit_20261026/): công thức đúng, đã sửa epochfloat; chưa làm TLS đạt KS tổng thể.
 - [Exp2 async](../results/trial/exp2/async_no_honeydata_20261026/README.md): giảm pause nhưng handover122–128; giữtrial.
 - [Exp4 calibration](../results/trial/exp4/native_calibration_20261026/README.md): đổi CFSperiod/kết hợp tải, sat còn mấtgói/khôngcut; giữtrial.
@@ -133,8 +133,20 @@ KS p > 0.10 trượt cả giữa 2 lần đối chứng với luồng bulk (ssh,
 
 - [ICMP offload](../results/trial/exp4/icmp_offload_20261026/README.md):3cặp, treatment3/3đạt, control3/3connectfail; giữtrial vì costscope/rate.
 - [CUBIC/FQ](../results/trial/exp1_tls/cubic_fq_20261026/README.md):functional/Thđạt, KSfail; [BBR/FQ](../results/trial/exp1_tls/bbr_fq_20261026/README.md):restorebindfail, chưađủnhânquảBBR.
-- [Directkernel](../results/trial/exp2/direct_kernel_20261026/README.md):boot-only5cặp nhanh20.83%, full3cặpclockinvalidsuspend, khôngpromote.
-- [Qwenfull](../results/trial/exp3/qwen3_full_20261026/README.md):đủ2×1000 mỗi nhánh, importxong, chưachấm.
-- [ConstrainedJSON](../results/trial/exp3/constrained_json_20261026/README.md):đủ2×100/model, Qwenfieldfractiongiảm, chưachấm; giữtrial.
+- [Directkernel](../results/trial/exp2/direct_kernel_20261026/README.md):boot-only5cặp nhanh20.83%, full3cặp không đủ điều kiện vận hành, khôngpromote; [hồ sơ](operation/incidents.md).
+- [Qwenfull](../results/trial/exp3/qwen3_full_20261026/README.md):đủ2×1000 mỗi nhánh, đãchấm; hybridđãchọn, faithful làđốichứng.
+- [ConstrainedJSON](../results/trial/exp3/constrained_json_20261026/README.md):đủ2×100/model, đãchấm; LlamaCCgiảm/Qwentăngnhỏ, giữtrial.
 - [Fieldvalidity/diversity](../results/trial/exp3/field_validity_audit_20261026/README.md):auditfullcũ, khôngsinh/chấmmacro mới.
-- [ReactiveICMPcache](../results/trial/exp4/reactive_icmp_cache_20261026/README.md):prototypeCHƯA CHẠY, không cóclaimthànhcông.
+- [ReactiveICMPcache](../results/trial/exp4/reactive_icmp_cache_20261026/README.md):ba nhánh×3lượt đãchạy; giảmqueueRyu/RTT nhưnglabCPUtăng, giữtrial.
+
+## Phiên tiếp tục: đối chứng hoàn tất và lựa chọn
+
+- [Directboot fullpaired](../results/trial/exp2/direct_kernel_resumed_20261026/README.md):
+  lô hợp lệ; readiness giảm nhưng mộtcặp bằngnhau, RSStăng,4retrans cảcontrol/treatment; giữtrial.
+- [ACK trong lúc clone](../results/trial/exp2/ack_during_clone_20261026/README.md):
+  codebufferACK là nguyênnhân táihiện; ba cặp4→0retrans, đủ chức năng. Chọn
+  [official](../results/official/exp2/ack_during_clone/README.md), không đổi coldboot/blocking/noLLM.
+- Qwenhybrid chọncohort riêng; constrainedkhôngchọn; mọi macro/coverage/source và
+  kỹ thuật ngoài paper ởREADME liên kết, không dùng pilot thayfull.
+- Sự cố vận hành chỉ ghi tại [incidents](operation/incidents.md), không gán thành
+  thấtbại kỹthuật. Lô bịloại vẫn giữraw nhưng không gộp cohort mới.

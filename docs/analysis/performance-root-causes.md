@@ -28,7 +28,7 @@ kinh nghiệm tránh lặp tại [lessons](../lessons-learned.md). Không chọn
   Không đổi minp→median hoặc dùng hiệu chỉnh để tự tuyên bố đạt bài.
   [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html).
 
-**Giải pháp đang kiểm:** giữ relay/privateCRIU/OVS+IDS/fqsource52Mbps, chỉ đổi
+**Giải pháp đã thử:** giữ relay/privateCRIU/OVS+IDS/fqsource52Mbps, chỉ đổi
 CUBIC→BBR ở namespace endpoint. BBR đặt pacing/cwnd theo ước lượng delivery/minRTT;
 kiểm burst/Th/RTT/KS/session và control-repeat. Hai thư mục riêng:
 [CUBIC](../../results/trial/exp1_tls/cubic_fq_20261026/README.md),
@@ -54,10 +54,10 @@ period/preload riêng lẻ có thể chỉ dịch điểm làm việc, không gi
 
 **Lỗi đánh giá đã tái hiện từ run thật:** TCPconnectfailed tạo tập RTT rỗng,
 analyzer crash khi int(NaN); earlytimeout chỉđếm dòng lỗi mà chưađếm số request
-cònthiếu tới count. Đang chuẩn bị regressionfixture rồi sửa; thấtbại phải có
+cònthiếu tới count. Đã sửa và kiểm regression đỏ→xanh; thấtbại phải có
 coverage/loss rõ, không bị bỏ khỏi aggregate hoặc thành passno_loss.
 
-**Giải pháp đang kiểm:** proactive exactICMP rules trênOVS cho backgroundhosts,
+**Giải pháp đã thử:** proactive exactICMP rules trênOVS cho backgroundhosts,
 vẫn mirrorIDS, TCPattacker/translator nguyênluồng. Cùng nominalinterval5ms,
 10hosts,120packet,0.30core;3cặp xen kẽ. Đo actualrate/counters để không ngầm
 coi nominal là achievedofferedrate. [Trial](../../results/trial/exp4/icmp_offload_20261026/README.md).
@@ -81,7 +81,7 @@ scope cùngthời điểm; tái lậpPi vật lý cầnhardwarethật.
   giữ liên tục mọi RTT150ms và chuyển ngay saupacket100 mà không đổi kiến trúc.
   Tăng tốcboot không tự giải quyết mâu thuẫn chính sách này.
 
-**Giải pháp kế tiếp:** directLinuxboot dùng chính kernel/initramfs lấy read-only
+**Giải pháp đã thử:** directLinuxboot dùng chính kernel/initramfs lấy read-only
 trong image đangchọn, cùngrootfs/CoW/2048MiB/1vCPU/hai probe, bỏ bước boot từ disk/GRUB;
 trialriêng. Nhánh quietconsole kế tiếp phải tách riêng để biết firmware và
 seriallogging đónggóp thế nào. Bắtđầu5cặpboot-only, đủ hiệu quả mới3cặpfull;
@@ -99,16 +99,16 @@ Nếu muốn asyncpreclone/snapshot vềsau phải công khai tradeoff tài nguy
 - **Đã xác minh:** Faker cùngrenderer/style ngang/hơnhybrid; GPTSS giảm nhẹ
   sovớifaithful. Do đó chưa có bằng chứng tăngđiểm nhờreasoningLLM hơnFaker.
 - **Bằng chứng giới hạn:** review4ID địnhtrước thấy phone555/testcard4111 lặp;
-  chưa đo diversitytoàncorpus. MacroFC/CC/SS cao không chứng minh tính hợp lệ
+  full audit đã xác nhận PHONE lặp mạnh, xem trial fieldvalidityaudit. MacroFC/CC/SS cao không chứng minh tính hợp lệ
   theo type, nhấtquán entity/liên tài liệu, hay đánhlừa attacker.
 
-**Giải pháp mới cần kiểm:** constrainedJSONdecoding để bắtkey/schema ngay lúc
+**Giải pháp đã thử:** constrainedJSONdecoding để bắtkey/schema ngay lúc
 sinh, so cùngprompt/seed/ID và renderer vớiunconstrained; báovalidity, fallback,
 latency, diversity/type checks bêncạnhFC/CC/SS. JSONschema không đảm bảo nghĩa,
 regex đúng hoặc liênhệbusinessđúng. Pilot phải giữriêng, fullholdout saukhi chốtrule.
 [vLLM structuredoutputs](https://docs.vllm.ai/en/latest/features/structured_outputs/).
-Qwenfaithful/cải tiếnfull đang chạyKaggle, giữ nguyênpipelineđãkhóahash;
-không sửa nó giữa chừng để trộn với constrainedpilot.
+Qwenfull và constrainedpilot đã sinh/chấm đủ; giữ nguyênpipelineđãkhóahash.
+Constrained không cải thiện đồng đều; xem kếtquả/đối chứng trong [trialmap](../results-trial.md).
 
 ## Tiêu chí chọn hướng tiếp
 
@@ -125,10 +125,28 @@ Directboot dùng -kernel/-initrd/-append, không khẳng định bỏ mọi firm
 ICMPoffload3cặp hỗ trợ giảthuyết perpacketRyu là bottleneck cho TCP trong tải
 này; chưa chứng minh giảm toànplatform vì hostCPU cao và achievedrate đổi.
 BBRtrial thấtbại ởCRIUbind, chưa có bằngchứng BBRTCPpacing sửaKS. Bootpath
-bỏdiskGRUB giảm20.83% boot-only, full không được nhận do suspend đã xác nhận.
+bỏdiskGRUB giảm20.83% boot-only; full chưa có cohort paired hợp lệ, xem [vận hành](../operation/incidents.md).
 ConstrainedJSON làm format dễparse hơn nhưng max_tokens vẫn cắt3/400output;
 Qwenmodel-fieldfraction giảm~7.5điểm% trênmatched100ID, chưa cómacro đểchọn.
 Audit1000docxácnhận PHONE lặp mạnh (Llamaunique4.6–5.95%, gpt14.85–16.3%,
 Faker100%); phải xử lý diversity/type/nghĩa trướcclaimhoneydata thực hơn.
 Mọi số/giới hạn/raw dẫn tại [bản đồtrial](../results-trial.md); các hướng mới
 chưachạy giữproposal/prototype, không gọi đãkiểmchứng.
+
+## Bằng chứng bổ sung từ phiên tiếp tục
+
+- **Directboot full:** readiness giảm trungbình nhưng mộtcặp bằngnhau, RSS tăng;
+  cảcontrol/treatment có cùng4serverpayloadretrans. Đây là vấn đề khác bootpath;
+  [cohort fullpaired hợp lệ](../../results/trial/exp2/direct_kernel_resumed_20261026/README.md).
+- **Giảthuyết ACK starvation:** blockingbuffer chứa cảACK, gồm ACKpiggyback trên
+  requestkếtiếp. Mẫu lặpseq/payload cách~0.37/0.75/1.49/2.93s hỗ trợ TCPtimer hơn
+  giảthuyết duplicatecapture. Handlerrepro táihiện khôngforwardACK; trialtáchACK
+  thật khỏipayload đang kiểm trênTCPstack, không tuyênbốđãgiảiquyết trước sốđo.
+- **ICMP:** reactiveflowcache không cần topologyoracle, giữIDSvisibility và giảm
+  controllerCPU; costlab/host tăngmạnh, actualrate tăng nên chưa có hiệuquả toàn
+  platform. DAQstatskhôngxuất, PCAPmirror không thay sốSnortdrop. [Cohort](../../results/trial/exp4/reactive_icmp_cache_20261026/README.md).
+- **Exp3:** Qwenpipeline tăngFC/CC nhưngSSgiảm; faithfulcònplaceholder khiếnSS
+  cao không tự chứngminh thayPIIđạt. ConstrainedLlamaCCgiảm, Qwentăngnhỏ nhưng
+  dùngfallbacknhiềuhơn. Format/schemahợp lệ không đồngnghĩa chấtlượng trường hay
+  ưu thếLLM; Fakercontrol vẫnngang/hơn, PHONEfullQwenlặp. [Qwen](../../results/trial/exp3/qwen3_full_20261026/README.md),
+  [schema](../../results/trial/exp3/constrained_json_20261026/README.md).

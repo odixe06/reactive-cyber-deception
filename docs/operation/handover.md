@@ -1,91 +1,86 @@
-# Bàn giao — dừng theo yêu cầu user, 2026-10-26T16:09:04+07:00
+# Bàn giao — hoàn tất đợt tiếp tục, 2026-10-26T21:46:21+07:00
 
-User nhắc lại: hoàn thành task đang chạy, tổng hợp tài liệu và **dừng phiên**.
-Không mở trial/kernel mới; chỉ tiếp khi user yêu cầu. Đọc
-[phân tích nguyên nhân](../analysis/performance-root-causes.md),
-[bài học](../lessons-learned.md), [kết quả](../results.md),
-[trialmap](../results-trial.md), [đối chiếuPDF](../paper/measurement-clarifications.md).
-CONTEXT.md local là chỉ mục, AGENTS/CLAUDE cùng rulecheckpoint50%/trướccompact.
+User yêu cầu đọc CONTEXT và tiếp phiên; Docker đã mở, máy được chạy lâu, hạn
+hai giờ cũ không còn hiệu lực. Đợt này hoàn tất scoring còn thiếu, fullpaired
+Exp2 và hai cải tiến mạng; không có job dang dở. Không tự suy đã đạt mọi tiêu
+chí bài hoặc đủ campaign100.
 
-## Runtime lúc đóng
+## Trạng thái đã kiểm
 
-- **Mọi runner/generator/watcher local đã kết thúc.** Docker lab/controller/IDS
-  đã dừng; daemon không dừng, không tác động dự án khác.
-- **Cả6kernel mới COMPLETE,6pull exit0, coverage/import/render đã kiểm.**
-  Qwenfaithful/hybrid mỗi nhánh2×1000; constrainedLlama/Qwen2×100/model.
-  Không có kernel dự án còn chạy. Owner/ID/lầnpush/pull tại
-  [ledger](kaggle-runs.md); nguồn thật ở experiment.json/status_before_close.json/
-  pull_status.json/coverage_audit.json của từngtrial.
-- **Chưa launch scorer/chưa có FC/CC/SS mới** vì user yêu cầu dừng. Không
-  promote Qwen/constrained hoặc đưa pilot thayfull. Không cần sinh lại.
-- NativeUbuntu7.0.0-38-generic/tsc. Host suspend14:05:52→15:15:37 làm
-  directkernel fullclock_ok=false/step4181.069s; journal/CSVgiữ đủ.
-  Không đổi NTP/clocksource. Giờlocal còn có suspend15:45→15:53 sauđó;
-  đây là sleep thật, không quay lại lỗiWSL.
-- Hạn cũ15:33 đã qua do thời gian máy ngủ; user đã yêu cầu dừng, không tự
-  suy thêm ngân sách. Hiện không cần thao tác tay.
+- Hai scorer trên `accanniez` đều COMPLETE, pull exit0, đủsummary/CSV/ID/codehash:
+  `rcd-qwen3-full-eval-20261026` (2×1000,7phương án/run,guard35phút),
+  `rcd-constrained-eval-20261026` (2×100,9phương án/run,guard20phút).
+  Chỉ chấm output cũ, không sinh lại. Source/ledger ở [kaggle-runs](kaggle-runs.md).
+- Không còn kernel dự án, watcher, generator hay trialrunner đang chạy.
+  RCDlab/IDS/controller đã dừng sau đo; Dockerdaemon giữ nguyên. Không đổi
+  credentialglobal/NTP/clocksource; nativeUbuntu7.0.0-38-generic/tsc.
+- Ba lô mạng hoàn tất vớiconditionsclock_ok=true: directboot3cặp,
+  ICMPba nhánh×3run, ACKsplitting3cặp. Inhibitor chỉ quanh phép đo.
+- **80testpass**, gồm handlerACK regression và selectionmode. Diff/hash/link/
+  secret/sizeaudit và Git cuối xem session-log/commit; checkpointCONTEXTlocal là
+  chỉ mục, AGENTS/CLAUDE cùng rule50%/trướccompact.
 
-## Kết quả / giới hạn đã lưu
+## Đã chọn / chưa chọn
 
-1. ICMPproactiveOVS+IDS:3cặp, control3/3connectfail; treatment3/3 alert100/
-   cut101/no loss/RST, RTT151.711ms/Δ1.188ms. HostCPU~63.92%, costIDS/lab
-   chưa tách và achievedofferedrate khác: **giữtrial**, không gọi Pi tươngđương.
-2. CUBIC/FQfunctional vàTh~49.7Mbps đạt nhưngKSmin3.915e−135. BBRallendpoint
-   dumpđạt/restorebindfail; **khônghandover**, không cómetricpostredirect hợp lệ.
-   Chưa chứng minh BBR là nguyênnhân. Public-onlyBBR chưa làm, CLI chưa thêm.
-3. Directkernel:5cặpboot-only4.0274→3.1886s(−20.83%), clockđạt;3cặpfull
-   hoàn tất nhưng suspend làm controlr2RTT~4184s, **khôngpromote**. Sourcekernel/
-   initrd từimageoptimizedcũ; coldboot/CoW/2048MiB/1vCPU/hai probe giữ nguyên.
-4. Qwenfullraw/renderđủ. Strictfields lỗi8/3doc; model-fieldfraction94.38/94.26%.
-5. Constrainedpilot:JSONparse **397/400**, baJSONdở đều finishlength;
-   strict còn lỗi duplicate/originaloverlap. Llama fieldfraction tăngnhẹ,
-   Qwen giảm từ~94.7–94.9 xuống~87.2%. Macro chưachấm, không chọn.
-6. Fieldauditfullhybridcũ:PHONEuniqueLlama4.6–5.95%, gpt14.85–16.3%, Faker100%.
-   Heuristictype không phải countryvalidator/metricpaper; cardformatkhôngnhận
-   dạng đánhunchecked. Không outputrawPII trongaudit.
-7. Exp2async vàExp4CFStrialphiêntrước đãanalyze, giữtrial:asyncRTT159ms nhưng
-   cut122–128; CFSsatloss/khôngcut. Scopeaudit96.6–99.5%period bịthrottle.
-8. Prototype reactiveICMPcache **CHƯA CHẠY**; implementation.patch/config đặt
-   riêngtrial, đãgỡ khỏicontrollercore và build lại image. Script từ chối chạy
-   khi configchưa cài. Không claim method này thành công.
+1. **Exp2 chính: ACKsplitting + image mask/repack**, official
+   `results/official/exp2/ack_during_clone/`, đủ3treatment,3control tại
+   `results/trial/exp2/ack_during_clone_20261026/control/`.
+   Chỉ ACK thật được tách/forward khi clonewait, payload vẫnbuffer/blocking;
+   noLLM/KVM/coldboot/CoW/2048MiB/1vCPU/hai probe giữ.4→0retrans cả3cặp,
+   125reply/alert100/cut101/noRST/IP-MAC-TTL-header đạt. Readiness~3.9s,
+   không claim bỏ blockingpause. **Runner/campaign modeblocking_ack/rootmới**;
+   modeblocking và cohortmask/repack/WSL giữ nguyên, không trộnN.
+2. **Qwenhybrid full** đã chọn riêng ở
+   `results/official/exp3/qwen3_fields_sentence_style/`:2×1000, pipelinehashcũ,
+   FC/CC/SSdoc0.986380/0.945884/0.925162,0residue/overlap, kiểm900ngoài thiết kế.
+   FaithfulQwen là control (FC0.733350,845/862doc cònplaceholder), không chọn
+   làm phươngán đạtpaper. SSgiảmsofaithful, Fakerngang/hơn, PHONElặp là giới hạn
+   công khai; không claim LLMthuần/LLMvượtFaker/realism. Qwen thêm ngoài paper.
+3. **ConstrainedJSON khôngchọn**: pilot2×100 đãchấm, LlamaFC/CCgiảm,
+   Qwentăngnhỏ nhưng fieldmodelgiảm/diversitygiảm; không cần mởfull theo bằng
+   chứng này. Dữliệu `results/trial/exp3/constrained_json_20261026/`.
+4. **Directbootfull hợp lệ vẫntrial**:
+   `results/trial/exp2/direct_kernel_resumed_20261026/`, readiness4.236→3.553s,
+   paired−1.021/−1.028/0.000s, RSS333.47→362.03MiB,4retranscảhai nhánh.
+   Không quy retrans cho bootpath; lô cũ bịloại giữ riêng, xem incidents.
+5. **ReactiveICMPcache vẫntrial**:
+   `results/trial/exp4/reactive_icmp_cache_20261026/`. Đãapply/build/chạy,
+   không còn là prototypechưa chạy. Học exactflow/idle30s/mirrorIDS, không
+   topologyoracle; ba nhánh baseline/proactive/reactive cùngimage/thứtựxoay.
+   ReactiveRTT151.806ms/Δ1.453ms, chức năng3/3; controllerCPUgiảm nhưng
+   lab/hostCPUtăngmạnh, achievedrate khác, DAQdropchưa có. Không claim Pi/thấp
+   costtoànhost. `resource_and_mirror_audit.json` giữscope/rate/counter/PCAP.
 
-## Official giữ nguyên
+Cơ chế ngoài paper, số liệu/bài học có nơi chính tại [results](../results.md),
+[trialmap](../results-trial.md), [lessons](../lessons-learned.md),
+[analysis](../analysis/performance-root-causes.md), [deviations](../deviations.md).
 
-Exp2maskISO+repack đã chọn trước:3pairedfull readiness5.859→3.877s,
-root results/official/exp2/no_honeydata_wait/. Không gộp native/WSL.
-Exp3Gemini baseline đãđủ/chấm2×1000, khôngsinh lại.
-FullLlama/gpt renderer/parser/Faker/style đãpromote ở
-results/official/exp3/fields_sentence_style/,33filehashnguồn;
-Faker-style ngang/hơnhybrid, không quy tăngđiểm choLLM. Baselinev2 giữriêng.
-TLS cònKSfail; CPU/RAMscope/Pi vàsamplingKS từbài chưa rõ; campaign100chưaxong.
+## Bước tiếp theo khi tiếp tối ưu
 
-## Mã/test mới
+1. ICMP: profile CPU từngprocess trong lab (ping/victim/OVS và phầnkernel)
+   bằng matchedrun; scope cho thấy lab chi phối, **chưa chứng minh busywait**.
+   Nếu kiểm nguồn phát, giữ payload/rate thật và IDSvisibility, thư mục trial mới.
+   Muốn đoDAQdrop phải có counters thật; SIGUSR1exit0 với Snort-q không xuất
+   stats trong lô này. PCAPcollector không chứng minh Snort phân tích hết.
+2. TLS: KS vẫn mở, công thứcD/tickprecision đã kiểm, control-control cũng fail;
+   cần tác giả sampling hoặc thiết kế noisecontrol. BBRprivate restorebindfail
+   chưa chứng minh doBBR; publiconlyBBR vẫn proposal, chưa triểnkhai/chạy.
+3. Nếu tăngN Exp2, tiếp **rootACK mới/modeblocking_ack**, không trộn ba cohort.
+   Full100campaignmạng chưa xong; không tựresume WSLcohort trênnative.
+4. Exp3: chất lượng entity/type/diversity còn hạn chế; muốn cải thiện phải
+   methodtrial riêng, giữ metric/holdout/Fakercontrol và khai báo ngoài paper.
+   Không sinh lại Gemini/Qwen/oldfull hoặc chấm lại cácjob đã đủ nếu không có
+   thay đổi có lý do. Scoringfile ở trial/scoring/runN/generations khớp stem
+   vớimetric; generationpilot banđầu giữ riêng để không nhầm constrained/control.
 
-- KS integerUS/NSticksfix và regression, samplingaudit32937Dtest khớpSciPy;
-  đổi precisionkhông làmTLS đạt toànbộ.11nativeprofile reanalyze, CSVfloatcũ
-  giữ analysis_epoch_float/. OfficialWSL chưarecompute hết vìthiếucontrolPCAP.
-- Analyzer Exp1/4 khôngcrash connectfail; loss=planned−successful tính cả
-  chưa gửi/EOF.3regression đỏ→xanh, rawfailures vẫn xuấtaggregate.
-- Watcher chỉ gỡjob khi terminalrõ và pullthànhcông; DNSunknown/pullfail sẽretry.
-  Regression đỏ→xanh. Test toànbộ **72pass** trướcđóng, logs được lưu.
-- OptionalICMPproactive/BBR/directboot đã thực thi trongtrial; default baseline
-  không đổi. Không thêm sourceprototype chưakiểm vàocontroller.
+## Vận hành / Git / việc tay
 
-## Bước tiếp theo, CHỈ khi user cho tiếp
+Theo yêu cầu user mới: gián đoạn suspend/tắt máy/kết nối ngoài hệthống chỉ ghi
+ở [incidents](incidents.md), không gọi là thấtbại kỹthuật. Bug phầnmềm xử lý
+trạng thái chưa rõ vẫn là kỹthuật. Không xóa raw hoặc dùng lô thiếu điều kiện.
 
-1. Đọc README/manifests/logs của Qwenfull/constrained. Chỉ build/pushscorer
-   Kaggle, require1000(full)/100(pilot), matchedID và controlrenderer/Faker/
-   faithful cùngruntime. Giữ metric/rulehash, báo coverage/fallback/length/diversity.
-2. Rerun directkernelfullpaired khôngsuspend nếu muốnchọn; không dùng controlr2
-   hoặc chọn riêng treatmentcũ. Giữ boot-only riêng, công bố kernel/initrdfootprint.
-3. Tách costICMP method bằng ScopeMonitor vàDAQdrop/rate; reviewprototypecache
-   trướcapply/build/chạy. Không chạy thêm chỉđể tăng N nếu causal/costchưa rõ.
-4. Nếu tiếpTLS, cần controlnoise/samplingauthor; BBRpublic chỉ làhướng chưakiểm,
-   CRIUbindrace cầnrepro. Không đổiKSthreshold/minp để tuyên bốđạtbài.
-5. Git: source265afc5, evidence695d0b3, officialExp3d2ff49c; commitdocs cuối
-   xem gitlog/status. Các thayđổi đãtáchcommit, không reset dữliệu. Credential/env/agents/context
-   giữ local/ignored, không co-author. Quyếtđịnh/lessons vàmọi artefacttrialđãlưu.
-
-Python: /home/odixe/Tools/miniconda3/envs/rcd/bin/python. PATH thêm env/bin
-choKagglehelper. Process-scoped account, không đổi global login. Backupcache
-13.29GiB đãxóa theoquyền cũ saurestore/hash; privateRelease cònnguyên.
+Hiện không cần user thao tác tay. MởDocker lại nếu cần đo sau reboot; Python
+`/home/odixe/Tools/miniconda3/envs/rcd/bin/python`, Kaggleaccountprocessscoped.
+`.env`, credentials, agents/instructions/CONTEXT giữ localignored. Source commit `f507c20`, evidence/promotion `25d2791`; commit tài liệu cuối
+xem gitlog/status. Khi chốt kiểm origin/main bằng HEAD; không dùng cbb2243
+làm trạng thái cuối. Không có runtime cần tiếp quản ngay.

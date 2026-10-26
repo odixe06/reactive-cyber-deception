@@ -1,11 +1,21 @@
 # Nhật ký phiên
 
+## 2026-10-26T21:46:21+07:00 — hoàn tất đợt tiếp tục
+
+- Hai scoreraccanniez COMPLETE/pull0/import đủ: Qwenfull2×1000 và constrainedpilot2×100, matchedcontrol/coderule không đổi.
+- Chọn Qwenhybrid riêng, đủmacro/900ngoàipilot/coverage, công khaiSSgiảm/Fakernganghơn/PHONElặp. Constrainedkhôngchọn.
+- Full directboot rerun3cặp hợp lệ, giữtrial vìtradeoff; phát hiện4serverretranscảcontrol/treatment.
+- ReproACKhandler đỏ→xanh; ba cặp full táchACK4→0retrans, đủ chức năng, chọnExp2blocking_ack. NoLLM/coldboot/payloadblocking giữ nguyên; không giảmboot thêm.
+- ICMPcache ba nhánh×3run: giảmqueueRyu/RTT nhưng lab/hostCPUtăng, DAQunknown; giữtrial.
+- Phân loại lỗi ngoại cảnh sangincidents theo user; kỹ thuật/bài học/trial/official/handover đã đồng bộ.
+- 80testpass; officialACK73hash vàQwen41hash đã xác minh. Không còn cloud/localjob, RCDcontainer dừng; Sourcef507c20/evidence25d2791;724fileevidence,246.96MiBlogical (nhiều blobcontrol trùngnguồn), khôngfile>45MiB/credentialmatch/privatepath. Links/hash/boundaryđạt; rawCSV/loggiữbytegốc, whitespacecheck chỉsource/docs. Commitdocs cuối xemgitlog; chốtpush kiểmorigin=HEAD.
+
 ## 2026-10-26T16:09:04+07:00 — hoàn tất lô đang chạy và dừng
 
 - SáuKagglekernel COMPLETE/pull exit0/coverageđủ; Qwen2×1000/nhánh và constrained2×100/model đãimport/render, chưachấmmacro/khôngpromote.
-- ICMP3cặp chức năng/RTTcải thiện, giữtrial vìhostcost; CUBICstillKSfail, BBRrestorebindfail. DirectbootN5boot-only nhanh20.83%, fullN3bịsuspend4181s nênkhông chọn.
+- ICMP3cặp chức năng/RTTcải thiện, giữtrial vìhostcost; CUBICstillKSfail, BBRrestorebindfail. DirectbootN5boot-only nhanh20.83%, fullN3 chưa đủ điều kiện vận hành nênkhông chọn; [hồ sơ](incidents.md).
 - AuditfullPHONEđa dạngthấp, schema vẫntruncation/khôngđảm bảonghĩa; lưu nguyênnhân/phépđối chứng vàviệcchưabiết.
-- Analyzerfailedrun vàwatcherDNS/pullfail đãfix/regression;72testpass. Prototypecachechưachạy đãlưu patchriêng/gỡcore.
+- Analyzerfailedrun vàwatcherunknown/pullfail đãfix/regression;72testpass. Prototypecachechưachạy đãlưu patchriêng/gỡcore.
 - Dừngmọi containerRCD, khôngcònwatcher/generator/GPUjob dựán. Chi tiết việc tiếp khiusercho phép tại [handover](handover.md).
 
 ## 2026-10-26 10:04 — checkpoint trước compact

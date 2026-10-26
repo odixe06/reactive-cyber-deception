@@ -6,6 +6,8 @@ Mỗi account tối đa 2 GPU session cùng lúc.
 
 | Kernel | Push | Việc | Trạng thái | Output → nơi dùng |
 |---|---|---|---|---|
+| `accanniez/rcd-constrained-eval-20261026` | 2026-10-26T21:07:57+07:00 | Chấm output cũ: 2×100, 9 phương án/run; guard20min | COMPLETE/pull exit0; đủ CSV/summary/ID, import trial | `kaggle/out/rcd-constrained-eval-20261026/` → `results/trial/exp3/constrained_json_20261026/` |
+| `accanniez/rcd-qwen3-full-eval-20261026` | 2026-10-26T21:07:49+07:00 | Chấm output cũ: 2×1000, 7 phương án/run; guard35min | COMPLETE/pull exit0; đủ CSV/summary/ID, import trial | `kaggle/out/rcd-qwen3-full-eval-20261026/` → `results/trial/exp3/qwen3_full_20261026/` |
 | `khanhmay0304/rcd-constrained-qwen-20261026` | 2026-10-26T13:59:21+07:00 | qwen3-8b, constrainedJSON, 100ID/run ×2; guard35min | COMPLETE/pull exit0; coverage/import/render đủ, chưa chấm | `kaggle/out/rcd-constrained-qwen-20261026/` → `results/trial/exp3/constrained_json_20261026/` |
 | `khanhmay0304/rcd-constrained-llama-20261026` | 2026-10-26T13:59:17+07:00 | llama-3-8b-instruct, constrainedJSON, 100ID/run ×2; guard35min | COMPLETE/pull exit0; coverage/import/render đủ, chưa chấm | `kaggle/out/rcd-constrained-llama-20261026/` → `results/trial/exp3/constrained_json_20261026/` |
 | `minhtran0601/rcd-qwen3-fields-s1-20261026` | 2026-10-26T13:35:49+07:00 | Qwen3-8B fields-json, shard1/2, 500ID/run ×2; guard140min | COMPLETE/pull exit0; coverage/import/render đủ, chưa chấm | `kaggle/out/rcd-qwen3-fields-s1-20261026/` → `results/trial/exp3/qwen3_full_20261026/` |

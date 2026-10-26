@@ -106,10 +106,27 @@ Bài học thực hành, thất bại cần tránh và mức chắc chắn của
   khôi phục TCP/alert/cut3/3 dưới cùng nominalICMPschedule, control3/3connectfail.
   RTT151.711ms, Δ1.188ms; hostCPU63.92% nên chưa kết luận giảm toàn platform.
 - [Directboot](../results/trial/exp2/direct_kernel_20261026/README.md): boot-only
-  N5 giảm20.83%; full bị suspend4181s, không chọn dù treatmentreadiness~3.217s.
+  N5 giảm20.83%; full chưa có cohort paired hợp lệ để chọn. Hồ sơ loại lô ở [vận hành](operation/incidents.md).
 - [ConstrainedJSON](../results/trial/exp3/constrained_json_20261026/README.md):
-  format tốt hơn nhưng max_tokens vẫn tạo JSONdở, Qwenmodel-fields giảm; chưachấmmacro.
+  đãchấmmacro: LlamaCCgiảm, Qwentăngnhỏ nhưng model-fieldsgiảm; khôngchọn.
 - [Fieldaudit](../results/trial/exp3/field_validity_audit_20261026/README.md):
   PHONE Llama unique4.6–5.95%, gpt14.85–16.30%, Faker100%; metricmacro không đủ realism.
 - Hai lỗi tooling tái hiện/sửa/regression: analyzerconnectfailed/earlyEOF/loss,
   watcher bỏunknownstatus/pullfailed. Full72tests pass trước đóng phiên.
+
+## Phiên tiếp tục: ACK starvation được xác nhận
+
+Blocking cũ giữ ACK cùng request trong lúc clone boot; victim retransmit response
+đã tới client. Repro handler với TCPstate thật phát hiện ACK không được forward;
+control full ba lượt cùng có4serverpayloadretrans trước cut. Chỉ tách/forward ACK
+thật, giữ payload chờ clone → ba treatment không retrans, giữ chức năng mạng.
+Đây là cải tiến ngoài paper, không làm coldboot/blockingpause biến mất.
+[Trial/PCAP audit](../results/trial/exp2/ack_during_clone_20261026/README.md),
+[cohort chọn](../results/official/exp2/ack_during_clone/README.md).
+
+ReactiveICMP học flow động hoạt động, giảm CPUcontroller nhưng lab/hostcost tăng;
+không phải SnortCPU chi phối theo scopes đo được. Cần profile perprocesslab để
+phân biệt nguồnICMP và kernel/OVS; chưa xác nhận busywait hay thành phần nào.
+[Phạm vi và counter](../results/trial/exp4/reactive_icmp_cache_20261026/README.md).
+Qwenhybrid đã chấm đủ/chọn riêng; Faker vẫn ngang/hơn, PHONElặp và SSgiảm so
+faithful là giới hạn công khai, không kết luận LLM tốt hơn renderer/Faker.

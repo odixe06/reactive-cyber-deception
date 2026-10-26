@@ -1,0 +1,29 @@
+# Sự cố vận hành
+
+Theo yêu cầu user 2026-10-26: suspend, tắt máy và lỗi kết nối bên ngoài được
+ghi riêng tại đây, không phân loại thành thất bại kỹ thuật của phương pháp.
+Raw/log giữ nguyên; lô mất điều kiện đo không được dùng để kết luận hiệu quả.
+Bug phần mềm xử lý sự cố vẫn ghi tại [bài học kỹ thuật](../lessons-learned.md).
+
+## 2026-10-26 — gián đoạn host trong lô direct Linux boot
+
+- Host suspend 14:05:52–15:15:37 UTC+7, journal xác nhận. Realtime−monotonic
+  bước 4181.069 s; control r2 RTTmax 4,184,746 ms. Sau lô còn suspend
+  15:45–15:53. Đây là gián đoạn vận hành, không phải lỗi NTP hay thuật toán.
+- Ảnh hưởng: không dùng **toàn bộ cohort full ba cặp** cho kết luận paired hoặc
+  promotion. Không chọn riêng treatment không bị gián đoạn. Boot-only năm cặp
+  có điều kiện hợp lệ vẫn báo riêng.
+- Bằng chứng: [conditions.json](../../results/trial/exp2/direct_kernel_20261026/full_session/conditions.json),
+  [journal](../../results/trial/exp2/direct_kernel_20261026/suspend_evidence.log).
+- Khắc phục vận hành: chạy lại cohort mới, khóa sleep bằng `systemd-inhibit`
+  trong thời gian đo, kiểm preflight và monitor suốt lô. Không đổi clocksource/NTP.
+
+## 2026-10-26 — lỗi DNS/kết nối khi theo dõi Kaggle
+
+- Watcher gặp lỗi DNS khi host hoạt động lại. Cloud vẫn hoàn thành cả sáu job;
+  sau kết nối phục hồi, kiểm status và pull thủ công đều exit0, import đủ ID.
+- Lỗi mạng là vận hành. Bug watcher coi trạng thái chưa rõ là terminal và bỏ job
+  dù pull thất bại là lỗi phần mềm riêng: đã sửa và có regression test.
+- Bằng chứng: `watch.log`, `pull_status.json`, `coverage_audit.json` trong
+  [Qwen full](../../results/trial/exp3/qwen3_full_20261026/README.md) và
+  [constrained pilot](../../results/trial/exp3/constrained_json_20261026/README.md).

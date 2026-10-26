@@ -21,7 +21,7 @@ Mọi lệnh chạy từ thư mục repo `/home/odixe/project/reactive-cyber-dec
 cohort WSL. Không chạy lệnh dưới rồi gộp host mới vào cùng cohort. Trial native
 chạy riêng như §7, trạng thái thực tế tại [operation/handover.md](operation/handover.md).
 
-Chạy **xen kẽ**: lượt k chạy mỗi cấu hình một lần, đích 100 lượt (user, 2026-10-22). Mỗi lượt: Exp1 3 ca × 2 môi trường (250 gói), Exp4 2 môi trường (120 gói), Exp2 blocking (125 gói), 10 lượt đầu thêm Exp1 "1 Attacker" bắt tay lúc cắt (`_hscut`, `RCD_HANDSHAKE_AT_ALERT=0`) để so, `--tls` thêm 3 giao thức mã hóa. Một lượt ~20 phút. Lần đã có `meta.json` được bỏ qua → chạy lại lệnh là chạy tiếp; lần lỗi để lại `error.txt`, campaign đi tiếp.
+Chạy **xen kẽ**: lượt k chạy mỗi cấu hình một lần, đích 100 lượt (user, 2026-10-22). Mỗi lượt: Exp1 3 ca × 2 môi trường (250 gói), Exp4 2 môi trường (120 gói), Exp2 blocking_ack (125 gói; cải tiến ACK ngoài bài), 10 lượt đầu thêm Exp1 "1 Attacker" bắt tay lúc cắt (`_hscut`, `RCD_HANDSHAKE_AT_ALERT=0`) để so, `--tls` thêm 3 giao thức mã hóa. Một lượt ~20 phút. Lần đã có `meta.json` được bỏ qua → chạy lại lệnh là chạy tiếp; lần lỗi để lại `error.txt`, campaign đi tiếp.
 ```bash
 setsid nohup $PY -m rcd.netexp.campaign --reps 100 --tls >> results/logs/campaign.log 2>&1 < /dev/null &
 touch results/campaign.stop        # dừng sau lần đang chạy
@@ -126,17 +126,17 @@ $PY -m rcd.netexp.analyze_exp1_tls --root results/official/exp1_tls --ctrl resul
 ```bash
 docker exec rcd-lab bash /work/lab/vm/build_golden.sh                  # một lần, ~2–3 phút
 docker exec rcd-lab bash /work/lab/vm/build_exp2_no_honeydata.sh        # image riêng Exp2 không LLM; giữ golden gốc
-$PY -m rcd.netexp.run_exp2 --reps 100                                # blocking, 125 gói, VM 2048 MiB / 1 vCPU
-$PY -m rcd.netexp.analyze_exp2                                      # results/official/exp2/no_honeydata_wait/
+$PY -m rcd.netexp.run_exp2 --reps 100                                # blocking_ack, 125 gói, VM 2048 MiB / 1 vCPU
+$PY -m rcd.netexp.analyze_exp2                                      # results/official/exp2/ack_during_clone/
 ```
-Chính thức chỉ chạy `blocking` (chữ của bài + code tác giả: flow bị giữ tới khi clone sẵn sàng). `--modes async` (victim phục vụ tiếp trong lúc clone boot) chỉ để so.
+Cải tiến chính dùng `blocking_ack`: request chờ clone, ACK thật vẫn được forward/tách khỏi payload. Kỹ thuật ngoài bài; ba cặp đã kiểm4→0retrans. Mode `blocking` giữ buffering gốc, `async` chỉ để so; chỉ định root trial riêng khi dùng đối chứng.
 
 Từ 2026-10-25: runner/campaign blocking dùng image `victim-no-honeydata.qcow2`,
 mask bước chờ honeydata 2 s ngoài bài, đồng thời repack image (~351 MiB→1.1 GiB);
 giữ cold boot, CoW và cả hai readiness probe. Hiệu quả cả phương án và control
 repack-only được báo riêng; không quy toàn bộ mức giảm cho mask unit.
 [Bằng chứng chọn phương án](../results/trial/exp2/no_honeydata_wait_20261025/README.md).
-Muốn tái lập baseline, dùng `--golden-image /work/lab/images/victim-golden.qcow2`
+Muốn tái lập baseline, dùng `--modes blocking --golden-image /work/lab/images/victim-golden.qcow2`
 và `--out results/trial/exp2/<thu-muc-moi>`; không trộn với kết quả chính.
 
 **Pipeline đầy đủ Fig. 1 (clone + honeydata LLM, pillar C/I):** service `rcd-honeydata` (**FastAPI** + `rcd.honeydata`, key từ `.env`) sinh bản giả cho các file nhạy cảm trong manifest `lab/images/assets/victim1.json`; clone-manager đóng gói thành ISO `HONEYDATA`, unit `rcd-honeydata.service` trong VM thay `/srv/corp` trước khi dịch vụ chạy.
@@ -199,7 +199,24 @@ import/render hai trialQwen/constrained; **khônglaunchGPU/khôngpromote**.
 `PYTHONPATH=. python scripts/audit_honeydata_fields_20261026.py` audit typedfield/
 diversity trên hybrid đã chọn, không sửaoutput/metric.
 
-Bước chưa làm: buildscorer Kaggle cho fullQwenrequire1000 và pilotrequire100,
-pairedcontrol cùngID/runtime; đọc READMEtrial và ledger, không sinh lại.
-Mọi đo mạng phải kiểm clock/suspend; không dùng directkernel fullclockinvalid
-để promote. Lab/IDS/controller đãdừng, phải mở lại theo restart khi usercho tiếp.
+Scorer tiếp output có sẵn: `scripts/build_pending_exp3_scoring_20261026.py`
+kiểm ID/hash và build fullrequire1000, pilotrequire100. Manifest nằm trong mỗi
+trial; `scripts/launch_pending_exp3_scoring_20261026.py` pushonce/ledger, cần
+quota/slot/datasetREADY. Không chạy lại builder trên manifest đã tồn tại.
+Sau watcherpull exit0, chạy:
+
+```bash
+$PY scripts/summarize_pending_exp3_scoring_20261026.py
+```
+
+Script kiểm cả hai run/model/ID/summary/CSV và codehash trước import trial,
+viết comparison/paired_deltas, không promote. Không dùng import defaultofficial.
+Exp2fullpaired tiếp ở `results/trial/exp2/direct_kernel_resumed_20261026/README.md`.
+Mọi đo mạng kiểm điều kiện vận hành; hồ sơ gián đoạn tại
+[incidents](operation/incidents.md). Trạng thái runtime theo handover.
+
+Phương án ACK và phép thử: `scripts/run_clone_ack_trial_20261026.py`,
+`scripts/summarize_clone_ack_20261026.py`; rerun phải dùng thư mục trial mới,
+không overwrite lô đã khóa. Runner mặcđịnh modeblocking_ack/rootofficialmới;
+không tự khởi động toàn campaignWSL trên native. Các hàm helper trial cũ gọi
+modeblocking vẫn giữ cấu hìnhcũ, không biến đổi số liệu đã đo.

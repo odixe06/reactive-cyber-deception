@@ -40,7 +40,9 @@ def main():
     ap.add_argument("--delay", default="150ms")
     ap.add_argument("--out", required=True)
     ap.add_argument("--pin-cpu", type=int, help="trial: pin Mininet application process trees to one CPU")
-    ap.add_argument("--bbr", action="store_true", help="trial: BBR congestion control on all endpoint namespaces")
+    cc = ap.add_mutually_exclusive_group()
+    cc.add_argument("--bbr", action="store_true", help="trial: BBR congestion control on all endpoint namespaces")
+    cc.add_argument("--bbr-public-only", action="store_true", help="trial: BBR only on fixed frontend and attacker; restored backend CC unchanged")
     shaping = ap.add_mutually_exclusive_group()
     shaping.add_argument("--serial-rate", action="store_true", help="trial: netem packet-size-based return-link rate")
     shaping.add_argument("--fq-source-only", action="store_true", help="trial: pace frontend flow without a second return TBF")
@@ -80,7 +82,7 @@ def main():
         congestion = {}
         for host in (front, victim, honey, attacker):
             before = host.cmd("sysctl -n net.ipv4.tcp_congestion_control").strip()
-            use_bbr = args.bbr
+            use_bbr = args.bbr or (args.bbr_public_only and host in (front, attacker))
             if use_bbr:
                 output, error, code = host.pexec(["sysctl", "-w", "net.ipv4.tcp_congestion_control=bbr"])
                 if code:
@@ -172,7 +174,7 @@ def main():
                        "serial_rate": args.serial_rate,
                        "fq_source_only": args.fq_source_only,
                        "cake_source_only": args.cake_source_only,
-                       "bbr": args.bbr,
+                       "bbr": args.bbr, "bbr_public_only": args.bbr_public_only,
                        "client_exit": client.returncode, "method": "stable_tcp_proxy_criu",
                        "outside_paper": ["permanent TCP relay", "private switch", "CRIU backend transfer"]}, fh, indent=2)
     finally:

@@ -83,6 +83,7 @@ def main():
                     help="ping: iputils ping -i; flood: hping3 --icmp -i u<sat-interval in us> (open loop, "
                          "sat-interval 0 = --flood); closed: ping -f -l <sat-preload> (closed loop, "
                          "steady queue at the controller)")
+    ap.add_argument("--sat-payload", type=int, default=0, help="ICMP payload bytes for hping3; trial uses56 to match ping; default preserves old hping size")
     ap.add_argument("--delay", default="150ms")
     ap.add_argument("--warmup", type=float, default=5.0, help="saturation warm-up before the attack traffic (s)")
     ap.add_argument("--out", required=True)
@@ -118,7 +119,7 @@ def main():
                 h.cmd(f"ping -q -f -l {args.sat_preload} 10.0.0.1 > {args.out}/{h.name}_ping.txt 2>&1 &")
             elif args.sat_mode == "flood":
                 rate = f"-i u{int(args.sat_interval * 1e6)}" if args.sat_interval > 0 else "--flood"
-                h.cmd(f"hping3 --icmp {rate} -q 10.0.0.1 > {args.out}/{h.name}_ping.txt 2>&1 &")
+                h.cmd(f"hping3 --icmp {rate} -d {args.sat_payload} -q 10.0.0.1 > {args.out}/{h.name}_ping.txt 2>&1 &")
             else:
                 h.cmd(f"ping -q -i {args.sat_interval} 10.0.0.1 > {args.out}/{h.name}_ping.txt 2>&1 &")
         if sats:
@@ -139,7 +140,7 @@ def main():
         time.sleep(1)
         meta = {"case": args.case, "count": args.count, "saturators": args.saturators,
                 "icmp_fastpath": args.icmp_fastpath,
-                "sat_mode": args.sat_mode, "sat_preload": args.sat_preload, "sat_interval": args.sat_interval, "delay": args.delay, "controller_ip": ctrl_ip,
+                "sat_payload": args.sat_payload, "sat_mode": args.sat_mode, "sat_preload": args.sat_preload, "sat_interval": args.sat_interval, "delay": args.delay, "controller_ip": ctrl_ip,
                 "attackers": [a.name for a in attackers], "finished": time.time()}
         with open(f"{args.out}/meta.json", "w") as fh:
             json.dump(meta, fh, indent=2)

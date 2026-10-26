@@ -220,3 +220,18 @@ Phương án ACK và phép thử: `scripts/run_clone_ack_trial_20261026.py`,
 không overwrite lô đã khóa. Runner mặcđịnh modeblocking_ack/rootofficialmới;
 không tự khởi động toàn campaignWSL trên native. Các hàm helper trial cũ gọi
 modeblocking vẫn giữ cấu hìnhcũ, không biến đổi số liệu đã đo.
+
+## Trial chẩn đoán bổ sung 2026-10-26 sau22:45
+
+Không chạy lại khi chỉ cần đọc kếtquả. Hai root đã đủ run, runner skipmeta;
+phép đo mới phải dùng root mới, không ghép N. Lệnh tái lập, cơ chế ngoài bài,
+source/manifest tại README từngtrial:
+
+| Công cụ | Đích / bằng chứng |
+|---|---|
+| scripts/run_icmp_process_profile_20261026.py | [3arm×3/PIDCPU/cgroup](../results/trial/exp4/icmp_process_profile_20261026/README.md); analyze_exp1 mỗiarm rồi scripts/summarize_icmp_process_profile_20261026.py |
+| scripts/run_public_bbr_trial_20261026.py | [CUBIC/BBRfixedendpoint,1redirect+2control](../results/trial/exp1_tls/public_bbr_20261026/README.md); scripts/summarize_public_bbr_20261026.py giữprimary và repeatcontrol/D/timing |
+
+Scripts cần `PYTHONPATH=.` và conda rcd. Đo mạng tuần tự với isolated_trial+
+systemd-inhibit; không đổiNTP/clocksource. Mặcđịnh hpingpayload0B giữ cho lệnhcũ,
+trialprofile inject56B; BBRnamespacefront cũng đổi socketprivatephíafront.

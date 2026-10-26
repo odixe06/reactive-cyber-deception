@@ -1,5 +1,28 @@
 # Nhật ký phiên
 
+## 2026-10-26 22:45–23:09 UTC+7 — nguyên nhân tiêu chí và15lượt kiểm tiếp
+
+- Đọc CONTEXT/handover/results/measurementclarifications/lessons; lập bảng
+  chưađạt/khôngtươngđương trong analysis/performance-root-causes. Không đổi
+  primaryKS/threshold, không chạy lại fullLLM/boot đã đủ.
+- ICMPprofile3arm×3, clockOK: processping~515% giải thích CPUlab527%;
+  hping3payload56B giảm lab15.66%, actualrate1968vs2000echo/s, cacheTCP6/6đạt.
+  Control0/3giữloss116/120/120; hpingjitter/IDSCPUkhông tốt hơn đồngđều, giữtrial.
+- TLSCUBIC/BBRfixednamespace6lượt, clockOK: migrateok/0RST/retrans,
+  deltaTh0/−.020729%, KSfail156/171 và125/163; repeatcontrolcũngfail152/171
+  và125/164. BBRDgiảmnhưngTh49.734→47.490Mbps/N1/timeorderconfound, giữtrial.
+- User xácnhậnkhôngcóPi4, tiếpPC/cgroup; ghi quyếtđịnh và giới hạn. Không cần
+  thao tác tay. Khôngsuspend/lỗimạng ngoài; không thêm vào failurekỹthuật.
+- SetupPYTHONPATH và JSONnumpyint của report đãsửa/log giữ, không phải fail
+  phươngpháp. Phần sourceđầu và source_finalcóhash; rawPCAPlocalignored/hash
+  evidence63/42file. Docs/lessons/deviations/findings/trialmap/runbook cập nhật.
+- 80tests pass2.67s, actualsummaryexit0, missingMarkdownlocaltargets0,
+  staged344evidencefile không>45MiB/khôngsecretpattern. RCDcontainersđãdừng,
+  không kernelcloud/watcher/generator/trialrunner mới còn chạy.
+- Sourcecommit3f6831a, evidence8262f24; tài liệu/push cuối kiểm gitlog/HEAD
+  soorigin/main. Khôngpromote official mới, không gộpN hoặc sửa raw.
+
+
 ## 2026-10-26T21:46:21+07:00 — hoàn tất đợt tiếp tục
 
 - Hai scoreraccanniez COMPLETE/pull0/import đủ: Qwenfull2×1000 và constrainedpilot2×100, matchedcontrol/coderule không đổi.

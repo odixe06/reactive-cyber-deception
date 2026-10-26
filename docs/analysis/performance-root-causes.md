@@ -125,9 +125,9 @@ Directboot dùng -kernel/-initrd/-append, không khẳng định bỏ mọi firm
 ICMPoffload3cặp hỗ trợ giảthuyết perpacketRyu là bottleneck cho TCP trong tải
 này; chưa chứng minh giảm toànplatform vì hostCPU cao và achievedrate đổi.
 BBRtrial thấtbại ởCRIUbind, chưa có bằngchứng BBRTCPpacing sửaKS. Bootpath
-bỏdiskGRUB giảm20.83% boot-only; full chưa có cohort paired hợp lệ, xem [vận hành](../operation/incidents.md).
+bỏdiskGRUB giảm20.83% boot-only; fullpaired hợp lệ đã có ở phần bổ sung bên dưới.
 ConstrainedJSON làm format dễparse hơn nhưng max_tokens vẫn cắt3/400output;
-Qwenmodel-fieldfraction giảm~7.5điểm% trênmatched100ID, chưa cómacro đểchọn.
+Qwenmodel-fieldfraction giảm~7.5điểm% trênmatched100ID; macro đã chấm, không chọn (phần bổ sung).
 Audit1000docxácnhận PHONE lặp mạnh (Llamaunique4.6–5.95%, gpt14.85–16.3%,
 Faker100%); phải xử lý diversity/type/nghĩa trướcclaimhoneydata thực hơn.
 Mọi số/giới hạn/raw dẫn tại [bản đồtrial](../results-trial.md); các hướng mới
@@ -141,7 +141,7 @@ chưachạy giữproposal/prototype, không gọi đãkiểmchứng.
 - **Giảthuyết ACK starvation:** blockingbuffer chứa cảACK, gồm ACKpiggyback trên
   requestkếtiếp. Mẫu lặpseq/payload cách~0.37/0.75/1.49/2.93s hỗ trợ TCPtimer hơn
   giảthuyết duplicatecapture. Handlerrepro táihiện khôngforwardACK; trialtáchACK
-  thật khỏipayload đang kiểm trênTCPstack, không tuyênbốđãgiảiquyết trước sốđo.
+  thật khỏipayload đã kiểmTCPstack3cặp,4→0retrans, chọn official; bootpause còn.
 - **ICMP:** reactiveflowcache không cần topologyoracle, giữIDSvisibility và giảm
   controllerCPU; costlab/host tăngmạnh, actualrate tăng nên chưa có hiệuquả toàn
   platform. DAQstatskhôngxuất, PCAPmirror không thay sốSnortdrop. [Cohort](../../results/trial/exp4/reactive_icmp_cache_20261026/README.md).
@@ -150,3 +150,32 @@ chưachạy giữproposal/prototype, không gọi đãkiểmchứng.
   dùngfallbacknhiềuhơn. Format/schemahợp lệ không đồngnghĩa chấtlượng trường hay
   ưu thếLLM; Fakercontrol vẫnngang/hơn, PHONEfullQwenlặp. [Qwen](../../results/trial/exp3/qwen3_full_20261026/README.md),
   [schema](../../results/trial/exp3/constrained_json_20261026/README.md).
+
+## Đợt kiểm tiếp 2026-10-26, sau 22:45 UTC+7
+
+Các tiêu chí còn mở, không đồng nhất "chưa đạt" với "chưa so tương đương":
+
+| Phạm vi | Chưa đạt / chưa chứng minh | Nguyên nhân và test phân biệt |
+|---|---|---|
+| TLS KS | SSH/H2 không đạt mọi500IPI p>0.10; MQTT chỉ4/6 official cũ | Công thức đã kiểm; control–control cũng lệch. Giữ primary, so control-repeat cùng offset; cần đặc tả sampling tác giả để gọi tương đương hoàn toàn |
+| TLS throughput | Chỉ5/6SSH,2/6H2,4/6MQTT đạt delta<=2% trong cohort cũ | H2 single-stream/RTT giới hạn tải; multiplex/fq đã gần50Mbps nhưng KS vẫnfail. Trial mới tách BBR namespace cố định khỏi backend restore |
+| Exp1 normal | one chỉ6/7 đạt deviation<=3ms | Jitter host/controller là ứng viên; N nhỏ, không quy mọi lệch cho migration; cần native paired no-redirect |
+| Exp1/4 tài nguyên | Không cùng phạm vi RAM/CPU và Exp4 không Pi thật | Phải giữ process/cgroup/host riêng. Không padding RAM hoặc tăng CPU để khớp hình |
+| Exp2 | Boot~3.9s đã dưới~4.8s hình; blockingpause vẫn~3.9s | Coldboot và giữ payload tạo pause theo thiết kế; ACK đã loại retrans nhưng không thể loại thời gian chờboot. Async từng giảm pause nhưng cut muộn; không gọi đồng thời đạt mọi điều kiện |
+| Exp3 baseline | Llama FC/CC~.823/.818 so .905/.891; gpt-oss CC~.747 so GPT3.5 .859 | Whole-doc sửa thân/câu; model/corpus khác. Hybrid đã nâng điểm nhưng Faker ngang/hơn, PHONE lặp; đây là thiếu chất lượng/ưu thếLLM chưa được macro chứng minh |
+| Campaign | N mạng3–7, chưa đủ100 | Thiếu độ chắc chắn, không tự diễn giải điểm gầnmean là tái lập đầy đủ |
+
+Ưu tiên lượt này: [profile ICMP](../../results/trial/exp4/icmp_process_profile_20261026/README.md)
+đang chạy ba nhánh×3; [BBR endpoint cố định](../../results/trial/exp1_tls/public_bbr_20261026/README.md)
+chuẩn bị để chạy sau, tránh tranh tài nguyên mạng. Chi tiết và kết quả nằm từng
+trial; bảng trên dùng cohort đã có, không phải kết quả mới.
+
+Profile ICMP mới đã hoàn tất9lượt: [kết quả/phân bổCPU/rate/tradeoff](../../results/trial/exp4/icmp_process_profile_20261026/README.md#kết-quả-hoàn-tất--2255-utc7).
+Xác minh chi phíprocessping chi phối phần tănglab; chưatracecallstackspinning.
+Hping giảmCPUnhưngjitter không cải thiện đồng đều; giữtrial. User xácnhậnkhôngcóPi4,
+tiếpPC/cgroup và công khai giới hạn, không yêu cầu phầncứng tay trong phiên này.
+
+TLSscout mới cũng đã hoàn tất: [D/KS/controlrepeat/throughput/cost](../../results/trial/exp1_tls/public_bbr_20261026/README.md#kết-quả-hoàn-tất--2305-utc7).
+BBRfrontend giảm burst/Dtrong1lượt nhưng KSvẫnfail và Thgiảm. RepeatcontrolDmedian
+lớn hơn primaryởcảhaiCC, nên chưa quy toàn bộKScho migration. Giữtrial; ưu tiên
+nềnnhiễu/capturepoint/sampling tácgiả trướcfullBBR hoặc tuningqdisc tiếp.

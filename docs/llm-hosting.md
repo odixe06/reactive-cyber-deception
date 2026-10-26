@@ -23,7 +23,7 @@ Cách đo quota: Gemini trả `quotaId`/`quotaValue` trong lỗi 429; Groq trả
 
 ## 2. Tự host trên Kaggle 2×T4 — khả thi (probe 2026-10-21)
 
-Chỉ model của bài (user, 2026-10-21): **Llama-3-8B-Instruct** tự host bằng vLLM; **gpt-oss-20b** (thay GPT-3.5) tự host bằng llama.cpp vì Groq free chỉ ~62 tài liệu v2/ngày. Qwen3-8B, Mistral-7B đã probe nhưng không dùng. Batch Exp3: `kaggle/gen_batch_notebook.py` (dataset prompt private + kernel vLLM cho Llama / llama.cpp cho gpt-oss chia `--shard`, ghi output dần; `--import-dir` gộp shard và chuyển sang schema `generate.py`). Probe: `kaggle/probe_notebook.py` (engine `boot`, `mount`, `fetch`, `hf`, `vllm`; log có cấu trúc + heartbeat 30 s trong `probe.log`).
+Chỉ model của bài (user, 2026-10-21): **Llama-3-8B-Instruct** tự host bằng vLLM; **gpt-oss-20b** (thay GPT-3.5) tự host bằng llama.cpp vì Groq free chỉ ~62 tài liệu v2/ngày. Qwen3-8B đã bổ sung faithful/hybrid đủ2×1000 (xem [results](results.md#exp3--qwen3-8b-bổ-sung-cohort-cải-tiến-được-chọn)); Mistral-7B chỉ probe. Batch Exp3: `kaggle/gen_batch_notebook.py` (dataset prompt private + kernel vLLM cho Llama / llama.cpp cho gpt-oss chia `--shard`, ghi output dần; `--import-dir` gộp shard và chuyển sang schema `generate.py`). Probe: `kaggle/probe_notebook.py` (engine `boot`, `mount`, `fetch`, `hf`, `vllm`; log có cấu trúc + heartbeat 30 s trong `probe.log`).
 
 ### Ràng buộc phần cứng
 - T4: 16 GB, sm_75, **không có bf16** → chạy fp16. vLLM yêu cầu compute capability ≥ 7.5 nên T4 vẫn nằm trong phạm vi hỗ trợ; engine V1 trên SM75 chưa có xác nhận chính thức.

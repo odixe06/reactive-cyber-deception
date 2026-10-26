@@ -130,3 +130,17 @@ phân biệt nguồnICMP và kernel/OVS; chưa xác nhận busywait hay thành p
 [Phạm vi và counter](../results/trial/exp4/reactive_icmp_cache_20261026/README.md).
 Qwenhybrid đã chấm đủ/chọn riêng; Faker vẫn ngang/hơn, PHONElặp và SSgiảm so
 faithful là giới hạn công khai, không kết luận LLM tốt hơn renderer/Faker.
+
+## Profile ICMP — 2026-10-26 sau22:45
+
+Cache+ping làm CPUlab tăng chủ yếu ở processping, không phải OVS: PID~515% trong
+lab527%mộtcore. Canthiệp hping3/cùngIP84B giảm lab~15.66%, rate~1968vs2000echo/s,
+TCP120reply/redirect101/0retrans cả3lượt. Timing/jitter và IDSCPU khác nên chưa
+chọn official; nguồn/giới hạn ở [trial](../results/trial/exp4/icmp_process_profile_20261026/README.md).
+
+## TLS pacing scout — 2026-10-26 sau22:45
+
+BBRnamespace front/a1 với backendCUBIC chuyểnCRIU thànhcông; không táihiện bindfail
+trong1lượt, chưa chứngminh nguyênnhân lỗicũ. CUBIC49.734Mbps/delta0%, BBR47.490/
+delta−.020729%, cảhaiKSfail và repeatcontrol cũngfail. Dmedianrepeat lớn hơn
+primary; chưa đủ quy riêng migration. [Raw/giớihạn](../results/trial/exp1_tls/public_bbr_20261026/README.md).

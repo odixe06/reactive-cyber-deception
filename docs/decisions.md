@@ -4,6 +4,7 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 
 | Chủ đề | Quyết định | Ngày |
 |---|---|---|
+| Exp4 phần cứng hiện có | User không có Pi4/4GB; tiếp PC/cgroup, ghi rõ chưa kiểm phần cứng thật, không gọi quota host là Pi đã hiệu chuẩn | 2026-10-26 |
 | Qwen cohort cải tiến | Chọn hybridQwen3-8B đủ2×1000, frozenpipeline/metric/control cùng runtime,900ID ngoài thiết kế; faithful chỉđốichứng. Công khai SSgiảm/Fakernganghơn/PHONElặp. Không chọn constrainedpilot. Root results/official/exp3/qwen3_fields_sentence_style | 2026-10-26 |
 | Phân loại sự cố vận hành | Suspend, tắt máy và lỗi mạng bên ngoài ghi riêng trong [operation/incidents.md](operation/incidents.md), không coi là thất bại kỹ thuật của phương pháp. Raw/log giữ nguyên; bug phần mềm xử lý sự cố vẫn là lỗi kỹ thuật | 2026-10-26 |
 | Phân tích trước tối ưu | User yêu cầu phân tích kỹ nguyên nhân, kết hợp bài học cũ và dùng thử nghiệm đối chứng để đánh giá chắc hơn. Phiên13:33 còn2giờ: ưu tiên test ngắn có giả thuyết phân biệt; mỗi cải tiến thư mục trial riêng, giữ mọi thất bại; không thay ngưỡng/metric để làm đẹp điểm | 2026-10-26 |

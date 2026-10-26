@@ -78,3 +78,11 @@ không chứng minh Pi thật hay thêm padding CPU/RAM.
   [cơ chế/giới hạn](../results/trial/exp2/ack_during_clone_20261026/README.md).
   Runner/campaign modeblocking_ack là nhánh cải tiến chính, modeblocking giữ
   bufferinggốc. Thêm retrans diagnostic trong analyzer, không thay metric paper.
+
+- Profile/nguồn phát ICMP: ba nhánh mới giữcache/hardware, đổi ping→hping3
+  open-loop5ms,payload56B; đo processCPU/cgroup, actualrate/collectorpcap.
+  Là cải tiến công cụ tạo tải ngoài paper, không chỉ thuậttoán phòngthủ.
+  Defaultpayload hping cũ0B giữ, trial inject56B; [cơ chế/giới hạn](../results/trial/exp4/icmp_process_profile_20261026/README.md).
+- BBRendpoint cốđịnh: giữ CCvictim/honey, chỉ front/a1BBR; frontprivate cũng
+  chịuCCnamespace. Nhằm tách backendrestore khỏi pacing, chưa quy lỗi bindcũ
+  choBBR. [Trial và tiêu chí](../results/trial/exp1_tls/public_bbr_20261026/README.md).

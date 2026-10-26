@@ -150,3 +150,14 @@ KS p > 0.10 trượt cả giữa 2 lần đối chứng với luồng bulk (ssh,
   kỹ thuật ngoài paper ởREADME liên kết, không dùng pilot thayfull.
 - Sự cố vận hành chỉ ghi tại [incidents](operation/incidents.md), không gán thành
   thấtbại kỹthuật. Lô bịloại vẫn giữraw nhưng không gộp cohort mới.
+
+## Profile ICMP và pacing TLS — 2026-10-26, phiên sau22:45
+
+- [ICMP process profile](../results/trial/exp4/icmp_process_profile_20261026/README.md):
+  đủ3nhánh×3, clockOK. Thấy processping chi phốiCPUlab khi cache; đổi hping3
+  giảm lab527.15→15.66%mộtcore, rate2000→1968echo/s/cùngIP84B, TCPcache6/6đạt.
+  Jitter không cải thiện đồng đều/IDSCPUtăng/scopePC, giữtrial. Control0/3giữ đủloss.
+- [BBR endpoint cố định](../results/trial/exp1_tls/public_bbr_20261026/README.md):
+  đủCUBIC/publicBBR, mỗi1redirect+2control; KSvẫnfail, BBRThgiảm, giữtrial. Không đổi CCbackend
+  đượcrestore, nhưng socketprivate phíafront cũng chịuBBRnamespace. Toàn cơchế
+  ngoài paper được ghi trongREADME; không gọi đây là BBRchỉpublicsocket.

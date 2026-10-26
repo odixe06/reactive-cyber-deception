@@ -1,86 +1,59 @@
-# Bàn giao — hoàn tất đợt tiếp tục, 2026-10-26T21:46:21+07:00
+# Bàn giao — 2026-10-26 23:09 UTC+7
 
-User yêu cầu đọc CONTEXT và tiếp phiên; Docker đã mở, máy được chạy lâu, hạn
-hai giờ cũ không còn hiệu lực. Đợt này hoàn tất scoring còn thiếu, fullpaired
-Exp2 và hai cải tiến mạng; không có job dang dở. Không tự suy đã đạt mọi tiêu
-chí bài hoặc đủ campaign100.
+User yêu cầu rà tiêu chí chưa đạt, phân tích dựa kinh nghiệm rồi chạy trial
+khắc phục. Hoàn tất đợt15lượt mạng; không có job tiếp tục, containerlab/IDS/
+controller đã dừng. Dockerdaemon giữ. Không cần thao tác tay hiện tại.
 
-## Trạng thái đã kiểm
+## Đã thực hiện
 
-- Hai scorer trên `accanniez` đều COMPLETE, pull exit0, đủsummary/CSV/ID/codehash:
-  `rcd-qwen3-full-eval-20261026` (2×1000,7phương án/run,guard35phút),
-  `rcd-constrained-eval-20261026` (2×100,9phương án/run,guard20phút).
-  Chỉ chấm output cũ, không sinh lại. Source/ledger ở [kaggle-runs](kaggle-runs.md).
-- Không còn kernel dự án, watcher, generator hay trialrunner đang chạy.
-  RCDlab/IDS/controller đã dừng sau đo; Dockerdaemon giữ nguyên. Không đổi
-  credentialglobal/NTP/clocksource; nativeUbuntu7.0.0-38-generic/tsc.
-- Ba lô mạng hoàn tất vớiconditionsclock_ok=true: directboot3cặp,
-  ICMPba nhánh×3run, ACKsplitting3cặp. Inhibitor chỉ quanh phép đo.
-- **80testpass**, gồm handlerACK regression và selectionmode. Diff/hash/link/
-  secret/sizeaudit và Git cuối xem session-log/commit; checkpointCONTEXTlocal là
-  chỉ mục, AGENTS/CLAUDE cùng rule50%/trướccompact.
+1. [Bảng tiêu chí/nguyên nhân](../analysis/performance-root-causes.md): tách
+   chưađạtKS/throughput/Exp3baseline khỏi chưa tương đương CPU/RAM/Pi;
+   không coi diagnostic3ms khi sat là acceptancepaper. Exp2boot đã dưới mốc
+   hình nhưng blockingpause còn, ACKsplitofficial trước vẫn giữ.
+2. [ICMP processprofile](../../results/trial/exp4/icmp_process_profile_20261026/README.md):
+   đủ3nhánh×3, clockOK. Cache+pingCPUlab527.15%mộtcore (ping~514.75%),
+   cache+hping3:15.66% (hping~10.83%); rate2000→1968echo/s/IP84B.
+   Cache6/6đủ120reply/alert100/cut101/0retrans, control0/3 giữloss116/120/120.
+   Jitter/IDSCPU không tốt đồng đều, scopePC; giữtrial.
+3. [TLS fixedendpointBBR](../../results/trial/exp1_tls/public_bbr_20261026/README.md):
+   đủCUBIC/BBRmỗi1redirect+2control, clockOK, backend migrateok/0RST/retrans.
+   Th49.734Mbps/delta0% vs47.490/delta−.020729%; KSfail156/171 vs125/163.
+   Repeatcontrolcũngfail152/171 vs125/164; Dmedianrepeat lớn hơn primary.
+   BBRgiảmDtrongscoutnhưngThgiảm/N1/orderconfound; giữtrial, khôngpromote.
+4. 80tests pass2.67s, runner/analyzerrunexit0. RawPCAP localignored, SHA trong
+   evidence_manifest.json63/42file; sourceđầu/source_final tách giữ.
+   Lỗi setupPYTHONPATH và reportnumpyserialization giữ log/đãsửa; không chạy
+   lại mạng để sửa báo cáo. Khôngsự cố suspend/mạng ngoài cần ghi đợt này.
 
-## Đã chọn / chưa chọn
+## Source / tái lập
 
-1. **Exp2 chính: ACKsplitting + image mask/repack**, official
-   `results/official/exp2/ack_during_clone/`, đủ3treatment,3control tại
-   `results/trial/exp2/ack_during_clone_20261026/control/`.
-   Chỉ ACK thật được tách/forward khi clonewait, payload vẫnbuffer/blocking;
-   noLLM/KVM/coldboot/CoW/2048MiB/1vCPU/hai probe giữ.4→0retrans cả3cặp,
-   125reply/alert100/cut101/noRST/IP-MAC-TTL-header đạt. Readiness~3.9s,
-   không claim bỏ blockingpause. **Runner/campaign modeblocking_ack/rootmới**;
-   modeblocking và cohortmask/repack/WSL giữ nguyên, không trộnN.
-2. **Qwenhybrid full** đã chọn riêng ở
-   `results/official/exp3/qwen3_fields_sentence_style/`:2×1000, pipelinehashcũ,
-   FC/CC/SSdoc0.986380/0.945884/0.925162,0residue/overlap, kiểm900ngoài thiết kế.
-   FaithfulQwen là control (FC0.733350,845/862doc cònplaceholder), không chọn
-   làm phươngán đạtpaper. SSgiảmsofaithful, Fakerngang/hơn, PHONElặp là giới hạn
-   công khai; không claim LLMthuần/LLMvượtFaker/realism. Qwen thêm ngoài paper.
-3. **ConstrainedJSON khôngchọn**: pilot2×100 đãchấm, LlamaFC/CCgiảm,
-   Qwentăngnhỏ nhưng fieldmodelgiảm/diversitygiảm; không cần mởfull theo bằng
-   chứng này. Dữliệu `results/trial/exp3/constrained_json_20261026/`.
-4. **Directbootfull hợp lệ vẫntrial**:
-   `results/trial/exp2/direct_kernel_resumed_20261026/`, readiness4.236→3.553s,
-   paired−1.021/−1.028/0.000s, RSS333.47→362.03MiB,4retranscảhai nhánh.
-   Không quy retrans cho bootpath; lô cũ bịloại giữ riêng, xem incidents.
-5. **ReactiveICMPcache vẫntrial**:
-   `results/trial/exp4/reactive_icmp_cache_20261026/`. Đãapply/build/chạy,
-   không còn là prototypechưa chạy. Học exactflow/idle30s/mirrorIDS, không
-   topologyoracle; ba nhánh baseline/proactive/reactive cùngimage/thứtựxoay.
-   ReactiveRTT151.806ms/Δ1.453ms, chức năng3/3; controllerCPUgiảm nhưng
-   lab/hostCPUtăngmạnh, achievedrate khác, DAQdropchưa có. Không claim Pi/thấp
-   costtoànhost. `resource_and_mirror_audit.json` giữscope/rate/counter/PCAP.
+- `scripts/run_icmp_process_profile_20261026.py`, summarycùngtênprefixedsummarize:
+  PIDCPU(starttime để tránhreuse), cgroupsampler, 3armxoay; hpingpayload56B
+  injectrõràng, defaultflood0Bgiữ để không đổi nhữngtrialcũ.
+- `scripts/run_public_bbr_trial_20261026.py` và summarize_public_bbr:
+  --bbr-public-only chỉfront/a1namespace; frontprivate cũngBBR, backendrestore
+  giữCUBIC. DiagnosticD/quantiles/lag1 bêncạnhprimarykhôngđổi.
+- NativeUbuntu7.0.0-38/tsc, không đổiNTP/clocksource. Python
+  `/home/odixe/Tools/miniconda3/envs/rcd/bin/python`, chạy scripts vớiPYTHONPATH=.
+- Official trước giữ nguyên: Exp2ACK N3, Exp3hybridLlama/gpt/Qwen2×1000;
+  Gemini baselineđủ, constrainedpilotđãchấm/khôngchọn. Không sinh/chấm lặp.
 
-Cơ chế ngoài paper, số liệu/bài học có nơi chính tại [results](../results.md),
-[trialmap](../results-trial.md), [lessons](../lessons-learned.md),
-[analysis](../analysis/performance-root-causes.md), [deviations](../deviations.md).
+## Bước tiếp theo, theo bằng chứng
 
-## Bước tiếp theo khi tiếp tối ưu
+1. TLS: nhiều repeatcontrol/capturepoint theo cùngworkload để tách nềnnhiễu;
+   giữ500IPI/minp/ngưỡng. Hoàn tất khi báo allwindows/pairedD/Th/session và
+   có N độc lập; cần tác giả đặc tả sampling để gọi tương đương Table2.
+   Không fullBBR chỉ vìpminlớnhơn; restorebindcũ chưa cóloopquynguyênnhân.
+2. ICMP: matched achievedrate +timingdistribution, thêm normal/no-redirect
+   cùng nguồn phát; giảm generatorcost nhưng không tăngjitter, đoDAQcountersthật.
+   Chưa cócallstackspin, chỉsource+PIDcanthiệphỗtrợ. KhôngclaimPiCPU/RAM.
+3. Exp3: trialriêngvalidator type/entity/crossdocdiversity, kiểmPHONE và giữ
+   Fakercontrol/holdout; đủFC/CC/SS rồi mớichọn. JSONschema đãkhôngđạtđồngđều.
+4. Exp2: tăngN rootACK/modeblocking_ack nếu chạycampaign; không trộncohortWSL/
+   mask/repack/native. Pausecoldboot cần chính sáchkhác (async từngcutmuộn);
+   prewarm/snapshot phải trialngoàibài, không tựđổi faithful thànhđạt.
 
-1. ICMP: profile CPU từngprocess trong lab (ping/victim/OVS và phầnkernel)
-   bằng matchedrun; scope cho thấy lab chi phối, **chưa chứng minh busywait**.
-   Nếu kiểm nguồn phát, giữ payload/rate thật và IDSvisibility, thư mục trial mới.
-   Muốn đoDAQdrop phải có counters thật; SIGUSR1exit0 với Snort-q không xuất
-   stats trong lô này. PCAPcollector không chứng minh Snort phân tích hết.
-2. TLS: KS vẫn mở, công thứcD/tickprecision đã kiểm, control-control cũng fail;
-   cần tác giả sampling hoặc thiết kế noisecontrol. BBRprivate restorebindfail
-   chưa chứng minh doBBR; publiconlyBBR vẫn proposal, chưa triểnkhai/chạy.
-3. Nếu tăngN Exp2, tiếp **rootACK mới/modeblocking_ack**, không trộn ba cohort.
-   Full100campaignmạng chưa xong; không tựresume WSLcohort trênnative.
-4. Exp3: chất lượng entity/type/diversity còn hạn chế; muốn cải thiện phải
-   methodtrial riêng, giữ metric/holdout/Fakercontrol và khai báo ngoài paper.
-   Không sinh lại Gemini/Qwen/oldfull hoặc chấm lại cácjob đã đủ nếu không có
-   thay đổi có lý do. Scoringfile ở trial/scoring/runN/generations khớp stem
-   vớimetric; generationpilot banđầu giữ riêng để không nhầm constrained/control.
-
-## Vận hành / Git / việc tay
-
-Theo yêu cầu user mới: gián đoạn suspend/tắt máy/kết nối ngoài hệthống chỉ ghi
-ở [incidents](incidents.md), không gọi là thấtbại kỹthuật. Bug phầnmềm xử lý
-trạng thái chưa rõ vẫn là kỹthuật. Không xóa raw hoặc dùng lô thiếu điều kiện.
-
-Hiện không cần user thao tác tay. MởDocker lại nếu cần đo sau reboot; Python
-`/home/odixe/Tools/miniconda3/envs/rcd/bin/python`, Kaggleaccountprocessscoped.
-`.env`, credentials, agents/instructions/CONTEXT giữ localignored. Source commit `f507c20`, evidence/promotion `25d2791`; commit tài liệu cuối
-xem gitlog/status. Khi chốt kiểm origin/main bằng HEAD; không dùng cbb2243
-làm trạng thái cuối. Không có runtime cần tiếp quản ngay.
+User xácnhận không cóPi4/4GB, tiếpPC/cgroup và côngkhaigiới hạn. Giánđoạn ngoài
+hệthống nếu có chỉghi [incidents](incidents.md), không lẫn failurekỹthuật.
+ChốtGit/validation cuối xem [session-log](session-log.md). CONTEXT là chỉmục;
+checkpoint50%/trướccompact đã cập nhật trong phiên.

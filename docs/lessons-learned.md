@@ -104,3 +104,27 @@ Chi tiết kỹ thuật và raw: [KS audit](../results/trial/exp1_tls/ks_definit
 Sự cố ngoại cảnh và cách xử lý chỉ ở [hồ sơ vận hành](operation/incidents.md),
 không quy thành nguyên nhân kỹ thuật của phương pháp. Chi tiết số đo/raw trong
 [trialmap](results-trial.md), phương án đã chọn tại [results](results.md).
+
+## ICMP: chi phí bộ phát bị lẫn với chi phí dataplane — 2026-10-26
+
+[Ba nhánh×3 và raw](../results/trial/exp4/icmp_process_profile_20261026/README.md):
+cache+ping CPUlab527.15%mộtcore, riêngping~514.75%; cache+hping3 CPUlab15.66%,
+hping~10.83%, rate2000→1968echo/s/IP84B. Đây là thành công giảm chi phí bộ phát,
+không phải bằng chứng OVS chiếm500%CPU hoặc Pi tiếtkiệm tươngứng. Control mới
+0/3chức năng, giữ đủloss116/120/120; không chỉ báo4reply còn lại của r1.
+
+Jitterattack không tốt đồng đều, controller/IDSCPU còn tăng với hping; **giữtrial**.
+Nguyênnhân phíping được canthiệp/PIDcounters hỗtrợ mạnh; nhánh spinning trong
+upstream iputils20211215 phùhợp nhưng chưa tracecallstack. Lần sau phải đo từng
+process, rate thật/packetlength/phân bốtiming, thêm no-redirect/normal cùng bộphát;
+không nới ngưỡng3ms hay nhận collectorPCAP là Snort xửlýhết.
+
+## TLS: BBR không tự giải quyết KS — 2026-10-26 sau22:45
+
+[Matched+repeatcontrol mới](../results/trial/exp1_tls/public_bbr_20261026/README.md):
+CUBIC/BBRnamespace cốđịnh đều migrateOK/0RST/retrans, deltaTh<=0.021%; KSfail
+156/171 và125/163, repeatcontrol152/171 và125/164. Dmedianprimary .254/.140,
+repeat .274/.168: nền khácbiệt đángkể, chưa quy riêng migration. BBRđổiIPIburst
+nhưng Th49.73→47.49Mbps; giữtrial. Mộtredirect/phươngán/timeorderconfound không
+đủ kếtluận BBRtốt hơn hoặc lỗibindcũ doCCbackend. Không mởfullchỉvìpminlớnhơn.
+Lần sau đo nhiềurepeatcontrols/capturepoint trước tuning, giữprimary/khônglọcwindow.

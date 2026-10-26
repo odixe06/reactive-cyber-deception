@@ -64,3 +64,8 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 | exp4/reactive_icmp_cache_20261026 | Ba nhánh×3run, reactivecacheđạtRTT/chức năng, labCPUtăng; giữtrial |
 | exp2/direct_kernel_resumed_20261026 | Full paired directboot/control, cohort mới; chi tiết và trạng thái tại README/manifest |
 | exp2/ack_during_clone_20261026 | ACKsplit khi chờcoldclone, ba cặp4→0retrans; chọnofficial, giữbufferpayload/blocking |
+
+| Experiment | Trial | Kết luận |
+|---|---|---|
+| Exp4 | [icmp_process_profile_20261026](exp4/icmp_process_profile_20261026/README.md) | 3nhánh×3, processping gâyCPUlab cao; hpinggiảmCPU nhưngrate/jitterkhác, giữtrial |
+| TLS | [public_bbr_20261026](exp1_tls/public_bbr_20261026/README.md) | Đủ6lượt, KSfail kểcảrepeatcontrol; BBRđổiIPI nhưngThgiảm, giữtrial |

@@ -81,6 +81,8 @@ Kết luận: 16 slot × 8192 là điểm tối ưu trên 1 T4 cho gpt-oss-20b (
 - **Live** (cho demo real-time của clone generator): `vllm serve` OpenAI-compatible trong kernel + tunnel (cloudflared quick tunnel) → đặt `KAGGLE_LLM_BASE_URL`; provider `openai:<model>`. Việc mở endpoint ra ngoài từ Kaggle cần đối chiếu điều khoản sử dụng của Kaggle; ưu tiên batch.
 
 ### Vận hành Kaggle
+
+- CLI local **2.2.5**; dùng `<owner>/<slug>/<version>` khi status/pull bằng chứng, helper tải mọi trang. [Nâng cấp và lệnh tương thích](operation/kaggle-cli-upgrade-20261027.md).
 - Quota GPU theo account, làm mới hằng tuần; mỗi account chạy **tối đa 2 GPU session cùng lúc** (push thứ 3 bị từ chối `Maximum batch GPU session count of 2 reached.`) → nhiều kernel song song thì chia ra nhiều account, 2 kernel/account.
 - Bài học runtime: pin `docker_image` theo digest; khai báo accelerator cả trong `kernel-metadata.json` (`machine_shape: "NvidiaTeslaT4"`, sai tên sẽ âm thầm thành 1 P100) lẫn `nb.metadata["kaggle"]`; assert đúng 2×T4 (7, 5) ở cell đầu; không cài lại torch của image (stack phụ như vLLM cài vào venv riêng).
 - Model Kaggle Models gắn qua `model_sources`; model gated (Llama) chỉ mount khi account đã đồng ý license trên trang model.

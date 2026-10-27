@@ -22,6 +22,9 @@ conda activate rcd
 
 Chứa: LLM client (google-genai, groq, openai), metric (sentence-transformers, scipy), phân tích (pandas, matplotlib, dpkt, scapy), Kaggle CLI, pytest. **Ryu không nằm trong env** (cần Python 3.9 + eventlet 0.30.2) — chạy trong image `rcd/controller`.
 
+Kaggle CLI đã nâng và pin **2.2.5** ngày 27/10, cả `rcd` và `nckh` dùng chung host.
+[Bằng chứng và workflow tương thích](operation/kaggle-cli-upgrade-20261027.md).
+
 ## Kiểm tra sau cài
 
 Snapshot khi thiết lập 25/10: 49 test (`tests` và `scripts/kaggle`) PASS; import sentence-transformers/transformers và các LLM client thành công.

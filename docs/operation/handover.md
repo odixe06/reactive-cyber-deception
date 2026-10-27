@@ -1,4 +1,4 @@
-# Bàn giao kết phiên — 2026-10-27T15:25:51+07:00
+# Bàn giao kết phiên — 2026-10-27T15:27:36+07:00
 
 User yêu cầu hoàn tất việc dở, cập nhật tài liệu/Notion và kết phiên.
 **Không mở thử nghiệm mới; chỉ tiếp khi user yêu cầu.**
@@ -50,7 +50,10 @@ safety/availability/efficiency metrics và references đã ghi đủ.
 
 ## Git / dữ liệu
 
-Commit/push private đang được chốt; receipt xác minh remote sẽ ghi tại đây trước dừng.
+Source/evidence/docs đã tách 6 commit theo chủ đề và push private tới `aec16fe`;
+remote `main` khớp HEAD khi kiểm. [Receipt kết phiên](session-close-20261027.json)
+ghi timestamp, kiểm process/container, test và nguồn bằng chứng. Commit bàn giao
+cuối nằm sau mốc này trong `git log`; kiểm `HEAD`/`origin/main` khi tiếp phiên.
 `.agents/`, `.claude/`, mọi AGENTS/CLAUDE/CONTEXT vẫn local và ignored; không đưa
 `.env` hoặc credentials thật lên Git/Notion. Source, docs và kết quả gọn được version.
 Raw PCAP/VM/checkpoint mới vẫn local/ignored; **chưa có Release backup mới** cho raw

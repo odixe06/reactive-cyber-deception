@@ -6,8 +6,10 @@ Hoàn tất quietfull6run,native-ns9run,loadcurve30run,canonicalExp3GPU/scoring/
 MQTTordinal45runnegativefinding;105testsPASS. Không chọnofficialmới; kết quả và
 tradeoffs ởREADME/lessons. Research3pipelineproposal chỉkếhoạchNOTRUN.
 Notion83trial+3proposal,89/89pageđọcbackđạt; ZIPcompact/rawindex/PDF/primaryrefsđủ.
-KhôngcóworkerRCD/cloud đangchạy, khôngmở thửnghiệm mới. Source/docs sẽđược
-commit/pushprivate ởbướckếtphiên; trạngthái chuẩn ởhandover.
+Không còn worker RCD/cloud đang chạy, không mở thử nghiệm mới. Source/evidence/docs
+đã tách 6 commit theo chủ đề, push private tới `aec16fe`, xác minh remote khớp.
+[Receipt dừng](session-close-20261027.json); commit bàn giao cuối theo `git log`.
+Trạng thái chuẩn ở [handover](handover.md).
 
 ## 2026-10-27 — tiếp phiên sau dừng ngay11:03
 

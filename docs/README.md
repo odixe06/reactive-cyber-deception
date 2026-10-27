@@ -11,6 +11,7 @@ artefact tương ứng, kỹ thuật ngoài bài tại [deviations.md](deviation
 | File | Nội dung |
 |---|---|
 | [operation/handover.md](operation/handover.md) | **Bàn giao**: trạng thái lúc dừng phiên, việc đang chạy, việc tiếp theo, việc tay |
+| [operation/session-close-20261027.json](operation/session-close-20261027.json) | Receipt dừng: process/container, test, nguồn Git đã push và Notion verification |
 | [operation/kaggle-runs.md](operation/kaggle-runs.md) | Sổ kernel Kaggle dự án đã push |
 | [operation/kaggle-cli-upgrade-20261027.md](operation/kaggle-cli-upgrade-20261027.md) | Nâng CLI hai env, tương thích helper/skill RCD và Mobihet |
 | [operation/incidents.md](operation/incidents.md) | Sự cố vận hành; tách khỏi lỗi kỹ thuật |

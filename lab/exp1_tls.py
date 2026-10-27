@@ -70,9 +70,12 @@ def start_services(h, proto, service_ip="10.0.0.1"):
                 f"-o PidFile={SVC}/sshd.pid -o PasswordAuthentication=no -E {SVC}/sshd.log",
                 f"stunnel {SVC}/stunnel.conf"]
     elif proto == "h2":
+        request_limit = os.environ.get("RCD_H2_MAX_REQUESTS")
+        http2_limit = f"http2_max_requests {int(request_limit)};\n" if request_limit else ""
         with open(f"{SVC}/nginx.conf", "w") as fh:
             fh.write(f"pid {SVC}/nginx.pid;\nerror_log {SVC}/nginx_error.log;\nevents {{}}\nhttp {{\n"
                      f"  access_log off;\n"
+                     f"  {http2_limit}"
                      f"  server {{ listen {service_ip}:8443 ssl http2; ssl_certificate {KEYS}/cert.pem; "
                      f"ssl_certificate_key {KEYS}/key.pem; root {KEYS}; keepalive_requests 100000; }}\n}}\n")
         cmds = [f"nginx -c {SVC}/nginx.conf -g 'daemon off;'"]

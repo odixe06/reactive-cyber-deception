@@ -1,5 +1,25 @@
 # Nhật ký phiên
 
+## 2026-10-27 01:43–07:27 UTC+7 — pacing, MQTT, audit KS và dừng phiên
+
+- Đọc handover/PDF, tái hiện KS cũ, phân tích trước can thiệp. H2factorial12 lượt,
+  MQTT18 lượt tuần tự đã xong; clockOK. GSO1 bỏ burst nhưng KS chưa đạt;
+  NODELAY đủ3rep không cải thiện KS so baseline. Không chọn official mới.
+- Phân rã cùng packet H2source/path và MQTTtimestamp echo/return; không quy
+  RTT giảm do propagation hoặc mọi KS fail do migration khi controls cũng fail.
+- Theo yêu cầu năm câu hỏi, audit sampling/tap/N/event/p/null trên66lượt hiện có;
+  native và VM tách riêng. ECDF kiểm độc lập khớp D; không đủ thông tin tác giả
+  để chọn duy nhất cách dựng mẫu. Timestamp đảo thứ tự hai chiều không giải thích
+  primary; guard time-aligned sai điều kiện ghi N/A. Báo cáo/variants đủ cơ chế.
+- Khôi phục17control PCAP từ backup có SHA, không ghi đè file sẵn có. Sự cố vận
+  hành chỉ trong incidents. Không cloudjob mới; không đổi official.
+- 88tests pass2.48s; compile0,40Markdown không thiếu local link, manifests khớp,
+  scan704file không thấy credentials. CSV/log giữ nguyên whitespace raw.
+- User yêu cầu dừng: không còn job/container chạy, không mở trial mới. Đã chốt
+  docs/CONTEXT index, sourcecce6cf7/evidence36b0c1e; docs commit kết phiên và trạng
+  thái remote kiểm bằng gitlog/HEAD/origin. Native PCAP mới vẫn local/ignored,
+  chưa có Release backup mới; không cần thao tác tay.
+
 ## 2026-10-26 23:20 → 2026-10-27 00:07 UTC+7 — Pi4 nguồn/cấu hình và dừng phiên
 
 - UserkhôngcóPi, muốn phươngánPCbámsátpaper vàso1.5/1.8GHz; tra officialRaspberryPi/

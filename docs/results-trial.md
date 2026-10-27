@@ -1,6 +1,19 @@
 # Lượt chạy thử (không phải kết quả chính thức)
 
+## KS sampling — audit hoàn tất 2026-10-27
+
+[Phân tích năm câu hỏi](analysis/ks-sampling-audit-20261027.md),
+[từng phương án và raw/source](../results/trial/exp1_tls/ks_sampling_20261027/README.md).
+Không lỗi D được xác nhận; không đủ đặc tả để chọn duy nhất cách lấy mẫu tác giả.
+Giữ primary/official; mọi sensitivity là trial. MQTT NODELAY đã đủ3rep, không chọn;
+[cơ chế/kết quả](../results/trial/exp1_tls/mqtt_nodelay_20261027/README.md).
+
 > Bản đồ thư mục (đợt nào thuộc thí nghiệm nào, sai/thử gì): [results/trial/README.md](../results/trial/README.md).
+
+## Trial packet pacing 27/10/2026
+
+Factorial GSO1/TBF; [thiết kế và cơ chế](../results/trial/exp1_tls/single_segment_return_20261027/README.md),
+trạng thái hiện hành ở [handover](operation/handover.md). Bốn arm root riêng; chưa chọn official.
 
 ## Trial tối ưu 25–26/10/2026
 

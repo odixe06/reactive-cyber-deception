@@ -27,3 +27,20 @@ Bug phần mềm xử lý sự cố vẫn ghi tại [bài học kỹ thuật](..
 - Bằng chứng: `watch.log`, `pull_status.json`, `coverage_audit.json` trong
   [Qwen full](../../results/trial/exp3/qwen3_full_20261026/README.md) và
   [constrained pilot](../../results/trial/exp3/constrained_json_20261026/README.md).
+
+## 2026-10-27 01:52 UTC+7 — Docker bridge metadata stale
+
+Dockerdaemon hoạt động nhưng networkrcd-ctrl trỏ bridge br-c7167f2ed7ed không còn trênhost;
+compose không tạo endpoint được. Không có traffic/measurement bắt đầu. Networkkhông có
+endpoint, tất cảcontainerproject ởCreated; rmcontainer/networkproject rồi compose tạo lại.
+Loggiữ results/logs/operation/docker_bridge_20261027/. Đây là sự cố vận hành, không là
+nguyênnhân kỹ thuật TLS. Không tác động network/containerdựán khác hoặc đổiNTP.
+
+## 2026-10-27 — thiếu raw control local, đã khôi phục
+
+Audit KS phát hiện17/18 PCAP control VM không còn local; metadata và controller
+event vẫn đủ, khớp backup. Không phải lỗi chuyển phiên hoặc công thức KS.
+Khôi phục chọn lọc từ private Release backup-2026-10-24, xác minh chunk/file SHA;
+18/18 control PCAP khớp backup, không ghi đè file có sẵn. Chỉ tải7chunk cần thiết.
+[Eligibility](../../results/trial/exp1_tls/ks_sampling_20261027/backup_eligibility.json),
+[receipt](../../results/trial/exp1_tls/ks_sampling_20261027/restore_report.json).

@@ -247,3 +247,20 @@ PYTHONPATH=. /home/odixe/Tools/miniconda3/envs/rcd/bin/python scripts/validate_p
 Exit1/reference_validation.valid=false làkếtquảđúng: workers4vs1. Summarychỉđọcraw
 bằng `scripts/summarize_pi4_indirect_20261026.py`, khônglaunchstack.
 [Nguồn/phạmvi/hướnghiệuchuẩn](paper/pi4-hardware-profile.md).
+
+## Packetization và KS sampling — 2026-10-27
+
+Đã chạy đủ, không cần phát lại traffic để xem kết quả. Lượt mới dùng root/cohort
+mới; đo mạng tuần tự với isolated_trial/systemd-inhibit, không chạy phân tích nặng
+cùng lúc. Profile tùy chọn `--profile-processes` ghi PID/name/CPU, không arguments.
+
+| Công cụ | Phạm vi |
+|---|---|
+| `scripts/run_packet_pacing_trials_20261027.py` | H2factorial GSO1/returnTBF, [thiết kế](../results/trial/exp1_tls/single_segment_return_20261027/README.md) |
+| `scripts/run_mqtt_nodelay_20261027.py` | MQTTbaseline/NODELAY, `--start-rep` tránh ghi đè scout; [thiết kế](../results/trial/exp1_tls/mqtt_nodelay_20261027/README.md) |
+| `scripts/diagnose_h2_path_20261027.py`, `scripts/diagnose_mqtt_ack_20261027.py` | Phân rã cùng packet, chỉ offline, không thay primary |
+| `scripts/prepare_ks_sampling_20261027.py`, `scripts/audit_ks_*_20261027.py` | Chấm lại raw; [thứ tự chạy, source/hash](../results/trial/exp1_tls/ks_sampling_20261027/README.md) |
+| `scripts/summarize_ks_sampling_20261027.py` | Tạo report/matrix/figure/variants và method differences, không gọi mạng |
+
+Dùng `PYTHONPATH=.` và `/home/odixe/Tools/miniconda3/envs/rcd/bin/python`.
+Raw PCAP có thể thiếu ở checkout mới; kiểm manifest/receipt trước audit.

@@ -4,6 +4,7 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 
 | Chủ đề | Quyết định | Ngày |
 |---|---|---|
+| Vòng cải tiến pipeline | Khi trial còn lệch, tiếp điều tra/nguyên nhân/bài học; đề xuất và kiểm cải tiến từng khâu phải dựa lý thuyết cùng bằng chứng toàn dự án. Cấu hình đối chứng đồng nhất tối đa, kỹ thuật ngoài bài ghi chi tiết, không thay metric để đạt điểm | 2026-10-27 |
 | Exp4 phần cứng hiện có | User không cóPi, yêu cầu phươngán trênPC bám paper nhất và so hai mức1.5/1.8GHz. Không quyđổiGHzthẳngsangquota; publicbenchmark phải matchedmetadata, đợtthamchiếukhácworkersđãbácbỏ, chưa có cấu hìnhPiđượchiệuchuẩn/chọn | 2026-10-27 |
 | Qwen cohort cải tiến | Chọn hybridQwen3-8B đủ2×1000, frozenpipeline/metric/control cùng runtime,900ID ngoài thiết kế; faithful chỉđốichứng. Công khai SSgiảm/Fakernganghơn/PHONElặp. Không chọn constrainedpilot. Root results/official/exp3/qwen3_fields_sentence_style | 2026-10-26 |
 | Phân loại sự cố vận hành | Suspend, tắt máy và lỗi mạng bên ngoài ghi riêng trong [operation/incidents.md](operation/incidents.md), không coi là thất bại kỹ thuật của phương pháp. Raw/log giữ nguyên; bug phần mềm xử lý sự cố vẫn là lỗi kỹ thuật | 2026-10-26 |
@@ -35,7 +36,7 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 | Số gói mỗi lần | Theo trục x của hình: **Exp1 250** (Fig. 4), **Exp2 125** (Fig. 5), **Exp4 120** (Fig. 8) | 2026-10-21 |
 | Exp1 handover | **Bắt tay với honey lúc alert** (như code tác giả), dùng lại lúc cắt; `RCD_HANDSHAKE_AT_ALERT=0` = cách cũ (bắt tay lúc cắt), chạy 10 lượt đầu để so (tag `_hscut`) | 2026-10-21 |
 | Exp1 mã hóa (Table 2) | Phiên tiếp tục bằng **live migration VM (QEMU/KVM)**: dịch vụ chạy trong VM victim, lúc alert migrate sang VM chờ trên cổng honey (`lab/exp1_tls_vm.py --profile basic`; cơ chế ngoài bài, ghi rõ trong báo cáo). Đo: mỗi lượt 1 lần redirect + 1 lần **đối chứng** (alert chỉ ghi), so cùng cửa sổ [r, r+20 s], RTT = **trung vị**; báo trung bình ± CI qua N lượt. CRIU (2026-10-21) bỏ vì h2 −27 % throughput (findings) | 2026-10-23 |
-| Table 2 KS | Giữ đúng bài: KS trên từng cửa sổ 500 IPI (redirect so với đối chứng), đạt khi **mọi p > 0.10**; báo tỉ lệ đạt như đo được. Nhiễu control-vs-control (ssh, h2 cũng trượt) chỉ ghi ở findings, không đổi tiêu chí | 2026-10-23 |
+| Table 2 KS | Quy ước rebuild đã chốt (bài chưa đặc tả hai mẫu): KS trên từng cửa sổ 500 IPI, redirect so với đối chứng, đạt khi **mọi p > 0.10**; báo tỉ lệ đạt như đo được. Nhiễu control-vs-control (ssh, h2 cũng trượt) chỉ ghi ở findings, không đổi tiêu chí | 2026-10-23 |
 | Exp3 đầu vào / hậu xử lý | Baseline giữ cùng prompt/template/`clean_output`, không sửa lỗi sau sinh. Trial 2026-10-25 được đổi hậu xử lý và prompt/template; áp cùng phương án lên model so sánh, báo riêng cả lỗi/coverage. Không đợi Gemini đủ mới thử model tự host/Groq | 2026-10-25 |
 | Lượt bị tải nền | Lượt chính thức bị tải nền trên host (vd. Exp2 r1–r2 2026-10-23) → chuyển vào trial và chạy lại, để mọi lượt cùng trạng thái máy | 2026-10-23 |
 | Exp2 | **Blocking** (giữ flow tới khi clone sẵn sàng, như chữ của bài + code tác giả); VM clone **2048 MiB / 1 vCPU** | 2026-10-21 |

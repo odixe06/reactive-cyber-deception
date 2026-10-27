@@ -39,3 +39,7 @@ Checkpoint compact: đọc [bàn giao hiện hành](operation/handover.md) trư�
 Phân tích nguyên nhân và ma trận test phân biệt: [performance-root-causes.md](analysis/performance-root-causes.md).
 
 Thông số Pi4/1.5–1.8GHz và giới hạn mô phỏng: [pi4-hardware-profile](paper/pi4-hardware-profile.md).
+
+- [Cải tiến theo pipeline, lý thuyết và bằng chứng](analysis/pipeline-improvements-20261027.md).
+
+- [Audit KS: năm câu hỏi, công thức và kiểm nghiệm](analysis/ks-sampling-audit-20261027.md).

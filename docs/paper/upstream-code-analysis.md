@@ -30,3 +30,10 @@ benchmark. [Repo nguồn](https://github.com/pedrobeltranl/Reacting-through-Dece
 - RAM/CPU bão hòa tăng vì ICMP cũng packet-in vào controller (không có flow cài sẵn).
 - Code chỉ chạy đúng 1 kết nối, port/MAC hardcode; không có code LLM, honeydata, metric FC/CC/SS, đo latency/RAM/CPU, KS, hay stunnel/nginx/MQTT.
 - Việc bỏ TCP options khi dựng gói lại có thể gây PAWS drop nếu timestamps được bật; bản rebuild giữ options và dịch TSval/SACK (xem [../deviations.md](../deviations.md)).
+
+## Kiểm lại nguồn cho audit KS — 2026-10-27
+
+Tree SHA `e4e3eb16061c59fd780274b41919caefa17def61`,
+[receipt](../../results/trial/exp1_tls/ks_sampling_20261027/author_tree.json):
+không có benchmark KS/TLS để xác định hai mẫu,500IPI hoặc p-library của bài.
+Không suy tham số tác giả từ default SciPy; [audit](../analysis/ks-sampling-audit-20261027.md).

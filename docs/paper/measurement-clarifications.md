@@ -233,3 +233,11 @@ bài; cần script/raw PCAP hoặc đặc tả từ tác giả để xác nhận
 Primary hiện được giữ để so kỹ thuật trên cùng tiêu chí. Nhãn chính xác là
 “KS chưa đạt theo quy ước rebuild”; chưa khẳng định mọi cách lấy mẫu của tác giả
 đã được tái lập và thất bại. Không sửa packet/timestamp hoặc nới threshold.
+
+## 6. Trả lời năm câu hỏi và audit mở rộng — 2026-10-27
+
+[Audit mới](../analysis/ks-sampling-audit-20261027.md) tách rõ nguồn công bố,
+quy ước rebuild và phần chưa biết; có D thực tế, công thức ECDF, quy trình dựng
+hai mẫu, thư viện/version/tham số, exact/asymp/null assumptions. Giữ audit32.937
+phép trước ở phần5 như lịch sử, không gộp thành N mạng mới. Bài không đủ thông tin
+chọn duy nhất pre/post hay control, 500/mẫu hay tổng; không kết luận tác giả sai.

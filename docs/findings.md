@@ -154,3 +154,18 @@ paperkhôngnêurevision/xung. KhôngsuyCPUquotaInteltừGHz.
 Reference7zip1500/1800đãthửkhácactualworkers4/1, mappingbịbácbỏ dùmedianmean
 khớpmốc. 4runquota0.46/0.50đủ120reply/cut101/noRST/retrans nhưng không thể dùng
 kếtluậnPiGHzgầnpaperhơn. Raw vàguard ở [trial](../results/trial/exp4/pi4_indirect_calibration_20261026/README.md).
+
+## TLS packet pacing 2026-10-27
+
+GSO1frontendcùngFQxóaburstIPI<=10usởsource/attacker trong3run, nhưngprimaryKS
+vẫn96/171fail/controls90/171; giữtrial. TBFoneframe giảmarrivalburstnhưng thêm
+queuedelay, TBFđơnΔRTT+46.398ms/KS171/171fail, kết hợp+3.416ms/85fail.
+Khôngsuy causeGSOđơnđộc cho mọiKS; CPUTimeorderconfoundghiđầyđủ. [Artefact vàbài học](../results/trial/exp1_tls/single_segment_return_20261027/README.md).
+
+## MQTT và KS sampling — 2026-10-27
+
+NODELAY xác nhận tác động packetization/echo-wait, không giải quyết KS trên3rep;
+[raw, cơ chế và giới hạn](../results/trial/exp1_tls/mqtt_nodelay_20261027/README.md).
+Audit66lượt hiện có không thấy lỗi D; mẫu tham chiếu/cỡ mẫu/số cửa sổ ảnh hưởng p.
+Timestamp đảo thứ tự gộp chiều không ảnh hưởng primary bulk trong cohort này.
+[Trả lời năm câu hỏi và bằng chứng](analysis/ks-sampling-audit-20261027.md).

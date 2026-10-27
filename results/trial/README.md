@@ -4,6 +4,12 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 
 | Thư mục | Thí nghiệm | Thời gian | Sai / thử điều gì |
 |---|---|---|---|
+| `exp1_tls/mqtt_nagle_control_20261027/` | MQTT | 2026-10-27 | Matchedfastpath/compat, publisheroption0; instrumentgiốngtreatment |
+| `exp1_tls/mqtt_nodelay_20261027/` | MQTT | 2026-10-27 | Chỉ publisherTCP_NODELAY1, kiểm packetization trước KS, rate/QoS/payload giữ |
+| `exp1_tls/packet_baseline_20261027/` | TLS packet pacing | 2026-10-27 | Đối chứng FQ nguồn hiện tại; chỉ thêm chẩn đoán giống mọi nhánh. |
+| `exp1_tls/single_segment_20261027/` | TLS packet pacing | 2026-10-27 | Chỉ đặt frontend public veth `gso_max_segs=1` trước tạo socket, giữ FQ 52mbit. |
+| `exp1_tls/packet_return_20261027/` | TLS packet pacing | 2026-10-27 | Giữ GSO mặc định/FQ; return egress root TBF 52mbit, burst1540 byte, child netem delay150ms/limit1000. |
+| `exp1_tls/single_segment_return_20261027/` | TLS packet pacing | 2026-10-27 | Kết hợp hai can thiệp: frontend GSO một segment + return TBF một frame. |
 | `exp1_tls/cpu_affinity_20261026/` | TLS scheduling | 2026-10-26 | Pin process Mininet ứng dụng vào CPU 2, giữ OVS/16 stream/shaping/KS; pause watcher local, không đổi host governor |
 | `exp1_tls/comparison_20261026/` | Tổng hợp TLS native | 2026-10-26 | Bảng matched/repeat control qua 7 phương án; Th gần bài, KS strict vẫn mở, không promote |
 | `exp3/fields_full_20261026/` | Exp3 đầy đủ 2 × 1000/model | 2026-10-26 | Mở rộng pipeline pilot fixed-rule, 2 shard/model; giữ raw/fallback/provenance và thêm control Faker cùng định dạng |
@@ -76,3 +82,10 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 | [pi4_indirect_calibration_20261026](exp4/pi4_indirect_calibration_20261026/README.md) | Mappingpublicreferencebịbácbỏ do4vs1workers;10CPUbench/4networkrun giữraw; guardchặnresume |
 | [pi4_1500_indirect_20261026](exp4/pi4_1500_indirect_20261026/README.md) | Frozenlabel, thựcquotaIntel0.46;1normal+1sat, khôngđại diệnPiGHz |
 | [pi4_1800_indirect_20261026](exp4/pi4_1800_indirect_20261026/README.md) | Frozenlabel, thựcquotaIntel0.50;1normal+1sat, khôngđại diệnPiGHz |
+
+| Trial 2026-10-27 | Trạng thái cuối |
+|---|---|
+| [KS sampling](exp1_tls/ks_sampling_20261027/README.md) | Audit offline66lượt; mỗi sampling method có variants riêng; primary/official giữ nguyên |
+| [H2 path decomposition](exp1_tls/path_decomposition_20261027/README.md) | Ghép100% payload packet; tách source/path biến thiên, không thay primary |
+| [MQTTbaseline](exp1_tls/mqtt_nagle_control_20261027/README.md) | 3redirect+6controls, đối chứng cùng fastpath; giữ trial |
+| [MQTTNODELAY](exp1_tls/mqtt_nodelay_20261027/README.md) | 3redirect+6controls; packetization/echo tốt, KS chưa giải quyết; giữ trial |

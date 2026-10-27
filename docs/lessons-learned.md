@@ -142,3 +142,32 @@ khôngphải lỗivận hành/khônggọi 4lượtmạng làbằngchứng freque
 vàfixturematchingaccept. Lần sau kiểm **version, workers, affinity, bitness,
 dict, ratingwall/RU, clockactual, nhiệt/OS** trước benchmark tốnthờigian. Không
 fitquota từlatency/CPU/RAMhình. Giữmọi log vàđánh dấuđủrawkhôngđồngnghĩađủfidelity.
+
+## Packetization và shaper — 2026-10-27
+
+- Tắt offload không đồng nghĩa pacing từng frame: GSO1 là canthiệpriêng, đã xóa burst
+  ởhaiđiểmcapture nhưngKSvẫnfail. Đo nguồn/arrival để không mặcđịnh netem tạo mọi burst.
+- Hai shaper cùngnominalrate cóthể tạoqueue vì actualcapacity/header/timer khác;
+  TBFoneframe đềuIPI nhưng RTTxấu. Không chọn kỹthuậtchỉbằnghistogramđẹp.
+- HostmeanCPU che lấp CPUwindow20s; mộtvàirunbackgroundcao khôngcóPIDprofile nên
+  không kếtluậncause. Ghi cảconfound/giữraw, thêmprocessCPU1Hzkhôngargs cho lượt mới.
+- FeederMQTTđãdeadline; đọc lạiimplementation trước đềxuấtdeadline nhưcải tiếnmới.
+  Nagle/segmentpacketization là giảthuyếtmới đang kiểm, không gọi đãxácnhậnKS.
+- Chỉhash dữliệu/source bấtbiến, khônghashREADME sống vào rawmanifest rồi cập nhật
+  README làmchecksumlệch. PCAPrawkhôngchỉnh, manifest tách docs/summary.
+
+[Chi tiết/số liệu và giới hạn](../results/trial/exp1_tls/single_segment_return_20261027/README.md).
+
+## MQTT và audit KS — 2026-10-27
+
+| Cách đã thử | Kết quả và nguyên nhân/giới hạn | Tránh lặp lại |
+|---|---|---|
+| NODELAY ở publisher | Bỏ coalescing, RTT echo giảm; KS không tốt hơn baseline ở3rep | Đo ACK path, trigger timing và denominators; không suy packet đều là KS đạt |
+| Pre/post500 thay cross-run | Một cửa sổ có p cao, nhưng fixed-pre/all-post vẫn trượt; control cũng biến thiên | Báo toàn bộ cửa sổ/placebo/gap, không chọn reference sau khi thấy p |
+| Hiểu500 là tổng/packet/mỗi mẫu | Đổi N chưa cứu SSH/H2 VM; một số prewindow thiếu dữ liệu | Phải có N+1 packet; N/A không là pass, không padding/ghép flow |
+| Exact/asymp và float/integer | Rất ít hoặc không đổi verdict; không phải nguyên nhân phần lớn KS gap | Kiểm D độc lập và dùng integer ticks; không đổ lỗi thư viện thiếu bằng chứng |
+| Gộp chiều theo record order | Có IPI âm nhỏ; sorting giữ packet/ties sửa thứ tự nhưng primary không đổi | Kiểm monotonic trước binary search; thiết kế time-aligned sai điều kiện phải ghi N/A |
+| Block permutation/null AR1 | P nhạy phụ thuộc và ties; block cũng có giả định/power tradeoff | Không chọn block/method theo p; mô phỏng cơ chế không chứng minh PCAP có đúng rho |
+
+[Số đo, theory và provenance](analysis/ks-sampling-audit-20261027.md);
+[cải tiến pipeline tiếp theo](analysis/pipeline-improvements-20261027.md).

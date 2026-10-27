@@ -91,3 +91,13 @@ không chứng minh Pi thật hay thêm padding CPU/RAM.
   4networkrun chỉ quan sátquotaIntel0.46/0.50, khôngPi1.5/1.8GHz. CPUaffinity,
   quotaCFS/4GiB/no-swap/IDSoutsidebudget là kỹthuậtngoàibài. Không chọn4hostcore
   hayquota0.30/.36làhiệuchuẩnPi. [Nguồn và guard](../results/trial/exp4/pi4_indirect_calibration_20261026/README.md).
+
+- TLS packet pacing (2026-10-27): factorial frontend gso_max_segs1 và returnTBF
+  burst1540B trên child netem150ms, giữ FQ52Mbit/s/relayCRIU/16stream.
+  Hai điểm capture áp cùng mọiarm; đây là conditioning/thí nghiệm ngoài bài,
+  không chuyển sang official hoặc thay primaryKS. [Cơ chế và khóa thiết kế](../results/trial/exp1_tls/single_segment_return_20261027/README.md).
+
+- MQTT TCP_NODELAY ở publisher, socket/capture/PID instrumentation: kỹ thuật ngoài
+  bài, default giữ nguyên; [cơ chế và kết quả](../results/trial/exp1_tls/mqtt_nodelay_20261027/README.md).
+- Audit KS sampling/null/timestamp: diễn giải bổ sung cho phần bài không đặc tả,
+  không thay primary/official; [từng biến thể và cơ chế](../results/trial/exp1_tls/ks_sampling_20261027/README.md).

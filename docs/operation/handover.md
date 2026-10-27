@@ -1,71 +1,67 @@
-# Bàn giao — dừng theo yêu cầu user, 2026-10-27 00:07 UTC+7
+# Bàn giao — 2026-10-27 07:27 UTC+7
 
-**Không còn job chạy.** User yêu cầu hoàn tất việc đangdở, tổng hợp context rồi
-kếtthúc phiên. Đã chốt báo cáo/guards/test/raw cho đợtPi4; không mở trialmới.
-Lab/controller/IDS đãdừng, Dockerdaemon giữ. Không cần thao tác tay hiện tại.
+**Đã dừng phiên theo yêu cầu user. Không mở thêm thử nghiệm.** Kiểm tại thời điểm
+bàn giao: không còn network runner, audit, summary hoặc Kaggle watcher của phiên;
+không có Docker container đang chạy. Docker daemon giữ bật. Không có cloud job
+mới được tạo trong phiên này. Không cần thao tác tay.
 
-## Ngữ cảnh phải giữ
+## Đọc tiếp từ đây
 
-UserkhôngcóPi, yêu cầu tìm cấu hình trênPC càngbám bài càngtốt, muốn so hai mức
-1.5/1.8GHz. [Thông số chínhthức/khả năng mô phỏng](../paper/pi4-hardware-profile.md):
-Pi4bốnCortexA72/4GB, xungtùyrevision/firmware; bài không nêuxung. Không quyđổi
-GHz thẳngsangquotaIntel hoặc coiTCG làcycleaccurate.
+1. [Audit KS: năm câu hỏi, D/p và bằng chứng](../analysis/ks-sampling-audit-20261027.md).
+2. [Trial KS và các biến thể riêng](../../results/trial/exp1_tls/ks_sampling_20261027/README.md).
+3. [Bản đồ cải tiến pipeline: lý thuyết, thực nghiệm, hướng chưa thử](../analysis/pipeline-improvements-20261027.md).
+4. [Bài học kỹ thuật](../lessons-learned.md), [bản đồ trial](../results-trial.md),
+   [quyết định đã chốt](../decisions.md).
 
-Đợt hiệu chuẩnpublicbenchmark **bịbácbỏ** doactualworkers4vs1. Không có cấu hình
-Pi1.5/1.8GHz đãhiệuchuẩnhợp lệ và không đủcăn cứ xếpprofilenào gầnpaperhơn.
-Không tiếp tục bằngquota0.30/.36 nhưGHzthật. Không thay official.
+## Công việc hoàn tất
 
-## Artefact đã hoàn tất
+- H2 factorial12 lượt và MQTT18 lượt hoàn tất; path/ACK decomposition đã xong.
+  GSO1 bỏ burst nhưng KS chưa đạt; NODELAY đủ3rep mỗi arm không cải thiện KS so
+  baseline. Giữ mọi lượt và kỹ thuật ngoài bài trong trial, không promote mới.
+- Audit KS trên30 lượt native/proxy và36 lượt VM/WSL, tách cohort. D khớp ECDF
+  độc lập; exact/asymp không giải thích phần lớn sai lệch. Sampling/reference
+  thay đổi kết quả mạnh; chưa đủ đặc tả để xác nhận hai mẫu/500IPI/aggregation
+  của tác giả. Không kết luận công thức bài sai hoặc chọn cách theo p cao.
+- Negative IPI ở selector gộp chiều đã đối chứng bằng sorting giữ packet/ties;
+  primary bulk không đổi. Time-aligned không đơn điệu ghi N/A; matrix VM cuối
+  **20779** phép, thay số tạm21310 trước guard. Raw và official CSV giữ nguyên.
+- Khôi phục17control PCAP bị thiếu từ backup, hash khớp; source/evidence
+  manifests, snapshot, figure và từng phương án sampling đã lưu.
+- Tests: **88 passed in2.48s**. Compile helpers exit0,40Markdown files liên quan
+  không có local link thiếu, checksum KS khớp, scan704file không thấy credentials.
+  Whitespace check áp dụng source/docs; CSV/log raw giữ nguyên byte.
 
-- [Rolelimitsprobe](../../results/trial/exp4/pi4_role_limits_20261026/README.md):
-  Compose/runtimeprobe4hostcore/4GiB/no-swap đạt, chưaRyu/networkExp4,
-  không thểgọilà4coreARM/PiOS. Khôngápdefaultstack.
-- [Sharedtrialbịbácbỏ](../../results/trial/exp4/pi4_indirect_calibration_20261026/README.md):
-  10CPUbenchmarks (1baseline+9capped), 4networkrun giữraw. sbc-bench3EgS/3Gia
-  Pi4Rev1.1/1GB/armhf/Buster/7zip16.02, firstworkers4vs1; taskset/100%CPU
-  khôngchứngminh1worker. Đãkiểmdict24chung nhưng thiếuheaderworker trước chạy.
-  Compression/decompressioncũngkhôngkhớp. reference_validation.valid=false.
-- Frozenprofileownroots
-  [1500label](../../results/trial/exp4/pi4_1500_indirect_20261026/README.md),
-  [1800label](../../results/trial/exp4/pi4_1800_indirect_20261026/README.md):
-  thựcquota0.46/0.50/Ecore8/4GiB/no-swap, lab+IDS12–15ngoàiRAMbudget.
-  Mỗiroot1normal+1sat, khôngđủ3/case. Cả4đủ120reply/alert100/cut101/0loss/
-  RST/retrans/IP-MAC-TTL-header giữ. RTTnormal155.536/155.758ms,
-  sat345.413/328.265ms; không dùngsoPiGHz. Userdừngsau4, khôngresume12cũ.
-- Khi phát hiệnmethodflaw, dừngmởrộng/đểchildrunhiệntạixong rồi interruptparent;
-  network_sessionexit−2 cóchủđích, clockOK/0step. Lượtsatquota0.50 cósamplergap43s,
-  resourceprofilemarked irregular/incomplete; controller/RTTraw vẫnđủ.
-  Đây khôngphải sự cố suspend/mạngngoài, không ghi incidents.
-- Sourcepre-network ởsource/, finalguard ởsource_final/. RawPCAP localignored,
-  evidence14filehash/mỗiprofile; reference/raw hash/imageID đủ.
+## Git và dữ liệu
 
-## Guard / kiểm cuối
+Source: `cce6cf7`; evidence: `36b0c1e`; docs của bàn giao nằm trong commit kết phiên.
+Đối chiếu `git log -3 --oneline`, `git status --short` và `git rev-parse HEAD origin/main`
+để kiểm bản local/remote cuối cùng. Không version `.env`, agent folders,
+`AGENTS.md`, `CLAUDE.md`, `CONTEXT.md` theo quyết định hiện hành.
 
-- `scripts/validate_pi4_references_20261026.py` rejectactualworkers4vs1,
-  testsactualrawreject/fixturematchedaccept. Guard chỉcheckworker, khôngthay
-  việc ràtoànmetadata khi tìmsource mới.
-- `scripts/calibrate_pi4_cpu_20261026.py` và
-  `scripts/run_pi4_indirect_trials_20261026.py` cốýexit1 trước tạoCPUbenchmark/
-  stack với referencecũ. Không bỏguard/sửaheaderraw/đổiN đểresume.
-- `scripts/summarize_pi4_indirect_20261026.py` đọc4runhiệntại, đánh dấuinvalid
-  frequency mapping vàsamplingcoverage; exit0. Khônglaunchnetwork.
-- **82tests pass2.25s**. Đãsửaarchivebasename gâypytestimport-file-mismatch,
-  giữfailurelog; snapshot không còn tênpytestcollect. LocalMarkdownlinksPASS,
-  staged137evidencefiles không>45MiB/secretpattern. Không `.env`/credentials.
-- Sourcecommit71b762e, evidence dc40294; docs/push cuối xemgitlog vàHEAD/origin.
-  CONTEXTlocal làindex, AGENTS/CLAUDE đãcórulecheckpoint50%/trướccompact.
+Native PCAP mới còn **local, ignored**, được khóa SHA trong từng trial; chưa có
+Release backup mới cho chúng. Không xóa raw nếu cần tái phân tích. Các control VM
+khôi phục đã có trong private backup cũ; [receipt](../../results/trial/exp1_tls/ks_sampling_20261027/restore_report.json).
+Source/summaries/docs có version không thay thế raw PCAP.
 
-## Phiên sau chỉ tiếp khi user yêu cầu
+## Việc để phiên sau — chưa triển khai/chưa chạy
 
-1. Tìmrawbenchmark mới cùngversion/actualworkers/affinity/bitness/dictionary/
-   clockverified cho1.5/1.8; đối chiếucomponent vàpacketpathnếucó. Không đủ
-   sourcephảighi thiếu, khôngfitquota bằngFig8. UserkhôngcóPi, khôngyêucầulại.
-2. Chỉ khisource hợp lệ tạotrialrootmới/matchedplanmới, khôngresume4runfrozen.
-   Khớpbenchmarkchung vẫn không chứngminhPiRyu/wholeOS/NIC/memory/thermal.
-3. Các vấnđề chung vẫn ở [analysis](../analysis/performance-root-causes.md):
-   TLSKS/controlnoise; ICMPgeneratorcost/jitter; Exp2blockingpause/Ncampaign;
-   Exp3entity/diversity. Đợttrước15networkrun ởsessionlog, khôngchạy lại.
+1. Đọc báo cáo audit trước chọn thiết kế KS mới. Giữ primary500IPI/control/mọi
+   p>.10 để so hồi quy; không đổi min thành median, threshold hay window để công nhận đạt.
+2. Đo publish-call→socket-write để kiểm scheduling MQTT rồi mới thử một event loop.
+   Tiêu chí: cùng rate/payload/QoS, ít nhất3cặp mới, mọi cửa sổ/gap/D/p và cost.
+3. H2GSO1 + return-shaper headroom5%/10%: cohort matched mới, đo actualcapacity,
+   backlog/pathdelay/throughput/KS và repeat controls. Chưa có kết quả phương án này.
+4. Nếu bổ sung pre500 cho SSH/NODELAY, phải ghi benign prefix/arming strategy
+   ngoài bài, kiểm coverage và báo gap chạm transition; không padding/ghép flow.
 
-Officialđanggiữ: Exp2ACK N3; hybridLlama/gpt/Qwen2×1000; Geminibaselineđủ;
-constrainedkhôngchọn. Full100networkcampaignvẫnchưađủ. KhôngGPUjobmới/kerneldangdở
-trong phiênPi4; khôngchấm/sinh lại cácLLMcohortđãđủ.
+Các hướng còn lại và lý do ưu tiên ở pipeline doc. Chỉ tiếp khi user yêu cầu mở
+phiên mới. Không resume hai root Pi frozen: public reference4vs1workers đã bị
+bác bỏ, guard giữ. Không có Pi thật, không đổi quota Intel thành GHz ARM.
+Exp2ACK official và Exp3Qwen/hybrid đã hoàn tất từ phiên trước, không chạy lại.
+
+## Vận hành
+
+Docker bridge stale và raw control thiếu chỉ ở [incidents](incidents.md).
+Suspend/mất mạng do ngoại cảnh tách khỏi bài học lỗi kỹ thuật. Native clockOK,
+không đổi NTP/clocksource. User từng xác nhận máy rảnh; không quy CPU spike cũ
+cho user khi thiếu trace. Không cần manual action để đóng phiên.

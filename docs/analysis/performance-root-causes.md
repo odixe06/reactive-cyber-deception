@@ -179,3 +179,44 @@ TLSscout mới cũng đã hoàn tất: [D/KS/controlrepeat/throughput/cost](../.
 BBRfrontend giảm burst/Dtrong1lượt nhưng KSvẫnfail và Thgiảm. RepeatcontrolDmedian
 lớn hơn primaryởcảhaiCC, nên chưa quy toàn bộKScho migration. Giữtrial; ưu tiên
 nềnnhiễu/capturepoint/sampling tácgiả trướcfullBBR hoặc tuningqdisc tiếp.
+
+## Phiên 2026-10-27: phép thử packet pacing mới
+
+User yêu cầu tiếp tối ưu sau phân tích, giữ cấu hình so sánh đồng nhất tối đa.
+Đã đọc lại PDF §4.1/4.2.3, không khẳng định hostIntel hiện tại bằng i7bài/Pi.
+Tái hiện primaryKSfail bằng assertion từ comparison cũ, exit1 đúng triệu chứng.
+[Thiết kế factorial GSO/TBF](../../results/trial/exp1_tls/single_segment_return_20261027/README.md)
+giữ workload/line/delay/metric, đo nguồn và attacker. Giả thuyết trước chạy và
+chi tiết kỹ thuật ngoài bài nằm từng README, chưa có kết luận mới.
+
+### Kết quả packet pacing và vòng điều tra tiếp
+
+[H2factorial](../../results/trial/exp1_tls/single_segment_return_20261027/README.md):
+GSO1xóaburstIPI<=10usởcảnguồn/attacker, KSprimary130→96/171 nhưngrepeat90/171
+vẫnfail. TBFđơn171/171fail,ΔRTT+46.398ms; kết hợp85/171nhưngΔRTT+3.416ms và
+repeat155/171fail. Queue/pathdelaytăng dù cùngnominal52Mbit/s làcăn cứ tránh
+thêmshaperđồngtốc màkhôngđo actualcapacity/queue. Cảba cải tiến giữtrial.
+MộtvàirunCPUnền cao,thiếuperprocessprofile nên không quy nguồnload; vẫn giữmọiraw.
+
+Tiếpđiềutra MQTTpacketization: feederđãdeadline nênkhônglặp lại cáchcũ. ActualPaho1.6.1
+khôngtựsetNODELAY,PCAPoldđa sốsegment1448B dùPUBLISH1026B. [Nagletrial](../../results/trial/exp1_tls/mqtt_nodelay_20261027/README.md)
+giữrate/payload/QoS/capture,ghi actualoption/profilesprocessCPU. Khôngcoiđây lànguyênnhân
+đãxácnhậnKSchođếncanthiệp. [Cảipipelinetoàncục](pipeline-improvements-20261027.md).
+
+### Tách nguồn/đường đi, không đổ mọi lệch cho migration
+
+[Diagnostic cùng packet](../../results/trial/exp1_tls/path_decomposition_20261027/README.md)
+ghép100%payload: GSO1source-primary19/171fail vs arrival96/171; source-repeat45vs90.
+Cảsourcevàđườngđicònkhácbiệt; adjacent-blockfailtrongcontrolkhôngphảimộtreplicate
+độc lập. GSO1controlsource std~2.32us/arrival5.02us/path-increment4.39us; covariance
+được giữ, không cộngvariance nhưđộc lập. Không đổiKSđểlàmđẹp. Hướng tiếp từqueue
+TBFthấtbại: headroomđầu ra cốđịnhvàđối chiếulớpđo throughput, xem pipeline doc.
+
+
+### Kết luận đóng phiên — 2026-10-27
+
+MQTT NODELAY đã đủ3rep mỗi arm, path/ACK decomposition và audit sampling hoàn tất.
+Không có phương án mới được promote. Nguyên nhân, bằng chứng và giới hạn cuối ở
+[audit KS](ks-sampling-audit-20261027.md); hướng can thiệp kế tiếp chỉ là đề xuất
+chưa chạy, xem [pipeline](pipeline-improvements-20261027.md). Không đọc giả thuyết
+trước chạy bên trên thành kết luận đã xác nhận.

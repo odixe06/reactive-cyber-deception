@@ -112,3 +112,8 @@ pilot không thayfullbaseline và khôngchọn. Campaign100 vẫn chưa hoàn t�
   chỉ controller nằm trong cgroup, không tương đương Pi thật hoặc toàn bộ Pi.
 - [P1/P2/P3](analysis/pipeline-safety-references-20261027.md): chỉ đề xuất và kế hoạch,
   chưa triển khai/test. Không thêm bằng chứng thực nghiệm cho phương án chưa chạy.
+
+Các kiểm chứng giữ pipeline tiếp phiên tối27/10 nằm ở
+[fresh KS](analysis/ks-fresh-confirmation-20261027.md): hiệu chuẩnFQworkload,
+byte-offsetdiagnostic vàHTTP2requestbudget theoNginxversion đều ngoài đặc tả bài.
+Không đổi KSprimary, không bổsungP1/P2/P3 và không chọn official mới.

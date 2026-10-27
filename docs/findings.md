@@ -203,3 +203,22 @@ MQTTordinalaudit0/45eligible do TCPsplit/coalesce, chưa có attributionjitter;
 CanonicalPHONE đã chấm/import/paired đủ; uniqueness tăng, macro chỉ tăng rất nhỏ
 soentityv1, [source](../results/trial/exp3/entity_normalized_repair_20261027/README.md).
 Ba module an toàn mới chỉ là [đề xuất/kế hoạch](analysis/pipeline-safety-references-20261027.md).
+
+## MQTT byte-offset sau ordinal failure — 2026-10-27
+
+[Audit45lượt](../results/trial/exp1_tls/mqtt_byte_offsets_20261027/README.md) ghép TCP
+byte ranges kể controlwrites, giữ split/coalesce và gate coverage:45/45 đủ20s.
+Có khác biệt KS ngay ở publish-call và repeat-controls; chưa thể quy mọi lỗi cho
+migration/path. PUBLISH-completion diagnostic khác raw IPI, không đổi official.
+
+## Fresh KS / Nginx request lifetime — 2026-10-27 tối
+
+[Bằng chứng40872test](analysis/ks-fresh-confirmation-20261027.md): D khớp ECDF,
+exact/asymp0verdictflip,30fallback được ghi thật. Nearestpre/post đạt6/6 nhưng
+indexed/fixedpre-allpost0/6; hai control cũng0/6. Sampling và số cửa sổ ảnh hưởng
+kết luận; chưa đủ biết cách tác giả tính. ACF thực lag1 âm, không dùng mô phỏng
+AR1dương làm nguyên nhân mặc định.
+
+Hiệu chuẩnTCPpayload khớp51.30Mbit/s nhưng chạm giới hạnrequest củaNginx1.18:
+[4control kiểmdirective](../results/trial/exp1_tls/h2_request_cap_20261027/README.md)
+hỗ trợrequestcap góp đóngphiên sớm. Chưa fullhandover vớicapcao, strictRSTgates giữ.

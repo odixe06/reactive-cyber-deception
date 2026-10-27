@@ -61,7 +61,9 @@ def package(path, key):
         and not any(x in p.name.lower() for x in ['.env', 'credentials', 'api-token', '.key', '.pem'])]
     archive = OUT/'bundles'/(key+'.zip'); archive.parent.mkdir(parents=True, exist_ok=True)
     for size_cap in [2_000_000, 250_000, 60_000]:
-        chosen = [p for p in selected if p.stat().st_size<=size_cap or p.name=='README.md']
+        # Keep complete per-window KS evidence; the compressed bundle still has a hard size gate.
+        chosen = [p for p in selected if p.stat().st_size<=size_cap
+            or p.name in {'README.md', 'ks_tests.csv', 'window_tests.csv'}]
         index = io.StringIO(); writer = csv.writer(index)
         writer.writerow(['relative_path', 'bytes', 'included', 'sha256_if_included', 'storage'])
         included = set(chosen)

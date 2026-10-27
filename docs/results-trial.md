@@ -225,3 +225,17 @@ không ghi đèofficial. Kết quả từng lần và bài học ởREADME từn
 [Notion](operation/notion-publication-20261027/README.md) đã có83hồsơ trial/audit/
 đối chứng và3đềxuất kếhoạch, chia2nhóm. Đềxuất mới **NOT RUN**, không trộn vàoN
 thực nghiệm. Filecompact và vị tríraw/nguồn bài đều đã liên kết.
+
+## Kiểm chứng KS bằng cohort mới — 2026-10-27 tối
+
+- [MQTT byte-offset](../results/trial/exp1_tls/mqtt_byte_offsets_20261027/README.md):
+  mapping45/45 hợp lệ20s, giữ split/coalesce; diagnostic không thay rawpacketKS.
+- [H2 calibration/freshKS](../results/trial/exp1_tls/h2_loadcalibration_20261027/README.md):
+  18run, Th49.73→51.30Mbit/s nhưng indexedKS0/6; nearestpre/post6/6, fixedpre
+  so mọipost0/6. ECDF40872testkhớp; không chứng minh cách tác giả lấy mẫu.
+- [Nginxrequestcap](../results/trial/exp1_tls/h2_request_cap_20261027/README.md):
+  4control-only, capcao cho>1000request/RST0/2, capthấpRST1/2; không thaystrictgate
+  hoặc gọi đãfullstealth. Cả3root thuộc nhómgiữpipeline trong phépso; P1/P2/P3NOTRUN.
+
+[Phân tích và giới hạn](analysis/ks-fresh-confirmation-20261027.md).109testsPASS;
+22run mới không gộp45runMQTT tái phân tích thành67run mới. Khôngofficial mới.

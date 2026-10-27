@@ -285,3 +285,26 @@ Notion exporter chỉ tạo payload/ZIP, không tự ghi ứng dụng. Khi cập
 dùngmanifestID để fetch/update, giữ childpages và kiểm attachment. Các module
 admission/artifactgate/containment mới **chưa thực nghiệm**, kế hoạch riêng ở
 [research](analysis/pipeline-safety-references-20261027.md), không gọi proposal là test.
+
+## Ba trial giữ pipeline tiếp phiên tối27/10
+
+Thiết kế/raw ở [MQTT byte-offset](../results/trial/exp1_tls/mqtt_byte_offsets_20261027/README.md),
+[H2 calibration](../results/trial/exp1_tls/h2_loadcalibration_20261027/README.md),
+[requestcap](../results/trial/exp1_tls/h2_request_cap_20261027/README.md). Các runner
+đãhoàn tất; không gọi lại để ghi đè partial/root cũ. Muốn cohort mới phải chọn
+root mới và khóa source/images/config. Snapshot lúcđo khác analyzerrevision chỉ
+ởwarninglogging; không chạy lại network vì khác hash sau khi cập nhật analysis.
+
+Audit/report từ raw, không tạo traffic:
+
+```bash
+export PYTHONPATH=.
+RCD_PY=/home/odixe/Tools/miniconda3/envs/rcd/bin/python
+$RCD_PY scripts/audit_mqtt_byte_offsets_20261027.py
+$RCD_PY scripts/audit_fresh_h2_ks_20261027.py
+$RCD_PY scripts/report_h2_calibration_20261027.py
+$RCD_PY scripts/summarize_h2_request_cap_20261027.py
+```
+
+Chỉ chạy analyzer sau đo; các lệnh có thể tốn vài phút. Giữ logfallback vàactual
+method, rawPCAP/timestamps không sửa; không dùng per-window count thànhNnetwork.

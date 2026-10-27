@@ -149,3 +149,14 @@ Các thay đổi pipeline có mục tiêu an toàn/hiệu quả riêng nằm tro
 [3đềxuất và kế hoạch](pipeline-safety-references-20261027.md). Căn cứ paper/source,
 threat model, baseline/ablation, fault scenarios và safety/availability/cost metrics
 đều đã ghi. **Chưa code/test** các module này theo yêu cầu kết phiên.
+
+## 9. Trial giữ pipeline và kiểm chứng KS tiếp phiên tối27/10
+
+[Freshconfirmation](ks-fresh-confirmation-20261027.md):22run mới và45runMQTT
+tái phân tích. Byte-offset giải quyết ordinalmapping nhưng không sửa primaryKS.
+D40872testkhớp; nearestpre/post6/6 đạt nhưng indexed/fixedpre-allpost0/6, controls
+cũngtrượt. ACF lag1 thực âm, blockperm không cho cải thiện ổnđịnh; không chọn p.
+
+FQ53.64 đưaTCPpayload~51.30Mbit/s nhưng lộNginx1.18requestbudget;4control đổi
+cap1000/100000 hỗ trợ configfix, chưa fullhandover. Cả3phươngán mới thuộc delta
+cấu hình/phépđo, không bổsungmodulepipeline. P1/P2/P3 vẫnNOTRUN nhưkếhoạch.

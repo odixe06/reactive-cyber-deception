@@ -44,3 +44,7 @@ thành variance tổng, có thể âm; không coi SD lớn nhất là phần tr�
 8700fullsocketwrite1026B khôngchứngminh8700frame1026B: TCP cóthểsplit/coalesce khibyteschờcwnd/window dùNODELAYbật. Witnesspollafterslack/redirectr1:a1/front cùng8614frame1026B+23frame1448B+1frame248B+1frame1332B; CONNECT28B/PING2B riêng.34PUBLISH cópacketizationkhác ở.306–.467s,trướcprimaryoffset1.073s. Chỉvídụchẩnđoán, khôngsuytấtcả45run chỉkhácstartup. KhônglàTCPmấtdata/Paho viếtthiếu.
 
 Kếtluận: ghéptheoordinalfullrun chưahợplệ; chưaquyriêngjitter choscheduler/kernel/path. Nếuresume, cầnbyte-offsetmapping fullorderedwrites kểCONNECT/PING, kiểmseqranges/coverage20s; giữcoalescedcases riêng. Khôngchạythêmnetwork/test mới trongphiênđóng.
+
+Bước tiếp đã thực hiện ở [byte-offset audit](../mqtt_byte_offsets_20261027/README.md):
+giữ negative finding ordinal này; dùng TCP byte ranges kể controlwrites để kiểm
+prefix20s. Không đổi hoặc sửa kết quả ordinal0/45 thành45/45.

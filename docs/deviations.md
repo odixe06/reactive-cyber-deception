@@ -132,3 +132,15 @@ không chứng minh Pi thật hay thêm padding CPU/RAM.
   khôngthayrawbulkprimary. [Thiết kế trước audit](../results/trial/exp1_tls/mqtt_interval_decomposition_20261027/README.md).
 
 - Ba module an toàn/hiệu quả mới chỉ là **đề xuất, chưa thực nghiệm**: atomic admission/idempotency, manifest-aware artifact gate, management/egress containment. Căn cứ và kế hoạch đối chứng/fault injection ở [research](analysis/pipeline-safety-references-20261027.md); không gán nguy cơ đọc source thành exploit đã xác minh.
+
+## Measurement/configuration trials tiếp phiên tối27/10
+
+- [MQTT byte-offset](../results/trial/exp1_tls/mqtt_byte_offsets_20261027/README.md):
+  ghép theo TCPbyte ranges gồmcontrolwrites; timestamp bytecuốiPUBLISH, diagnostic
+  riêngrawIPI. Kiểmseq/coverage/partial; không thay pipeline hoặcmetricchính.
+- [H2 calibration](../results/trial/exp1_tls/h2_loadcalibration_20261027/README.md):
+  frontendFQ52→53.64 theo giả địnhframe/payloadoverhead. GiữACK/returnrate và
+  các khâu; thêm freshsampling/ECDF/actualmethod/ACF/blockperm, không đổi primary.
+- [Nginxcap](../results/trial/exp1_tls/h2_request_cap_20261027/README.md): envprocess
+  RCD_H2_MAX_REQUESTS thêm directive choNginx1.18, default cũ.4control cơchế;
+  chưa chọnofficial/fullhandover. ModuleP1/P2/P3 vẫn chỉ kếhoạch.

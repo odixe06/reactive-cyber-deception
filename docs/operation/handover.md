@@ -1,75 +1,62 @@
-# Bàn giao kết phiên — 2026-10-27T15:27:36+07:00
+# Bàn giao sau kiểm chứng KS — 2026-10-27T18:58:37+07:00
 
-User yêu cầu hoàn tất việc dở, cập nhật tài liệu/Notion và kết phiên.
-**Không mở thử nghiệm mới; chỉ tiếp khi user yêu cầu.**
-Không còn worker/capture RCD hoặc kernel Kaggle dự án đang chạy. Các container
-RCD đã dừng sau cohort; Docker daemon vẫn bật. Không cần thao tác tay lúc kết phiên.
+Đã hoàn tất các kiểm tra theo yêu cầu tiếp trial giữ pipeline. Không còn worker
+mạng/analyzer/VM/capture của phiên; Docker daemon vẫn bật, container đo đã dừng.
+Không có Kagglejob mới hoặc thao tác Mobihet. Chưa cần user làm tay.
 
-## Đã hoàn tất
+## Phạm vi / kết quả đã kiểm
 
-- **105 tests PASS / 2.09s**: [log](../../results/logs/operation/session_resume_20261027_1329/tests_final.log).
-- [Exp2 quiet/direct](../../results/trial/exp2/quiet_console_resumed_20261027/README.md):
-  6 lượt / 3 cặp mới, đủ functional/PCAP gates; readiness giảm 24.75%, peak QEMU RSS
-  tăng 10.55%. Payload vẫn blocking. Giữ trial; không ghép cohort qua reboot.
-- [H2 timestamp](../../results/trial/exp1_tls/timestamp_ns_20261027/README.md):
-  9 lượt; 354/2052 window-pairs đổi verdict giữa native-ns và floor-us trên cùng
-  packet. Cả hai đều 0/3 primary KS; giữ trial, không đổi ngưỡng theo p-value.
-- [Exp4 loadcurve](../../results/trial/exp4/loadcurve_deadline_20261027/README.md):
-  30 lượt đủ chức năng, live DAQ biết mẫu số và dropped=0. Deadline đạt rate sát
-  1000/2000pps hơn nhưng CPU/jitter không cải thiện đồng đều. Chỉ controller nằm
-  trong cgroup Intel, không tương đương Pi thật. Giữ trial.
-- [Exp3 canonical PHONE](../../results/trial/exp3/entity_normalized_repair_20261027/README.md):
-  đủ 2×1000×3 model; kernel `anhtruong1909/rcd-canonical-eval-20261027/1` COMPLETE.
-  Pull 26 file / 0 thiếu; 20 CSV×1000 exact IDs và audit chất lượng đạt. PHONE
-  2000/2000, EMAIL 2245/2245 entity, 0 collision/inconsistency theo khóa khai báo.
-  Macro gần entity-v1; Faker vẫn ngang/hơn phần lớn metric. Giữ trial; 900 ID ngoài
-  prompt pilot không phải validation mới cho rule đã được full-corpus audit gợi ý.
-- [MQTT interval audit](../../results/trial/exp1_tls/mqtt_interval_decomposition_20261027/README.md):
-  45 lượt đều không đủ điều kiện vì socket write không tương ứng từng frame.
-  Chưa có attribution scheduler/kernel/path; giữ negative finding và lý do.
-- Các cohort MQTT deadline 27 lượt và H2 headroom 36 lượt trước đó đã summary;
-  README, kết quả, kỹ thuật ngoài bài và bài học đã cập nhật. Không chọn official mới.
+Chỉ delta cấu hình/thực thi/phép đo; relay/privateCRIU là thay đổi kế thừa ngoài
+paper đã ghi riêng. P1/P2/P3 chưa triển khai/test, vẫn chỉ đề xuất/kế hoạch.
 
-## Notion / đề xuất pipeline
+- [MQTT byte-offset](../../results/trial/exp1_tls/mqtt_byte_offsets_20261027/README.md):
+  45/45run cũ đủcoverage20s, ghép seq/byte ranges kể controlwrites, giữ split/
+  coalesce. Không là45run mới; không thay primary rawpacketIPI bằng completionIPI.
+- [H2 calibration/freshKS](../../results/trial/exp1_tls/h2_loadcalibration_20261027/README.md):
+  18run hoàn tất/clockOK/0jump/hostCPU8.39%. TCPpayload49.73→51.30Mbit/s nhưng
+  indexedKS0/6; repeatcontrol0/6. Nearestpre/post500 quanh event6/6redirect đạt,
+  fixedpre-allpost/adjacent0/6. Cần phân biệt samples/horizon/testcounts, chưa
+  xác nhận được cách tác giả tính.40872DkhớpECDF≤1.11e-16; exact/asymp0flip,
+  30numericalfallback ghiactual_method. ACF thực lag1 âm, blockperm chưa cứuKS.
+- [Nginxrequestcap](../../results/trial/exp1_tls/h2_request_cap_20261027/README.md):
+  sauRST cả9/9flowcalib ở~42s, kiểm4control-only/cap1000vs100000/đảoorder,
+  clockOK/0jump/hostCPU9.04%. Capcao hoàn thành1007–1008request/RST0/2;
+  capthấp993–995/RST1/2. Hỗ trợrequestbudget góp đóng phiên sớm, chưa fullhandover.
+- 109testsPASS3.23s: [log](../../results/logs/operation/resume_unchanged_20261027_1757/tests_final.log).
+  Tổng22networkrun mới;45MQTT chỉauditlại, không cộng thành67replicate mới.
 
-[Trang đích](https://app.notion.com/p/406730cee68d80109b6bc472f5400e65): **83 trial/audit/
-đối chứng + 3 đề xuất**, chia nhóm giữ/thay đổi pipeline. **89/89 page readback đạt**
-(gồm trang mẹ và 2 nhóm); mỗi trial có ZIP hồ sơ và chỉ mục raw.
-[Hồ sơ xuất bản](notion-publication-20261027/README.md) giữ page ID/URL, SHA và verification;
-đọc manifest trước mọi lần cập nhật để tránh tạo trùng.
+[Báo cáo trả lời nghi vấn](../analysis/ks-fresh-confirmation-20261027.md) là đầu mối
+D/p/N/taps/sampling/ACF/permutation và các giới hạn. Findings, lessons, deviations,
+runbook/results-trial/fidelity đã cập nhật. **Không chọn official mới hoặc đổi primary.**
 
-RCD gốc và CaMeL có PDF native đính kèm; nguồn khác có DOI/link PDF primary.
-[Manifest tham khảo](../paper/references/manifest.json) ghi nguồn/quyền/SHA của 4 PDF
-local. ZIP scan 6205 file không khớp secret đã biết từ `.env`.
+## Notion / artifact
 
-[Ba module mới](../analysis/pipeline-safety-references-20261027.md): P1 atomic reservation/
-admission/idempotency; P2 artifact gate theo manifest; P3 management/egress containment.
-**Chỉ đề xuất và kế hoạch, N=0, chưa code/test** theo yêu cầu user. Nguy cơ đọc từ
-source chưa là exploit đã kiểm chứng. Threat model, baseline/ablation, fault scenarios,
-safety/availability/efficiency metrics và references đã ghi đủ.
+Đã thêm3trial vào nhóm giữ pipeline; hiện66giữ+20thaypipeline+3proposal,
+cùngroot/2groups=92page. **92/92readback đạt**, fileblocks/title/childcounts đúng;
+rootcount vàlinkMQTTordinal→byteoffset đã cập nhật. [Publication](notion-publication-20261027/README.md)
+chứa ID/URL/bundleSHA vàverification. ZIPgọn có full40.872windowCSV, source/config/
+results/logs/rawindex; không upload rawPCAP/VM. References/PDF trước giữnguyên.
 
-## Git / dữ liệu
+Initial89verification được giữ riêng; privacy3ZIP mới khôngkhớpsecret đãbiết.
+Không tạo page mới khiresume: đọcmanifest rồi fetch/update theo ID.
 
-Source/evidence/docs đã tách 6 commit theo chủ đề và push private tới `aec16fe`;
-remote `main` khớp HEAD khi kiểm. [Receipt kết phiên](session-close-20261027.json)
-ghi timestamp, kiểm process/container, test và nguồn bằng chứng. Commit bàn giao
-cuối nằm sau mốc này trong `git log`; kiểm `HEAD`/`origin/main` khi tiếp phiên.
-`.agents/`, `.claude/`, mọi AGENTS/CLAUDE/CONTEXT vẫn local và ignored; không đưa
-`.env` hoặc credentials thật lên Git/Notion. Source, docs và kết quả gọn được version.
-Raw PCAP/VM/checkpoint mới vẫn local/ignored; **chưa có Release backup mới** cho raw
-phiên này. Reference PDF local tái tạo từ manifest; attachment đã có trên Notion.
-Giữ mọi partial/cache/runtime. Không tác động job hoặc Git của Mobihet khi kết phiên.
+## Git / source / raw
 
-## Việc còn mở — chỉ thực hiện khi user tiếp phiên
+Git đầu phiêncbd32c2; source549221f/requestcap4c147f0/evidencefdc7f45 đã push\nprivate, xác minh remote khớp. Commit docs tiếp theo xem gitlog;\n[receipt kiểm tra](session-checks-20261027-1757.json) giữ kết quả và mốc source.
+CONTEXT/AGENTS/CLAUDE,skills,.env/credentials vẫn localignored; khôngforceadd.
+RawPCAP mới localignored, **chưaReleasebackup mới**; giữmọipartial/log/snapshot.
+H2snapshot lúc đo được kiểmSHA: analyzer sauđó chỉ thêmwarninglogging, bảnpreregistered
+riêng. Nginxoption được thêm sau18run trong trialkhác, không sửa sourcefreeze cũ.
+Không rerun frozenroot chỉ vì currentcode đãđổi; runner từ chối existing/partial.
 
-1. Đọc bàn giao, decisions và lessons; kiểm process/Docker thật theo
-   [restart](restart.md), không tự khởi queue cũ. Dùng manifest để sửa page Notion hiện có.
-2. KS chưa đạt quy ước rebuild; tác giả chưa đặc tả đủ hai mẫu. Giữ primary 500 IPI /
-   mọi p>0.10; không chọn sampling hoặc timestamp resolution chỉ để được điểm đẹp.
-3. Muốn attribution MQTT cần byte-offset mapping cả CONNECT/PING/PUBLISH, TCP sequence
-   ranges và coverage 20s; kiểm eligibility trước phân rã. Chưa triển khai.
-4. P1/P2/P3 chỉ được mở triển khai/test khi user yêu cầu; theo kế hoạch, giữ baseline,
-   ablations và các tiêu chí an toàn/khả dụng/hiệu quả cùng metric gốc.
-5. Campaign 100 lượt/cấu hình chưa hoàn tất; không suy pilot 3 cặp thành campaign đủ.
-   Chưa có Pi thật; không quy đổi cgroup Intel thành GHz ARM. Chỉ promote khi đủ
-   bằng chứng và đối chứng; giữ lỗi vận hành riêng ở [incidents](incidents.md).
+## Nếu tiếp thử nghiệm
+
+1. Đọc báo cáoKS, lessons và source/runtime metadata trước. KiểmDocker/process
+   thật; không tự mở queue cũ hoặc chạy lại cohort đã xong.
+2. Nếu kiểm tiếp configcapcao, cần fullmatchedredirect/control mới với samecap/rate,
+   ít nhất3rep, giữnoRST/session/throughput/KS vàmọifail;4control không thayfull.
+3. Sampledefinition của tác giả vẫnthiếu. Giữprimary regression; báo song song
+   pre/post/placebo/D/N theo thiết kế, không chọn p gầnTable2 hoặc mộtwindowđẹp.
+   Blockpermutation vẫn cần giả định, ACF không chứng minh nullmodel.
+4. Campaign100 chưa tự mở. Không triển khai P1/P2/P3 ngoài yêu cầu hiện tại.
+   Không Pi thật; các hạn chế phần cứng/model/corpus lịch sử giữnguyên.

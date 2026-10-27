@@ -6,9 +6,9 @@ PCAP/VM/checkpoint lớn lên Notion. Không đưa `.env` hoặc credentials th�
 
 ## Nội dung đã xuất bản
 
-- [Giữ pipeline trong phép so](https://app.notion.com/p/406730cee68d8117be11f6e16c47e2c8):63page.
+- [Giữ pipeline trong phép so](https://app.notion.com/p/406730cee68d8117be11f6e16c47e2c8):66page.
 - [Thay đổi pipeline](https://app.notion.com/p/406730cee68d81c2962ae1e95685727b):20trial và3đềxuất/kếhoạch.
-- Tổng83trial/audit/đối chứng, mỗi page có ZIP hồ sơ và `RAW_AND_FILES_INDEX.csv`.
+- Tổng86trial/audit/đối chứng, mỗi page có ZIP hồ sơ và `RAW_AND_FILES_INDEX.csv`.
   Các biến thể cùng PCAP không được tính thành network replicates mới.
 - Ba đề xuất mới về admission/idempotency, artifact gate và management/egress
   containment có threat model, baseline/ablation, fault scenarios, metrics và
@@ -21,7 +21,7 @@ PCAP/VM/checkpoint lớn lên Notion. Không đưa `.env` hoặc credentials th�
 
 [Manifest](manifest.json) giữ ID/URL/source/bundleSHA/fileuploadID từng page;
 không chứa URL upload hoặc headers có thời hạn. [Readback](verification.json)
-đã kiểm **89/89page**: trang mẹ,2nhóm,83trial và3đềxuất; title, fileblocks và
+đã kiểm **92/92page**: trang mẹ,2nhóm,86trial và3đềxuất; title, fileblocks và
 số childpages đúng. [Privacy check](privacy-check.json):6.205file trong83ZIP,
 không khớp secret đã biết từ `.env`; đây không phải chứng minh không còn mọi
 loại thông tin nhạy cảm chưa biết. Source/log/metric đầy đủ trong file đính kèm.
@@ -38,3 +38,11 @@ replace cả trang mẹ làm mất childpages. Exporter local:
 Lệnh chỉ tạo payload/ZIP cache, không tự publish. Không đưa credentials vào cache.
 Nguồn PDF tải local là cache tái tạo từ manifest; PDF không có quyền phân phối
 đã xác minh được liên kết primary, không rehost tùy tiện trong repo.
+
+## Bổ sung sau phiên kiểm chứng KS
+
+Ba trial mới giữ pipeline: MQTTbyte-offset45lượt cũ, H2calibration18lượt mới/
+40872KS vàrequestcap4control mới. [Báo cáo](../../analysis/ks-fresh-confirmation-20261027.md).
+ZIPgiữfullks_tests.csv5.1MiB trước nén, không cắtwindowtable. [Privacyfollowup](privacy-followup.json)
+kiểm3ZIP mới; receipt6205file ban đầu giữ nguyên, không gọi cácfiletrùng làunique.
+Root/group/counts vàlinkordinal→byteoffset đãcậpnhật;3proposal vẫnNOTRUN.

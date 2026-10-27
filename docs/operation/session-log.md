@@ -1,5 +1,16 @@
 # Nhật ký phiên
 
+## 2026-10-27T18:06:55+07:00 — tiếp trial giữ pipeline và kiểm nghi vấn KS
+
+User tiếp phiên, chỉ trial giữ pipeline; kiểm chứng nghi vấn KS. Hoàn tất
+MQTTbyte-offset45/45eligible20s,18runH2calibration/freshKS và4controlrequestcap.
+40872DkhớpECDF; nearestpre/post6/6 nhưng indexed/fixedpre-allpost0/6,
+repeatcontrols0/6; exact/asymp0flip,30fallbackghiactualmethod. Thcalib~51.30Mbit/s
+nhưngRSTcuốiflow cả9control/redirect; Nginx1.18requestcap điều tra theo official
+docs,4control hỗ trợ configfix, chưafullhandover.109testsPASS3.23s.
+Ba hồ sơ trial giữ pipeline mới đã tạo trênNotion; không thayofficial/P1/P2/P3.
+Trạng thái verification/Git và việc tiếp theo ở [handover](handover.md).
+
 ## 2026-10-27 — chốt phiên và xuất Notion
 
 Hoàn tất quietfull6run,native-ns9run,loadcurve30run,canonicalExp3GPU/scoring/audit,

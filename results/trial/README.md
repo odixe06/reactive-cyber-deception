@@ -4,6 +4,9 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 
 | Thư mục | Thí nghiệm | Thời gian | Sai / thử điều gì |
 |---|---|---|---|
+| `exp1_tls/h2_request_cap_20261027/` | H2 app config | 2026-10-27 | 4control-only cap1000/100000, requestlifetime/RST; ngoài paper, không fullstealth |
+| `exp1_tls/mqtt_byte_offsets_20261027/` | MQTT measurement | 2026-10-27 | TCP byte-offset qua split/coalesce; diagnostic PUBLISH-completion, primary không đổi |
+| `exp1_tls/h2_loadcalibration_20261027/` | H2 calibration + KS | 2026-10-27 | Fresh52/53.64Mbit,18run; kiểm sample definitions, ECDF, ACF/block permutation |
 | `exp2/quiet_console_resumed_20261027/` | Exp2 full mới | 2026-10-27 | 3cặp/đủchức năng, readiness−24.75%/QEMURSS+10.55%; giữtrial |
 | `exp3/entity_normalized_repair_20261027/` | Exp3 quality | 2026-10-27 | CanonicalPHONEownerkeys sửa formatcollision; phươngán riêng, audit trướcchấm |
 | `exp1_tls/mqtt_interval_decomposition_20261027/` | MQTT diagnostic | 2026-10-27 | Ghép trace/seq/len, tách jitter theo interval; prereg trước audit, khôngthayprimary |

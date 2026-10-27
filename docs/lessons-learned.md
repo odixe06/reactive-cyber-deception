@@ -232,3 +232,32 @@ fitquota từlatency/CPU/RAMhình. Giữmọi log vàđánh dấuđủrawkhông�
 - [Proposals](analysis/pipeline-safety-references-20261027.md): race/managementreachability
   là nguy cơ qua đọcsource, chưa tái hiện/exploit. Phải có threatmodel vàfaulttest;
   không so startupCPU/RAM khác phần cứng hay gọi bad-outputfixtures là AgentDojoASR.
+
+## TCP byte stream và giới hạn attribution — 2026-10-27 tối
+
+- [MQTT byte-offset](../results/trial/exp1_tls/mqtt_byte_offsets_20261027/README.md):
+  ordinal mapping0/45 do split/coalesce; byte-range mapping45/45 hợp lệ cho20s.
+  Ghép cả CONNECT/PING, kiểm SYN/seq prefix và socketwrite completion; không ghép
+  packet thứi với message thứi khi framecount khác. Không lọc split/coalesce.
+- Completion ở tap là khi thấy byte cuối trong frame, không brokerACK/consume.
+  Thời gian syscall có clock khác epoch; chỉ so intervals, giữ drift/quantization
+  limitations. Captureprefix đủ20s không có nghĩa full58s hoặc zero data loss.
+- Publish-call và repeat-control cũng có KS fail. Giảm delay trung vị hoặc một
+  thành phần jitter chưa chứng minh toàn phân phối cùng null. Cần freshcontrols
+  và định nghĩa sample khóa trước, không đổi công thức/threshold để chọn p đẹp.
+
+## Fresh KS và giới hạn ứng dụng — 2026-10-27 tối
+
+- [40872test mới](analysis/ks-fresh-confirmation-20261027.md) khớp D độc lập;
+  requestedexact có30fallback, phải ghi actualmethod. Exact/asymp không đổi
+  verdict; không coi warning là nguyên nhân mọi KS fail khi dữ liệu không hỗ trợ.
+- Nearestpre/post6/6 nhưng fixedpre-allpost/indexed0/6: đổi hai mẫu, khoảng thời
+  gian và số test có thể đổi kết luận. Không chọn cách vì p đẹp, không coi một
+  window ngắn đạt là toànflow stealth. Control-repeat trượt cũng phải giữ.
+- ACFlag1 thực âm−.482..−.168, khác mô phỏngAR1dương. Blockperm không cứu ổnđịnh;
+  không chọnblock theo p hoặc đồng nhất mô phỏng với PCAP thật.
+- [Requestcap](../results/trial/exp1_tls/h2_request_cap_20261027/README.md): tăng
+  throughput có thể chạm requestbudget củaserver. Nginx1.18 dùng directiveHTTP2
+  riêng; đọcversion thật. Capcao cho>1000request/RST0/2control, chưa fullredirect
+  và chưa chứng minh mọiRST do cùng nguyên nhân. Clientexit0/failed0 chưa đủ
+  passnoRST hoặc mọi startedrequest hoàn tất. Không loạiRSTcuốiflow để promote.

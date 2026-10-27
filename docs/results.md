@@ -216,3 +216,7 @@ QwenCC tăng0.000841 nhưng fallback tăng, diversityPHONE giảm. Chi tiết �
 [trial](../results/trial/exp3/constrained_json_20261026/README.md).
 Directbootfull mới vẫntrial (RSS tăng, mộtcặp khôngnhanhhơn, TCP retranscòn);
 ICMPcache mới vẫntrial vì CPUlab/host tăng và chưa cóDAQdrop. [Bản đồ](results-trial.md).
+
+Cập nhật tối27/10:22lượt cấu hình/phépđo mới và45lượtMQTT tái phân tích giữtrial;
+[KSfresh](analysis/ks-fresh-confirmation-20261027.md) xác nhận khácsampledefinition
+đổi kết luận, chưa đủ chọn metric/official khác. Bộ kết quả chính thức không đổi.

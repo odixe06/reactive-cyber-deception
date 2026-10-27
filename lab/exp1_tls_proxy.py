@@ -8,6 +8,7 @@ the public flow continues through a permanent frontend and a second, private swi
 import argparse
 import ctypes
 import json
+import math
 import os
 import signal
 import socket
@@ -49,6 +50,7 @@ def main():
     ap.add_argument("--mqtt-poll-after", action="store_true", help="trial: move network polling after publisher deadline")
     ap.add_argument("--mqtt-low-slack", action="store_true", help="trial: set publisher timer slack to 1 ns")
     ap.add_argument("--return-headroom", type=float, default=0., help="trial: return TBF capacity margin, fraction above source rate")
+    ap.add_argument("--h2-fq-mbps", type=float, default=52., help="trial: H2 frontend fq rate; workload calibration only")
     cc = ap.add_mutually_exclusive_group()
     cc.add_argument("--bbr", action="store_true", help="trial: BBR congestion control on all endpoint namespaces")
     cc.add_argument("--bbr-public-only", action="store_true", help="trial: BBR only on fixed frontend and attacker; restored backend CC unchanged")
@@ -67,6 +69,10 @@ def main():
         ap.error("--mqtt-poll-after requires --mqtt-single-loop")
     if args.return_headroom < 0 or (args.return_headroom and not args.packet_return):
         ap.error("nonnegative --return-headroom requires --packet-return")
+    if not math.isfinite(args.h2_fq_mbps) or args.h2_fq_mbps <= 0:
+        ap.error("--h2-fq-mbps must be positive and finite")
+    if args.h2_fq_mbps != 52. and not (args.proto == "h2" and args.fq_source_only):
+        ap.error("nondefault --h2-fq-mbps requires H2 and --fq-source-only")
     os.environ["RCD_MQTT_NODELAY"] = str(int(args.mqtt_nodelay))
     os.environ["RCD_MQTT_SINGLE_LOOP"] = str(int(args.mqtt_single_loop))
     os.environ["RCD_MQTT_TIMING"] = str(int(args.mqtt_timing))
@@ -138,7 +144,7 @@ def main():
             # gates their departure with a bucket holding about one full frame.
             # 1540 avoids tc's integer rate/time rounding below a 1514-byte frame.
             subprocess.run(["tc", "qdisc", "replace", "dev", "s1-eth3", "root", "handle", "1:",
-                            "tbf", "rate", f"{52*(1+args.return_headroom):g}mbit", "burst", "1540", "limit", "2600000"], check=True)
+                            "tbf", "rate", f"{args.h2_fq_mbps*(1+args.return_headroom):g}mbit", "burst", "1540", "limit", "2600000"], check=True)
             subprocess.run(["tc", "qdisc", "add", "dev", "s1-eth3", "parent", "1:1", "handle", "10:",
                             "netem", "delay", args.delay, "limit", "1000"], check=True)
         if args.single_segment:
@@ -161,11 +167,13 @@ def main():
                     fh.write(intf + "\n" + front.cmd(f"ethtool -k {intf}"))
         if os.environ.get("RCD_FRONT_FQ") == "1":
             _, error, code = front.pexec(["tc", "qdisc", "replace", "dev", "front-eth0", "root",
-                                         "fq", "maxrate", RATE[args.proto]])
+                                         "fq", "maxrate", f"{args.h2_fq_mbps:g}mbit" if args.proto == "h2" else RATE[args.proto]])
             if code:
                 raise RuntimeError(f"frontend fq pacing failed: {error}")
             with open(f"{args.out}/fq_qdisc.txt", "w") as fh:
                 fh.write(front.cmd("tc -s qdisc show dev front-eth0"))
+            with open(f"{args.out}/fq_qdisc.json", "w") as fh:
+                fh.write(front.cmd("tc -j qdisc show dev front-eth0"))
         if args.packet_diagnostics:
             link = json.loads(front.cmd("ip -d -j link show dev front-eth0"))
             if args.single_segment and link[0]["gso_max_segs"] != 1:
@@ -233,10 +241,12 @@ def main():
                        "mqtt_single_loop": args.mqtt_single_loop, "mqtt_timing": args.mqtt_timing,
                        "mqtt_poll_after": args.mqtt_poll_after, "mqtt_low_slack": args.mqtt_low_slack,
                        "return_headroom": args.return_headroom,
+                       "h2_fq_mbps": args.h2_fq_mbps if args.proto == "h2" and args.fq_source_only else None,
                        "client_exit": client.returncode, "method": "stable_tcp_proxy_criu",
                        "outside_paper": ["permanent TCP relay", "private switch", "CRIU backend transfer"]
                            + (["frontend gso_max_segs=1"] if args.single_segment else [])
-                           + ([f"receiver TBF {52*(1+args.return_headroom):g}mbit burst1540 before delayed child dequeue"] if args.packet_return else [])
+                           + ([f"receiver TBF {args.h2_fq_mbps*(1+args.return_headroom):g}mbit burst1540 before delayed child dequeue"] if args.packet_return else [])
+                           + ([f"H2 frontend fq workload calibration {args.h2_fq_mbps:g}mbit"] if args.h2_fq_mbps != 52. else [])
                            + (["MQTT publisher TCP_NODELAY"] if args.mqtt_nodelay else [])
                            + (["MQTT same-thread network loop"] if args.mqtt_single_loop else [])
                            + (["buffered publish/socket timing"] if args.mqtt_timing else [])

@@ -1,0 +1,47 @@
+{
+  "command": [
+    "/home/odixe/Tools/miniconda3/envs/rcd/bin/python",
+    "scripts/run_quiet_boot_20261027.py",
+    "--stage",
+    "full"
+  ],
+  "started": 1793073543.5609918,
+  "host": "7.0.0-38-generic",
+  "clocksource": "tsc",
+  "ntp_changed": false,
+  "process_profile": true,
+  "paused_generator_pids": [],
+  "paused_watcher_pids": [],
+  "paused_background_pids": [],
+  "finished": 1793073742.4398901,
+  "exit_code": 1,
+  "resumed_generator_pids": [],
+  "resumed_background_pids": [],
+  "clock_steps": [],
+  "monotonic_vs_raw_error_pct": -0.0018564939547660586,
+  "clock_ok": true,
+  "host_cpu_mean": 7.201602895553229
+}
+Traceback (most recent call last):
+  File "/home/odixe/project/reactive-cyber-deception/scripts/isolated_trial.py", line 110, in <module>
+    main()
+  File "/home/odixe/project/reactive-cyber-deception/scripts/isolated_trial.py", line 83, in main
+    status = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT).returncode
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/subprocess.py", line 1201, in communicate
+    self.wait()
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/subprocess.py", line 2053, in _wait
+    (pid, sts) = self._try_wait(0)
+                 ^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/subprocess.py", line 2011, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/project/reactive-cyber-deception/scripts/isolated_trial.py", line 32, in interrupted
+    raise KeyboardInterrupt
+KeyboardInterrupt

@@ -1,0 +1,21 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_____ test_canonical_registry_replaces_format_collision_and_reuses_entity ______
+
+    def test_canonical_registry_replaces_format_collision_and_reuses_entity():
+        repair = EntityRepair(registry=True, canonical_phone=True)
+        first = document('d1', '202-555-0101')
+        second = document('d2', '202-555-0102')
+        repair.repair(first, 'Contact 415-555-1234.')
+        output, stats = repair.repair(second, 'Contact (415) 555-1234.')
+        template, _ = sanitize(second['text'], second['pii'])
+        value = next(iter(extract_values(template, output).values()))
+>       assert ''.join(c for c in value if c.isdigit()) != '4155551234'
+E       AssertionError: assert '4155551234' != '4155551234'
+E        +  where '4155551234' = <built-in method join of str object at 0x5d1eb4985d20>(<generator object test_canonical_registry_replaces_format_collision_and_reuses_entity.<locals>.<genexpr> at 0x7183cedc4380>)
+E        +    where <built-in method join of str object at 0x5d1eb4985d20> = ''.join
+
+tests/test_entity_canonical.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_entity_canonical.py::test_canonical_registry_replaces_format_collision_and_reuses_entity
+1 failed, 1 passed in 0.03s

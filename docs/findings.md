@@ -169,3 +169,37 @@ NODELAY xác nhận tác động packetization/echo-wait, không giải quyết 
 Audit66lượt hiện có không thấy lỗi D; mẫu tham chiếu/cỡ mẫu/số cửa sổ ảnh hưởng p.
 Timestamp đảo thứ tự gộp chiều không ảnh hưởng primary bulk trong cohort này.
 [Trả lời năm câu hỏi và bằng chứng](analysis/ks-sampling-audit-20261027.md).
+
+
+## MQTT scheduling — phiên tiếp2026-10-27
+
+[Thread/singleloopcohort](../results/trial/exp1_tls/mqtt_single_loop_20261027/README.md)
+đủ18run: singleloop giảmpublish→socketwrite nhưngKSchưaổnđịnh. Polltrước publish
+đẩy networkprocessing lêndeadline; timerslackfeederactual50000ns. Đây làcăn cứ
+thử poll-after/low-slack ởcohortmới, chưa chứngminh toàn bộnguyênnhânKS.
+
+## Audit quality và scheduler refinement — 2026-10-27
+
+MQTTpoll-after/timerslack giảm trễ lịch gửi nhưng primaryKS không ổn định;
+[full27run/từng D,p](../results/trial/exp1_tls/mqtt_poll_after_slack_20261027/README.md).
+Entityregistry v1 tăngPHONEdiversity nhưng surfacekeys bỏ sót collisiondigits;
+[full2×1000×3model và paired900ID](../results/trial/exp3/entity_repair_20261027/README.md).
+Không chọn official chỉ từ macro hoặc timerlateness đã cải thiện.
+
+CanonicalPHONEregistry đã kiểm đủ6000docs: PHONE2000/2000, EMAIL2245/2245entity,
+0normalizedcollision/0inconsistency từngrun. Đây làsửa uniqueness ngoài paper,
+chưa kết luận macro khi chưa chấm. [Kỹ thuật và evidence](../results/trial/exp3/entity_normalized_repair_20261027/README.md).
+
+H2native-ns audit đã đủ9run/3rep,354/2052windowverdict đổi khi floor-us cùngrecords,
+nhưng cảhai vẫn0/3primaryKS. Độ phân giải ảnh hưởngp, chưa giải quyếtgate;
+[raw/D,p/diễn giải](../results/trial/exp1_tls/timestamp_ns_20261027/README.md).
+
+## Chốt phiên — 2026-10-27
+
+Exp4loadcurve30/30functional,liveSnortDAQknown/dropped0; deadline đạt rate sát hơn
+hping nhưng CPU không giảm đồng đều. [Kết quả đầy đủ](../results/trial/exp4/loadcurve_deadline_20261027/README.md).
+MQTTordinalaudit0/45eligible do TCPsplit/coalesce, chưa có attributionjitter;
+[witness và giới hạn](../results/trial/exp1_tls/mqtt_interval_decomposition_20261027/README.md).
+CanonicalPHONE đã chấm/import/paired đủ; uniqueness tăng, macro chỉ tăng rất nhỏ
+soentityv1, [source](../results/trial/exp3/entity_normalized_repair_20261027/README.md).
+Ba module an toàn mới chỉ là [đề xuất/kế hoạch](analysis/pipeline-safety-references-20261027.md).

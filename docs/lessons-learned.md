@@ -171,3 +171,64 @@ fitquota từlatency/CPU/RAMhình. Giữmọi log vàđánh dấuđủrawkhông�
 
 [Số đo, theory và provenance](analysis/ks-sampling-audit-20261027.md);
 [cải tiến pipeline tiếp theo](analysis/pipeline-improvements-20261027.md).
+
+## Scheduling MQTT và headroom H2 — 2026-10-27
+
+- Hai thread → một loop giảm publish→socketwrite median~240–311us xuống78–98us,
+  nhưng polltrước publish làm deadline lateness tăng. Primary0/3→1/3, repeat0/3→1/3:
+  giảm một độ trễ nội bộ chưa đủ chứng minh IPI/KS ổn. QoS0done là kernelacceptance,
+  không brokerACK/wiretime. Tiếp thử pollafter vàtimerslack1ns ởcohort riêng.
+- H2headroom đủ36run: rateđầu ra0/5/10% so nguồn52 cốđịnh. Cùng52/52 tạo
+  pathp50~161–168ms;5/10% trở về150ms nhưng mọiarm0/3primaryKS. Thành công
+  xử queue dư; thất bại sửaKS vì phân phối còn biến thiên cảrepeatcontrols.
+  Không suy RTTmedian/Th đạt thìKSphảiđạt, không chọnheadroom chỉ từpmin.
+  [Bảng từngrun và D/p](../results/trial/exp1_tls/headroom_control_20261027/README.md).
+
+## Audit nối tiếp — 2026-10-27 13:30
+
+- [MQTTdeadline](../results/trial/exp1_tls/mqtt_poll_after_slack_20261027/README.md):
+  deadline lateness giảm nhưng KS chưa ổn; scheduleruserspace không đủ giải thích
+  IPIattacker. Đừng tối ưu tiếp chỉ theo lateness; ghép packets/source/socket để
+  tách noise từng tầng, giữ repeatcontrols và mọi cửa sổ.
+- [Entityrepair](../results/trial/exp3/entity_repair_20261027/README.md): registry
+  so surface bỏ sót PHONE cùng digits khác dấu; audit chuẩn hóa phát hiện8–44
+  collisiongroups/run. Thành công tăngdiversity/EMAILconsistency, thất bại điều
+  kiện uniquePHONE đã hứa. Phải dùng canonicalkey nhất quán ở lookup/candidate/
+  reserve và regression có2format+2entities; không chỉ đếm stringunique.
+- [Quietscreen](../results/trial/exp2/quiet_console_20261027/README.md): đạt gate
+  nội bộ nhưng chưa đủ full. Bước~1s không chứng minh probe1s (code sleep50ms);
+  ARP chỉ là ứng viên, cần trace. Không đổi cơ chế vì đoán unit/timer sai.
+
+- [Quietfull3cặp mới](../results/trial/exp2/quiet_console_resumed_20261027/README.md):
+  tất cảgiữ chức năng, readinessgiảm24.75% nhưng QEMURSS+10.55%; giữtrial vì
+  tradeoff, không gọi thời gian tốt hơn là mọi cost tốt hơn. Payload vẫn blocking.
+  Cần smaps/guestmemory trước quy nguyên nhân RAM hoặc sửa initramfs; không hạ
+  VMmemory/disable services để khớp biểu đồ.
+
+- [H2nano audit](../results/trial/exp1_tls/timestamp_ns_20261027/README.md):9run,
+  cùngrecords đổi resolution làm354/2052verdictflip, nhưng cảns/us đều0/3primaryKS.
+  Micro thường che khác biệt nhỏ; không đổiresolution/round dữ liệu để đạtp.
+  Paper chưa nêu precision/sampling, không quy tác giả sai; repeatcontrols cũngfail.
+- Exp4wirepreflight:199send/149captured/drop0; immediatecapture→198/198 vàoffline
+  Snort396received/analyzed/drop0. `-U`flushfile không đảm bảo mọipacket đã được
+  đưa khỏi kernelcapturebuffer lúcSIGINT. Chỉ sửa fixturepreflight; không đổi
+  capturemode cohort khác giữa chừng. Tracebuffered giữ để tái hiện, không coi
+  drop0 là đủ chứngminhPCAPcomplete. Nguồn [tcpdump manual](https://raw.githubusercontent.com/the-tcpdump-group/tcpdump/master/tcpdump.1.in).
+
+## Kết phiên 2026-10-27: giới hạn bằng chứng
+
+- [Exp4 loadcurve](../results/trial/exp4/loadcurve_deadline_20261027/README.md): deadline
+  đạt rate sát hơn nhưng CPU không giảm đồng đều; phải so achievedload và cost từng
+  role, không coi timer chính xác là tiết kiệm tài nguyên.30run/DAQ0drop không là
+  xác nhận toàn Pi hoặc lợi ích causal riêngcache khi không có baseline tương ứng.
+- [MQTT mapping](../results/trial/exp1_tls/mqtt_interval_decomposition_20261027/README.md):
+  8700fullwrites không bảo đảm8700frame cùng độ dài.45run bịguard loại, không gán
+  jitter từngtầng từ ánhxạordinal sai. Witness thấy coalescingstartup trướcwindow;
+  muốn tiếp cần byte-offsetmapping cócoverage, không hạguard để chọnp.
+- [CanonicalPHONE](../results/trial/exp3/entity_normalized_repair_20261027/README.md):
+  sửauniqueness thật, macro gầnv1.900ID ngoài promptpilot không là freshvalidation
+  khi rule sửa được thiết kế sau auditfull1000. Offlinequality không tự bảo vệ
+  đường publish/ISOonline; artifactgate mới chỉđềxuất, chưa nhận đã triển khai.
+- [Proposals](analysis/pipeline-safety-references-20261027.md): race/managementreachability
+  là nguy cơ qua đọcsource, chưa tái hiện/exploit. Phải có threatmodel vàfaulttest;
+  không so startupCPU/RAM khác phần cứng hay gọi bad-outputfixtures là AgentDojoASR.

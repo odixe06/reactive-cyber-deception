@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/odixe/project/reactive-cyber-deception/scripts/isolated_trial.py", line 82, in main
+    with (args.out / "command.log").open("w") as log:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'results/trial/exp1_tls/mqtt_loop_session_20261027/command.log'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/odixe/project/reactive-cyber-deception/scripts/isolated_trial.py", line 110, in <module>
+    main()
+  File "/home/odixe/project/reactive-cyber-deception/scripts/isolated_trial.py", line 104, in main
+    (args.out / "conditions.json").write_text(json.dumps(metadata, indent=2))
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/pathlib.py", line 1078, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'results/trial/exp1_tls/mqtt_loop_session_20261027/conditions.json'
+env failed with exit status 1.

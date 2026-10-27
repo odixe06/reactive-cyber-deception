@@ -101,3 +101,34 @@ không chứng minh Pi thật hay thêm padding CPU/RAM.
   bài, default giữ nguyên; [cơ chế và kết quả](../results/trial/exp1_tls/mqtt_nodelay_20261027/README.md).
 - Audit KS sampling/null/timestamp: diễn giải bổ sung cho phần bài không đặc tả,
   không thay primary/official; [từng biến thể và cơ chế](../results/trial/exp1_tls/ks_sampling_20261027/README.md).
+
+## Bổ sung pipeline 27/10 (tách trial, không đổi baseline)
+
+- MQTT một event loop, network polling trước/sau publish, PR_SET_TIMERSLACK1ns,
+  buffered publish/socket probes: cơ chế và giới hạn tại
+  [MQTT trial](../results/trial/exp1_tls/mqtt_poll_after_slack_20261027/README.md).
+- H2 output headroom0/5/10% so FQsource52Mbit/GSO1, fixedworkload: loạiqueue dư
+  nhưng không đạt KS; [headroom](../results/trial/exp1_tls/headroom_control_20261027/README.md).
+- Exp2 directkernel + quiet boot console bundle, không sửa dịch vụ/rootfs/honeydata;
+  screen trước full, [kỹ thuật](../results/trial/exp2/quiet_console_20261027/README.md).
+- Exp3 minimal typed validators và seededFaker repair; PHONE/EMAIL entity registry
+  chống va chạm, model/run state riêng. Đều hậu xử lý ngoài bài, không gọi LLMthuần;
+  [typed](../results/trial/exp3/typed_repair_20261027/README.md),
+  [entity](../results/trial/exp3/entity_repair_20261027/README.md).
+- **Đã chạy, giữtrial:** absolute-deadline ICMP source/realDAQ instrumentation/loadcurve
+  ([Exp4](../results/trial/exp4/loadcurve_deadline_20261027/README.md));
+  native-ns capture và cùngpacketquantization
+  ([H2measurement](../results/trial/exp1_tls/timestamp_ns_20261027/README.md)).
+  Đủcohort/audit ởREADME liên kết; số đo chưa hỗ trợ chọnofficial mới.
+
+- Exp3 canonicalPHONEregistry: bỏformat ởownerkey, giữextension, áp cùng lookup/
+  candidate/reserve; sửacollision do surfacekeys, không thay chuỗi hợp lệ hoặc
+  suy countrycode. [Cơ chế/thiết kế](../results/trial/exp3/entity_normalized_repair_20261027/README.md).
+- Exp2 quiet full sau gián đoạn dùng cohort3cặp mới, không trộn control qua reboot;
+  cùng kỹ thuật predecessor, [readiness/RAM tradeoff](../results/trial/exp2/quiet_console_resumed_20261027/README.md).
+
+- MQTTinterval decomposition: ordinalmapping cóCONNECT/seq/len/coveragegates,
+  tách Δscheduler/Δpublish→write/Δkernel/Δpath; khônggiảabsoluteclockanchor,
+  khôngthayrawbulkprimary. [Thiết kế trước audit](../results/trial/exp1_tls/mqtt_interval_decomposition_20261027/README.md).
+
+- Ba module an toàn/hiệu quả mới chỉ là **đề xuất, chưa thực nghiệm**: atomic admission/idempotency, manifest-aware artifact gate, management/egress containment. Căn cứ và kế hoạch đối chứng/fault injection ở [research](analysis/pipeline-safety-references-20261027.md); không gán nguy cơ đọc source thành exploit đã xác minh.

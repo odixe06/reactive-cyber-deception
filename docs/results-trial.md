@@ -1,5 +1,20 @@
 # Lượt chạy thử (không phải kết quả chính thức)
 
+## Pipeline tiếp theo 27/10 — cohort riêng, không gộp official
+
+- MQTT thread/single-loop đủ3rep:0/3→1/3primary, repeat cũngchỉ0/3→1/3;
+  [nguồn](../results/trial/exp1_tls/mqtt_single_loop_20261027/README.md).
+- H2headroom đủ36run:0/5/10%margin so nguồn52 cốđịnh. Marginloạiqueue dư
+  nhưng4armđều0/3KS; [D/p từngrun](../results/trial/exp1_tls/headroom_control_20261027/README.md).
+- MQTTpollafter/slack vàquietboot: kết quả/status cuối xem[handover](operation/handover.md).
+- Exp3[typed](../results/trial/exp3/typed_repair_20261027/README.md)/
+  [entity](../results/trial/exp3/entity_repair_20261027/README.md) đủ2×1000×3model;
+  chấm cùnghybridcontrol/Faker, khôngtuneevaluator; chờaudit đầyđủ trướckếtluận chọn.
+- Chưa chạy: [Exp4loadcurve](../results/trial/exp4/loadcurve_deadline_20261027/README.md),
+  [H2native-ns](../results/trial/exp1_tls/timestamp_ns_20261027/README.md).
+  Source/plan đã chuẩn bị; không dùng làm bằng chứng thành công.
+
+
 ## KS sampling — audit hoàn tất 2026-10-27
 
 [Phân tích năm câu hỏi](analysis/ks-sampling-audit-20261027.md),
@@ -188,3 +203,25 @@ KS p > 0.10 trượt cả giữa 2 lần đối chứng với luồng bulk (ssh,
   Đủ120reply/cut101/0loss/RST/retrans cả4 chỉ chứngminh cácbudgetIntelquan sát,
   khôngđủ so haiPi haychọn gầnpaper. Lastsatresourcesampling cógap43s,
   markedirregular; controller/RTTrawcomplete. Giữtrial, khôngcherry-pick/promote.
+
+## Tiếp nối quality / quiet full — 2026-10-27 13:30
+
+- [Typed](../results/trial/exp3/typed_repair_20261027/README.md) và
+  [entity](../results/trial/exp3/entity_repair_20261027/README.md): chấm/import/audit
+  đủ2×1000×3model; validity không đủ sửaPHONEdiversity; entitysurfacekeys còn
+  collisiondigits. Giữtrial, macro/paired900 và modelretentionbounds báo riêng.
+- [MQTTdeadline27run](../results/trial/exp1_tls/mqtt_poll_after_slack_20261027/README.md):
+  lateness cải thiện, KS vẫn chưa ổn, không chọn.
+- [Quietfull mới](../results/trial/exp2/quiet_console_resumed_20261027/README.md):
+  source/kỹthuật giữ nguyên, cohort mới không trộn các cặp qua reboot.
+
+## Chốt các cohort hiện tại — 2026-10-27
+
+105tests đạt. Quietfull6run, native-ns9run, loadcurve30run và canonicalExp3
+2×1000×3model/scoring/paired đã xong; MQTTordinalaudit45run kết luận không đủ
+điều kiện mapping, không quy nguyênnhân tầng jitter. Các phương án mới giữtrial,
+không ghi đèofficial. Kết quả từng lần và bài học ởREADME từngroot.
+
+[Notion](operation/notion-publication-20261027/README.md) đã có83hồsơ trial/audit/
+đối chứng và3đềxuất kếhoạch, chia2nhóm. Đềxuất mới **NOT RUN**, không trộn vàoN
+thực nghiệm. Filecompact và vị tríraw/nguồn bài đều đã liên kết.

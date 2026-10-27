@@ -1,67 +1,72 @@
-# Bàn giao — 2026-10-27 07:27 UTC+7
+# Bàn giao kết phiên — 2026-10-27T15:25:51+07:00
 
-**Đã dừng phiên theo yêu cầu user. Không mở thêm thử nghiệm.** Kiểm tại thời điểm
-bàn giao: không còn network runner, audit, summary hoặc Kaggle watcher của phiên;
-không có Docker container đang chạy. Docker daemon giữ bật. Không có cloud job
-mới được tạo trong phiên này. Không cần thao tác tay.
+User yêu cầu hoàn tất việc dở, cập nhật tài liệu/Notion và kết phiên.
+**Không mở thử nghiệm mới; chỉ tiếp khi user yêu cầu.**
+Không còn worker/capture RCD hoặc kernel Kaggle dự án đang chạy. Các container
+RCD đã dừng sau cohort; Docker daemon vẫn bật. Không cần thao tác tay lúc kết phiên.
 
-## Đọc tiếp từ đây
+## Đã hoàn tất
 
-1. [Audit KS: năm câu hỏi, D/p và bằng chứng](../analysis/ks-sampling-audit-20261027.md).
-2. [Trial KS và các biến thể riêng](../../results/trial/exp1_tls/ks_sampling_20261027/README.md).
-3. [Bản đồ cải tiến pipeline: lý thuyết, thực nghiệm, hướng chưa thử](../analysis/pipeline-improvements-20261027.md).
-4. [Bài học kỹ thuật](../lessons-learned.md), [bản đồ trial](../results-trial.md),
-   [quyết định đã chốt](../decisions.md).
+- **105 tests PASS / 2.09s**: [log](../../results/logs/operation/session_resume_20261027_1329/tests_final.log).
+- [Exp2 quiet/direct](../../results/trial/exp2/quiet_console_resumed_20261027/README.md):
+  6 lượt / 3 cặp mới, đủ functional/PCAP gates; readiness giảm 24.75%, peak QEMU RSS
+  tăng 10.55%. Payload vẫn blocking. Giữ trial; không ghép cohort qua reboot.
+- [H2 timestamp](../../results/trial/exp1_tls/timestamp_ns_20261027/README.md):
+  9 lượt; 354/2052 window-pairs đổi verdict giữa native-ns và floor-us trên cùng
+  packet. Cả hai đều 0/3 primary KS; giữ trial, không đổi ngưỡng theo p-value.
+- [Exp4 loadcurve](../../results/trial/exp4/loadcurve_deadline_20261027/README.md):
+  30 lượt đủ chức năng, live DAQ biết mẫu số và dropped=0. Deadline đạt rate sát
+  1000/2000pps hơn nhưng CPU/jitter không cải thiện đồng đều. Chỉ controller nằm
+  trong cgroup Intel, không tương đương Pi thật. Giữ trial.
+- [Exp3 canonical PHONE](../../results/trial/exp3/entity_normalized_repair_20261027/README.md):
+  đủ 2×1000×3 model; kernel `anhtruong1909/rcd-canonical-eval-20261027/1` COMPLETE.
+  Pull 26 file / 0 thiếu; 20 CSV×1000 exact IDs và audit chất lượng đạt. PHONE
+  2000/2000, EMAIL 2245/2245 entity, 0 collision/inconsistency theo khóa khai báo.
+  Macro gần entity-v1; Faker vẫn ngang/hơn phần lớn metric. Giữ trial; 900 ID ngoài
+  prompt pilot không phải validation mới cho rule đã được full-corpus audit gợi ý.
+- [MQTT interval audit](../../results/trial/exp1_tls/mqtt_interval_decomposition_20261027/README.md):
+  45 lượt đều không đủ điều kiện vì socket write không tương ứng từng frame.
+  Chưa có attribution scheduler/kernel/path; giữ negative finding và lý do.
+- Các cohort MQTT deadline 27 lượt và H2 headroom 36 lượt trước đó đã summary;
+  README, kết quả, kỹ thuật ngoài bài và bài học đã cập nhật. Không chọn official mới.
 
-## Công việc hoàn tất
+## Notion / đề xuất pipeline
 
-- H2 factorial12 lượt và MQTT18 lượt hoàn tất; path/ACK decomposition đã xong.
-  GSO1 bỏ burst nhưng KS chưa đạt; NODELAY đủ3rep mỗi arm không cải thiện KS so
-  baseline. Giữ mọi lượt và kỹ thuật ngoài bài trong trial, không promote mới.
-- Audit KS trên30 lượt native/proxy và36 lượt VM/WSL, tách cohort. D khớp ECDF
-  độc lập; exact/asymp không giải thích phần lớn sai lệch. Sampling/reference
-  thay đổi kết quả mạnh; chưa đủ đặc tả để xác nhận hai mẫu/500IPI/aggregation
-  của tác giả. Không kết luận công thức bài sai hoặc chọn cách theo p cao.
-- Negative IPI ở selector gộp chiều đã đối chứng bằng sorting giữ packet/ties;
-  primary bulk không đổi. Time-aligned không đơn điệu ghi N/A; matrix VM cuối
-  **20779** phép, thay số tạm21310 trước guard. Raw và official CSV giữ nguyên.
-- Khôi phục17control PCAP bị thiếu từ backup, hash khớp; source/evidence
-  manifests, snapshot, figure và từng phương án sampling đã lưu.
-- Tests: **88 passed in2.48s**. Compile helpers exit0,40Markdown files liên quan
-  không có local link thiếu, checksum KS khớp, scan704file không thấy credentials.
-  Whitespace check áp dụng source/docs; CSV/log raw giữ nguyên byte.
+[Trang đích](https://app.notion.com/p/406730cee68d80109b6bc472f5400e65): **83 trial/audit/
+đối chứng + 3 đề xuất**, chia nhóm giữ/thay đổi pipeline. **89/89 page readback đạt**
+(gồm trang mẹ và 2 nhóm); mỗi trial có ZIP hồ sơ và chỉ mục raw.
+[Hồ sơ xuất bản](notion-publication-20261027/README.md) giữ page ID/URL, SHA và verification;
+đọc manifest trước mọi lần cập nhật để tránh tạo trùng.
 
-## Git và dữ liệu
+RCD gốc và CaMeL có PDF native đính kèm; nguồn khác có DOI/link PDF primary.
+[Manifest tham khảo](../paper/references/manifest.json) ghi nguồn/quyền/SHA của 4 PDF
+local. ZIP scan 6205 file không khớp secret đã biết từ `.env`.
 
-Source: `cce6cf7`; evidence: `36b0c1e`; docs của bàn giao nằm trong commit kết phiên.
-Đối chiếu `git log -3 --oneline`, `git status --short` và `git rev-parse HEAD origin/main`
-để kiểm bản local/remote cuối cùng. Không version `.env`, agent folders,
-`AGENTS.md`, `CLAUDE.md`, `CONTEXT.md` theo quyết định hiện hành.
+[Ba module mới](../analysis/pipeline-safety-references-20261027.md): P1 atomic reservation/
+admission/idempotency; P2 artifact gate theo manifest; P3 management/egress containment.
+**Chỉ đề xuất và kế hoạch, N=0, chưa code/test** theo yêu cầu user. Nguy cơ đọc từ
+source chưa là exploit đã kiểm chứng. Threat model, baseline/ablation, fault scenarios,
+safety/availability/efficiency metrics và references đã ghi đủ.
 
-Native PCAP mới còn **local, ignored**, được khóa SHA trong từng trial; chưa có
-Release backup mới cho chúng. Không xóa raw nếu cần tái phân tích. Các control VM
-khôi phục đã có trong private backup cũ; [receipt](../../results/trial/exp1_tls/ks_sampling_20261027/restore_report.json).
-Source/summaries/docs có version không thay thế raw PCAP.
+## Git / dữ liệu
 
-## Việc để phiên sau — chưa triển khai/chưa chạy
+Commit/push private đang được chốt; receipt xác minh remote sẽ ghi tại đây trước dừng.
+`.agents/`, `.claude/`, mọi AGENTS/CLAUDE/CONTEXT vẫn local và ignored; không đưa
+`.env` hoặc credentials thật lên Git/Notion. Source, docs và kết quả gọn được version.
+Raw PCAP/VM/checkpoint mới vẫn local/ignored; **chưa có Release backup mới** cho raw
+phiên này. Reference PDF local tái tạo từ manifest; attachment đã có trên Notion.
+Giữ mọi partial/cache/runtime. Không tác động job hoặc Git của Mobihet khi kết phiên.
 
-1. Đọc báo cáo audit trước chọn thiết kế KS mới. Giữ primary500IPI/control/mọi
-   p>.10 để so hồi quy; không đổi min thành median, threshold hay window để công nhận đạt.
-2. Đo publish-call→socket-write để kiểm scheduling MQTT rồi mới thử một event loop.
-   Tiêu chí: cùng rate/payload/QoS, ít nhất3cặp mới, mọi cửa sổ/gap/D/p và cost.
-3. H2GSO1 + return-shaper headroom5%/10%: cohort matched mới, đo actualcapacity,
-   backlog/pathdelay/throughput/KS và repeat controls. Chưa có kết quả phương án này.
-4. Nếu bổ sung pre500 cho SSH/NODELAY, phải ghi benign prefix/arming strategy
-   ngoài bài, kiểm coverage và báo gap chạm transition; không padding/ghép flow.
+## Việc còn mở — chỉ thực hiện khi user tiếp phiên
 
-Các hướng còn lại và lý do ưu tiên ở pipeline doc. Chỉ tiếp khi user yêu cầu mở
-phiên mới. Không resume hai root Pi frozen: public reference4vs1workers đã bị
-bác bỏ, guard giữ. Không có Pi thật, không đổi quota Intel thành GHz ARM.
-Exp2ACK official và Exp3Qwen/hybrid đã hoàn tất từ phiên trước, không chạy lại.
-
-## Vận hành
-
-Docker bridge stale và raw control thiếu chỉ ở [incidents](incidents.md).
-Suspend/mất mạng do ngoại cảnh tách khỏi bài học lỗi kỹ thuật. Native clockOK,
-không đổi NTP/clocksource. User từng xác nhận máy rảnh; không quy CPU spike cũ
-cho user khi thiếu trace. Không cần manual action để đóng phiên.
+1. Đọc bàn giao, decisions và lessons; kiểm process/Docker thật theo
+   [restart](restart.md), không tự khởi queue cũ. Dùng manifest để sửa page Notion hiện có.
+2. KS chưa đạt quy ước rebuild; tác giả chưa đặc tả đủ hai mẫu. Giữ primary 500 IPI /
+   mọi p>0.10; không chọn sampling hoặc timestamp resolution chỉ để được điểm đẹp.
+3. Muốn attribution MQTT cần byte-offset mapping cả CONNECT/PING/PUBLISH, TCP sequence
+   ranges và coverage 20s; kiểm eligibility trước phân rã. Chưa triển khai.
+4. P1/P2/P3 chỉ được mở triển khai/test khi user yêu cầu; theo kế hoạch, giữ baseline,
+   ablations và các tiêu chí an toàn/khả dụng/hiệu quả cùng metric gốc.
+5. Campaign 100 lượt/cấu hình chưa hoàn tất; không suy pilot 3 cặp thành campaign đủ.
+   Chưa có Pi thật; không quy đổi cgroup Intel thành GHz ARM. Chỉ promote khi đủ
+   bằng chứng và đối chứng; giữ lỗi vận hành riêng ở [incidents](incidents.md).

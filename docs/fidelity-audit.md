@@ -1,5 +1,10 @@
 # Rà soát độ trung thành với bài báo (2026-10-21)
 
+Phạm vi: bảng gốc ghi baseline và các việc sửa tại thời điểm rà soát. Từ
+2026-10-25, user cho phép thử kỹ thuật ngoài bài; [quyết định hiện hành](decisions.md)
+và [bản đồ trial](results-trial.md) phân biệt baseline, cải tiến và official.
+Các nhãn “bỏ/dừng” lịch sử không cấm phương án được user cho phép sau đó.
+
 Nguyên tắc (user, 2026-10-21): **chỉ build theo bài báo**. Thứ tự ưu tiên khi quyết định: (1) chữ trong bài, (2) hình/bảng trong bài, (3) code của tác giả [12] khi bài không nói, (4) lựa chọn của rebuild chỉ khi cả ba im lặng hoặc không chạy được trong môi trường này — và phải ghi lý do. Những gì user yêu cầu thêm (100 lần/cấu hình, ghi số liệu từng lần, 2 lần sinh/model ở Exp3) giữ nguyên vì không đổi phương pháp của bài.
 
 Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt buộc (bài/code không chạy được hoặc không có tài nguyên) · 🔧 lệch do lựa chọn → **sửa về bài** · ➖ ngoài bài → **bỏ khỏi đánh giá** · ❓ bài mơ hồ, cần user chốt.
@@ -59,7 +64,7 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 | Llama3 8B | §4.4 | Llama-3-8B-Instruct, trọng số trùng 100 % bản Meta (NousResearch), tự host Kaggle | ✅ |
 | GPT-3.5 Turbo 0613 | §4.4 | `openai/gpt-oss-20b` tự host Kaggle (llama.cpp, GGUF MXFP4 gốc) | ⚙️ 0613 đã ngừng; OpenAI cần key trả phí; Groq free quá chậm |
 | Gemini 1.5 Pro | §4.4 | `gemini-3.5-flash-lite` | ⚙️ 1.5 Pro đã ngừng; dòng Pro free tier trả 429 |
-| Qwen3-8B, Mistral-7B | không có | đã probe | ➖ **bỏ** (chỉ dùng model của bài) |
+| Qwen3-8B, Mistral-7B | không có | Qwen đã sinh/chấm đủ baseline và hybrid theo yêu cầu 26/10; Mistral mới probe | ➖ không đưa vào bảng model gốc; Qwen báo riêng như model bổ sung, [trial](results-trial.md) |
 | Corpus 1000 tài liệu kiểu doanh nghiệp, template + trường nhạy cảm theo [38] | §4.4 | v1: thân = văn bản Mendeley [38] + header Faker; **43 % số từ là PII** | ⚙️ **user chốt corpus v2** (2026-10-21): thêm đoạn văn 10-K thật từ EDGAR-CORPUS (không PII) để PII ≈ 8–10 % số từ như SS của bài ngụ ý; v1 giữ làm tham chiếu |
 | Reference-based generation, sanitized sample | §3.3 | placeholder `[[TYPE_n]]`, prompt `v1-faithful` | ✅ (prompt/tham số bài không công bố) |
 | Sinh tăng dần suốt vòng đời decoy | §3.3 (mô tả, **không đánh giá**) | chỉ bộ dữ liệu ban đầu | ➖ ngoài phạm vi thí nghiệm của bài |
@@ -89,3 +94,21 @@ Ba cặp full4→0retrans/đủ chức năng, chọncohort riêng; không gọi 
 Exp4 reactiveOVSICMP ngoài paper, chưa có tiếtkiệmwholehost hoặc Pi thật.
 Qwen modelthêm đã sinh/chấm đủ; chọnhybrid, faithful chỉđốichứng. Constrained
 pilot không thayfullbaseline và khôngchọn. Campaign100 vẫn chưa hoàn tất.
+
+## Cập nhật khi kết phiên 2026-10-27
+
+- [Exp2 quiet/direct](../results/trial/exp2/quiet_console_resumed_20261027/README.md):
+  3 cặp mới giữ 2048MiB/1vCPU/noLLM/coldboot/CoW và payload blocking; readiness
+  giảm 24.75%, peak QEMU RSS tăng 10.55%. Đủ functional gates, giữ trial vì tradeoff;
+  không dùng nhận xét “chưa xử lý retrans” của cohort lịch sử cho cohort này.
+- [H2 timestamp](../results/trial/exp1_tls/timestamp_ns_20261027/README.md): native-ns
+  và floor-us cùng packet đều 0/3 primary KS; chưa xác định được duy nhất hai mẫu
+  tác giả sử dụng. Không thay ngưỡng hoặc chọn độ phân giải theo p-value.
+- [Exp3 canonical](../results/trial/exp3/entity_normalized_repair_20261027/README.md):
+  PHONE hết collision theo bộ kiểm tra, macro gần entity-v1; đây là hậu xử lý ngoài
+  bài và chưa phải validation trên corpus mới. Giữ trial, không thay official.
+- [Exp4 fixed load](../results/trial/exp4/loadcurve_deadline_20261027/README.md):
+  30 lượt đủ chức năng/DAQ, đạt rate sát mục tiêu hơn nhưng CPU không giảm đồng đều;
+  chỉ controller nằm trong cgroup, không tương đương Pi thật hoặc toàn bộ Pi.
+- [P1/P2/P3](analysis/pipeline-safety-references-20261027.md): chỉ đề xuất và kế hoạch,
+  chưa triển khai/test. Không thêm bằng chứng thực nghiệm cho phương án chưa chạy.

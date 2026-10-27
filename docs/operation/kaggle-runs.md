@@ -6,6 +6,8 @@ Mỗi account tối đa 2 GPU session cùng lúc.
 
 | Kernel | Push | Việc | Trạng thái | Output → nơi dùng |
 |---|---|---|---|---|
+| `anhtruong1909/rcd-canonical-eval-20261027` v1 | 2026-10-27T13:58:28.596276+07:00 | CanonicalPHONErepair+entityv1+hybrid+Faker,2×10×1000;private2T4/GUARD45min | COMPLETEv1;pull26/0missing,20CSV×1000/import/pairedqualityauditPASS | `kaggle/out/rcd-canonical-eval-20261027/` → `results/trial/exp3/entity_normalized_repair_20261027/` |
+| `anhtruong1909/rcd-quality-eval-20261027` | 2026-10-27T09:15:01.462047+07:00 | Typed/entity repair:2×1000/model,3models+hybrid controls+Faker,10files/run; GUARD45min,private2T4 | COMPLETEv1; pull exit0,26files/0missing; đủ2×10×1000CSV, đãimport/auditquality exit0 | `kaggle/out/rcd-quality-eval-20261027/` → `results/trial/exp3/quality_eval_20261027/` |
 | `accanniez/rcd-constrained-eval-20261026` | 2026-10-26T21:07:57+07:00 | Chấm output cũ: 2×100, 9 phương án/run; guard20min | COMPLETE/pull exit0; đủ CSV/summary/ID, import trial | `kaggle/out/rcd-constrained-eval-20261026/` → `results/trial/exp3/constrained_json_20261026/` |
 | `accanniez/rcd-qwen3-full-eval-20261026` | 2026-10-26T21:07:49+07:00 | Chấm output cũ: 2×1000, 7 phương án/run; guard35min | COMPLETE/pull exit0; đủ CSV/summary/ID, import trial | `kaggle/out/rcd-qwen3-full-eval-20261026/` → `results/trial/exp3/qwen3_full_20261026/` |
 | `khanhmay0304/rcd-constrained-qwen-20261026` | 2026-10-26T13:59:21+07:00 | qwen3-8b, constrainedJSON, 100ID/run ×2; guard35min | COMPLETE/pull exit0; coverage/import/render đủ, chưa chấm | `kaggle/out/rcd-constrained-qwen-20261026/` → `results/trial/exp3/constrained_json_20261026/` |

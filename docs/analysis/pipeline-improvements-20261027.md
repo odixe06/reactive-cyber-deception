@@ -24,7 +24,11 @@ ACK decomposition cho thấy phần giảm RTT nằm trước frontend echo; ret
 [thiết kế và tradeoff](../../results/trial/exp1_tls/mqtt_nodelay_20261027/README.md).
 Phải báo số window vì segmentation đổi. Bước tiếp do KS vẫn trượt: đo delay từ publish-call
 đến socket-write rồi mới thử một event loop thay publish/network hai thread.
-Phương án một loop chưa triển khai, chưa có kết quả.
+Một loop đã đủ3rep: publish→write giảm, nhưng deadline lateness tăng và primary chỉ1/3.
+[Full trial](../../results/trial/exp1_tls/mqtt_single_loop_20261027/README.md).
+Cohort pollafter/slack1ns đã đủ27run: giảm lateness nhưng primarycontrol1/3,
+pollafter/slack0/3. Tiếp phân rã intervalsocket→source→attacker, không coi scheduler
+là nguyên nhân đầy đủ; [bằng chứng](../../results/trial/exp1_tls/mqtt_poll_after_slack_20261027/README.md).
 
 ## 2. Hàng đợi → forwarding: nguồn và đầu ra cần capacity phù hợp
 
@@ -45,7 +49,10 @@ Riêng hiệu chuẩn workload: 52Mbit/s tính frame1514B chỉ cho TCP payload1
 49.73Mbit/s. Bài cho pre-throughput51.3 nhưng không công bố linkrate/measurement
 layer. Có thể khảo sát line53.64Mbit/s từ tỷ lệ header, ghi rõ giả định về lớp đo;
 không gọi đây là cải tiến thuật toán hoặc cấu hình tác giả đã xác nhận.
-Headroom và load-calibration chưa có kết quả tại thời điểm thiết kế này.
+Headroom đã đủ36run:5/10% bỏpathdelay dư~11–18ms nhưng mọiarm0/3primaryKS;
+[full evidence](../../results/trial/exp1_tls/headroom_control_20261027/README.md).
+Thành công sửaqueue không đồng nghĩa sửaIPI. Load-calibration chưa chạy; không
+tăngrate để gọi đây là cải tiến thuật toán.
 
 ## 3. Packet-in → IDS/quyết định: xử lý theo flow, giữ visibility
 
@@ -59,8 +66,10 @@ quy phần lớn CPU bộ phát về ping; hping giảm CPU nhưng jitter chưa 
 rate thực khác. Không coi collector PCAP là bằng chứng Snort không drop.
 
 **Đề xuất.** Cache+hping với load curve rate cố định; matched no-redirect/normal/sat,
-đo achieved rate, DAQdrop thật và cost từng role. Chưa chạy cohort load curve này.
-Chỉ nhận cải tiến end-to-end nếu tốt hơn ở cùng traffic; không bỏ IDS mirror.
+đo achieved rate, DAQdrop thật và cost từng role. Đã khóa [cohort30run](../../results/trial/exp4/loadcurve_deadline_20261027/README.md),
+sohping/absolute-deadline sender ở1000/2000pps,6normalreferences dùngchung.
+Phép so giữcache cố định, không quy lợiích riêng cache; đã hoàn tất preflight/fullcohort.
+Đủ30run/30functional/liveDAQdropped0; deadline đạt offeredrate sát hơn nhưng CPU không giảm đồng đều. Giữtrial; không có uncachedbaseline mirror-matched và không Pi thật.
 
 ## 4. Clone → chuyển phiên: tách coldboot, ACK và state mã hóa
 
@@ -74,8 +83,9 @@ Relay+private CRIU giữ phiên nhưng KS còn trượt cả controls.
 [Nguyên nhân và nguồn artefact](performance-root-causes.md).
 
 **Đề xuất.** ACK official + direct kernel + quiet console theo factorial, cùng
-rootfs/CoW/1vCPU/2048MiB/two probes/noLLM. Quiet console chưa thử; boot-only trước
-full Exp2, đo readiness/pause/retrans/RSS. Pool/prewarm nếu thử phải là nhánh
+rootfs/CoW/1vCPU/2048MiB/two probes/noLLM. Quiet screen đủ5cặp đạtgate4/5win/23.99%median; fullcũ bịdừngvậnhành.
+[Full3cặp cùng phiên mới](../../results/trial/exp2/quiet_console_resumed_20261027/README.md)
+kiểm readiness/pause/retrans/RSS, không dùng boot-only thay Nfull. Pool/prewarm nếu thử phải là nhánh
 kiến trúc riêng, không gọi coldboot. Sau khi hiểu null noise mới mở so relay/VM
 cùng workload; không thêm cơ chế chuyển state chỉ vì KS chưa đạt.
 
@@ -91,7 +101,9 @@ không chọn; PHONE audit toàn bộ cho thấy lặp. [Bài học](../lessons-
 **Đề xuất.** Typed validator + deterministic entity registry: chỉ sửa field sai
 kiểu/trùng quá mức, giữ mapping trong document, seed theo doc/entity. So raw hybrid,
 typed repair và Faker trên cùng holdout900ID; báo model retention, type validity,
-PHONE unique, entity consistency và FC/CC/SS. Chưa triển khai registry/entropy repair;
+PHONE unique, entity consistency và FC/CC/SS. Typed/entity đã sinh hậu xử lý đủ2×1000×3models, GPU chấm/pull/import đủ.
+Qualityaudit/pairedholdout đãxong: PHONEsurfaceunique vẫn còncollisiondigits,
+phải sửa canonicalkeys ởphươngán mới, chưa chọn thêmofficial.
 không dùng Faker thay hết rồi gọi LLM thuần, không sửa metric.
 
 ## 6. Phép đo → kết luận: kiểm null, scope và phần cứng
@@ -121,4 +133,19 @@ Thứ tự đề xuất: khóa thiết kế và coverage → đo source/arrival 
 publish-call/socket-write để quy scheduling → thử event loop duy nhất, rồi kiểm
 GSO1+shaper headroom ở H2. Giữ workload, offered load, IDS và metric giống đối chứng;
 N>=3 cặp mới cho mỗi kỹ thuật, báo mọi window/gap/D/p, không chỉ p cao. Các bước
-publish instrumentation, một event loop và headroom **chưa triển khai/chưa chạy**.
+publish instrumentation, một event loop và headroom đã triển khai/chạy đầy đủ;
+MQTTdeadline refinement, qualityaudit và Exp4loadcurve đã hoàn tất;
+trạng thái thực theohandover. Không gọi cơ chế đãđo thành đềxuất chưa triển khai.
+
+## 8. Chốt kiểm nghiệm và hướng thay đổi pipeline
+
+Native-ns đã kiểm9run:354/2052verdict đổi khi floor-us cùngpacket nhưng cảhai0/3KS;
+không đổi resolution để đạtp. Quietfull3cặp giảmreadiness24.75%, QEMURSS+10.55%.
+CanonicalPHONE đủ2×1000×3model/audit/scoring: hếtcollisionPHONE/EMAIL theo khóa đã
+khai báo; macro gầnentityv1, không chứng minh LLM vượtFaker. MQTTordinalaudit45run
+bịguard loại do TCPpacketization; chưa đủ attribution tầng jitter.
+
+Các thay đổi pipeline có mục tiêu an toàn/hiệu quả riêng nằm trong
+[3đềxuất và kế hoạch](pipeline-safety-references-20261027.md). Căn cứ paper/source,
+threat model, baseline/ablation, fault scenarios và safety/availability/cost metrics
+đều đã ghi. **Chưa code/test** các module này theo yêu cầu kết phiên.

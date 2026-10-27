@@ -12,6 +12,8 @@ Nhãn: **Xác minh** = nguồn nói trực tiếp; **Suy luận** = cách diễn
 
 - Ba flow riêng: SSH trong TLS qua stunnel, HTTP/2 qua nginx, MQTT liên tục.
   Snort kích hoạt MIGRATE khi qua packet 100; Ryu đổi OpenFlow sang honeypot.
+  Tiêu đề gồm encrypted **và adaptive-window**, không nói MQTT bắt buộc TLS.
+  Rebuild MQTT dùng mosquitto/Paho TCP1883 không TLS; không gọi nhánh này là MQTT/TLS.
 - Đo từ phía Attacker: RTT, throughput, retransmissions; KS dùng
   **inter-packet intervals**, không nói dùng RTT cho KS.
 - Cụm nguyên văn: “every 500 inter-packet intervals”; phép thử **two-sample
@@ -241,3 +243,12 @@ quy ước rebuild và phần chưa biết; có D thực tế, công thức ECDF
 hai mẫu, thư viện/version/tham số, exact/asymp/null assumptions. Giữ audit32.937
 phép trước ở phần5 như lịch sử, không gộp thành N mạng mới. Bài không đủ thông tin
 chọn duy nhất pre/post hay control, 500/mẫu hay tổng; không kết luận tác giả sai.
+
+## 7. Kiểm độ phân giải capture — 2026-10-27
+
+[Native-ns9run](../../results/trial/exp1_tls/timestamp_ns_20261027/README.md) giữ cùng
+packet records/timebounds/500IPI; floor-us làm354/2052windowverdict đổi, nhưng cảns
+vàus đều0/3primaryKS. Đây là ảnh hưởng lượng tử hóa, chưa là lỗi công thức hoặc
+bằng chứng tác giả dùng resolution nào. Controls cũng trượt; không sửa primary.
+Precision không bảo đảm accuracy/hardwaretimestamps. Kiểmnghiệm không xác nhận
+hai mẫu/windowaggregation của tác giả vì paper/upstream chưa cung cấp đặc tả đó.

@@ -44,3 +44,25 @@ Khôi phục chọn lọc từ private Release backup-2026-10-24, xác minh chun
 18/18 control PCAP khớp backup, không ghi đè file có sẵn. Chỉ tải7chunk cần thiết.
 [Eligibility](../../results/trial/exp1_tls/ks_sampling_20261027/backup_eligibility.json),
 [receipt](../../results/trial/exp1_tls/ks_sampling_20261027/restore_report.json).
+
+
+## 2026-10-27 phiên08:28 — quyền sở hữu preflight
+
+Mini broker/feeder chạy bằngroot trongcontainer đã tạo parent sessionfolder rootowned;
+wrapperhost không mởcommand.log/conditions.json. Chưa chạy traffic thực nghiệm.
+Chown đúngprojectfolder vềuid/gid1000 qua rcd-lab rồi launch lại thànhcông.
+Log: results/logs/operation/pipeline_resume_20261027/preflight_owner_failure.log.
+Đây là quyềnfile vận hành, không phải thất bại kỹ thuật singleloop hoặc KS.
+
+## 2026-10-27T11:03:06+07:00 — user yêu cầu dừng ngay
+
+Dừng queue/worker và Docker RCD giữa phase, giữ partial. Không coi là lỗi kỹ thuật.
+[Receipt](../../results/logs/operation/pipeline_resume_20261027/immediate_stop.json);
+trạng thái/việc còn lại tại [handover](handover.md).
+
+## 2026-10-27 13:40 — kết nối Kaggle mặc định bị timeout
+
+wwwHTTPS200, api mặc địnhconnecttimeout; curlIPv4apiHTTP404 nhanh và SDKquota/
+introspection với AF_INET hoàn tất<1s. Chưa quy nguyên nhân sâu choISP/IPv6.
+Fallback chỉtheoprocessKaggle, khôngsửaDNS/IPv6toànmáy hoặcpackage. Khônglỗi
+thuậttoán/CLI, khôngđưa vào technicalfailures. [Quota bounded probe](../../results/logs/operation/session_resume_20261027_1329/kaggle_quota_ipv4.json).

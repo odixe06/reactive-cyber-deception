@@ -6,6 +6,8 @@ cầu 25/10. Mỗi phương án có cohort/root riêng, ghi rõ kỹ thuật ngo
 trộn điểm với baseline. Toàn bộ thử nghiệm và cách chọn tại
 [results-trial.md](results-trial.md) (dữ liệu `results/trial/`).
 
+Phiên27/10 hoàn tất thêm các cohorttrial nhưng không chọnofficial mới; [kết quả và Notion](results-trial.md). Các module an toàn bổ sung mới chỉ là đềxuất/kếhoạch.
+
 **Chưa tái lập đầy đủ mọi experiment.** Exp2 có phương án startup gần/tốt hơn
 mốc hình; Gemini có bộ điểm gần bài. TLS còn trượt KS; CPU/RAM tuyệt đối của
 Exp1/Exp4 chưa đối chiếu tương đương, Exp4 là cgroup thay Pi thật. Exp1 không mã

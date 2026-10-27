@@ -264,3 +264,24 @@ cùng lúc. Profile tùy chọn `--profile-processes` ghi PID/name/CPU, không a
 
 Dùng `PYTHONPATH=.` và `/home/odixe/Tools/miniconda3/envs/rcd/bin/python`.
 Raw PCAP có thể thiếu ở checkout mới; kiểm manifest/receipt trước audit.
+
+## Hồ sơ kiểm nghiệm chốt 2026-10-27
+
+[Trial map](results-trial.md), [Notion/files](operation/notion-publication-20261027/README.md)
+và [handover](operation/handover.md) là điểm vào. Các runner cohort mới giữ source
+và output cố định; **không chạy lại đè lên raw/partial**. Muốn replicate, tạo
+rootcohort mới, ghi source/config/imagehash và giữ cùng đối chứng; không xóa dữ liệu
+cũ để chạy tiếp. Dùng `scripts/isolated_trial.py` + systemd-inhibit, không phân tích
+PCAP/BERT/build/fulltests cạnh phép đo mạng/boot. Không áp WSLclock/NTP lên native.
+
+Chỉ audit từ dữ liệu đã có (không tạo traffic):
+
+```bash
+PYTHONPATH=. /home/odixe/Tools/miniconda3/envs/rcd/bin/python -m pytest -q tests scripts/kaggle
+PYTHONPATH=. /home/odixe/Tools/miniconda3/envs/rcd/bin/python scripts/audit_canonical_entity_20261027.py --scores
+```
+
+Notion exporter chỉ tạo payload/ZIP, không tự ghi ứng dụng. Khi cập nhật Notion,
+dùngmanifestID để fetch/update, giữ childpages và kiểm attachment. Các module
+admission/artifactgate/containment mới **chưa thực nghiệm**, kế hoạch riêng ở
+[research](analysis/pipeline-safety-references-20261027.md), không gọi proposal là test.

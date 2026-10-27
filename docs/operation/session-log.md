@@ -1,5 +1,46 @@
 # Nhật ký phiên
 
+## 2026-10-27 — chốt phiên và xuất Notion
+
+Hoàn tất quietfull6run,native-ns9run,loadcurve30run,canonicalExp3GPU/scoring/audit,
+MQTTordinal45runnegativefinding;105testsPASS. Không chọnofficialmới; kết quả và
+tradeoffs ởREADME/lessons. Research3pipelineproposal chỉkếhoạchNOTRUN.
+Notion83trial+3proposal,89/89pageđọcbackđạt; ZIPcompact/rawindex/PDF/primaryrefsđủ.
+KhôngcóworkerRCD/cloud đangchạy, khôngmở thửnghiệm mới. Source/docs sẽđược
+commit/pushprivate ởbướckếtphiên; trạngthái chuẩn ởhandover.
+
+## 2026-10-27 — tiếp phiên sau dừng ngay11:03
+
+Đọc handover, xác nhậnqueuecũ đãdừng; user mởDocker. Fulltests101pass,
+canonicalregression táihiện formatcollision vàfix→103pass. Exp3auditcũfull/900ID
+xong; PHONEsurfacekey còncollision, đãthêm canonicaltrial/auditPASS đủ6000docs.
+Quietfull6run mới đủPCAPgates/clock, readiness−24.75%/QEMURSS+10.55%, giữtrial.
+H2native-ns preflightPASS rồi hoàn tất9run; trạng thái kết phiên ở
+[handover](handover.md). Không tác động Mobihet; Git được chốt ở mục kết phiên.
+
+
+## 2026-10-27T11:03:06+07:00 — dừng ngay theo user
+
+Đã ngắt queue/worker/Docker RCD, không tiếp test/phân tích/Git. H2 vàMQTT cohorts
+đã xong; quietfull/Exp3audit cần kiểm partial. [Bàn giao](handover.md).
+
+
+## 2026-10-27 — nâng tooling Kaggle theo steering owner
+
+Nâng cảrcd/nckh2.2.4→2.2.5, dependencykhác giữnguyên; pins vàskill/helperhai
+dựán cậpnhật. Sửa historicalversionlost trongpullhelper;93testsRCD/29mỗicâyMobihet.
+APIquota/statushai envPASS, pullqualityv1 exit0/26file,globalcredentials giữ.
+[Bằng chứng/bài học](kaggle-cli-upgrade-20261027.md). H2pauseởranhgiớiđo rồiđãresume.
+
+
+## 2026-10-27 từ08:28 UTC+7 — tiếp pipeline timing/headroom
+
+- User tiếp phiên; đọc CONTEXT/handover/lessons, Docker user đã bật sau reboot.
+- Repro KS MQTT cũ đỏ; thêm probes buffered và nhánh một vòng lặp, preflight thật
+  hai mode đều5publish/write/done,89tests pass. Khóa root mới, bắt đầu18run tuần tự.
+- H2headroom4arm đã khóa thiết kế/chuẩn bị flags, chưalaunch. Trạng thái mới nhất
+  và lệnh kiểm/resume trong handover; không suy đủrun từ kế hoạch.
+
 ## 2026-10-27 01:43–07:27 UTC+7 — pacing, MQTT, audit KS và dừng phiên
 
 - Đọc handover/PDF, tái hiện KS cũ, phân tích trước can thiệp. H2factorial12 lượt,

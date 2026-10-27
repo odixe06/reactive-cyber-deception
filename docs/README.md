@@ -12,6 +12,7 @@ artefact tương ứng, kỹ thuật ngoài bài tại [deviations.md](deviation
 |---|---|
 | [operation/handover.md](operation/handover.md) | **Bàn giao**: trạng thái lúc dừng phiên, việc đang chạy, việc tiếp theo, việc tay |
 | [operation/kaggle-runs.md](operation/kaggle-runs.md) | Sổ kernel Kaggle dự án đã push |
+| [operation/kaggle-cli-upgrade-20261027.md](operation/kaggle-cli-upgrade-20261027.md) | Nâng CLI hai env, tương thích helper/skill RCD và Mobihet |
 | [operation/incidents.md](operation/incidents.md) | Sự cố vận hành; tách khỏi lỗi kỹ thuật |
 | [operation/restart.md](operation/restart.md) | Lệnh kiểm tra / khởi động lại |
 | [operation/session-log.md](operation/session-log.md) | Nhật ký các phiên |
@@ -43,3 +44,7 @@ Thông số Pi4/1.5–1.8GHz và giới hạn mô phỏng: [pi4-hardware-profile
 - [Cải tiến theo pipeline, lý thuyết và bằng chứng](analysis/pipeline-improvements-20261027.md).
 
 - [Audit KS: năm câu hỏi, công thức và kiểm nghiệm](analysis/ks-sampling-audit-20261027.md).
+
+- [Đề xuất thay đổi pipeline và references](analysis/pipeline-safety-references-20261027.md) —3moduleNOTRUN,threatmodel/đối chứng/kế hoạch.
+- [Notion publication và kiểm chứng](operation/notion-publication-20261027/README.md) —83trial+3proposal,PDF/files/manifest.
+- [Nguồn PDF tham khảo và checksum](paper/references/manifest.json).

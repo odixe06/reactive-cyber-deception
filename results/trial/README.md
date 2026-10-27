@@ -4,6 +4,26 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 
 | Thư mục | Thí nghiệm | Thời gian | Sai / thử điều gì |
 |---|---|---|---|
+| `exp2/quiet_console_resumed_20261027/` | Exp2 full mới | 2026-10-27 | 3cặp/đủchức năng, readiness−24.75%/QEMURSS+10.55%; giữtrial |
+| `exp3/entity_normalized_repair_20261027/` | Exp3 quality | 2026-10-27 | CanonicalPHONEownerkeys sửa formatcollision; phươngán riêng, audit trướcchấm |
+| `exp1_tls/mqtt_interval_decomposition_20261027/` | MQTT diagnostic | 2026-10-27 | Ghép trace/seq/len, tách jitter theo interval; prereg trước audit, khôngthayprimary |
+| `exp1_tls/mqtt_thread_trace_20261027/` | MQTT scheduling | 2026-10-27 | Buffered socket/publish probes; threaded control đủ9run,0/3primary |
+| `exp1_tls/mqtt_single_loop_20261027/` | MQTT scheduling | 2026-10-27 | Một event loop; đủ9run,1/3primary; giữtrial |
+| `exp1_tls/mqtt_deadline_control_20261027/` | MQTT deadline | 2026-10-27 | Poll-before/default slack, fresh control; xemhandover |
+| `exp1_tls/mqtt_poll_after_20261027/` | MQTT deadline | 2026-10-27 | Poll sau publish, giữ default timer slack; xemhandover |
+| `exp1_tls/mqtt_poll_after_slack_20261027/` | MQTT deadline | 2026-10-27 | Poll sau publish + timer slack1ns; xemhandover |
+| `exp1_tls/headroom_control_20261027/` | H2 queue | 2026-10-27 | Không returnTBF;3rep,0/3primaryKS |
+| `exp1_tls/headroom_0_20261027/` | H2 queue | 2026-10-27 | Source/return52Mbit; pathqueue~11–18ms,0/3primary |
+| `exp1_tls/headroom_05_20261027/` | H2 queue | 2026-10-27 | Return54.6Mbit; bỏqueue dư nhưngKS0/3 |
+| `exp1_tls/headroom_10_20261027/` | H2 queue | 2026-10-27 | Return57.2Mbit; bỏqueue dư nhưngKS0/3 |
+| `exp1_tls/timestamp_ns_20261027/` | H2 measurement | 2026-10-27 | 9run/3rep;354/2052verdictflip,ns/us đều0/3KS |
+| `exp2/quiet_console_20261027/` | Exp2 boot | 2026-10-27 | Quiet-console screen5pairs, full chỉnếu đạtgate; trạngtháihandover |
+| `exp3/typed_repair_20261027/` | Exp3 quality | 2026-10-27 | Chỉ thay field fail typecheck bằngseededFaker; full2×1000/model |
+| `exp3/entity_repair_20261027/` | Exp3 quality | 2026-10-27 | Typed + sourceentity registry PHONE/EMAIL; full2×1000/model |
+| `exp3/quality_eval_20261027/` | Exp3 shared scoring | 2026-10-27 | PrivateGPU scorer và matchedhybrid/Fakercontrols; đủ20CSV×1000 |
+| `exp4/loadcurve_hping_20261027/` | Exp4 offered load | 2026-10-27 | 12runhping/đủchức năng/liveDAQ0drop; giữtrial |
+| `exp4/loadcurve_deadline_20261027/` | Exp4 offered load | 2026-10-27 | 12rundealine/rate sát hơn nhưngCPU khônggiảmđồngđều; giữtrial |
+| `exp4/loadcurve_normal_20261027/` | Exp4 normal reference | 2026-10-27 | 6normal/placebo,đủchức năng/liveDAQ0drop, khôngnhânđôiN |
 | `exp1_tls/mqtt_nagle_control_20261027/` | MQTT | 2026-10-27 | Matchedfastpath/compat, publisheroption0; instrumentgiốngtreatment |
 | `exp1_tls/mqtt_nodelay_20261027/` | MQTT | 2026-10-27 | Chỉ publisherTCP_NODELAY1, kiểm packetization trước KS, rate/QoS/payload giữ |
 | `exp1_tls/packet_baseline_20261027/` | TLS packet pacing | 2026-10-27 | Đối chứng FQ nguồn hiện tại; chỉ thêm chẩn đoán giống mọi nhánh. |

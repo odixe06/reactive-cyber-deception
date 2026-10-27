@@ -1,0 +1,13 @@
+return link
+qdisc tbf 1: root refcnt 17 rate 52Mbit burst 1539b lat 400ms 
+ Sent 269305547 bytes 177890 pkt (dropped 0, overlimits 529539 requeues 0) 
+ backlog 1230882b 813p requeues 0
+qdisc netem 10: parent 1:1 limit 1000 delay 150ms
+ Sent 269307061 bytes 177891 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 1230882b 813p requeues 0
+frontend
+qdisc fq 801c: root refcnt 17 limit 10000p flow_limit 100p buckets 1024 orphan_mask 1023 quantum 3028b initial_quantum 15140b maxrate 52Mbit low_rate_threshold 550Kbit refill_delay 40ms timer_slack 10us horizon 10s horizon_drop 
+ Sent 270547029 bytes 178710 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 7570b 5p requeues 0
+  flows 7 (inactive 6 throttled 1) next_packet_delay 116us
+  gc 0 highprio 0 throttled 178648 latency 11.4us

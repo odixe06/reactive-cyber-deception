@@ -1,0 +1,15 @@
+# Matched control: identical public forwarding, no backend transfer.
+mode: reactive
+react: false
+protected:
+  - {ip: 10.0.0.1, mac: "00:00:00:00:00:01", port: 1, asset: victim1}
+honey_ports: [2]
+ids_port: 4
+on_repeat_alert: ignore
+cia_map: {MIGRATE: C}
+default_pillar: C
+clone: {enabled: false}
+stable_frontend_fastpath: true
+migrate: {enabled: true, stable_frontend: true, url: "http://lab:8082/migrate", timeout_s: 60}
+metrics_dir: /data/metrics
+sample_period_s: 0.2

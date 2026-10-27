@@ -10,4 +10,7 @@ sed -i "s#local.rules#active.rules#" /etc/rcd/snort.conf
 mkdir -p /data/pcap
 tcpdump -i "$IFACE" -U -w "/data/pcap/post_collector_$(date +%Y%m%d_%H%M%S).pcap" >/dev/null 2>&1 &
 echo "ids: snort on $IFACE with $RULES"
-exec snort -q --daq afpacket -i "$IFACE" -A unsock -l /tmp -c /etc/rcd/snort.conf -k none
+# Opt-in trial instrumentation: startup/final DAQ counters, no per-packet stdout.
+QUIET=(-q)
+if [ "${IDS_VERBOSE_STATS:-0}" = 1 ]; then QUIET=(); fi
+exec snort "${QUIET[@]}" --daq afpacket -i "$IFACE" -A unsock -l /tmp -c /etc/rcd/snort.conf -k none

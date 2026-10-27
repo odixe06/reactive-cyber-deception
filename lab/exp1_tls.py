@@ -175,7 +175,11 @@ def workload(a, proto, out, seconds):
                f"https://10.0.0.1:8443/blob.bin > {out}/client.log 2>&1")
     else:
         nodelay = " --nodelay" if os.environ.get("RCD_MQTT_NODELAY") == "1" else ""
-        cmd = f"timeout {seconds} python3 /work/rcd/netexp/mqtt_feed.py --seconds {seconds - 2}{nodelay} > {out}/client.log 2>&1"
+        single_loop = " --single-loop" if os.environ.get("RCD_MQTT_SINGLE_LOOP") == "1" else ""
+        timing = f" --timing-out {out}/publish_timing.csv" if os.environ.get("RCD_MQTT_TIMING") == "1" else ""
+        poll_after = " --poll-after-publish" if os.environ.get("RCD_MQTT_POLL_AFTER") == "1" else ""
+        slack = " --low-timer-slack" if os.environ.get("RCD_MQTT_LOW_SLACK") == "1" else ""
+        cmd = f"timeout {seconds} python3 /work/rcd/netexp/mqtt_feed.py --seconds {seconds - 2}{nodelay}{single_loop}{timing}{poll_after}{slack} > {out}/client.log 2>&1"
     return a.popen(["bash", "-c", cmd])
 
 

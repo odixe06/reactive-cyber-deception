@@ -44,6 +44,11 @@ def main():
     ap.add_argument("--packet-return", action="store_true", help="trial: one-frame TBF above receiver-side netem")
     ap.add_argument("--packet-diagnostics", action="store_true", help="trial: capture frontend egress and verify link/offload/qdisc state")
     ap.add_argument("--mqtt-nodelay", action="store_true", help="trial: disable Nagle only at MQTT publisher")
+    ap.add_argument("--mqtt-single-loop", action="store_true", help="trial: MQTT network and publish in one thread")
+    ap.add_argument("--mqtt-timing", action="store_true", help="trial: collect buffered publisher/socket timing")
+    ap.add_argument("--mqtt-poll-after", action="store_true", help="trial: move network polling after publisher deadline")
+    ap.add_argument("--mqtt-low-slack", action="store_true", help="trial: set publisher timer slack to 1 ns")
+    ap.add_argument("--return-headroom", type=float, default=0., help="trial: return TBF capacity margin, fraction above source rate")
     cc = ap.add_mutually_exclusive_group()
     cc.add_argument("--bbr", action="store_true", help="trial: BBR congestion control on all endpoint namespaces")
     cc.add_argument("--bbr-public-only", action="store_true", help="trial: BBR only on fixed frontend and attacker; restored backend CC unchanged")
@@ -56,7 +61,17 @@ def main():
         ap.error("packet trials require H2 and --fq-source-only")
     if args.mqtt_nodelay and args.proto != "mqtt":
         ap.error("--mqtt-nodelay requires MQTT")
+    if (args.mqtt_single_loop or args.mqtt_timing or args.mqtt_poll_after or args.mqtt_low_slack) and args.proto != "mqtt":
+        ap.error("MQTT timing/single-loop requires MQTT")
+    if args.mqtt_poll_after and not args.mqtt_single_loop:
+        ap.error("--mqtt-poll-after requires --mqtt-single-loop")
+    if args.return_headroom < 0 or (args.return_headroom and not args.packet_return):
+        ap.error("nonnegative --return-headroom requires --packet-return")
     os.environ["RCD_MQTT_NODELAY"] = str(int(args.mqtt_nodelay))
+    os.environ["RCD_MQTT_SINGLE_LOOP"] = str(int(args.mqtt_single_loop))
+    os.environ["RCD_MQTT_TIMING"] = str(int(args.mqtt_timing))
+    os.environ["RCD_MQTT_POLL_AFTER"] = str(int(args.mqtt_poll_after))
+    os.environ["RCD_MQTT_LOW_SLACK"] = str(int(args.mqtt_low_slack))
     os.environ["RCD_SERIAL_RATE"] = str(int(args.serial_rate))
     if args.serial_rate:
         os.environ["RCD_DUPLEX_RATE"] = "1"
@@ -123,7 +138,7 @@ def main():
             # gates their departure with a bucket holding about one full frame.
             # 1540 avoids tc's integer rate/time rounding below a 1514-byte frame.
             subprocess.run(["tc", "qdisc", "replace", "dev", "s1-eth3", "root", "handle", "1:",
-                            "tbf", "rate", RATE[args.proto], "burst", "1540", "limit", "2600000"], check=True)
+                            "tbf", "rate", f"{52*(1+args.return_headroom):g}mbit", "burst", "1540", "limit", "2600000"], check=True)
             subprocess.run(["tc", "qdisc", "add", "dev", "s1-eth3", "parent", "1:1", "handle", "10:",
                             "netem", "delay", args.delay, "limit", "1000"], check=True)
         if args.single_segment:
@@ -215,11 +230,19 @@ def main():
                        "single_segment": args.single_segment, "packet_return": args.packet_return,
                        "packet_diagnostics": args.packet_diagnostics,
                        "mqtt_nodelay": args.mqtt_nodelay,
+                       "mqtt_single_loop": args.mqtt_single_loop, "mqtt_timing": args.mqtt_timing,
+                       "mqtt_poll_after": args.mqtt_poll_after, "mqtt_low_slack": args.mqtt_low_slack,
+                       "return_headroom": args.return_headroom,
                        "client_exit": client.returncode, "method": "stable_tcp_proxy_criu",
                        "outside_paper": ["permanent TCP relay", "private switch", "CRIU backend transfer"]
                            + (["frontend gso_max_segs=1"] if args.single_segment else [])
-                           + (["receiver TBF 52mbit burst1540 before delayed child dequeue"] if args.packet_return else [])
-                           + (["MQTT publisher TCP_NODELAY"] if args.mqtt_nodelay else [])}, fh, indent=2)
+                           + ([f"receiver TBF {52*(1+args.return_headroom):g}mbit burst1540 before delayed child dequeue"] if args.packet_return else [])
+                           + (["MQTT publisher TCP_NODELAY"] if args.mqtt_nodelay else [])
+                           + (["MQTT same-thread network loop"] if args.mqtt_single_loop else [])
+                           + (["buffered publish/socket timing"] if args.mqtt_timing else [])
+                           + (["network poll after publish"] if args.mqtt_poll_after else [])
+                           + (["publisher timer slack 1ns"] if args.mqtt_low_slack else [])
+                           + ([f"return shaper headroom {args.return_headroom:.0%}"] if args.return_headroom else [])}, fh, indent=2)
     finally:
         if relay:
             try:

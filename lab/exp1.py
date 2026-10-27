@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 import socket
+import signal
 import subprocess
 import sys
 import time
@@ -79,7 +80,7 @@ def main():
     ap.add_argument("--sat-interval", type=float, default=0.01, help="ping interval per saturator (s)")
     ap.add_argument("--sat-preload", type=int, default=25, help="closed mode: echo requests kept in flight per host")
     ap.add_argument("--icmp-fastpath", action="store_true", help="trial: forward background ICMP in OVS and mirror it to IDS")
-    ap.add_argument("--sat-mode", choices=["ping", "flood", "closed"], default="closed",
+    ap.add_argument("--sat-mode", choices=["ping", "flood", "closed", "paced"], default="closed",
                     help="ping: iputils ping -i; flood: hping3 --icmp -i u<sat-interval in us> (open loop, "
                          "sat-interval 0 = --flood); closed: ping -f -l <sat-preload> (closed loop, "
                          "steady queue at the controller)")
@@ -95,6 +96,21 @@ def main():
     ctrl_ip = socket.gethostbyname("controller")
     subprocess.run("mn -c >/dev/null 2>&1", shell=True)
     net, s1, h1, h2, attackers, sats = build(args, ctrl_ip)
+    paced = []
+
+    def stop_paced():
+        for proc, log in paced:
+            if proc.poll() is None:
+                proc.send_signal(signal.SIGINT)
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+                log.write("Paced sender required forced stop; output must be inspected.\n")
+            log.close()
+        paced.clear()
+
     try:
         net.start()
         add_ids_port()
@@ -115,7 +131,13 @@ def main():
         h2.cmd(f"python3 {TOOLS}/echo_server.py --bind 10.0.0.1 --log {args.out}/honey.csv &")
         time.sleep(3)  # servers listening, Snort attached to ids0
         for h in sats:
-            if args.sat_mode == "closed":
+            if args.sat_mode == "paced":
+                log = open(f"{args.out}/{h.name}_paced.log", "w")
+                proc = h.popen(["python3", f"{TOOLS}/icmp_paced.py", "--target", "10.0.0.1",
+                    "--interval", str(args.sat_interval), "--payload", str(args.sat_payload),
+                    "--out", f"{args.out}/{h.name}_paced.json"], stdout=log, stderr=subprocess.STDOUT)
+                paced.append((proc, log))
+            elif args.sat_mode == "closed":
                 h.cmd(f"ping -q -f -l {args.sat_preload} 10.0.0.1 > {args.out}/{h.name}_ping.txt 2>&1 &")
             elif args.sat_mode == "flood":
                 rate = f"-i u{int(args.sat_interval * 1e6)}" if args.sat_interval > 0 else "--flood"
@@ -133,6 +155,7 @@ def main():
                  for a in attackers]
         for p in procs:
             p.wait()
+        stop_paced()
         for h in sats:
             h.cmd("pkill -INT ping; pkill -INT hping3")
         for a in attackers:
@@ -147,6 +170,7 @@ def main():
         subprocess.run(f"ovs-ofctl -O OpenFlow13 dump-flows s1 > {args.out}/flows.txt; "
                        f"ovs-ofctl -O OpenFlow13 dump-ports s1 > {args.out}/ports.txt", shell=True)
     finally:
+        stop_paced()
         for h in (h1, h2):
             h.cmd("pkill -f echo_server.py")
         net.stop()

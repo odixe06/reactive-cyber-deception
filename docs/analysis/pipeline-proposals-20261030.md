@@ -1,0 +1,82 @@
+# Pipeline mới 2026-10-30: lý do, tiêu chí đánh giá và trạng thái
+
+Quyết định phạm vi: [decisions](../decisions.md) dòng 2026-10-30. Kế hoạch gốc P1–P3 và references
+R1–R7: [pipeline-safety-references](pipeline-safety-references-20261027.md). Trạng thái chạy chỉ ở
+[handover](../operation/handover.md). Mọi module nằm sau flag, mặc định tắt; official không đổi.
+
+## 1. Tiêu chí đánh giá: vì sao cần thêm và thêm gì
+
+Metric của bài (Table 2, KPI#1/#2, FC/CC/SS) chỉ đo **giống thật/hiệu năng**. Các pipeline mới
+thêm quyết định chấp nhận/từ chối, nên cần thêm metric **an toàn/khả dụng/chi phí**. Đồng thời vẫn
+giữ metric bài để phát hiện hồi quy.
+
+| Khâu | Metric bài (giữ, so hồi quy) | Metric thêm | Vì sao thêm (bằng chứng) |
+|---|---|---|---|
+| Exp1 TLS | ΔRTT, ΔTh, retrans, mọi KS p>.10, noRST | KS-placebo, KS-local, effect-D, frontend sensitivity ([định nghĩa](ks-root-cause-20261030.md#hệ-quả-cho-đánh-giá-pipeline-mới)) | control-vs-control trượt 30%; tiêu chí mọi cửa sổ có P(đạt)≈0 ở H2/SSH dưới null |
+| Exp2 clone | KPI#2 readiness, RSS, alert100/cut101, noRST | spawn/op, peak active+reserved, orphan, 409/503 có cấu trúc, benign completion, \|cut−101\|, RTTmax | harness A tạo 32 QEMU cùng tên/31 orphan; async trial cut 122–128 |
+| Exp2/3 deploy | — | escape rate fixture, false reject, doc/asset acceptance, attestation hash trong guest | A lọt 13/13 fixture; faithful Llama 100% asset fail-closed |
+| Isolation | — | unauthorized connect/bytes tới canary, readiness hợp lệ, overhead | A: clone tới API manager và SSH victim qua mgmt0 |
+| Exp3 chất lượng | FC/CC/SS | detectability AUC (classifier thật-vs-giả), type/entity/uniqueness | Faker-style ngang LLM trên FC/CC/SS nên bộ metric đã bão hòa |
+
+Quy tắc chung: ngưỡng invariant (orphan=0, escape=0, unauthorized=0) là quy định module; ngưỡng
+overhead khóa trước mỗi cohort; N≥3 lặp/cặp, đảo thứ tự; báo mọi lần fail.
+
+## 2. P1–P3: bổ sung "rút ra từ thử nghiệm nào"
+
+| Đề xuất | Bằng chứng nguồn gốc (trước 30/10) | Bằng chứng mới 30/10 | Trạng thái |
+|---|---|---|---|
+| P1 admission/reservation/idempotency | Exp2 boot ~3.9 s blocking (official ACK) tạo cửa sổ race; Exp1 ca two/seq có nhiều alert; controller timeout 120 s; source nhả lock trước boot | [Harness](../../results/trial/pipeline/p1_clone_admission_20261030/README.md): A khuếch đại 32 req → 32 QEMU cùng tên, 31 orphan; C 1 spawn, peak≤2, 409, 0 orphan | Harness xong; KVM pilot + full Exp2 chờ Docker |
+| P2 artifact gate | Exp3 faithful placeholder (Llama 504–530, Qwen 845–862), trùng NAME; repair chỉ offline; guest fail-open 2 s | [Fixture + offline](../../results/trial/pipeline/p2_artifact_gate_20261030/README.md): A lọt 13/13, B 0/13; hybrid 100% qua, faithful Llama 0% asset deploy được | Xong phần offline; pilot attestation chờ Docker |
+| P3 mgmt/egress isolation | Source: manager 0.0.0.0:8081, mgmt0 chung victim+clone; Exp2 decoy có SSH thật | [Harness netns](../../results/trial/pipeline/p3_mgmt_isolation_20261030/README.md): A 8/8 unauthorized, B 0/8, readiness 3/3 | Harness xong; probe VM thật chờ Docker |
+
+## 3. Pipeline mới đề xuất thêm
+
+### P4 — Exp2: async handover + restore snapshot (nhánh kiến trúc riêng)
+
+**Rút ra từ:** blocking official có RTTmax ~3.93 s, tức attacker thấy khoảng dừng. Async trial
+2026-10-26 có RTTmax ~159 ms nhưng cut ở gói 122–128, trễ vì victim phục vụ tiếp trong lúc boot.
+Quiet console/direct kernel chỉ giảm readiness 24–34%, sàn coldboot vẫn ~2.9 s. Tức là coldboot
+đặt giới hạn dưới cho \|cut−101\| khi chạy async. Restore một VM đã boot sẵn (phương án (c)
+"suspended machine" bài có cân nhắc) nhắm readiness <1 s: latency phẳng như Fig. 5 mà cut vẫn gần 101.
+
+**Thiết kế:** snapshot golden sau khi dịch vụ sẵn sàng (QEMU `migrate` ra file hoặc internal
+snapshot); clone = overlay CoW + `-incoming`; honeydata hot-plug sau restore (bắt buộc đi qua P2
+gate và attestation). Đồng bộ đồng hồ guest ngay sau restore.
+
+**Tiêu chí:** readiness, \|cut−101\|, RTTmax/p99 trong lúc clone, noRST/retrans, RSS/disk,
+offset đồng hồ guest sau restore, attestation honeydata, và bảng secret dùng chung giữa các clone
+(machine-id, entropy seed, SSH host key). Đối chứng: blocking_ack official và async coldboot cùng phiên.
+**Rủi ro:** tái dùng state giữa clone; không còn là coldboot nên phải báo riêng, không trộn KPI#2.
+
+### E2-combo — Exp2 giữ coldboot: tổ hợp các kỹ thuật đã hiệu quả
+
+**Rút ra từ:** ACK splitting (retrans 4→0, đã official), quiet console (−24.75% readiness, RSS
++10.55%), direct kernel (TB nhanh hơn nhưng RSS tăng, không đều), mask/repack (−33.8%). Từng kỹ
+thuật được đo riêng, **tương tác chưa đo**. Thiết kế factorial 2×2 (direct × quiet), cố định
+ACK + mask/repack + CoW + 2048 MiB/1 vCPU, N=3 cặp/ô, đảo thứ tự. Chọn theo readiness **và** RSS,
+không chỉ theo thời gian. Cộng P1 `full` + P3 policy để kiểm hồi quy chức năng.
+
+### P5 — Exp3: bộ kỹ thuật honeydata kết hợp + metric detectability
+
+**Rút ra từ:** hybrid fields/sentence-style là phương án duy nhất có FC/CC cao và 0 placeholder
+trên mọi model. Canonical entity registry sửa PHONE collision. P2 cho thấy chỉ hybrid deploy được
+an toàn. Faker-style control ngang LLM trên FC/CC/SS. Combo = hybrid + canonical entity + P2 gate.
+**Bằng chứng mới 30/10 ([trial](../../results/trial/exp3/detectability_20261030/README.md)):**
+classifier thật-vs-giả tách được mọi nguồn (AUC≈1), đặc trưng là *định dạng giá trị*. Format
+fidelity: hybrid official vẫn có 39–41% giá trị khuôn mẫu, SĐT khác nhau 16–30%; canonical còn
+13–19% và 52–73%; Faker 1.4% và 96%. Vì vậy combo thêm bước **sinh giá trị theo chữ ký định dạng**:
+mỗi trường lấy chữ ký (mã quốc gia, nhóm chữ số, tiền tố `EMP-`/`DOC-`, kiểu domain) từ giá trị gốc
+cùng loại, sinh giá trị mới khớp chữ ký và loại danh sách khuôn mẫu (555/1234/…). LLM giữ phần văn
+bản và tính nhất quán giữa các trường. Đánh giá: FC/CC/SS (hồi quy), gate acceptance, format
+fidelity (JSD/khuôn mẫu/độ khác nhau) và entity consistency; so với canonical và Faker-style cùng
+renderer. Làm offline trên output có sẵn; Kaggle chỉ khi cần prompt mới.
+
+### P6 — Exp1 TLS: nền đo ổn định timing + stealth monitor (đề xuất)
+
+**Rút ra từ:** [phân tích KS](ks-root-cause-20261030.md): nền không dừng nằm trên đường
+frontend→Attacker; frontend dừng và là nơi duy nhất thấy dấu vết redirect (23% so với ~9%).
+(a) **Giữ pipeline:** cohort C-state/governor để kiểm giả thuyết jitter host (cần root, chờ user).
+(b) **Đổi pipeline:** module giám sát trên mirror IDS tính KS-placebo/effect-D giữa cửa sổ trước
+alert và sau handover ở phía frontend. Nếu vượt ngưỡng hiệu chỉnh placebo thì kích hoạt restore
+(bài có nêu khả năng đảo kết nối). Tiêu chí: power với positive control (tiêm thêm jitter netem sau
+handover), false alarm trên control, độ trễ phát hiện. Chưa code.

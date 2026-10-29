@@ -1,5 +1,13 @@
 # Nhật ký phiên
 
+## 2026-10-30 — phân tích nguyên nhân KS, P1/P2/P3 harness, đề xuất pipeline mới
+
+User yêu cầu phân tích sâu KS, test P1–P3 và đề xuất pipeline Exp1/2/3. Chốt 4 quyết định
+(KS song song placebo; P1–P3 code+harness+pilot; Exp2 hai nhánh; Exp3 offline trước).
+Offline: [nguyên nhân KS](../analysis/ks-root-cause-20261030.md). Harness: P1 A/B/C, P2 fixture +
+Exp3 offline, P3 netns. Code sau flag mặc định tắt; 113 tests PASS. Docker tắt nên chưa có KVM
+pilot. [Đề xuất/tiêu chí](../analysis/pipeline-proposals-20261030.md); trạng thái ở [handover](handover.md).
+
 ## 2026-10-27T18:06:55+07:00 — tiếp trial giữ pipeline và kiểm nghi vấn KS
 
 User tiếp phiên, chỉ trial giữ pipeline; kiểm chứng nghi vấn KS. Hoàn tất

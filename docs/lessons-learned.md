@@ -261,3 +261,13 @@ fitquota từlatency/CPU/RAMhình. Giữmọi log vàđánh dấuđủrawkhông�
   riêng; đọcversion thật. Capcao cho>1000request/RST0/2control, chưa fullredirect
   và chưa chứng minh mọiRST do cùng nguyên nhân. Clientexit0/failed0 chưa đủ
   passnoRST hoặc mọi startedrequest hoàn tất. Không loạiRSTcuốiflow để promote.
+
+## Phân tích nguyên nhân KS và harness pipeline — 2026-10-30
+
+| Cách đã thử | Kết quả / nguyên nhân | Tránh lặp lại |
+|---|---|---|
+| Tối ưu pacing/queue/scheduler để cứu KS (GSO1, FQ, BBR, headroom, NODELAY, single loop) | Không cách nào đạt: tiêu chí mọi cửa sổ có P(đạt)≈0 khi K lớn, và nền control-vs-control trượt 30% | Tính P(đạt) dưới null theo K **trước** khi tối ưu; so với control-vs-control trước khi quy cho redirect |
+| Pace IPI thành hằng số để giảm biến thiên | Làm KS nhạy jitter µs của host; D theo tỉ lệ IPI ở mode, không theo tốc độ | Báo phân phối quanh mode và jitter đường đi; đừng mặc định IPI đều hơn thì KS dễ đạt |
+| Chuẩn hóa IPI theo mean block | Trượt 87–96% do ties µs bị dịch | Không chia scale trên dữ liệu số nguyên nhiều ties |
+| Harness P3 trong netns | `pkill -f <tên script>` khớp chính shell gọi và giết nó (exit 144); `sh -c` trong ngoặc kép nuốt `$4` của awk; nft cũ cần mỗi rule một dòng | Không pkill theo pattern có trong lệnh hiện tại; parse output bằng Python; viết nft nhiều dòng |
+| Harness P1 | 500 text/plain từ race làm client parse JSON crash; set chia sẻ đổi kích thước khi duyệt | Coi 500 không-JSON là kết quả đo; copy dưới lock |

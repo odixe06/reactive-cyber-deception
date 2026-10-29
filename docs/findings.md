@@ -222,3 +222,19 @@ AR1dương làm nguyên nhân mặc định.
 Hiệu chuẩnTCPpayload khớp51.30Mbit/s nhưng chạm giới hạnrequest củaNginx1.18:
 [4control kiểmdirective](../results/trial/exp1_tls/h2_request_cap_20261027/README.md)
 hỗ trợrequestcap góp đóngphiên sớm. Chưa fullhandover vớicapcao, strictRSTgates giữ.
+
+## KS và pipeline guards — 2026-10-30
+
+- KS primary thất bại do ba lớp: đa kiểm định (P(đạt)=0.9045^K, khớp MQTT 4/6, SSH/H2 0/6),
+  nền không dừng tăng theo khoảng cách (Attacker 7.2%→24%, khác run 30%; frontend ≈9–12%), và KS
+  trên IPI đã pace đo jitter µs (D~Δtỉ lệ ở mode ρ=.81, ~tốc độ ρ=.09). Redirect thấy ở frontend,
+  bị che ở Attacker. [Phân tích](analysis/ks-root-cause-20261030.md).
+- Clone manager gốc: request đồng thời → nhiều QEMU cùng tên/orphan; lỗi sau spawn để lại QEMU.
+  Sink ISO gốc ghi mọi tên theo basename, không kiểm PII/placeholder. Guest clone tới được API
+  manager và SSH victim qua mgmt0. Đã tái hiện ở harness, chưa trên VM thật.
+  [P1](../results/trial/pipeline/p1_clone_admission_20261030/README.md),
+  [P2](../results/trial/pipeline/p2_artifact_gate_20261030/README.md),
+  [P3](../results/trial/pipeline/p3_mgmt_isolation_20261030/README.md).
+- Exp3: classifier ký tự tách bản gốc khỏi mọi generator (AUC≈1) qua định dạng giá trị. Hybrid
+  official có 39–41% giá trị khuôn mẫu (gốc 1.6%); canonical 13–19%. FC/CC/SS không thấy điều này.
+  [Trial](../results/trial/exp3/detectability_20261030/README.md).

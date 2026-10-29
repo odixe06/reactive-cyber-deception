@@ -4,6 +4,7 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 
 | Chủ đề | Quyết định | Ngày |
 |---|---|---|
+| Vòng pipeline mới 30/10 | KS Table2: giữ primary mọip>.10 để so hồi quy, **thêm song song** tiêu chí hiệu chuẩn placebo (tỉ lệ cửa sổ trượt redirect so control-vs-control + margin, tương đương trên D, pre/post cùng flow), khóa trước khi chạy. P1/P2/P3: code module thật sau flag mặc định tắt, harness fault/race qua endpoint thật → pilot KVM nhỏ → full Exp2 N≥3 cặp kiểm hồi quy; P3 trong namespace/VM dùng một lần. Exp2: hai nhánh — tổ hợp coldboot (ACK+directkernel+quietconsole) và nhánh kiến trúc async+snapshot restore (ghi rủi ro tái dùng state). Exp3: offline trên output đã sinh trước, Kaggle chỉ khi pipeline cần prompt mới. Exp4 giữ nguyên | 2026-10-30 |
 | Notion | Toàn bộ phương án cải tiến: mỗi trial một page con, tách giữ/thay đổi pipeline; hồ sơ gọn + chỉ mục raw. Đích và hồ sơ đãverify ở [publication](operation/notion-publication-20261027/README.md). Thêm links/reference và PDF phù hợp | 2026-10-27 |
 | Vòng cải tiến pipeline | Khi trial còn lệch, tiếp điều tra/nguyên nhân/bài học; đề xuất và kiểm cải tiến từng khâu phải dựa lý thuyết cùng bằng chứng toàn dự án. Cấu hình đối chứng đồng nhất tối đa, kỹ thuật ngoài bài ghi chi tiết, không thay metric để đạt điểm | 2026-10-27 |
 | Exp4 phần cứng hiện có | User không cóPi, yêu cầu phươngán trênPC bám paper nhất và so hai mức1.5/1.8GHz. Không quyđổiGHzthẳngsangquota; publicbenchmark phải matchedmetadata, đợtthamchiếukhácworkersđãbácbỏ, chưa có cấu hìnhPiđượchiệuchuẩn/chọn | 2026-10-27 |

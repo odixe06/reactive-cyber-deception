@@ -1,62 +1,46 @@
-# Bàn giao sau kiểm chứng KS — 2026-10-27T18:58:37+07:00
+# Bàn giao — phiên pipeline mới 2026-10-30 (checkpoint giữa phiên)
 
-Đã hoàn tất các kiểm tra theo yêu cầu tiếp trial giữ pipeline. Không còn worker
-mạng/analyzer/VM/capture của phiên; Docker daemon vẫn bật, container đo đã dừng.
-Không có Kagglejob mới hoặc thao tác Mobihet. Chưa cần user làm tay.
+Yêu cầu user 30/10: phân tích sâu vì sao KS Table 2 chưa đạt; hoàn thiện tiêu chí, code và test
+P1/P2/P3; đề xuất và thử pipeline mới cho Exp1/2/3 (Exp4 giữ nguyên). Phạm vi đã chốt ở
+[decisions](../decisions.md) dòng 2026-10-30. Không có job mạng/VM/Kaggle nào đang chạy.
+Docker daemon **tắt**.
 
-## Phạm vi / kết quả đã kiểm
+## Đã xong (offline/harness, không mạng)
 
-Chỉ delta cấu hình/thực thi/phép đo; relay/privateCRIU là thay đổi kế thừa ngoài
-paper đã ghi riêng. P1/P2/P3 chưa triển khai/test, vẫn chỉ đề xuất/kế hoạch.
+- [Nguyên nhân KS](../analysis/ks-root-cause-20261030.md): ba lớp gồm đa kiểm định, nền không dừng
+  trên đường frontend→Attacker, và KS nhạy jitter µs của IPI đã pace. Redirect không lớn hơn
+  control-vs-control ở Attacker.
+- P1 harness 3 lặp: A khuếch đại/orphan, C đạt invariant. [README](../../results/trial/pipeline/p1_clone_admission_20261030/README.md).
+- P2 fixture + offline Exp3: A lọt 13/13, B 0; faithful Llama 0% asset deploy được. [README](../../results/trial/pipeline/p2_artifact_gate_20261030/README.md).
+- P3 harness netns 3 lặp: A 8/8 unauthorized (gồm SSH victim qua mgmt0), B 0/8. [README](../../results/trial/pipeline/p3_mgmt_isolation_20261030/README.md).
+- [Tiêu chí mới + P4/E2-combo/P5/P6](../analysis/pipeline-proposals-20261030.md).
+- Code: `lab/clone_manager.py` (flag `RCD_CLONE_ADMISSION`, `RCD_ARTIFACT_GATE`, `RCD_MGMT_POLICY`),
+  `rcd/honeydata/gate.py`, `tests/test_pipeline_guards.py`. 113 tests PASS.
+- Đang chạy/xong tùy thời điểm: detectability AUC Exp3 (`scripts/eval_detectability_20261030.py`,
+  log scratchpad; kết quả ở `results/trial/exp3/detectability_20261030/auc.json`).
 
-- [MQTT byte-offset](../../results/trial/exp1_tls/mqtt_byte_offsets_20261027/README.md):
-  45/45run cũ đủcoverage20s, ghép seq/byte ranges kể controlwrites, giữ split/
-  coalesce. Không là45run mới; không thay primary rawpacketIPI bằng completionIPI.
-- [H2 calibration/freshKS](../../results/trial/exp1_tls/h2_loadcalibration_20261027/README.md):
-  18run hoàn tất/clockOK/0jump/hostCPU8.39%. TCPpayload49.73→51.30Mbit/s nhưng
-  indexedKS0/6; repeatcontrol0/6. Nearestpre/post500 quanh event6/6redirect đạt,
-  fixedpre-allpost/adjacent0/6. Cần phân biệt samples/horizon/testcounts, chưa
-  xác nhận được cách tác giả tính.40872DkhớpECDF≤1.11e-16; exact/asymp0flip,
-  30numericalfallback ghiactual_method. ACF thực lag1 âm, blockperm chưa cứuKS.
-- [Nginxrequestcap](../../results/trial/exp1_tls/h2_request_cap_20261027/README.md):
-  sauRST cả9/9flowcalib ở~42s, kiểm4control-only/cap1000vs100000/đảoorder,
-  clockOK/0jump/hostCPU9.04%. Capcao hoàn thành1007–1008request/RST0/2;
-  capthấp993–995/RST1/2. Hỗ trợrequestbudget góp đóng phiên sớm, chưa fullhandover.
-- 109testsPASS3.23s: [log](../../results/logs/operation/resume_unchanged_20261027_1757/tests_final.log).
-  Tổng22networkrun mới;45MQTT chỉauditlại, không cộng thành67replicate mới.
+## Việc tay của user
 
-[Báo cáo trả lời nghi vấn](../analysis/ks-fresh-confirmation-20261027.md) là đầu mối
-D/p/N/taps/sampling/ACF/permutation và các giới hạn. Findings, lessons, deviations,
-runbook/results-trial/fidelity đã cập nhật. **Không chọn official mới hoặc đổi primary.**
+1. Bật Docker để chạy KVM pilot/full Exp2:
+   `sudo systemctl start docker && docker compose up -d --no-build lab`.
+2. **Cần chốt:** có cho phép cohort Exp1 đổi cấu hình power host **chỉ trong phiên đo**
+   (giữ `/dev/cpu_dma_latency=0` từ container privileged, governor `performance`, tự trả lại khi
+   dừng) để kiểm giả thuyết jitter C-state không?
 
-## Notion / artifact
+## Thứ tự tiếp (mỗi bước có tiêu chí hoàn tất)
 
-Đã thêm3trial vào nhóm giữ pipeline; hiện66giữ+20thaypipeline+3proposal,
-cùngroot/2groups=92page. **92/92readback đạt**, fileblocks/title/childcounts đúng;
-rootcount vàlinkMQTTordinal→byteoffset đã cập nhật. [Publication](notion-publication-20261027/README.md)
-chứa ID/URL/bundleSHA vàverification. ZIPgọn có full40.872windowCSV, source/config/
-results/logs/rawindex; không upload rawPCAP/VM. References/PDF trước giữnguyên.
+1. KVM pilot P1/P2/P3 trong `rcd-lab` (cần bước tay 1): 2 op trùng → 1 VM; lỗi readiness → 0 orphan;
+   ISO approved → hash `/srv/corp` khớp; clone không tới `10.99.0.254:8081`/`10.99.0.1:22` khi bật P3.
+2. Full Exp2 `blocking_ack` + P1 full + P2 + P3, N=3 cặp so official: giữ 125 reply/alert100/
+   cut101/noRST/0 retrans, báo overhead readiness/RSS.
+3. E2-combo factorial direct×quiet, N=3/ô; rồi P4 snapshot restore (code mới).
+4. P6a cohort C-state (cần bước tay 2): 3 rep×(redirect+2 control)×2 arm, chấm primary + KS-placebo.
+5. P5 combo Exp3 offline: canonical + sinh giá trị theo chữ ký định dạng + gate; đạt khi khuôn mẫu
+   và JSD phone/email tiến gần Faker mà FC/CC/SS không giảm quá 0.01. AUC classifier đã bão hòa,
+   không dùng ([trial](../../results/trial/exp3/detectability_20261030/README.md)).
+6. Cập nhật Notion: thêm page con cho từng trial mới dưới nhóm "Thay đổi pipeline", sửa 3 page
+   đề xuất P1–P3 từ NOT RUN sang kết quả harness (theo manifest, không tạo trùng).
 
-Initial89verification được giữ riêng; privacy3ZIP mới khôngkhớpsecret đãbiết.
-Không tạo page mới khiresume: đọcmanifest rồi fetch/update theo ID.
+## Git
 
-## Git / source / raw
-
-Git đầu phiêncbd32c2; source549221f/requestcap4c147f0/evidencefdc7f45 đã push\nprivate, xác minh remote khớp. Commit docs tiếp theo xem gitlog;\n[receipt kiểm tra](session-checks-20261027-1757.json) giữ kết quả và mốc source.
-CONTEXT/AGENTS/CLAUDE,skills,.env/credentials vẫn localignored; khôngforceadd.
-RawPCAP mới localignored, **chưaReleasebackup mới**; giữmọipartial/log/snapshot.
-H2snapshot lúc đo được kiểmSHA: analyzer sauđó chỉ thêmwarninglogging, bảnpreregistered
-riêng. Nginxoption được thêm sau18run trong trialkhác, không sửa sourcefreeze cũ.
-Không rerun frozenroot chỉ vì currentcode đãđổi; runner từ chối existing/partial.
-
-## Nếu tiếp thử nghiệm
-
-1. Đọc báo cáoKS, lessons và source/runtime metadata trước. KiểmDocker/process
-   thật; không tự mở queue cũ hoặc chạy lại cohort đã xong.
-2. Nếu kiểm tiếp configcapcao, cần fullmatchedredirect/control mới với samecap/rate,
-   ít nhất3rep, giữnoRST/session/throughput/KS vàmọifail;4control không thayfull.
-3. Sampledefinition của tác giả vẫnthiếu. Giữprimary regression; báo song song
-   pre/post/placebo/D/N theo thiết kế, không chọn p gầnTable2 hoặc mộtwindowđẹp.
-   Blockpermutation vẫn cần giả định, ACF không chứng minh nullmodel.
-4. Campaign100 chưa tự mở. Không triển khai P1/P2/P3 ngoài yêu cầu hiện tại.
-   Không Pi thật; các hạn chế phần cứng/model/corpus lịch sử giữnguyên.
+Đầu phiên `06f1c4f`. Thay đổi phiên này chưa commit khi viết checkpoint; xem `git status`.

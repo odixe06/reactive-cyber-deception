@@ -112,3 +112,8 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 | [H2 path decomposition](exp1_tls/path_decomposition_20261027/README.md) | Ghép100% payload packet; tách source/path biến thiên, không thay primary |
 | [MQTTbaseline](exp1_tls/mqtt_nagle_control_20261027/README.md) | 3redirect+6controls, đối chứng cùng fastpath; giữ trial |
 | [MQTTNODELAY](exp1_tls/mqtt_nodelay_20261027/README.md) | 3redirect+6controls; packetization/echo tốt, KS chưa giải quyết; giữ trial |
+| [KS root cause](exp1_tls/ks_root_cause_20261030/README.md) | Offline12flow control: đường cong khoảng cách, jitter đường đi, cơ chế jitterµs; không thay primary |
+| [P1 clone admission](pipeline/p1_clone_admission_20261030/README.md) | Đổi pipeline: harness endpoint thật3lặp, A/B/C; KVM pilot chưa chạy |
+| [P2 artifact gate](pipeline/p2_artifact_gate_20261030/README.md) | Đổi pipeline: fixture qua sink thật + offline mọi output Exp3; pilot chưa chạy |
+| [P3 mgmt isolation](pipeline/p3_mgmt_isolation_20261030/README.md) | Đổi pipeline: harness netns3lặp A/B; probe VM thật chưa chạy |
+| [Exp3 detectability](exp3/detectability_20261030/README.md) | Metric ngoài bài: classifier thật-vs-giả offline, không gọi LLM |

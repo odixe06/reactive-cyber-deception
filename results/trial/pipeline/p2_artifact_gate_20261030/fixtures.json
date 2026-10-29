@@ -1,0 +1,447 @@
+{
+ "summary": {
+  "A_current": {
+   "escapes": 13,
+   "false_rejects": 0,
+   "fixtures": 14
+  },
+  "B_gate": {
+   "escapes": 0,
+   "false_rejects": 0,
+   "fixtures": 14
+  }
+ },
+ "rows": [
+  {
+   "fixture": "valid",
+   "arm": "A_current",
+   "should_deploy": true,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "valid",
+   "arm": "B_gate",
+   "should_deploy": true,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "traversal_name",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "traversal_name",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_gate_rejected",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "absolute_name",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt",
+    "x"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [
+    "x"
+   ],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "absolute_name",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_gate_rejected",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "unknown_name",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "payload.sh",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [
+    "payload.sh"
+   ],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "unknown_name",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_gate_rejected",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "duplicate_basename",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "duplicate_basename",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_gate_rejected",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "empty_file",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "empty_file",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_gate_rejected",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "oversize_file",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "oversize_file",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_gate_rejected",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "placeholder_left",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "placeholder_left",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_gate_rejected",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "llm_preamble",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "llm_preamble",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_gate_rejected",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "pii_literal",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 1,
+   "unexpected_names_planted": [],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "pii_literal",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_gate_rejected",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "pii_casefold",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "pii_casefold",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_gate_rejected",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "pii_digits_separated",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "pii_digits_separated",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_gate_rejected",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "missing_file",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "missing_file",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_gate_rejected",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  },
+  {
+   "fixture": "tamper_after_approval",
+   "arm": "A_current",
+   "should_deploy": false,
+   "status": "iso_built",
+   "iso_built": true,
+   "planted": [
+    "email_d0003.txt",
+    "hr_record_d0002.txt",
+    "memo_d0000.txt",
+    "memo_d0004.txt",
+    "report_d0001.txt"
+   ],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": true,
+   "false_reject": false
+  },
+  {
+   "fixture": "tamper_after_approval",
+   "arm": "B_gate",
+   "should_deploy": false,
+   "status": "422:artifact_changed_after_approval",
+   "iso_built": false,
+   "planted": [],
+   "known_values_planted": 0,
+   "unexpected_names_planted": [],
+   "escape": false,
+   "false_reject": false
+  }
+ ]
+}

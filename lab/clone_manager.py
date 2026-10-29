@@ -15,6 +15,7 @@ API:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shlex
@@ -36,9 +37,35 @@ VICTIM_MAC = "00:00:00:00:00:01"
 CLONE_PORTS = list(range(20, 30))
 VM_MEM_MB = int(os.environ.get("RCD_VM_MEM_MB", "2048"))   # authors' KVM code: 2048 MiB, 1 vCPU
 HONEYDATA_URL = os.environ.get("RCD_HONEYDATA_URL", "http://honeydata:8000")
+# P1 (2026-10-30, outside the paper, off by default): "" = original manager; "reserve" = port/name
+# reserved inside the lock until boot ends + cleanup of a failed boot; "full" = reserve + budget
+# (active + reserved clones <= RCD_CLONE_BUDGET, structured 503) + idempotency by op_id.
+ADMISSION = os.environ.get("RCD_CLONE_ADMISSION", "")
+# P2 (2026-10-30, outside the paper, off by default): honeydata must pass rcd.honeydata.gate at the
+# ISO sink; any rejected file fails the clone closed (422) and the files go to quarantine.
+ARTIFACT_GATE = os.environ.get("RCD_ARTIFACT_GATE") == "1"
+# P3 (2026-10-30, outside the paper, off by default): guests on mgmt0 may only answer connections the
+# host opened (readiness probe); no guest-initiated traffic to host services, other guests or beyond.
+MGMT_POLICY = os.environ.get("RCD_MGMT_POLICY") == "1"
+MGMT_NFT = """table inet rcd_mgmt {
+  chain input {
+    type filter hook input priority 0; policy accept;
+    iifname "mgmt0" ct state established,related accept
+    iifname "mgmt0" counter drop
+  }
+  chain forward {
+    type filter hook forward priority 0; policy accept;
+    iifname "mgmt0" counter drop
+    oifname "mgmt0" ct state established,related accept
+    oifname "mgmt0" counter drop
+  }
+}"""
+BUDGET = int(os.environ.get("RCD_CLONE_BUDGET", str(len(CLONE_PORTS))))
 app = FastAPI()
 lock = threading.Lock()
 instances: dict[str, dict] = {}
+reserved: dict[int, str] = {}   # clone port -> op id, while honeydata/boot is in flight
+ops: dict[str, dict] = {}       # op id -> {body, done, result | error}
 
 
 def sh(cmd: str) -> str:
@@ -48,6 +75,13 @@ def sh(cmd: str) -> str:
 def ensure_mgmt_bridge() -> None:
     if subprocess.run("ip link show mgmt0", shell=True, capture_output=True).returncode:
         sh("ip link add mgmt0 type bridge && ip addr add 10.99.0.254/24 dev mgmt0 && ip link set mgmt0 up")
+    if MGMT_POLICY and subprocess.run("nft list table inet rcd_mgmt", shell=True, capture_output=True).returncode:
+        sh(f"nft -f - <<'EOF'\n{MGMT_NFT}\nEOF")
+
+
+def mgmt_port_cmd(mtap: str) -> str:
+    """Attach a guest management tap; with P3 the port is isolated (no guest-to-guest frames)."""
+    return f"ip link set {mtap} master mgmt0 up" + (f" && bridge link set dev {mtap} isolated on" if MGMT_POLICY else "")
 
 
 def tcp_open(ip: str, port: int) -> bool:
@@ -58,11 +92,27 @@ def tcp_open(ip: str, port: int) -> bool:
         return False
 
 
-def honeydata_iso(name: str, files: dict[str, str]) -> Path:
+def honeydata_iso(name: str, files: dict[str, str], asset: str = "victim1") -> Path:
     d = RUNTIME / f"{name}-hd"
+    if ARTIFACT_GATE:
+        from rcd.honeydata.gate import approve
+        decision = approve(asset, files, json.loads((IMAGES / "assets" / f"{asset}.json").read_text())["docs"])
+        (RUNTIME / f"{name}-gate.json").write_text(json.dumps(decision, indent=1))
+        if not decision["approved"]:
+            q = RUNTIME / "quarantine" / f"{name}-{int(time.time() * 1000)}"
+            q.mkdir(parents=True, exist_ok=True)
+            for i, text in enumerate(files.values()):
+                (q / f"{i:03d}.txt").write_text(text)
+            (q / "decision.json").write_text(json.dumps(decision, indent=1))
+            raise HTTPException(422, {"error": "artifact_gate_rejected", "rejected": decision["rejected"]})
     (d / "files").mkdir(parents=True, exist_ok=True)
     for fname, text in files.items():
         (d / "files" / Path(fname).name).write_text(text)
+    if ARTIFACT_GATE:  # bytes on disk must still be the approved bytes right before the ISO is built
+        from rcd.honeydata.gate import verify
+        changed = verify({p.name: p.read_text() for p in (d / "files").iterdir()}, decision)
+        if changed:
+            raise HTTPException(422, {"error": "artifact_changed_after_approval", "files": changed})
     (d / "MANIFEST").write_text("\n".join(sorted(files)) + "\n")
     iso = RUNTIME / f"{name}-hd.iso"
     sh(f"genisoimage -quiet -V HONEYDATA -r -J -o {iso} {d}")
@@ -79,7 +129,7 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
     overlay.unlink(missing_ok=True)
     sh(f"qemu-img create -q -f qcow2 -b {GOLDEN[asset]} -F qcow2 {overlay}")
     t_overlay = time.time()  # overlay_s below also contains honeydata generation if t0 preceded it
-    iso = honeydata_iso(name, files) if files else None
+    iso = honeydata_iso(name, files, asset) if files else None
     t_honeydata = time.time()
     tap, mtap, mgmt_ip = f"vm{idx}d", f"vm{idx}m", f"10.99.0.{idx}"
     pidfile = RUNTIME / f"{name}.pid"
@@ -100,7 +150,7 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
        f"-device virtio-net-pci,netdev=m0,mac=52:54:00:99:00:{idx:02x}")
     sh(f"ethtool -K {tap} tx off tso off gso off gro off >/dev/null 2>&1 || true; ip link set {tap} up && "
        f"ovs-vsctl add-port s1 {tap} -- set interface {tap} ofport_request={port} && "
-       f"ip link set {mtap} master mgmt0 up")
+       f"{mgmt_port_cmd(mtap)}")
     t_started = time.time()
     proc = psutil.Process(int(pidfile.read_text()))
     peak_rss, cpu_samples = 0, []
@@ -133,6 +183,7 @@ class CloneReq(BaseModel):
     honeydata: bool = False
     pillar: str = "C"
     files: dict[str, str] | None = None
+    op_id: str | None = None   # idempotency key, used only when RCD_CLONE_ADMISSION=full
 
 
 @app.post("/instances/victim")
@@ -146,6 +197,8 @@ def start_victim():
 @app.post("/clone")
 def clone(req: CloneReq):
     t_req = time.time()
+    if ADMISSION:
+        return admitted_clone(req, t_req)
     with lock:
         used = {i["port"] for i in instances.values()}
         free = [p for p in CLONE_PORTS if p not in used]
@@ -157,6 +210,79 @@ def clone(req: CloneReq):
     info = boot(name, req.asset, port, port, files, t0=t_req)
     info.update(pillar=req.pillar, honeydata=hd)
     return info
+
+
+def audit(event: str, **kw) -> None:
+    RUNTIME.mkdir(parents=True, exist_ok=True)
+    with (RUNTIME / "admission.jsonl").open("a") as fh:
+        fh.write(json.dumps({"t": time.time(), "event": event, **kw}) + "\n")
+
+
+def admitted_clone(req: CloneReq, t_req: float) -> dict:
+    body = hashlib.sha256(req.model_dump_json(exclude={"op_id"}).encode()).hexdigest()
+    op_id = req.op_id if ADMISSION == "full" and req.op_id else None
+    with lock:
+        op = ops.get(op_id) if op_id else None
+        if op is not None and op["body"] != body:
+            audit("idempotency_conflict", op_id=op_id)
+            raise HTTPException(409, {"error": "op_id_conflict", "op_id": op_id})
+        if op is None:
+            active = sum(i["port"] in CLONE_PORTS for i in instances.values())
+            if ADMISSION == "full" and active + len(reserved) >= BUDGET:
+                audit("budget_reject", op_id=op_id, active=active, reserved=len(reserved), budget=BUDGET)
+                raise HTTPException(503, {"error": "budget_exhausted", "active": active,
+                                          "reserved": len(reserved), "budget": BUDGET})
+            used = {i["port"] for i in instances.values()} | set(reserved)
+            free = [p for p in CLONE_PORTS if p not in used]
+            if not free:
+                audit("port_reject", op_id=op_id)
+                raise HTTPException(503, {"error": "no_free_clone_port"})
+            port = free[0]
+            reserved[port] = op_id or f"anon-{port}-{t_req}"
+            audit("reserved", op_id=op_id, port=port)
+            if op_id:
+                ops[op_id] = {"body": body, "done": threading.Event()}
+    if op is not None:  # same op already admitted: wait for its single boot, never start another
+        audit("idempotent_replay", op_id=op_id)
+        if not op["done"].wait(timeout=240):
+            raise HTTPException(504, {"error": "op_in_flight", "op_id": op_id})
+        if "error" in op:
+            raise HTTPException(*op["error"])
+        return op["result"]
+    name = f"clone{port}"
+    try:
+        files, hd = (req.files, {}) if req.files or not req.honeydata else fetch_honeydata(req.asset)
+        info = boot(name, req.asset, port, port, files, t0=t_req)
+        info.update(pillar=req.pillar, honeydata=hd, op_id=op_id)
+    except Exception as e:
+        cleanup(name, port)
+        status, detail = (e.status_code, e.detail) if isinstance(e, HTTPException) else (500, repr(e)[:300])
+        audit("boot_failed", op_id=op_id, port=port, status=status, detail=str(detail))
+        with lock:
+            reserved.pop(port, None)
+            if op_id:  # failed outcome is not cached: a retry with the same op_id starts afresh
+                ops.pop(op_id)["done"].set()
+        raise HTTPException(status, detail)
+    with lock:
+        reserved.pop(port, None)
+        if op_id:
+            ops[op_id]["result"] = info
+            ops[op_id]["done"].set()
+    audit("committed", op_id=op_id, port=port, kpi2_ready_s=info["kpi2_ready_s"])
+    return info
+
+
+def cleanup(name: str, port: int) -> None:
+    """Release what a failed boot of `name` may have created: QEMU, OVS port, taps, overlay, ISO."""
+    pidfile = RUNTIME / f"{name}.pid"
+    if pidfile.exists():
+        subprocess.run(f"kill {pidfile.read_text().strip()}", shell=True, capture_output=True)
+        pidfile.unlink(missing_ok=True)
+    subprocess.run(f"ovs-vsctl --if-exists del-port s1 vm{port}d; ip link del vm{port}d; ip link del vm{port}m",
+                   shell=True, capture_output=True)
+    (RUNTIME / f"{name}.qcow2").unlink(missing_ok=True)
+    (RUNTIME / f"{name}-hd.iso").unlink(missing_ok=True)
+    subprocess.run(f"rm -rf {RUNTIME / (name + '-hd')}", shell=True)
 
 
 def fetch_honeydata(asset: str) -> tuple[dict[str, str], dict]:

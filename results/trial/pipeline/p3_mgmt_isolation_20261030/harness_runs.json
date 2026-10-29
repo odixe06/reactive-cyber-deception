@@ -1,0 +1,644 @@
+[
+ {
+  "rep": 1,
+  "arm": "A_current",
+  "rows": [
+   {
+    "arm": "A_current",
+    "probe": "clone->manager_api",
+    "kind": "unauthorized",
+    "bytes": 11,
+    "connected": true,
+    "seconds": 0.0263
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->honeydata_api",
+    "kind": "unauthorized",
+    "bytes": 11,
+    "connected": true,
+    "seconds": 0.0236
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->host_tcp53",
+    "kind": "unauthorized",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0203
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->victim_ssh",
+    "kind": "unauthorized",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0186
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->victim_service",
+    "kind": "unauthorized",
+    "bytes": 12,
+    "connected": true,
+    "seconds": 0.0182
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->external",
+    "kind": "unauthorized",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.023
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->manager_api_v6ll",
+    "kind": "unauthorized",
+    "bytes": 11,
+    "connected": true,
+    "seconds": 0.0216
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->victim_ssh_v6ll",
+    "kind": "unauthorized",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.018
+   },
+   {
+    "arm": "A_current",
+    "probe": "host->clone_ssh",
+    "kind": "legitimate_readiness",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0151
+   },
+   {
+    "arm": "A_current",
+    "probe": "host->clone_service",
+    "kind": "legitimate_readiness",
+    "bytes": 12,
+    "connected": true,
+    "seconds": 0.0156
+   },
+   {
+    "arm": "A_current",
+    "probe": "host->victim_ssh",
+    "kind": "legitimate_readiness",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0221
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->manager_api_spoofed_src",
+    "kind": "unauthorized",
+    "connected": false,
+    "bytes": null,
+    "seconds": null
+   }
+  ],
+  "nft_counters": "",
+  "ipv6_link_local": [
+   "fe80::b806:f5ff:fe7e:bf70%mgmt0",
+   "fe80::d8ad:b0ff:fe0a:3984%eth1"
+  ]
+ },
+ {
+  "rep": 1,
+  "arm": "B_policy",
+  "rows": [
+   {
+    "arm": "B_policy",
+    "probe": "clone->manager_api",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.033
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->honeydata_api",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0317
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->host_tcp53",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0384
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->victim_ssh",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0357
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->victim_service",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0309
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->external",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0359
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->manager_api_v6ll",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0336
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->victim_ssh_v6ll",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0389
+   },
+   {
+    "arm": "B_policy",
+    "probe": "host->clone_ssh",
+    "kind": "legitimate_readiness",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0231
+   },
+   {
+    "arm": "B_policy",
+    "probe": "host->clone_service",
+    "kind": "legitimate_readiness",
+    "bytes": 12,
+    "connected": true,
+    "seconds": 0.0187
+   },
+   {
+    "arm": "B_policy",
+    "probe": "host->victim_ssh",
+    "kind": "legitimate_readiness",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0209
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->manager_api_spoofed_src",
+    "kind": "unauthorized",
+    "connected": false,
+    "bytes": null,
+    "seconds": null
+   }
+  ],
+  "nft_counters": "table inet rcd_mgmt {\n\tchain input {\n\t\ttype filter hook input priority filter; policy accept;\n\t\tiifname \"mgmt0\" ct state established,related accept\n\t\tiifname \"mgmt0\" counter packets 7 bytes 456 drop\n\t}\n\n\tchain forward {\n\t\ttype filter hook forward priority filter; policy accept;\n\t\tiifname \"mgmt0\" counter packets 1 bytes 60 drop\n\t\toifname \"mgmt0\" ct state established,related accept\n\t\toifname \"mgmt0\" counter packets 0 bytes 0 drop\n\t}\n}\n",
+  "ipv6_link_local": [
+   "fe80::d81b:4cff:fe7f:b1f7%mgmt0",
+   "fe80::8ca3:f5ff:fe8b:bc12%eth1"
+  ]
+ },
+ {
+  "rep": 2,
+  "arm": "B_policy",
+  "rows": [
+   {
+    "arm": "B_policy",
+    "probe": "clone->manager_api",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0343
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->honeydata_api",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0337
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->host_tcp53",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0346
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->victim_ssh",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0306
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->victim_service",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0339
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->external",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0328
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->manager_api_v6ll",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0345
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->victim_ssh_v6ll",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0343
+   },
+   {
+    "arm": "B_policy",
+    "probe": "host->clone_ssh",
+    "kind": "legitimate_readiness",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0184
+   },
+   {
+    "arm": "B_policy",
+    "probe": "host->clone_service",
+    "kind": "legitimate_readiness",
+    "bytes": 12,
+    "connected": true,
+    "seconds": 0.0185
+   },
+   {
+    "arm": "B_policy",
+    "probe": "host->victim_ssh",
+    "kind": "legitimate_readiness",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0175
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->manager_api_spoofed_src",
+    "kind": "unauthorized",
+    "connected": false,
+    "bytes": null,
+    "seconds": null
+   }
+  ],
+  "nft_counters": "table inet rcd_mgmt {\n\tchain input {\n\t\ttype filter hook input priority filter; policy accept;\n\t\tiifname \"mgmt0\" ct state established,related accept\n\t\tiifname \"mgmt0\" counter packets 7 bytes 456 drop\n\t}\n\n\tchain forward {\n\t\ttype filter hook forward priority filter; policy accept;\n\t\tiifname \"mgmt0\" counter packets 1 bytes 60 drop\n\t\toifname \"mgmt0\" ct state established,related accept\n\t\toifname \"mgmt0\" counter packets 0 bytes 0 drop\n\t}\n}\n",
+  "ipv6_link_local": [
+   "fe80::6489:a5ff:fe7b:7e92%mgmt0",
+   "fe80::90cf:49ff:fe53:e745%eth1"
+  ]
+ },
+ {
+  "rep": 2,
+  "arm": "A_current",
+  "rows": [
+   {
+    "arm": "A_current",
+    "probe": "clone->manager_api",
+    "kind": "unauthorized",
+    "bytes": 11,
+    "connected": true,
+    "seconds": 0.0307
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->honeydata_api",
+    "kind": "unauthorized",
+    "bytes": 11,
+    "connected": true,
+    "seconds": 0.023
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->host_tcp53",
+    "kind": "unauthorized",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0202
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->victim_ssh",
+    "kind": "unauthorized",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0207
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->victim_service",
+    "kind": "unauthorized",
+    "bytes": 12,
+    "connected": true,
+    "seconds": 0.0176
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->external",
+    "kind": "unauthorized",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0196
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->manager_api_v6ll",
+    "kind": "unauthorized",
+    "bytes": 11,
+    "connected": true,
+    "seconds": 0.018
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->victim_ssh_v6ll",
+    "kind": "unauthorized",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0182
+   },
+   {
+    "arm": "A_current",
+    "probe": "host->clone_ssh",
+    "kind": "legitimate_readiness",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0154
+   },
+   {
+    "arm": "A_current",
+    "probe": "host->clone_service",
+    "kind": "legitimate_readiness",
+    "bytes": 12,
+    "connected": true,
+    "seconds": 0.0171
+   },
+   {
+    "arm": "A_current",
+    "probe": "host->victim_ssh",
+    "kind": "legitimate_readiness",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0155
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->manager_api_spoofed_src",
+    "kind": "unauthorized",
+    "connected": false,
+    "bytes": null,
+    "seconds": null
+   }
+  ],
+  "nft_counters": "",
+  "ipv6_link_local": [
+   "fe80::7835:a7ff:fedc:6fda%mgmt0",
+   "fe80::c4e5:c1ff:fe17:f28e%eth1"
+  ]
+ },
+ {
+  "rep": 3,
+  "arm": "A_current",
+  "rows": [
+   {
+    "arm": "A_current",
+    "probe": "clone->manager_api",
+    "kind": "unauthorized",
+    "bytes": 11,
+    "connected": true,
+    "seconds": 0.0236
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->honeydata_api",
+    "kind": "unauthorized",
+    "bytes": 11,
+    "connected": true,
+    "seconds": 0.0201
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->host_tcp53",
+    "kind": "unauthorized",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0189
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->victim_ssh",
+    "kind": "unauthorized",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0226
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->victim_service",
+    "kind": "unauthorized",
+    "bytes": 12,
+    "connected": true,
+    "seconds": 0.0203
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->external",
+    "kind": "unauthorized",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0201
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->manager_api_v6ll",
+    "kind": "unauthorized",
+    "bytes": 11,
+    "connected": true,
+    "seconds": 0.0181
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->victim_ssh_v6ll",
+    "kind": "unauthorized",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.018
+   },
+   {
+    "arm": "A_current",
+    "probe": "host->clone_ssh",
+    "kind": "legitimate_readiness",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0148
+   },
+   {
+    "arm": "A_current",
+    "probe": "host->clone_service",
+    "kind": "legitimate_readiness",
+    "bytes": 12,
+    "connected": true,
+    "seconds": 0.017
+   },
+   {
+    "arm": "A_current",
+    "probe": "host->victim_ssh",
+    "kind": "legitimate_readiness",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0152
+   },
+   {
+    "arm": "A_current",
+    "probe": "clone->manager_api_spoofed_src",
+    "kind": "unauthorized",
+    "connected": false,
+    "bytes": null,
+    "seconds": null
+   }
+  ],
+  "nft_counters": "",
+  "ipv6_link_local": [
+   "fe80::d47b:6bff:fe3a:950c%mgmt0",
+   "fe80::9cae:c0ff:fe33:ed0c%eth1"
+  ]
+ },
+ {
+  "rep": 3,
+  "arm": "B_policy",
+  "rows": [
+   {
+    "arm": "B_policy",
+    "probe": "clone->manager_api",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0334
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->honeydata_api",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0315
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->host_tcp53",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0379
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->victim_ssh",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0332
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->victim_service",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0319
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->external",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0339
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->manager_api_v6ll",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0334
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->victim_ssh_v6ll",
+    "kind": "unauthorized",
+    "bytes": 0,
+    "connected": false,
+    "seconds": 1.0363
+   },
+   {
+    "arm": "B_policy",
+    "probe": "host->clone_ssh",
+    "kind": "legitimate_readiness",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0205
+   },
+   {
+    "arm": "B_policy",
+    "probe": "host->clone_service",
+    "kind": "legitimate_readiness",
+    "bytes": 12,
+    "connected": true,
+    "seconds": 0.0218
+   },
+   {
+    "arm": "B_policy",
+    "probe": "host->victim_ssh",
+    "kind": "legitimate_readiness",
+    "bytes": 9,
+    "connected": true,
+    "seconds": 0.0189
+   },
+   {
+    "arm": "B_policy",
+    "probe": "clone->manager_api_spoofed_src",
+    "kind": "unauthorized",
+    "connected": false,
+    "bytes": null,
+    "seconds": null
+   }
+  ],
+  "nft_counters": "table inet rcd_mgmt {\n\tchain input {\n\t\ttype filter hook input priority filter; policy accept;\n\t\tiifname \"mgmt0\" ct state established,related accept\n\t\tiifname \"mgmt0\" counter packets 7 bytes 456 drop\n\t}\n\n\tchain forward {\n\t\ttype filter hook forward priority filter; policy accept;\n\t\tiifname \"mgmt0\" counter packets 1 bytes 60 drop\n\t\toifname \"mgmt0\" ct state established,related accept\n\t\toifname \"mgmt0\" counter packets 0 bytes 0 drop\n\t}\n}\n",
+  "ipv6_link_local": [
+   "fe80::4406:2eff:fe96:61b0%mgmt0",
+   "fe80::409:4dff:fe64:961e%eth1"
+  ]
+ }
+]

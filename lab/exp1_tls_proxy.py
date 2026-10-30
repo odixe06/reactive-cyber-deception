@@ -14,6 +14,7 @@ import signal
 import socket
 import subprocess
 import sys
+import threading
 import time
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -51,6 +52,10 @@ def main():
     ap.add_argument("--mqtt-low-slack", action="store_true", help="trial: set publisher timer slack to 1 ns")
     ap.add_argument("--return-headroom", type=float, default=0., help="trial: return TBF capacity margin, fraction above source rate")
     ap.add_argument("--h2-fq-mbps", type=float, default=52., help="trial: H2 frontend fq rate; workload calibration only")
+    ap.add_argument("--stealth-monitor", type=float, help="trial P6b: online KS-placebo monitor on frontend egress, alarm when r > this")
+    ap.add_argument("--monitor-action", choices=["log", "rollback"], default="log", help="trial P6b: on alarm move the backend back to the victim")
+    ap.add_argument("--monitor-jitter-us", type=float, default=0., help="trial P6b positive control: U(0,J) us added to monitored post-handover timestamps")
+    ap.add_argument("--inject-jitter-us", type=float, default=0., help="trial P6b positive control: netem J us +- J us on the honey link after handover")
     cc = ap.add_mutually_exclusive_group()
     cc.add_argument("--bbr", action="store_true", help="trial: BBR congestion control on all endpoint namespaces")
     cc.add_argument("--bbr-public-only", action="store_true", help="trial: BBR only on fixed frontend and attacker; restored backend CC unchanged")
@@ -193,15 +198,65 @@ def main():
                             stdout=open(f"{args.out}/relay.log", "w"), stderr=subprocess.STDOUT,
                             start_new_session=True)
 
+        handover = {}
+
         def move_backend():
             started = time.monotonic()
+            handover["alert"] = time.time_ns()
             info = migrate(victim, honey, root, args.out)
             if info["ok"]:
                 private_path(2)
+                if args.inject_jitter_us:
+                    honey.cmd(f"tc qdisc replace dev h2-eth0 root netem delay {args.inject_jitter_us:g}us {args.inject_jitter_us:g}us")
+                handover["done"] = time.time_ns()
             return {**info, "backend_port": 2 if info["ok"] else 1, "stable_frontend": True,
                     "wall_s": round(time.monotonic() - started, 3)}
 
+        def watch(stream, horizon=20 * 10**9):
+            """P6b: one decision 20 s after the handover (control runs: after the 100th client data packet,
+            the IDS rule's trigger, + 0.25 s) with the offline statistic; rollback = CRIU back to the victim."""
+            from rcd.netexp.stealth_monitor import ratio
+            while len(stream.main_flow()[1]) < 100 and "done" not in handover:
+                time.sleep(0.05)
+            deadline = time.time() + 3
+            while "done" not in handover and time.time() < deadline:
+                time.sleep(0.05)
+            if "done" in handover:
+                kind, alert, done = "handover", handover["alert"], handover["done"]
+            else:
+                kind, alert = "placebo", stream.main_flow()[1][99]
+                done = alert + 250_000_000
+            while time.time_ns() < done + horizon:
+                time.sleep(0.1)
+            res = ratio(stream.main_flow()[0], alert, done, horizon, jitter=args.monitor_jitter_us * 1000,
+                        seed=int(args.monitor_jitter_us * 1000))
+            out = {"event": kind, "alert_ns": alert, "done_ns": done, "threshold": args.stealth_monitor,
+                   "jitter_us": args.monitor_jitter_us, "inject_jitter_us": args.inject_jitter_us, **res,
+                   "alarm": res["r"] is not None and res["r"] > args.stealth_monitor,
+                   "decision_after_done_s": round((time.time_ns() - done) / 1e9, 3)}
+            if out["alarm"] and args.monitor_action == "rollback" and kind == "handover":
+                for log in ("criu_dump.log", "criu_restore.log"):
+                    if os.path.exists(f"{args.out}/{log}"):
+                        os.replace(f"{args.out}/{log}", f"{args.out}/forward_{log}")
+                started = time.monotonic()
+                info = migrate(honey, victim, root, args.out)
+                if info["ok"]:
+                    private_path(1)
+                out["rollback"] = {**info, "wall_s": round(time.monotonic() - started, 3), "t_ns": time.time_ns()}
+            with open(f"{args.out}/monitor.json", "w") as fh:
+                json.dump(out, fh, indent=1)
+
         agent = serve_agent(move_backend, args.out)
+        monitor = monitor_cap = None
+        if args.stealth_monitor is not None:
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from rcd.netexp.stealth_monitor import PcapStream
+            monitor_cap = front.popen(["tcpdump", "-i", "front-eth0", "-s", "96", "-U", "-w", "-",
+                                       f"tcp port {PORT[args.proto]}"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+            stream = PcapStream(monitor_cap.stdout, PORT[args.proto])
+            stream.start()
+            monitor = threading.Thread(target=watch, args=(stream,), daemon=True)
+            monitor.start()
         time.sleep(3)
         capture_log = f"{args.out}/attacker_capture.log" if args.packet_diagnostics else "/dev/null"
         attacker.cmd(f"tcpdump -i a1-eth0 -s 96 -U -w {args.out}/a1.pcap 'host 10.0.0.1 and tcp' >{capture_log} 2>&1 &")
@@ -213,6 +268,9 @@ def main():
         t0 = time.time()
         client = workload(attacker, args.proto, args.out, args.seconds)
         client.wait()
+        if monitor:
+            monitor.join(timeout=60)
+            monitor_cap.terminate()
         if args.serial_rate or args.fq_source_only or args.cake_source_only:
             with open(f"{args.out}/qdisc_after.txt", "w") as fh:
                 fh.write("return link\n" + subprocess.check_output(["tc", "-s", "qdisc", "show", "dev", "s1-eth3"], text=True))

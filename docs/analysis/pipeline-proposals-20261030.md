@@ -55,6 +55,29 @@ Snapshot lấy sau `stop` thì clone kẹt paused (lỗi v1). Cần chỉnh đ�
 readiness 0.81–1.62 s, 0 loss/RST/retrans; async coldboot không kịp chuyển (cut 125), blocking_ack RTTmax
 3.3–4.3 s. Tradeoff: 5–10 gói sau alert do victim phục vụ, state dùng chung, chưa ghép honeydata.
 
+### P4c — định danh riêng cho clone restore (đợt 2, 30/10)
+
+**Rút ra từ:** P4 pilot — mọi clone restore dùng chung mgmt MAC/IP của snapshot (chỉ 1 clone/lần) và chung state
+RNG. **Thiết kế:** ISO `RCDID` hot-plug ngay khi resume; guest `rcd-idwatch` đổi MAC/IP mgmt, nạp seed và ép reseed
+CRNG (`RNDRESEEDCRNG`); flag `RCD_RESTORE_IDENTITY`. **Kết quả ([README](../../results/trial/pipeline/p4_identity_20261030/README.md)):**
+3 clone restore đồng thời × 3 lặp đạt 9/9, readiness 1.29–1.63 s, IP/MAC riêng, cô lập 0/18. Phát hiện: 16 byte
+urandom đầu sau resume chỉ có 3 giá trị trên 9 clone (CRNG tái phát); sau reseed 9/9 khác. Còn lộ: `boot_id` chung,
+`permaddr` của NIC mgmt. TCP timestamp: tốc độ 1 kHz giữ, không lộ uptime, nhưng TSval đứng yên trong khoảng dừng
+(blocking −3.3…−4.6 s so với thời gian thực, async+restore −0.05…−0.11 s) → thử `ts_wallclock` ở controller.
+
+### P4d — honeydata pool (đợt 2, 30/10)
+
+**Rút ra từ:** Exp2 + Gemini qua restore ([README](../../results/trial/pipeline/p4_honeydata_exp2_20261030/README.md)):
+readiness 3.46–3.90 s, LLM chiếm 2.4–2.6 s, cut 124–125; coldboot + LLM không chuyển được trong phiên. Honeydata chỉ
+phụ thuộc asset nên sinh trước alert được. **Thiết kế:** `RCD_HONEYDATA_POOL`, mỗi clone C/I lấy một bộ (dùng một lần),
+gate vẫn approve lúc dựng ISO. **Kết quả:** readiness 1.53–1.89 s, cut 112–114, RTTmax ~155 ms, hd_leak 0.
+
+### P1 end-to-end — controller gửi op_id (đợt 2, 30/10)
+
+[README](../../results/trial/pipeline/p1_opid_exp2_20261030/README.md): op_id không hồi quy (cut 101, readiness ~4.23 s).
+Timeout ép 1 s × 2: manager gốc trả 500 (retry tái dùng tên clone20, xóa overlay dưới QEMU đang chạy), flow ở lại
+victim thật 3/3; manager full gắn retry vào lần boot đang chạy, 1 QEMU, cut 101 3/3.
+
 ### E2-combo — Exp2 giữ coldboot: tổ hợp đã có, còn mở chi phí RAM
 
 Kiểm lại 30/10: `quiet` là tham số cmdline nên chỉ áp được qua direct kernel; ô bootloader+quiet
@@ -62,6 +85,9 @@ cần sửa grub trong image. Tổ hợp ACK + mask/repack + direct + quiet **đ
 [quiet_console_resumed](../../results/trial/exp2/quiet_console_resumed_20261027/README.md):
 readiness −24.75%, QEMU RSS +10.55%. Không chạy lại factorial trùng. Phần còn mở là nguyên nhân
 RSS tăng (smaps/guest memory theo đường boot) trước khi chọn; đó là đo chẩn đoán, không phải pipeline mới.
+**Đã đo 30/10 ([README](../../results/trial/pipeline/rss_diag_20261030/README.md)):** RAM guest như nhau; phần tăng
+~27 MiB là bản sao kernel QEMU giữ (13.5 MiB anon) + initrd mmap (13.9 MiB, page cache dùng chung); `quiet` không ảnh
+hưởng RSS. Chi phí cố định theo kích thước kernel/initrd.
 Hồi quy chức năng của P1–P3 trên Exp2 chạy ở cohort `exp2_guarded_20261030`.
 
 ### P5 — Exp3: bộ kỹ thuật honeydata kết hợp + metric detectability

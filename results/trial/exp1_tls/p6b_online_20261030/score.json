@@ -1,0 +1,222 @@
+{
+ "summary": {
+  "control": {
+   "runs": 3,
+   "alarms": 2,
+   "rollbacks_ok": 0,
+   "r": [
+    0.21176470588235294,
+    0.16374269005847952,
+    0.04678362573099415
+   ],
+   "online_equals_file": false,
+   "client_exit_0": 3,
+   "rst_at_attacker": 0
+  },
+  "redirect": {
+   "runs": 3,
+   "alarms": 1,
+   "rollbacks_ok": 1,
+   "r": [
+    0.15204678362573099,
+    0.16374269005847952,
+    0.1286549707602339
+   ],
+   "online_equals_file": true,
+   "client_exit_0": 3,
+   "rst_at_attacker": 0
+  },
+  "redirect_sw5": {
+   "runs": 3,
+   "alarms": 3,
+   "rollbacks_ok": 3,
+   "r": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "online_equals_file": true,
+   "client_exit_0": 3,
+   "rst_at_attacker": 0
+  },
+  "redirect_net50": {
+   "runs": 3,
+   "alarms": 1,
+   "rollbacks_ok": 1,
+   "r": [
+    0.13450292397660818,
+    0.06432748538011696,
+    0.20588235294117646
+   ],
+   "online_equals_file": false,
+   "client_exit_0": 3,
+   "rst_at_attacker": 0
+  }
+ },
+ "runs": [
+  {
+   "arm": "control",
+   "run": "h2_r1",
+   "event": "placebo",
+   "r": 0.21176470588235294,
+   "windows": 170,
+   "alarm": true,
+   "r_from_file": 0.21052631578947367,
+   "decision_after_done_s": 20.24,
+   "client_exit": 0,
+   "rst_at_attacker": 0
+  },
+  {
+   "arm": "control",
+   "run": "h2_r2",
+   "event": "placebo",
+   "r": 0.16374269005847952,
+   "windows": 171,
+   "alarm": true,
+   "r_from_file": 0.16374269005847952,
+   "decision_after_done_s": 20.255,
+   "client_exit": 0,
+   "rst_at_attacker": 0
+  },
+  {
+   "arm": "control",
+   "run": "h2_r3",
+   "event": "placebo",
+   "r": 0.04678362573099415,
+   "windows": 171,
+   "alarm": false,
+   "r_from_file": 0.04678362573099415,
+   "decision_after_done_s": 20.333,
+   "client_exit": 0,
+   "rst_at_attacker": 0
+  },
+  {
+   "arm": "redirect",
+   "run": "h2_r1",
+   "event": "handover",
+   "r": 0.15204678362573099,
+   "windows": 171,
+   "alarm": false,
+   "r_from_file": 0.15204678362573099,
+   "decision_after_done_s": 20.215,
+   "client_exit": 0,
+   "rst_at_attacker": 0
+  },
+  {
+   "arm": "redirect",
+   "run": "h2_r2",
+   "event": "handover",
+   "r": 0.16374269005847952,
+   "windows": 171,
+   "alarm": true,
+   "r_from_file": 0.16374269005847952,
+   "decision_after_done_s": 20.298,
+   "client_exit": 0,
+   "rst_at_attacker": 0,
+   "rollback_ok": true,
+   "rollback_wall_s": 0.155,
+   "victim_pkts_after": 197926,
+   "honey_pkts_after": 0
+  },
+  {
+   "arm": "redirect",
+   "run": "h2_r3",
+   "event": "handover",
+   "r": 0.1286549707602339,
+   "windows": 171,
+   "alarm": false,
+   "r_from_file": 0.1286549707602339,
+   "decision_after_done_s": 20.285,
+   "client_exit": 0,
+   "rst_at_attacker": 0
+  },
+  {
+   "arm": "redirect_sw5",
+   "run": "h2_r1",
+   "event": "handover",
+   "r": 1.0,
+   "windows": 171,
+   "alarm": true,
+   "r_from_file": 1.0,
+   "decision_after_done_s": 20.153,
+   "client_exit": 0,
+   "rst_at_attacker": 0,
+   "rollback_ok": true,
+   "rollback_wall_s": 0.179,
+   "victim_pkts_after": 205142,
+   "honey_pkts_after": 0
+  },
+  {
+   "arm": "redirect_sw5",
+   "run": "h2_r2",
+   "event": "handover",
+   "r": 1.0,
+   "windows": 171,
+   "alarm": true,
+   "r_from_file": 1.0,
+   "decision_after_done_s": 20.21,
+   "client_exit": 0,
+   "rst_at_attacker": 0,
+   "rollback_ok": true,
+   "rollback_wall_s": 0.163,
+   "victim_pkts_after": 73544,
+   "honey_pkts_after": 0
+  },
+  {
+   "arm": "redirect_sw5",
+   "run": "h2_r3",
+   "event": "handover",
+   "r": 1.0,
+   "windows": 171,
+   "alarm": true,
+   "r_from_file": 1.0,
+   "decision_after_done_s": 20.174,
+   "client_exit": 0,
+   "rst_at_attacker": 0,
+   "rollback_ok": true,
+   "rollback_wall_s": 0.161,
+   "victim_pkts_after": 74645,
+   "honey_pkts_after": 0
+  },
+  {
+   "arm": "redirect_net50",
+   "run": "h2_r1",
+   "event": "handover",
+   "r": 0.13450292397660818,
+   "windows": 171,
+   "alarm": false,
+   "r_from_file": 0.13450292397660818,
+   "decision_after_done_s": 20.287,
+   "client_exit": 0,
+   "rst_at_attacker": 0
+  },
+  {
+   "arm": "redirect_net50",
+   "run": "h2_r2",
+   "event": "handover",
+   "r": 0.06432748538011696,
+   "windows": 171,
+   "alarm": false,
+   "r_from_file": 0.06432748538011696,
+   "decision_after_done_s": 20.312,
+   "client_exit": 0,
+   "rst_at_attacker": 0
+  },
+  {
+   "arm": "redirect_net50",
+   "run": "h2_r3",
+   "event": "handover",
+   "r": 0.20588235294117646,
+   "windows": 170,
+   "alarm": true,
+   "r_from_file": 0.2046783625730994,
+   "decision_after_done_s": 20.261,
+   "client_exit": 0,
+   "rst_at_attacker": 0,
+   "rollback_ok": true,
+   "rollback_wall_s": 0.154,
+   "victim_pkts_after": 72795,
+   "honey_pkts_after": 0
+  }
+ ]
+}

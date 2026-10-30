@@ -96,3 +96,35 @@ def test_qemu_alive_detects_exit():
     proc = psutil.Process(p.pid)
     p.wait()
     assert not cm.qemu_alive(proc)
+
+
+def test_service_combo_method_repairs_fields_and_passes_gate(monkeypatch):
+    import json as js
+    import re
+    from fastapi.testclient import TestClient
+    from rcd.honeydata import service
+    from rcd.honeydata.sanitize import PLACEHOLDER_RE
+
+    class Stub:  # returns the field JSON a model would, with a stereotyped phone the repair must replace
+        def complete(self, system, user, params):
+            keys = sorted({m.group(0) for m in PLACEHOLDER_RE.finditer(user)})
+            return js.dumps({k: ("(555) 123-4567" if "PHONE" in k else f"Value {i} Smith") for i, k in enumerate(keys)}), {}, "stop"
+    monkeypatch.setattr(service, "provider", lambda spec: Stub())
+    monkeypatch.setenv("HONEYDATA_METHOD", "combo")
+    doc = {"name": "memo.txt", "doc_id": "d1", "text": "From: Jane Roe. Call +1-202-555-0143 today.",
+           "pii": [{"type": "NAME", "value": "Jane Roe"}, {"type": "PHONE", "value": "+1-202-555-0143"}]}
+    out = TestClient(service.app).post("/generate", json={"docs": [doc]}).json()
+    assert not out["errors"], out["errors"]
+    text = out["files"]["memo.txt"]
+    assert "Jane Roe" not in text and "555" not in text and re.search(r"\+1-\d{3}-\d{3}-\d{4}", text)
+    assert approve("a", out["files"], [doc])["approved"]
+
+
+def test_honeydata_pool_serves_each_set_once(tmp_path, monkeypatch):
+    for n in ("a", "b"):
+        (tmp_path / n).mkdir()
+        (tmp_path / n / "memo.txt").write_text(f"set {n}")
+    monkeypatch.setattr(cm, "HONEYDATA_POOL", str(tmp_path))
+    assert cm.fetch_honeydata("victim1")[0] == {"memo.txt": "set a"}
+    files, hd = cm.fetch_honeydata("victim1")
+    assert files == {"memo.txt": "set b"} and hd["provider"] == "pool" and (tmp_path / "used-b").is_dir()

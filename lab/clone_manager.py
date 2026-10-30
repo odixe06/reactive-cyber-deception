@@ -55,6 +55,13 @@ MGMT_POLICY = os.environ.get("RCD_MGMT_POLICY") == "1"
 # RAM+disk state saved by lab/build_restore_state.py instead of cold booting. Clones only, never the victim.
 # The saved virtio-net state carries the source's mgmt MAC/IP, so one restored clone at a time.
 RESTORE = os.environ.get("RCD_CLONE_RESTORE")
+# P4 per-clone identity (trial 2026-10-30): a restored clone answers on mgmt 10.99.0.<port> with its own
+# MAC and a reseeded RNG, from an RCDID disk hot-plugged right after resume (image with RCD_IDWATCH=1).
+RESTORE_IDENTITY = os.environ.get("RCD_RESTORE_IDENTITY") == "1"
+# P4d honeydata pool (trial 2026-10-30): honeydata does not depend on the attack, so sets generated before the
+# alert wait in <dir>/<set>/; a C/I clone takes one (used once, renamed used-*) instead of calling the LLM.
+# The artifact gate still approves the set when the ISO is built.
+HONEYDATA_POOL = os.environ.get("RCD_HONEYDATA_POOL")
 # Rules for both iptables and ip6tables (rcd-lab ships iptables-nft, not nft). Inserted in reverse
 # so the final order is: answers to host-opened connections accepted, every other packet dropped.
 MGMT_RULES = ["INPUT -i mgmt0 -j DROP",
@@ -124,6 +131,16 @@ def honeydata_iso(name: str, files: dict[str, str], asset: str = "victim1", labe
     return iso
 
 
+def identity_iso(name: str, idx: int) -> Path:
+    d = RUNTIME / f"{name}-id"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "mgmt").write_text(f"52:54:00:99:00:{idx:02x} 10.99.0.{idx}\n")
+    (d / "seed").write_bytes(os.urandom(64))
+    iso = RUNTIME / f"{name}-id.iso"
+    sh(f"genisoimage -quiet -V RCDID -r -J -o {iso} {d}")
+    return iso
+
+
 def qemu_alive(proc: psutil.Process) -> bool:
     try:
         return proc.is_running() and proc.status() != psutil.STATUS_ZOMBIE
@@ -167,8 +184,8 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
         iso = honeydata_iso(name, files, asset) if files or (ARTIFACT_GATE and files == {}) else None
     t_honeydata = time.time()
     tap, mtap = f"vm{idx}d", f"vm{idx}m"
-    mgmt_idx = restore["mgmt_idx"] if restore else idx
-    mgmt_ip = f"10.99.0.{mgmt_idx}"
+    mgmt_idx = restore["mgmt_idx"] if restore else idx  # QEMU NIC MAC must match the saved device
+    mgmt_ip = f"10.99.0.{idx if restore and RESTORE_IDENTITY else mgmt_idx}"
     pidfile = RUNTIME / f"{name}.pid"
     hd = f"-drive file={iso},if=virtio,format=raw,readonly=on" if iso else ""
     direct_boot = os.environ.get("RCD_VM_DIRECT_BOOT")
@@ -192,13 +209,27 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
        f"{mgmt_port_cmd(mtap)}")
     t_started = time.time()
     proc = psutil.Process(int(pidfile.read_text()))
+    if restore and RESTORE_IDENTITY:  # hot-plug once the incoming state runs; the probe waits for the new IP
+        id_iso = identity_iso(name, idx)
+        while qmp(RUNTIME / f"{name}.qmp", [("query-status", {})])["status"] != "running":
+            if time.time() - t_started > 30:
+                raise HTTPException(504, f"{name}: restore did not resume")
+            time.sleep(0.02)
+        qmp(RUNTIME / f"{name}.qmp", [
+            ("blockdev-add", {"driver": "raw", "node-name": "rcdid", "read-only": True,
+                              "file": {"driver": "file", "filename": str(id_iso)}}),
+            ("device_add", {"driver": "virtio-blk-pci", "drive": "rcdid", "id": "rcdiddev"})])
     peak_rss, cpu_samples = 0, []
     psutil.cpu_percent()
     while not (tcp_open(mgmt_ip, 11111) and tcp_open(mgmt_ip, 22)):
         if time.time() - t_started > 180:
             raise HTTPException(504, f"{name} not ready after 180 s")
         if ADMISSION and not qemu_alive(proc):
-            raise HTTPException(502, f"{name}: QEMU exited during readiness")  # P1 fail-fast
+            try:
+                seen = {"pid": proc.pid, "status": proc.status(), "cmd": " ".join(proc.cmdline())[:120]}
+            except psutil.Error as e:
+                seen = {"pid": proc.pid, "error": repr(e)}
+            raise HTTPException(502, f"{name}: QEMU exited during readiness {seen}")  # P1 fail-fast
         peak_rss = max(peak_rss, proc.memory_info().rss)
         cpu_samples.append(psutil.cpu_percent())
         time.sleep(0.05)
@@ -218,6 +249,7 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
     t_ready = time.time()
     info = {"name": name, "asset": asset, "port": port, "mgmt_ip": mgmt_ip, "pid": proc.pid,
             "direct_boot": direct_boot, "restored_from": RESTORE if restore else None, "clock_sync_s": clock_sync_s,
+            "restore_identity": bool(restore and RESTORE_IDENTITY),
             "honeydata_files": len(files or {}),
             "t_request": t0, "t_ready": t_ready,
             "kpi2_ready_s": round(t_ready - t0, 3),
@@ -277,7 +309,8 @@ def sink_files(req: CloneReq, files: dict[str, str] | None) -> dict[str, str] | 
     return {} if ARTIFACT_GATE and req.pillar in ("C", "I") and not files else files
 
 
-def qmp(path: Path, commands: list[tuple[str, dict]]) -> None:
+def qmp(path: Path, commands: list[tuple[str, dict]]):
+    """Runs the commands in order; returns the last command's result."""
     s = socket.socket(socket.AF_UNIX)
     s.connect(str(path))
     f = s.makefile("rw")
@@ -292,6 +325,7 @@ def qmp(path: Path, commands: list[tuple[str, dict]]) -> None:
             if "return" in msg:
                 break
     s.close()
+    return msg["return"]
 
 
 def attest(req: CloneReq, info: dict, files: dict[str, str] | None) -> None:
@@ -404,10 +438,18 @@ def cleanup(name: str, port: int) -> None:
     for stem in (name, f"{name}-base", f"{name}-hot"):
         (RUNTIME / f"{stem}-hd.iso").unlink(missing_ok=True)
         subprocess.run(f"rm -rf {RUNTIME / (stem + '-hd')}", shell=True)
+    (RUNTIME / f"{name}-id.iso").unlink(missing_ok=True)
+    subprocess.run(f"rm -rf {RUNTIME / (name + '-id')}", shell=True)
 
 
 def fetch_honeydata(asset: str) -> tuple[dict[str, str], dict]:
     """Ask the fake-data service for honeydata versions of the asset's sensitive files."""
+    sets = sorted(p for p in Path(HONEYDATA_POOL).iterdir() if p.is_dir() and not p.name.startswith("used-")) \
+        if HONEYDATA_POOL else []
+    if sets:
+        used = sets[0].rename(sets[0].with_name("used-" + sets[0].name))
+        files = {f.name: f.read_text() for f in sorted(used.iterdir())}
+        return files, {"provider": "pool", "set": sets[0].name, "llm_s": 0.0, "n_files": len(files)}
     manifest = json.loads((IMAGES / "assets" / f"{asset}.json").read_text())
     body = json.dumps({"docs": manifest["docs"]}).encode()
     req = urllib.request.Request(HONEYDATA_URL + "/generate", data=body, headers={"Content-Type": "application/json"})

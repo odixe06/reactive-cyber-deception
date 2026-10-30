@@ -6,9 +6,11 @@
 set -euo pipefail
 # RTCSYNC_SOURCE=golden builds the restore variant of the honeydata-capable golden image, adding
 # rcd-hdwatch: a HONEYDATA2 disk hot-plugged after resume replaces /srv/corp (P4 + honeydata).
+# RCD_IDWATCH=1 (with golden) adds rcd-idwatch: an RCDID disk hot-plugged after resume gives the clone
+# its own mgmt MAC/IP and a fresh RNG seed (per-clone identity, several restored clones at once).
 if [ "${RTCSYNC_SOURCE:-}" = golden ]; then
     SOURCE=/work/lab/images/victim-golden.qcow2
-    OUT=/work/lab/images/victim-golden-restore.qcow2
+    OUT=/work/lab/images/victim-golden-restore${RCD_IDWATCH:+-id}.qcow2
 else
     SOURCE=/work/lab/images/victim-no-honeydata.qcow2
     OUT=/work/lab/images/victim-no-honeydata-rtcsync${RTCSYNC_VERSION:+-$RTCSYNC_VERSION}.qcow2
@@ -79,6 +81,44 @@ Restart=always
 WantedBy=multi-user.target
 UNIT
 ln -sf /etc/systemd/system/rcd-hdwatch.service "$WORK/root/etc/systemd/system/multi-user.target.wants/rcd-hdwatch.service"
+fi
+if [ "${RCD_IDWATCH:-}" = 1 ]; then
+cat > "$WORK/root/usr/local/sbin/rcd-idwatch" <<'SH'
+#!/bin/sh
+# Per-clone identity after snapshot resume: mgmt NIC takes the RCDID disk's MAC/IP; the seed is mixed
+# into the input pool and the CRNG reseeded at once (RNDRESEEDCRNG), so clones of one snapshot stop
+# sharing RNG output. 16 urandom bytes before/after go to /run/rcd-idwatch.log for the trial.
+DEV=/dev/disk/by-label/RCDID
+while true; do
+    if [ -e "$DEV" ] && [ ! -e /run/rcd-idwatch.done ]; then
+        before=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')
+        mkdir -p /mnt/rcdid && mount -o ro "$DEV" /mnt/rcdid && read mac ip < /mnt/rcdid/mgmt &&
+            cat /mnt/rcdid/seed > /dev/urandom &&
+            python3 -c 'import fcntl, os; fcntl.ioctl(os.open("/dev/random", os.O_WRONLY), 0x5207)' &&
+            for d in /sys/class/net/*; do
+                case "$(cat "$d/address")" in 52:54:00:99:00:*)
+                    n=$(basename "$d"); ip link set "$n" down; ip link set "$n" address "$mac"
+                    ip addr flush dev "$n"; ip addr add "$ip/24" dev "$n"; ip link set "$n" up;;
+                esac
+            done &&
+            umount /mnt/rcdid &&
+            echo "before=$before after=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n') ip=$ip" > /run/rcd-idwatch.log &&
+            touch /run/rcd-idwatch.done
+    fi
+    sleep 0.05
+done
+SH
+chmod 0755 "$WORK/root/usr/local/sbin/rcd-idwatch"
+cat > "$WORK/root/etc/systemd/system/rcd-idwatch.service" <<'UNIT'
+[Unit]
+Description=RCD trial: per-clone mgmt identity and RNG reseed after snapshot resume
+[Service]
+ExecStart=/usr/local/sbin/rcd-idwatch
+Restart=always
+[Install]
+WantedBy=multi-user.target
+UNIT
+ln -sf /etc/systemd/system/rcd-idwatch.service "$WORK/root/etc/systemd/system/multi-user.target.wants/rcd-idwatch.service"
 fi
 sync
 umount "$WORK/root"

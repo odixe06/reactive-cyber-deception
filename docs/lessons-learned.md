@@ -275,3 +275,6 @@ fitquota từlatency/CPU/RAMhình. Giữmọi log vàđánh dấuđủrawkhông�
 | Snapshot `stop` rồi `migrate` | Runstate paused đi theo stream, clone restore kẹt paused 0/3 | Live-migrate không stop; kiểm `query-status` trên đích |
 | CC BERT trên CPU | ~20 phút/arm/200 tài liệu; chặn lượt đo mạng phải chạy một mình | CC đầy đủ để GPU; local chỉ cặp nhỏ khóa trước |
 | `until pgrep -f <pattern>` chờ tiến trình | Pattern khớp chính shell chờ nên vòng lặp không bao giờ dừng | Neo pattern bằng đường dẫn interpreter `^/…/python scripts/…` |
+| Đồng hồ guest sau restore | Lùi bằng tuổi snapshot; `hwclock --get` mất ~1 s nên service sửa giờ chậm | Đọc RTC qua sysfs; manager chỉ báo ready khi lệch < 1 s |
+| Kaggle watcher | Kernel COMPLETE nhưng pull lỗi ConnectTimeout, watcher thoát | Kiểm status rồi pull tay bằng helper; xác nhận 0 missing trước import |
+| Builder gọi gate trong container | `rcd` không có trên sys.path khi chạy script lab | Truyền `-e PYTHONPATH=/work` cho mọi lệnh lab dùng gate |

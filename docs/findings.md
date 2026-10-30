@@ -247,3 +247,7 @@ hỗ trợrequestcap góp đóngphiên sớm. Chưa fullhandover vớicapcao, st
   lấy sau `stop` khiến clone kẹt paused. [Trial](../results/trial/pipeline/p4_restore_20261030/README.md).
 - P5: sinh giá trị theo chữ ký định dạng đưa khuôn mẫu 13–19% → ~1%, FC/SS/CC-subset tăng nhẹ, nhưng
   ~50% giá trị trường do chương trình sinh. [Trial](../results/trial/exp3/format_repair_20261030/README.md).
+- Tiêu chí KS song song trên H2: KS-placebo 4/6 (Attacker) / 5/6 (frontend), KS-local 6/6 / 5/6, primary
+  0/6. Monitor cùng flow phát hiện jitter thêm 5 µs nhưng không cờ redirect thật ở Attacker (0/6).
+- P4 + honeydata: snapshot đã wipe + hot-plug ISO approve + attest cho clone C/I sẵn sàng 0.7–1.35 s so với
+  4.5 s coldboot. P5 trên GPU đủ 2×1000: CC primary +0.002, FC +0.004, SS +0.008 so canonical.

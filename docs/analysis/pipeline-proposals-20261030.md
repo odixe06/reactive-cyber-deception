@@ -90,4 +90,6 @@ frontend→Attacker; frontend dừng và là nơi duy nhất thấy dấu vết 
 (Phương án đổi C-state/governor host đã bị user loại 2026-10-30.) **Đổi pipeline:** module giám sát trên mirror IDS tính KS-placebo/effect-D giữa cửa sổ trước
 alert và sau handover ở phía frontend. Nếu vượt ngưỡng hiệu chỉnh placebo thì kích hoạt restore
 (bài có nêu khả năng đảo kết nối). Tiêu chí: power với positive control (tiêm thêm jitter netem sau
-handover), false alarm trên control, độ trễ phát hiện. Chưa code.
+handover), false alarm trên control, độ trễ phát hiện. **Đánh giá offline 30/10
+([README](../../results/trial/exp1_tls/stealth_monitor_20261030/README.md)):** false alarm 1/12, phát hiện
+jitter 5 µs 11–12/12, redirect thật bị cờ 0/6 (Attacker) và 2/6 (frontend). Chưa nối online/rollback.

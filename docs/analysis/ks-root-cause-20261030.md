@@ -100,3 +100,9 @@ tiêu chí hiệu chuẩn placebo, khóa trước khi chạy:
   thấy được dấu vết redirect.
 
 Không chọn official chỉ vì đạt tiêu chí phụ; không đổi primary.
+
+**Đã chấm trên 18 lượt H2 (6 cặp, `scripts/score_ks_placebo_20261030.py` →
+[placebo_criteria.json](../../results/trial/exp1_tls/ks_root_cause_20261030/placebo_criteria.json)):**
+primary 0/6 cả hai tap; KS-placebo đạt 4/6 (Attacker) và 5/6 (frontend); KS-local 6/6 và 5/6; effect-D
+−0.024…+0.012. Monitor cùng-flow có hiệu chỉnh placebo nhạy tới jitter 5 µs mà không cờ redirect thật ở
+Attacker (0/6): [P6b](../../results/trial/exp1_tls/stealth_monitor_20261030/README.md).

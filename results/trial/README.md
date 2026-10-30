@@ -123,3 +123,4 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 | [Exp2 guarded](pipeline/exp2_guarded_20261030/README.md) | Hồi quy P1+P2+P3: 3 cặp full, chức năng 3/3 cả hai arm, overhead nhỏ |
 | [Sink C/I + fail-fast](pipeline/sink_attest_20261030/README.md) | Đổi pipeline: wipe+attestation chặn file thật ở clone C/I; fail-fast 0.22 s; KVM N=1/ca |
 | [P4 Exp2 full](pipeline/p4_restore_exp2_20261030/) | Nhánh kiến trúc: 3 arm×3; async+restore cut106–111, RTTmax~159ms; xem README P4 |
+| [Stealth monitor P6b](exp1_tls/stealth_monitor_20261030/README.md) | Đổi pipeline (đề xuất module giám sát), đánh giá offline 18 flow H2: power/false alarm/redirect thật |

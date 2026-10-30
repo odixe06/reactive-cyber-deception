@@ -30,8 +30,13 @@ Docker daemon **tắt**.
 1. ✅ Chính sách sink C/I: wipe + attestation ([README](../../results/trial/pipeline/sink_attest_20261030/README.md)).
 2. ✅ P1 fail-fast: 502 sau 0.22 s; cleanup chờ QEMU thoát.
 3. ✅ P4: rtcsync + gating đồng hồ, Exp2 full 3 arm × 3 ([README](../../results/trial/pipeline/p4_restore_20261030/README.md)).
-4. CC đầy đủ cho P5 trên Kaggle (14 file: P5, canonical, Faker × 2 run), chấm cùng runtime; ghi ledger.
-5. Notion: page con cho mọi trial mới, sửa P1–P3 từ NOT RUN; đọc manifest, không tạo trùng.
+4. ✅ CC đầy đủ P5 trên Kaggle: CC primary +0.002, FC/SS tăng, ledger đã ghi.
+5. ✅ Đề xuất khác (user: chạy luôn): tiêu chí KS mới trên H2, P6b monitor offline, P4 + honeydata hot-plug.
+6. Notion: viết khi user xác nhận thử nghiệm đã đủ. Page con cho mọi trial mới, sửa P1–P3 từ NOT RUN;
+   đọc manifest, không tạo trùng.
+7. Còn mở (chưa chạy): P6b online trong controller + rollback; P4 mgmt IP riêng/nhiều clone; Exp2 với LLM
+   honeydata thật qua restore; nguyên nhân RSS +10.55% của quiet console; controller gửi `op_id`
+   (cần rebuild image controller).
 
 ## Git
 

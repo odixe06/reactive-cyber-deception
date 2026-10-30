@@ -1,5 +1,14 @@
 # Nhật ký phiên
 
+## 2026-10-30 — Notion đợt 2 và backup Release thứ hai
+
+User yêu cầu cập nhật cải tiến/kết quả lên Notion và tạo backup Release thứ hai.
+Đã đọc CONTEXT/handover/trial; official vẫn chờ user chốt. Notion thêm 5 page, sửa trạng thái
+P1/P4/P6b/trang mẹ; mỗi trang dẫn bằng chứng commit `5ec9e0b`, giữ thất bại/giới hạn và N riêng.
+[Publication](notion-publication-20261030-round2/README.md). Backup v2 độc lập bản 24/10:
+project/raw/PCAP/VM/P4c, Docker images+4 filesystem+volume, conda và HF cache; loại credentials thật.
+Tiến trình/bằng chứng hiện hành ở [handover](handover.md), [restore v2](backup-20261030-v2/RESTORE.md).
+
 ## 2026-10-30 (đợt 2) — chạy thử 5 đề xuất còn mở
 
 User: "thực hiện thử nghiệm với tất cả các đề xuất trên" (5 việc của handover). Docker được user bật lại sau reboot.

@@ -53,3 +53,6 @@ Thông số Pi4/1.5–1.8GHz và giới hạn mô phỏng: [pi4-hardware-profile
 Kiểm chứng KS trên cohort mới và giới hạn suy luận: [fresh confirmation](analysis/ks-fresh-confirmation-20261027.md).
 
 Receipt kiểm tra phiên tiếp trial giữ pipeline: [session-checks](operation/session-checks-20261027-1757.json).
+
+- [Notion 30/10 đợt 2](operation/notion-publication-20261030-round2/README.md): 5 trial mới và trạng thái P1/P4/P6b.
+- [Backup thứ hai 30/10](operation/backup-20261030-v2/RESTORE.md): snapshot độc lập, restore/checksum và phạm vi xác minh.

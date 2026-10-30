@@ -4,6 +4,7 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 
 | Chủ đề | Quyết định | Ngày |
 |---|---|---|
+| Notion đợt 2 + backup thứ hai | User yêu cầu cập nhật cải tiến/kết quả 30/10 đợt 2 vào Notion và tạo Release backup thứ hai, gồm image/snapshot/PCAP mới. Giữ phạm vi backup private trước đó, loại `.env`/credentials thật; không đồng nghĩa chọn official hay mở campaign | 2026-10-30 |
 | Exp2 + honeydata LLM live (P4) | Provider **Gemini flash-lite** (`gemini-3.5-flash-lite`, key `.env`), gọi lúc alert; dự kiến ~30 request (thực tế 45 gồm smoke/debug). Chỉ cho trial P4, không đổi Exp2 official (bài không dùng LLM ở Exp2) | 2026-10-30 |
 | Cấu hình nguồn điện host | **Bỏ** phương án đổi C-state/governor (`/dev/cpu_dma_latency`, `performance`) để kiểm giả thuyết jitter KS: không phải mục tiêu user hướng tới. Giả thuyết C-state giữ ở trạng thái chưa kiểm, không chạy cohort P6a | 2026-10-30 |
 | Vòng pipeline mới 30/10 | KS Table2: giữ primary mọip>.10 để so hồi quy, **thêm song song** tiêu chí hiệu chuẩn placebo (tỉ lệ cửa sổ trượt redirect so control-vs-control + margin, tương đương trên D, pre/post cùng flow), khóa trước khi chạy. P1/P2/P3: code module thật sau flag mặc định tắt, harness fault/race qua endpoint thật → pilot KVM nhỏ → full Exp2 N≥3 cặp kiểm hồi quy; P3 trong namespace/VM dùng một lần. Exp2: hai nhánh — tổ hợp coldboot (ACK+directkernel+quietconsole) và nhánh kiến trúc async+snapshot restore (ghi rủi ro tái dùng state). Exp3: offline trên output đã sinh trước, Kaggle chỉ khi pipeline cần prompt mới. Exp4 giữ nguyên | 2026-10-30 |

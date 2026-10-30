@@ -1,4 +1,4 @@
-# Bàn giao — kết phiên 2026-10-30 (đợt 2)
+# Bàn giao — 2026-10-30 (Notion đợt 2 + backup v2)
 
 Đợt 1 (KS root cause, P1–P6 lần đầu, Notion 30/10): [session-log](session-log.md), [Notion 30/10](notion-publication-20261030/README.md).
 Đợt 2 theo yêu cầu user "thực hiện thử nghiệm với tất cả các đề xuất trên" (5 việc mở của bàn giao đợt 1). Provider
@@ -12,10 +12,13 @@ LLM cho Exp2 honeydata: Gemini flash-lite ([decisions](../decisions.md)).
 - Image Docker build lại (code mới đều sau flag mặc định tắt): `rcd/controller:dev` (op_id/retry + ts_wallclock v2;
   bản trước giữ tag `pre-opid-20261030`, `opid-20261030`, `ts1-20261030`), `rcd/honeydata:dev` (method combo;
   bản trước `pre-combo-20261030`).
-- Artefact lớn ngoài Git (git-ignored, **chưa Release backup**): thêm `lab/images/victim-golden-restore-id.qcow2`,
+- Artefact lớn ngoài Git (git-ignored, **đang backup Release v2**): thêm `lab/images/victim-golden-restore-id.qcow2`,
   `lab/images/restore/golden-wiped-id-v1`; pcap các cohort mới (`p6b_online` ~4.5 GB). Dựng lại image/snapshot bằng
   `RTCSYNC_SOURCE=golden RCD_IDWATCH=1 lab/vm/build_exp2_rtcsync.sh` + `build_restore_state.py --wipe`.
-- Notion **chưa** cập nhật cho đợt 2 (chờ user yêu cầu).
+- Notion đợt 2 đã cập nhật: 5 page mới, sửa P1/P4/P6b và trang mẹ; [publication](notion-publication-20261030-round2/README.md).
+- Theo yêu cầu user, đang tạo backup độc lập thứ hai: [restore v2](backup-20261030-v2/RESTORE.md).
+  Workspace `/home/odixe/rcd-backup-20261030-v2/`; inventory credential-safe đang chạy, runtime đã đóng gói.
+  Kiểm log `work/inventory.log`, `work/runtime.log`; chỉ coi xong khi Release có `VERIFIED.json` verified.
 
 ## Kết quả đợt 2 (đầu mối)
 
@@ -35,7 +38,7 @@ controller `clone.op_id`, `clone.retry_timeouts_s`, `ts_wallclock`, lab `--steal
 ## Việc tay của user
 
 Không bắt buộc. Nếu máy khởi động lại: `sudo systemctl start docker && docker compose up -d --no-build lab`.
-Muốn giữ image/state/pcap trial lâu dài: cho phép backup Release mới (chưa làm).
+User đã yêu cầu backup Release thứ hai; không cần xin phép lại. `.env`/credentials tài khoản thật tự giữ riêng.
 
 ## Chờ user quyết định / việc tiếp theo đề xuất (chưa chạy)
 
@@ -44,4 +47,5 @@ Muốn giữ image/state/pcap trial lâu dài: cho phép backup Release mới (c
 2. P4: còn lộ `boot_id` chung và `permaddr` NIC mgmt; pool honeydata cần cơ chế nạp lại và bảo vệ trên host.
 3. Exp2 + LLM chế độ blocking (cold_hd chỉ chuyển được nếu giữ flow ≥7 s) nếu cần đối chứng với bài.
 4. P6b: nếu tiếp tục thì hiệu chỉnh ngưỡng trong cùng phiên/flow; hiện không khuyến nghị.
-5. Notion cho đợt 2 (khi user yêu cầu).
+5. Hoàn tất backup v2: archive project + quyền thư mục, upload, tải ngược kiểm SHA256 và từng file trong tar;
+   cập nhật bằng chứng/Notion/commit bàn giao. Không chạy experiment trong lúc backup.

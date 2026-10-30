@@ -56,3 +56,5 @@ Receipt kiểm tra phiên tiếp trial giữ pipeline: [session-checks](operatio
 
 - [Notion 30/10 đợt 2](operation/notion-publication-20261030-round2/README.md): 5 trial mới và trạng thái P1/P4/P6b.
 - [Backup thứ hai 30/10](operation/backup-20261030-v2/RESTORE.md): snapshot độc lập, restore/checksum và phạm vi xác minh.
+
+- [Checkpoint backup v2](operation/backup-20261030-v2/STATUS.md): tiến trình, proof và thứ tự hoàn tất.

@@ -29,7 +29,7 @@ FastAPI thật dưới uvicorn, HTTP đồng thời bằng barrier; chỉ stub t
 Invariant C đạt 3/3: spawn/op ≤1, peak ≤ budget, conflict 409, orphan 0. Tradeoff: budget nhỏ
 từ chối benign thứ hai, cần chọn B theo RAM thật; không gọi "an toàn" nhờ từ chối mọi thứ.
 
-## Chưa làm
+## KVM pilot (đã chạy, N=1)
 
-Pilot KVM nhỏ (2 op trùng + 1 lỗi readiness thật) và full Exp2 N≥3 cặp với `full`; cần Docker
-(xem handover). Chưa đo overhead readiness/RTT trên VM thật.
+[KVM pilot](../kvm_pilot_20261030/README.md): gốc 500 + port OVS mồ côi làm request kế tiếp cũng 500; `full` 1 VM cho op trùng, dọn sạch,
+request kế tiếp 200. QEMU chết vẫn chờ 180 s ở cả hai arm, nên cần fail-fast. Chưa có full Exp2.

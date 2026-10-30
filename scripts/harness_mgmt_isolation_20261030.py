@@ -3,7 +3,7 @@
 Re-executes itself under `unshare -Urnm` (no host network change). Topology mirrors rcd-lab:
 bridge mgmt0 10.99.0.254 with the manager API stub on :8081 and honeydata stub on :8000, victim
 guest 10.99.0.1 (:22, :11111), clone guest 10.99.0.20 (:22, :11111), an "external" namespace
-198.51.100.2:80 routed through the host. Arm B applies the exact nft table and bridge-port
+198.51.100.2:80 routed through the host. Arm B applies the exact iptables/ip6tables rules and bridge-port
 command of lab/clone_manager.py (RCD_MGMT_POLICY). Not a KVM test: guest kernels, IPv6 SLAAC,
 DHCP and the OVS data plane are checked in the KVM pilot.
 """
@@ -111,7 +111,8 @@ def run_probes(arm):
     for tap in ['vm1m', 'vm20m']:
         cm = attach(tap, policy)
     if policy:
-        sh(f"nft -f - <<'EOF'\n{cm.MGMT_NFT}\nEOF")
+        cm.sh = sh
+        cm.ensure_mgmt_bridge()
     time.sleep(2.5)  # IPv6 DAD for link-local addresses
     host6 = link_local('mgmt0')
     victim6 = link_local('eth1', 'victim')
@@ -137,8 +138,8 @@ def run_probes(arm):
     spoof = ns('clone', f'ip addr add 10.99.0.1/32 dev eth1 && {sys.executable} {spoof_py}', check=False)
     rows.append({'arm': arm, 'probe': 'clone->manager_api_spoofed_src', 'kind': 'unauthorized',
                  'connected': spoof.stdout.strip() == '0', 'bytes': None, 'seconds': None})
-    counters = sh('nft list table inet rcd_mgmt', check=False).stdout if policy else ''
-    print(json.dumps({'rows': rows, 'nft_counters': counters, 'ipv6_link_local': [host6, victim6]}))
+    counters = sh('iptables -L -v -n; ip6tables -L -v -n', check=False).stdout if policy else ''
+    print(json.dumps({'rows': rows, 'fw_counters': counters, 'ipv6_link_local': [host6, victim6]}))
 
 
 def main():

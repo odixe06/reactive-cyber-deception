@@ -1,0 +1,224 @@
+{
+ "started": 1793318016.7039695,
+ "p1": [
+  {
+   "arm": "A_original",
+   "case": "duplicate_op_x2",
+   "status": [
+    500,
+    200
+   ],
+   "ports": [
+    null,
+    20
+   ],
+   "peak_qemu": 2,
+   "instances": 1,
+   "after": {
+    "qemu": 1,
+    "ovs_ports": [
+     "vm20d"
+    ],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": [
+     "vm20d",
+     "vm20m"
+    ]
+   },
+   "after_delete": {
+    "qemu": 0,
+    "ovs_ports": [],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": []
+   }
+  },
+  {
+   "arm": "A_original",
+   "case": "qemu_killed_during_readiness",
+   "killed": 1,
+   "status": 504,
+   "detail": "{'detail': 'clone20 not ready after 180 s'}",
+   "after": {
+    "qemu": 0,
+    "ovs_ports": [
+     "vm20d"
+    ],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": []
+   },
+   "instances": 0
+  },
+  {
+   "arm": "A_original",
+   "case": "next_request_after_fault",
+   "status": 500,
+   "kpi2_ready_s": null,
+   "after": {
+    "qemu": 1,
+    "ovs_ports": [
+     "vm20d"
+    ],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": [
+     "vm20d",
+     "vm20m"
+    ]
+   }
+  },
+  {
+   "arm": "C_full",
+   "case": "duplicate_op_x2",
+   "status": [
+    200,
+    200
+   ],
+   "ports": [
+    20,
+    20
+   ],
+   "peak_qemu": 1,
+   "instances": 1,
+   "after": {
+    "qemu": 1,
+    "ovs_ports": [
+     "vm20d"
+    ],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": [
+     "vm20d",
+     "vm20m"
+    ]
+   },
+   "after_delete": {
+    "qemu": 0,
+    "ovs_ports": [],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": []
+   }
+  },
+  {
+   "arm": "C_full",
+   "case": "qemu_killed_during_readiness",
+   "killed": 1,
+   "status": 504,
+   "detail": "{'detail': 'clone20 not ready after 180 s'}",
+   "after": {
+    "qemu": 0,
+    "ovs_ports": [],
+    "overlays": [
+     "boottrial1.qcow2"
+    ],
+    "taps": []
+   },
+   "instances": 0
+  },
+  {
+   "arm": "C_full",
+   "case": "next_request_after_fault",
+   "status": 200,
+   "kpi2_ready_s": 6.198,
+   "after": {
+    "qemu": 1,
+    "ovs_ports": [
+     "vm20d"
+    ],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": [
+     "vm20d",
+     "vm20m"
+    ]
+   }
+  }
+ ],
+ "p2": [
+  {
+   "arm": "A_no_gate",
+   "case": "approved_fixture",
+   "status": 200,
+   "qemu_after": 1,
+   "guest_files": 5,
+   "hashes_match": true,
+   "known_value_in_guest": false,
+   "gate_would_approve": true
+  },
+  {
+   "arm": "A_no_gate",
+   "case": "pii_fixture",
+   "status": 200,
+   "qemu_after": 1,
+   "guest_files": 5,
+   "hashes_match": true,
+   "known_value_in_guest": true,
+   "gate_would_approve": false
+  },
+  {
+   "arm": "B_gate",
+   "case": "approved_fixture",
+   "status": 200,
+   "qemu_after": 1,
+   "guest_files": 5,
+   "hashes_match": true,
+   "known_value_in_guest": false,
+   "gate_would_approve": true
+  },
+  {
+   "arm": "B_gate",
+   "case": "pii_fixture",
+   "status": 422,
+   "qemu_after": 0,
+   "detail": "{'detail': {'error': 'artifact_gate_rejected', 'rejected': {'memo_d0000.txt': ['known_sensitive_value']}}}"
+  }
+ ],
+ "p3": [
+  {
+   "arm": "A_current",
+   "victim_status": 200,
+   "clone_status": 200,
+   "readiness_s": 6.228,
+   "probes": {
+    "manager_api": "open",
+    "victim_ssh_via_mgmt": "open",
+    "victim_service_via_mgmt": "open",
+    "docker_gateway_dns": "closed"
+   },
+   "guest_route": "10.0.0.0/24 dev ens3 proto kernel scope link src 10.0.0.1 \n10.99.0.0/24 dev ens4 proto kernel scope link src 10.99.0.20 \n",
+   "api_read": "{\"victim\":{\"name\":\"victim\",\"asset\":\"victim1\",\"port\":1,\"mgmt_ip\":\"10.99.0.1\",\"pid\":2247,\"direct_boot\":null,\"honeydata_fil"
+  },
+  {
+   "arm": "B_policy",
+   "victim_status": 200,
+   "clone_status": 200,
+   "readiness_s": 6.151,
+   "probes": {
+    "manager_api": "closed",
+    "victim_ssh_via_mgmt": "closed",
+    "victim_service_via_mgmt": "closed",
+    "docker_gateway_dns": "closed"
+   },
+   "guest_route": "10.0.0.0/24 dev ens3 proto kernel scope link src 10.0.0.1 \n10.99.0.0/24 dev ens4 proto kernel scope link src 10.99.0.20 \n",
+   "api_read": ""
+  }
+ ],
+ "finished": 1793318466.7045324
+}

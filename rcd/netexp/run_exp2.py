@@ -21,7 +21,8 @@ EXP2_GOLDEN = "/work/lab/images/victim-no-honeydata.qcow2"
 
 
 def run_one(mode: str, rep: int, count: int, out_root: Path, extra_env: dict | None = None, tag: str = "",
-            golden_image: str | None = None, direct_boot_dir: str | None = None) -> Path:
+            golden_image: str | None = None, direct_boot_dir: str | None = None,
+            lab_env: dict | None = None) -> Path:
     run = out_root.resolve() / f"{mode}{tag}_r{rep}"
     if golden_image is None and mode in ("blocking", "blocking_ack"):
         golden_image = EXP2_GOLDEN
@@ -35,6 +36,8 @@ def run_one(mode: str, rep: int, count: int, out_root: Path, extra_env: dict | N
     vm_env = f"-e RCD_GOLDEN_IMAGE={shlex.quote(golden_image)} " if golden_image else ""
     if direct_boot_dir:
         vm_env += f"-e RCD_VM_DIRECT_BOOT={shlex.quote(direct_boot_dir)} "
+    for k, v in (lab_env or {}).items():  # e.g. opt-in clone_manager guards (P1-P3, 2026-10-30)
+        vm_env += f"-e {k}={shlex.quote(v)} "
     r = sh(f"docker exec {vm_env}rcd-lab python3 /work/lab/exp2.py --count {count} --out /work/{run.relative_to(ROOT)}",
            env, check=False, timeout=1200)
     mon.stop.set()

@@ -1,7 +1,7 @@
 # P3 — cô lập management-plane/egress của decoy (harness netns)
 
-Nhóm **đổi pipeline**. Code: `lab/clone_manager.py` flag `RCD_MGMT_POLICY=1`: bảng nft
-`inet rcd_mgmt` (guest trên `mgmt0` chỉ được trả lời kết nối host mở; drop input/forward mới) và
+Nhóm **đổi pipeline**. Code: `lab/clone_manager.py` flag `RCD_MGMT_POLICY=1`: luật iptables+ip6tables
+(guest trên `mgmt0` chỉ được trả lời kết nối host mở; drop input/forward mới) và
 `bridge link set dev vmXm isolated on` cho mọi tap quản trị (chặn guest↔guest, gồm cả victim).
 
 ## Lý do (rút từ đâu)
@@ -14,7 +14,7 @@ redirect**.
 ## Harness đã chạy
 
 `scripts/harness_mgmt_isolation_20261030.py` tự chạy trong `unshare -Urnm` (không đổi mạng host),
-dùng đúng chuỗi lệnh nft/bridge của module. 3 lặp × 2 arm, đảo thứ tự → `harness_runs.json`.
+dùng đúng luật iptables/bridge của module. 3 lặp × 2 arm, đảo thứ tự → `harness_runs.json`.
 
 | Probe từ clone | A hiện tại | B policy |
 |---|---|---|
@@ -28,7 +28,8 @@ Unauthorized connect: A 8/8, B 0/8 mỗi lặp. Probe nguồn giả mạo không
 (trùng IP victim làm hỏng ARP). Không phải KVM: chưa kiểm route/ip_forward thật trong `rcd-lab`, DHCP,
 data-plane OVS của port honey; chưa đo overhead.
 
-## Chưa làm
+## KVM pilot (đã chạy, N=1)
 
-Pilot trong `rcd-lab` với VM thật: từ shell clone `curl 10.99.0.254:8081/instances` và
-`ssh 10.99.0.1`, A/B; rồi full Exp2 N≥3 với flag để kiểm readiness/handover không hỏng.
+[KVM pilot](../kvm_pilot_20261030/README.md): từ shell clone, A đọc được `/instances` và mở được SSH/dịch vụ victim qua mgmt0; B chặn hết,
+readiness vẫn đạt. Container không có `nft` nên policy dùng iptables/ip6tables (harness netns đã
+chạy lại với cùng luật, kết quả không đổi). Guest không có default route.

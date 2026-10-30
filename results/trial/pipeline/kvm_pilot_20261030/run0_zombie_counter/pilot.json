@@ -1,0 +1,155 @@
+{
+ "started": 1793317607.4121077,
+ "p1": [
+  {
+   "arm": "A_original",
+   "case": "duplicate_op_x2",
+   "status": [
+    500,
+    200
+   ],
+   "ports": [
+    null,
+    20
+   ],
+   "peak_qemu": 3,
+   "instances": 1,
+   "after": {
+    "qemu": 2,
+    "ovs_ports": [
+     "vm20d"
+    ],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": [
+     "vm20d",
+     "vm20m"
+    ]
+   },
+   "after_delete": {
+    "qemu": 2,
+    "ovs_ports": [],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": []
+   }
+  },
+  {
+   "arm": "A_original",
+   "case": "qemu_killed_during_readiness",
+   "killed": 4,
+   "status": 504,
+   "detail": "{'detail': 'clone20 not ready after 180 s'}",
+   "after": {
+    "qemu": 4,
+    "ovs_ports": [
+     "vm20d"
+    ],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": []
+   },
+   "instances": 0
+  },
+  {
+   "arm": "A_original",
+   "case": "next_request_after_fault",
+   "status": 500,
+   "kpi2_ready_s": null,
+   "after": {
+    "qemu": 6,
+    "ovs_ports": [
+     "vm20d"
+    ],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": [
+     "vm20d",
+     "vm20m"
+    ]
+   }
+  },
+  {
+   "arm": "C_full",
+   "case": "duplicate_op_x2",
+   "status": [
+    200,
+    200
+   ],
+   "ports": [
+    20,
+    20
+   ],
+   "peak_qemu": 9,
+   "instances": 1,
+   "after": {
+    "qemu": 8,
+    "ovs_ports": [
+     "vm20d"
+    ],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": [
+     "vm20d",
+     "vm20m"
+    ]
+   },
+   "after_delete": {
+    "qemu": 8,
+    "ovs_ports": [],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": []
+   }
+  },
+  {
+   "arm": "C_full",
+   "case": "qemu_killed_during_readiness",
+   "killed": 10,
+   "status": 504,
+   "detail": "{'detail': 'clone20 not ready after 180 s'}",
+   "after": {
+    "qemu": 10,
+    "ovs_ports": [],
+    "overlays": [
+     "boottrial1.qcow2"
+    ],
+    "taps": []
+   },
+   "instances": 0
+  },
+  {
+   "arm": "C_full",
+   "case": "next_request_after_fault",
+   "status": 200,
+   "kpi2_ready_s": 5.861,
+   "after": {
+    "qemu": 12,
+    "ovs_ports": [
+     "vm20d"
+    ],
+    "overlays": [
+     "boottrial1.qcow2",
+     "clone20.qcow2"
+    ],
+    "taps": [
+     "vm20d",
+     "vm20m"
+    ]
+   }
+  }
+ ],
+ "finished": 1793317997.1655717
+}

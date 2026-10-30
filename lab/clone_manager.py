@@ -47,19 +47,15 @@ ARTIFACT_GATE = os.environ.get("RCD_ARTIFACT_GATE") == "1"
 # P3 (2026-10-30, outside the paper, off by default): guests on mgmt0 may only answer connections the
 # host opened (readiness probe); no guest-initiated traffic to host services, other guests or beyond.
 MGMT_POLICY = os.environ.get("RCD_MGMT_POLICY") == "1"
-MGMT_NFT = """table inet rcd_mgmt {
-  chain input {
-    type filter hook input priority 0; policy accept;
-    iifname "mgmt0" ct state established,related accept
-    iifname "mgmt0" counter drop
-  }
-  chain forward {
-    type filter hook forward priority 0; policy accept;
-    iifname "mgmt0" counter drop
-    oifname "mgmt0" ct state established,related accept
-    oifname "mgmt0" counter drop
-  }
-}"""
+# P4 (2026-10-30, outside the paper, off by default; paper option (c) "suspended machine"): clones resume a
+# RAM+disk state saved by lab/build_restore_state.py instead of cold booting. Clones only, never the victim.
+# The saved virtio-net state carries the source's mgmt MAC/IP, so one restored clone at a time.
+RESTORE = os.environ.get("RCD_CLONE_RESTORE")
+# Rules for both iptables and ip6tables (rcd-lab ships iptables-nft, not nft). Inserted in reverse
+# so the final order is: answers to host-opened connections accepted, every other packet dropped.
+MGMT_RULES = ["INPUT -i mgmt0 -j DROP",
+              "INPUT -i mgmt0 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT",
+              "FORWARD -i mgmt0 -j DROP", "FORWARD -o mgmt0 -j DROP"]
 BUDGET = int(os.environ.get("RCD_CLONE_BUDGET", str(len(CLONE_PORTS))))
 app = FastAPI()
 lock = threading.Lock()
@@ -75,8 +71,11 @@ def sh(cmd: str) -> str:
 def ensure_mgmt_bridge() -> None:
     if subprocess.run("ip link show mgmt0", shell=True, capture_output=True).returncode:
         sh("ip link add mgmt0 type bridge && ip addr add 10.99.0.254/24 dev mgmt0 && ip link set mgmt0 up")
-    if MGMT_POLICY and subprocess.run("nft list table inet rcd_mgmt", shell=True, capture_output=True).returncode:
-        sh(f"nft -f - <<'EOF'\n{MGMT_NFT}\nEOF")
+    if MGMT_POLICY:
+        for tool in ("iptables", "ip6tables"):
+            for rule in MGMT_RULES:
+                if subprocess.run(f"{tool} -C {rule}", shell=True, capture_output=True).returncode:
+                    sh(f"{tool} -I {rule}")
 
 
 def mgmt_port_cmd(mtap: str) -> str:
@@ -127,12 +126,18 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
     t0 = t0 or time.time()
     overlay = RUNTIME / f"{name}.qcow2"
     overlay.unlink(missing_ok=True)
-    sh(f"qemu-img create -q -f qcow2 -b {GOLDEN[asset]} -F qcow2 {overlay}")
+    restore = json.loads((Path(RESTORE) / "meta.json").read_text()) if RESTORE and name != "victim" else None
+    backing = Path(RESTORE) / "disk.qcow2" if restore else GOLDEN[asset]
+    sh(f"qemu-img create -q -f qcow2 -b {backing} -F qcow2 {overlay}")
     t_overlay = time.time()  # overlay_s below also contains honeydata generation if t0 preceded it
     iso = honeydata_iso(name, files, asset) if files else None
     t_honeydata = time.time()
-    tap, mtap, mgmt_ip = f"vm{idx}d", f"vm{idx}m", f"10.99.0.{idx}"
+    tap, mtap = f"vm{idx}d", f"vm{idx}m"
+    mgmt_idx = restore["mgmt_idx"] if restore else idx
+    mgmt_ip = f"10.99.0.{mgmt_idx}"
     pidfile = RUNTIME / f"{name}.pid"
+    if restore and iso:  # an extra drive would not match the saved device state
+        raise HTTPException(409, {"error": "restore_cannot_attach_honeydata"})
     hd = f"-drive file={iso},if=virtio,format=raw,readonly=on" if iso else ""
     direct_boot = os.environ.get("RCD_VM_DIRECT_BOOT")
     kernel_args = ""
@@ -144,10 +149,12 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
     sh(f"qemu-system-x86_64 -enable-kvm -cpu host -m {VM_MEM_MB} -smp 1 -display none -daemonize "
        f"{kernel_args}"
        f"-pidfile {pidfile} -serial file:{RUNTIME}/{name}.console.log "
+       + (f"-incoming {shlex.quote('exec:cat ' + str(Path(RESTORE) / 'state.bin'))} " if restore else "")
+       + (f"-qmp unix:{RUNTIME}/{name}.qmp,server=on,wait=off " if os.environ.get("RCD_VM_QMP") else "") +
        f"-drive file={overlay},if=virtio,format=qcow2 {hd} "
        f"-netdev tap,id=d0,ifname={tap},script=no,downscript=no -device virtio-net-pci,netdev=d0,mac={VICTIM_MAC} "
        f"-netdev tap,id=m0,ifname={mtap},script=no,downscript=no "
-       f"-device virtio-net-pci,netdev=m0,mac=52:54:00:99:00:{idx:02x}")
+       f"-device virtio-net-pci,netdev=m0,mac=52:54:00:99:00:{mgmt_idx:02x}")
     sh(f"ethtool -K {tap} tx off tso off gso off gro off >/dev/null 2>&1 || true; ip link set {tap} up && "
        f"ovs-vsctl add-port s1 {tap} -- set interface {tap} ofport_request={port} && "
        f"{mgmt_port_cmd(mtap)}")
@@ -163,7 +170,7 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
         time.sleep(0.05)
     t_ready = time.time()
     info = {"name": name, "asset": asset, "port": port, "mgmt_ip": mgmt_ip, "pid": proc.pid,
-            "direct_boot": direct_boot,
+            "direct_boot": direct_boot, "restored_from": RESTORE if restore else None,
             "honeydata_files": len(files or {}),
             "t_request": t0, "t_ready": t_ready,
             "kpi2_ready_s": round(t_ready - t0, 3),

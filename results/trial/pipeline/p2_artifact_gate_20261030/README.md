@@ -36,7 +36,7 @@ Offline trên mọi output Exp3 đã sinh (không gọi LLM):
 Không tính `groq__…` (pilot thiếu 943 ID). Gate chỉ phát hiện giá trị đã biết, không phát hiện PII
 chưa gắn nhãn hay rò ngữ nghĩa.
 
-## Chưa làm
+## KVM pilot (đã chạy, N=1)
 
-Pilot KVM: deploy ISO đã approve rồi đọc lại `/srv/corp` qua mgmt để đối chiếu hash (attestation),
-và kiểm fail-open khi đĩa xuất hiện chậm (CPU quota kiểu Exp4). Cần Docker.
+[KVM pilot](../kvm_pilot_20261030/README.md): không gate thì PII gốc vào `/srv/corp` của guest; có gate thì 422, không spawn QEMU. File
+đã approve có hash khớp 5/5 trong guest. Chưa kiểm fail-open khi đĩa xuất hiện chậm.

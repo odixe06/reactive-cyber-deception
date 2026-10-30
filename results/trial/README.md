@@ -121,3 +121,5 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 | [P4 restore](pipeline/p4_restore_20261030/README.md) | Nhánh kiến trúc: pilot v1 0/3 (paused), v2 0.25 s nhưng đồng hồ guest lùi |
 | [P5 format repair](exp3/format_repair_20261030/README.md) | Đổi pipeline: stage sau canonical, offline 2×3×1000; khuôn mẫu ~1%, FC/SS/CC subset tăng nhẹ |
 | [Exp2 guarded](pipeline/exp2_guarded_20261030/README.md) | Hồi quy P1+P2+P3: 3 cặp full, chức năng 3/3 cả hai arm, overhead nhỏ |
+| [Sink C/I + fail-fast](pipeline/sink_attest_20261030/README.md) | Đổi pipeline: wipe+attestation chặn file thật ở clone C/I; fail-fast 0.22 s; KVM N=1/ca |
+| [P4 Exp2 full](pipeline/p4_restore_exp2_20261030/) | Nhánh kiến trúc: 3 arm×3; async+restore cut106–111, RTTmax~159ms; xem README P4 |

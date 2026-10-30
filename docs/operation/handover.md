@@ -25,20 +25,13 @@ Docker daemon **tắt**.
    `sudo systemctl start docker && docker compose up -d --no-build lab`.
 2. Đã chốt 30/10: **bỏ** phương án đổi nguồn điện host (C-state/governor); không chạy P6a.
 
-## Thứ tự tiếp (mỗi bước có tiêu chí hoàn tất)
+## Thứ tự tiếp (user 30/10: làm theo thứ tự, Notion viết khi thử nghiệm hoàn tất)
 
-1. ✅ KVM pilot P1/P2/P3 xong ([README](../../results/trial/pipeline/kvm_pilot_20261030/README.md)).
-   Tiếp P1: fail-fast khi QEMU chết (hiện chờ 180 s).
-2. ✅ Exp2 guarded 3 cặp: chức năng 3/3, readiness +0.02 s ([README](../../results/trial/pipeline/exp2_guarded_20261030/README.md)).
-   Tiếp: chính sách "pillar C/I không có honeydata approve → từ chối/xóa /srv/corp" (hd_leak=1.0).: giữ 125 reply/alert100/
-   cut101/noRST/0 retrans, báo overhead readiness/RSS.
-3. E2-combo đã có ở quiet_console_resumed (không chạy lại). P4 pilot xong (restore 0.25 s, đồng hồ guest
-   lùi); tiếp: chỉnh đồng hồ sau restore, rồi Exp2 full async+restore N=3.
-4. (Đã bỏ theo user: cohort C-state P6a.)
-5. ✅ P5 offline xong ([README](../../results/trial/exp3/format_repair_20261030/README.md)). Tiếp: CC đầy đủ
-   2×3×1000 bằng scorer GPU Kaggle trước khi cân nhắc chọn.
-6. Cập nhật Notion: thêm page con cho từng trial mới dưới nhóm "Thay đổi pipeline", sửa 3 page
-   đề xuất P1–P3 từ NOT RUN sang kết quả harness (theo manifest, không tạo trùng).
+1. ✅ Chính sách sink C/I: wipe + attestation ([README](../../results/trial/pipeline/sink_attest_20261030/README.md)).
+2. ✅ P1 fail-fast: 502 sau 0.22 s; cleanup chờ QEMU thoát.
+3. ✅ P4: rtcsync + gating đồng hồ, Exp2 full 3 arm × 3 ([README](../../results/trial/pipeline/p4_restore_20261030/README.md)).
+4. CC đầy đủ cho P5 trên Kaggle (14 file: P5, canonical, Faker × 2 run), chấm cùng runtime; ghi ledger.
+5. Notion: page con cho mọi trial mới, sửa P1–P3 từ NOT RUN; đọc manifest, không tạo trùng.
 
 ## Git
 

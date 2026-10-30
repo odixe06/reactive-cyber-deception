@@ -51,6 +51,9 @@ offset đồng hồ guest sau restore, attestation honeydata, và bảng secret 
 **Pilot 30/10 ([README](../../results/trial/pipeline/p4_restore_20261030/README.md)):** readiness 0.22–0.25 s
 so với 3.3–4.3 s coldboot, RSS tương đương; nhưng đồng hồ guest lùi bằng tuổi snapshot (−11 tới −30 s).
 Snapshot lấy sau `stop` thì clone kẹt paused (lỗi v1). Cần chỉnh đồng hồ trước khi chạy Exp2 full.
+**Sau khi thêm rtcsync + gating đồng hồ:** Exp2 full async+restore N=3: cut 106–111, RTTmax 158–160 ms,
+readiness 0.81–1.62 s, 0 loss/RST/retrans; async coldboot không kịp chuyển (cut 125), blocking_ack RTTmax
+3.3–4.3 s. Tradeoff: 5–10 gói sau alert do victim phục vụ, state dùng chung, chưa ghép honeydata.
 
 ### E2-combo — Exp2 giữ coldboot: tổ hợp đã có, còn mở chi phí RAM
 

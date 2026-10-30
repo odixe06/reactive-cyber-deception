@@ -1,42 +1,47 @@
-# Bàn giao — kết phiên 2026-10-30
+# Bàn giao — kết phiên 2026-10-30 (đợt 2)
 
-Phiên theo yêu cầu user: phân tích sâu vì sao KS Table 2 chưa đạt; triển khai/kiểm P1–P3; đề xuất và chạy
-pipeline mới cho Exp1/2/3 (Exp4 giữ nguyên); viết Notion khi thử nghiệm xong. Phạm vi/quyết định:
-[decisions](../decisions.md) (hai dòng 2026-10-30, gồm việc **bỏ** phương án đổi nguồn điện host).
+Đợt 1 (KS root cause, P1–P6 lần đầu, Notion 30/10): [session-log](session-log.md), [Notion 30/10](notion-publication-20261030/README.md).
+Đợt 2 theo yêu cầu user "thực hiện thử nghiệm với tất cả các đề xuất trên" (5 việc mở của bàn giao đợt 1). Provider
+LLM cho Exp2 honeydata: Gemini flash-lite ([decisions](../decisions.md)).
 
 ## Trạng thái khi dừng (đã kiểm)
 
-- Git: mọi thay đổi đã commit/push (xem `git log`, đầu phiên `06f1c4f`). 117 tests PASS.
-- Docker daemon bật, container `rcd-lab` đang chạy, không có VM/QEMU sống (chỉ zombie QEMU dưới PID 1 của
-  container, vô hại; mất khi recreate container). Không có network campaign, analyzer hay watcher nào chạy.
-- Kaggle: kernel duy nhất phiên này `nguyenminhtran060113/rcd-format-repair-eval-20261030` COMPLETE, đã pull/import
-  ([ledger](kaggle-runs.md)). Không còn session GPU của dự án.
-- Notion đã cập nhật: [publication 30/10](notion-publication-20261030/README.md).
-- Artefact lớn ngoài Git: image trial `lab/images/victim-no-honeydata-rtcsync{,-v2}.qcow2`,
-  `victim-golden-restore.qcow2`, state `lab/images/restore/{exp2-v1,exp2-v2,exp2-rtcsync-v1,exp2-rtcsync-v2,golden-wiped-v1}`
-  (git-ignored, **chưa Release backup**). Dựng lại bằng `lab/vm/build_exp2_rtcsync.sh` + `lab/build_restore_state.py`.
+- Git: mọi thay đổi đã commit/push. 95 test `tests/` PASS.
+- Docker: `rcd-lab` đang chạy, không VM/QEMU sống (chỉ zombie dưới PID 1), controller/ids/honeydata đã dừng.
+  Không có campaign, analyzer, watcher hay kernel Kaggle nào chạy (đợt 2 không dùng Kaggle).
+- Image Docker build lại (code mới đều sau flag mặc định tắt): `rcd/controller:dev` (op_id/retry + ts_wallclock v2;
+  bản trước giữ tag `pre-opid-20261030`, `opid-20261030`, `ts1-20261030`), `rcd/honeydata:dev` (method combo;
+  bản trước `pre-combo-20261030`).
+- Artefact lớn ngoài Git (git-ignored, **chưa Release backup**): thêm `lab/images/victim-golden-restore-id.qcow2`,
+  `lab/images/restore/golden-wiped-id-v1`; pcap các cohort mới (`p6b_online` ~4.5 GB). Dựng lại image/snapshot bằng
+  `RTCSYNC_SOURCE=golden RCD_IDWATCH=1 lab/vm/build_exp2_rtcsync.sh` + `build_restore_state.py --wipe`.
+- Notion **chưa** cập nhật cho đợt 2 (chờ user yêu cầu).
 
-## Kết quả phiên (đầu mối)
+## Kết quả đợt 2 (đầu mối)
 
-- [Nguyên nhân KS](../analysis/ks-root-cause-20261030.md): đa kiểm định + nền không dừng + KS đo jitter µs;
-  tiêu chí song song KS-placebo 4/6, 5/6; KS-local 6/6, 5/6; primary 0/6 giữ nguyên.
-- [Đề xuất + tiêu chí P1–P6](../analysis/pipeline-proposals-20261030.md), trial ở `results/trial/pipeline/`,
-  `results/trial/exp3/{detectability,format_repair}_20261030`, `results/trial/exp1_tls/{ks_root_cause,stealth_monitor}_20261030`
-  ([chỉ mục](../../results/trial/README.md)).
-- Official **không đổi**; mọi module mới nằm sau flag mặc định tắt (`RCD_CLONE_ADMISSION`, `RCD_ARTIFACT_GATE`,
-  `RCD_MGMT_POLICY`, `RCD_CLONE_RESTORE`).
+| Việc | Kết quả | README |
+|---|---|---|
+| #4 RSS direct+quiet | +~27 MiB = bản sao kernel (anon) + initrd mmap trong QEMU; RAM guest như nhau; quiet không đổi RSS | [rss_diag](../../results/trial/pipeline/rss_diag_20261030/README.md) |
+| #3 op_id | controller op_id + retry; manager gốc + retry → 500, không redirect 3/3; full → 1 QEMU, cut 101 3/3 | [p1_opid](../../results/trial/pipeline/p1_opid_exp2_20261030/README.md) |
+| #2 P4 mgmt IP riêng | identity ISO + reseed: 3 clone restore đồng thời 9/9; CRNG tái phát trước reseed (3 giá trị/9 clone) | [p4_identity](../../results/trial/pipeline/p4_identity_20261030/README.md) |
+| #2 TCP timestamp | TSval đứng yên trong khoảng dừng (blocking −3.3…−4.6 s); `ts_wallclock` v2 còn ±1–5 ms | như trên |
+| #2 Exp2 + Gemini | restore_hd cut 124–125 (LLM 2.5 s chiếm ~70%); cold_hd không kịp chuyển; **P4d pool** cut 112–114 | [p4_honeydata](../../results/trial/pipeline/p4_honeydata_exp2_20261030/README.md) |
+| #1 P6b online | cơ chế + rollback CRIU 0.16 s đạt; false alarm 2/3 → **không đạt**, không chọn | [p6b_online](../../results/trial/exp1_tls/p6b_online_20261030/README.md) |
+| #5 thêm N | Exp2 N=8: async+restore 1.04±0.33 s, cut 104–111, RTTmax ~159 ms; blocking_ack 4.13 s, cut 101, RTTmax ~4.16 s | [P4](../../results/trial/pipeline/p4_restore_20261030/README.md) |
+
+Official **không đổi**. Flag mới: `RCD_RESTORE_IDENTITY`, `RCD_HONEYDATA_POOL`, `HONEYDATA_METHOD=combo`,
+controller `clone.op_id`, `clone.retry_timeouts_s`, `ts_wallclock`, lab `--stealth-monitor`/`--monitor-*`.
 
 ## Việc tay của user
 
 Không bắt buộc. Nếu máy khởi động lại: `sudo systemctl start docker && docker compose up -d --no-build lab`.
-Nếu muốn giữ image/state trial lâu dài: cho phép backup Release mới (chưa làm).
+Muốn giữ image/state/pcap trial lâu dài: cho phép backup Release mới (chưa làm).
 
-## Việc tiếp theo đề xuất (chưa chạy; chờ user chọn)
+## Chờ user quyết định / việc tiếp theo đề xuất (chưa chạy)
 
-1. P6b online: đưa monitor vào controller/IDS mirror, rollback khi vượt ngưỡng; đo độ trễ phát hiện, cost,
-   false alarm trên Exp1 full. Tiêu chí: power positive control ≥ offline, false alarm ≤ 1/12.
-2. P4: mgmt IP riêng cho từng clone restore (nhiều clone đồng thời); Exp2 với honeydata LLM thật qua restore;
-   đo hiệu ứng TCP timestamp/uptime sau resume.
-3. Controller gửi `op_id` (rebuild image controller) để kích hoạt idempotency end-to-end; Exp2 N≥3.
-4. Nguyên nhân RSS +10.55% của direct+quiet (smaps), trước khi chọn tổ hợp coldboot.
-5. Cân nhắc chọn official cải tiến (Exp2 async+restore, Exp3 P5) — cần user quyết định, N hiện 3/2×1000.
+1. **Chọn official cải tiến?** Exp2 async+restore(+identity, ts_wallclock) có N=8 (không phải 100/cấu hình như
+   quy ước); Exp3 P5 đã đủ 2×1000/model. Cần user chốt: giữ trial, hay mở campaign 100 lượt cho cấu hình chọn.
+2. P4: còn lộ `boot_id` chung và `permaddr` NIC mgmt; pool honeydata cần cơ chế nạp lại và bảo vệ trên host.
+3. Exp2 + LLM chế độ blocking (cold_hd chỉ chuyển được nếu giữ flow ≥7 s) nếu cần đối chứng với bài.
+4. P6b: nếu tiếp tục thì hiệu chỉnh ngưỡng trong cùng phiên/flow; hiện không khuyến nghị.
+5. Notion cho đợt 2 (khi user yêu cầu).

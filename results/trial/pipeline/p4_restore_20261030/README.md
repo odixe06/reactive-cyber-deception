@@ -26,7 +26,40 @@ Restore nhanh ~17× nhưng **đồng hồ guest lùi đúng bằng tuổi snapsh
 log, TLS/cert time). Mọi clone restore còn dùng chung mgmt MAC/IP (10.99.0.99), nên chỉ 1 clone một
 lúc; machine-id giống nhau ở cả hai arm (cùng golden), không phải rủi ro riêng P4.
 
+## Sửa đồng hồ sau restore (pilot, N=3/arm, cùng image mỗi arm)
+
+Image trial `victim-no-honeydata-rtcsync[-v2].qcow2` (`lab/vm/build_exp2_rtcsync.sh`, ngoài bài): service
+root `rcd-rtcsync` step đồng hồ từ RTC (RTC giả lập theo giờ host) khi lệch > 2 s. Manager ở chế độ restore
+chỉ báo ready khi đồng hồ guest lệch < 1 s (`clock_sync_s`, kiểm qua mgmt SSH).
+
+| Pilot | Restore ready (s) | Chờ sync (s) | Lệch lúc ready (s) | Coldboot ready (s) |
+|---|---|---|---|---|
+| `pilot_rtcsync/` v1, chưa gating | 0.40 / 0.23 / 0.26 | — | **−34 / −41 / −67** (sau 3 s: −0.04) | 4.24 / 4.22 / 4.25 |
+| `pilot_rtcsync_gated/` v1 | 2.01 / 2.27 / 2.25 | 1.76 / 2.02 / 2.03 | −0.07 / −0.06 / −0.05 | 4.24 / 4.25 / 4.21 |
+| `pilot_rtcsync_v2/` (sysfs phát hiện, 0.2 s) | **1.36 / 1.18 / 1.23** | 0.99 / 0.94 / 1.00 | −0.16 / −0.16 / −0.15 | 4.21 / 4.27 / 4.24 |
+
+v1 đọc RTC bằng `hwclock --get` (~1 s mỗi lần); v2 đọc `/sys/class/rtc/rtc0/since_epoch`.
+
+## Exp2 full (3 lặp/arm, đảo thứ tự, image rtcsync-v2, 2048 MiB/1 vCPU, không LLM)
+
+`PYTHONPATH=. $PY scripts/run_p4_restore_exp2_20261030.py`; chấm `rcd.netexp.analyze_exp2 --root <arm>`.
+
+| Arm | Cut tại gói | RTTmax (ms) | Readiness (s) | Gói clone phục vụ | RSS peak (MiB) |
+|---|---|---|---|---|---|
+| `blocking_ack_cold` | 101 / 101 / 101 | 3296 / 4276 / 4260 | 3.29 / 4.26 / 4.24 | 25 | 334.9 / 334.1 / 332.8 |
+| `async_cold` | **125** (không kịp chuyển) | 160 / 167 / 162 | 4.28 / 4.26 / 4.24 | **0** | 333.1 / 328.5 / 316.4 |
+| `async_restore` | **107 / 106 / 111** | **158 / 159 / 160** | 1.03 / 0.81 / 1.62 | 19 / 20 / 15 | 324.6 / 315.3 / 324.5 |
+
+Mọi lượt: không mất gói, không RST, 0 server retrans, IP/MAC/TTL giữ. Async + restore là tổ hợp duy nhất
+vừa giữ latency phẳng (gần Fig. 5) vừa chuyển sang decoy gần gói 101. Async coldboot không chuyển được
+trong 125 gói, tức toàn bộ phiên tấn công sau alert do victim thật phục vụ.
+
+**Tradeoff phải công bố:** (1) 5–10 gói sau alert vẫn do victim thật xử lý; (2) mọi clone tiếp tục từ cùng
+một state RAM/disk (cùng mgmt MAC/IP 10.99.0.99, nên chỉ một clone một lúc; entropy pool/state tiến trình
+giống nhau); (3) không gắn được ISO honeydata khi restore (409), nên chưa kết hợp với honeydata C/I; (4) đây
+là phương án (c) suspended machine, không phải coldboot (b) của bài; không trộn KPI#2. N=3, một host.
+
 ## Chưa làm
 
-Bước chỉnh đồng hồ sau restore (đo thêm latency), rồi Exp2 full `async`+restore so `blocking_ack`
-official và async coldboot, N=3: readiness, |cut−101|, RTTmax, noRST/retrans, RSS, lệch đồng hồ.
+Restore + honeydata (hot-plug sau resume, rồi attest), mgmt IP riêng cho từng clone, và đo hiệu ứng TCP
+timestamp/uptime mà attacker có thể thấy sau resume.

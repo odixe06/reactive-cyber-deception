@@ -7,12 +7,13 @@ không xin phép lại. Official/campaign giữ nguyên. Notion đợt 2 đã c�
 ## Nguồn và phạm vi đã khóa
 
 - Snapshot source khóa khi đóng gói lại; commit chính xác ở asset `SNAPSHOT.json`, bundle cùng checkpoint.
-- Khoảng 19 nghìn file / 64 GB, 2 symlink boot nội bộ; chỉ `.env` bị loại. Danh mục cuối ở assets.
+- 19.184 file / 63.917.367.952 byte, 2 symlink boot nội bộ; chỉ `.env` bị loại. Danh mục cuối ở assets.
 - Có image P4c `victim-golden-restore-id.qcow2` và `golden-wiped-id-v1/{state.bin,disk.qcow2}`.
 - 9/9 runtime assets đã upload/tải ngược kiểm SHA256: conda, Docker images, 4 filesystem,
   snortsock volume, HF hub cache, runtime metadata. Conda restore prefix mới: 95 tests PASS,
   pip check PASS; Git bundle verify PASS. Không claim đã boot lại VM từ backup này.
-- Hướng dẫn/manifests/bundle đã upload. Project tar.gz đóng gói lại với Docker `--log-driver none`, chia phần 512 MiB và upload.
+- Hướng dẫn/manifests/bundle đã upload. Project tar.gz đóng gói lại với Docker `--log-driver none` đã hoàn tất: 89 phần,
+  47.475.761.276 byte nén; đang upload/tải ngược và kiểm nội dung tar.
   Release `backup-2026-10-30-v2` vẫn draft, chưa có VERIFIED.json.
 
 ## Tiếp tục / kiểm tiến trình
@@ -55,3 +56,11 @@ Docker logging driver mặc định ghi luồng tar nhị phân thành JSON log 
 Đã xóa đúng container backup sinh log, thu hồi dung lượng; dữ liệu project gốc không xóa.
 Archive dở và các part remote của lần lỗi đã gỡ, runtime verified giữ nguyên. Lần đóng gói lại
 bắt buộc `--log-driver none`, kiểm free space trước nén. Chưa publish Release trong sự cố.
+
+## Cleanup đã được user yêu cầu
+
+User: "up lên xong rồi xóa trong file tạm". Sau khi mọi payload đã tải ngược hash đạt,
+Release published, proof đã lưu docs/Git và Notion cập nhật link: xóa toàn bộ
+`/home/odixe/rcd-backup-20261030-v2/` (archive, bản restore conda, helpers/cache/log tạm).
+Một số thư mục inventory do Docker root tạo; xóa qua container chỉ mount đúng workspace này.
+Giữ proof trong docs và Release trước xóa. Không cần xin phép lại.

@@ -9,6 +9,9 @@ Exp3 offline, P3 netns. Code sau flag mặc định tắt; 113 tests PASS. Docke
 pilot. [Đề xuất/tiêu chí](../analysis/pipeline-proposals-20261030.md); trạng thái ở [handover](handover.md).
 Tiếp cùng ngày: user bật Docker, bỏ phương án đổi nguồn điện. KVM pilot P1–P3, Exp2 guarded 3 cặp
 (3/3 chức năng), P4 restore pilot (0.25 s, đồng hồ lùi), P5 format repair offline. 115 tests PASS.
+Cuối phiên: sink C/I wipe+attestation, fail-fast 0.22 s, P4 rtcsync + Exp2 full (async+restore cut 106–111,
+RTTmax ~159 ms), P4 + honeydata hot-plug, P5 chấm GPU Kaggle, tiêu chí KS song song, P6b monitor offline.
+Notion: 7 page mới + sửa P1–P3/trang mẹ. 117 tests PASS. Bàn giao: [handover](handover.md).
 
 ## 2026-10-27T18:06:55+07:00 — tiếp trial giữ pipeline và kiểm nghi vấn KS
 

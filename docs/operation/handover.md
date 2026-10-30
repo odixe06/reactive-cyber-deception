@@ -1,43 +1,42 @@
-# Bàn giao — phiên pipeline mới 2026-10-30 (checkpoint giữa phiên)
+# Bàn giao — kết phiên 2026-10-30
 
-Yêu cầu user 30/10: phân tích sâu vì sao KS Table 2 chưa đạt; hoàn thiện tiêu chí, code và test
-P1/P2/P3; đề xuất và thử pipeline mới cho Exp1/2/3 (Exp4 giữ nguyên). Phạm vi đã chốt ở
-[decisions](../decisions.md) dòng 2026-10-30. Không có job mạng/VM/Kaggle nào đang chạy.
-Docker daemon **tắt**.
+Phiên theo yêu cầu user: phân tích sâu vì sao KS Table 2 chưa đạt; triển khai/kiểm P1–P3; đề xuất và chạy
+pipeline mới cho Exp1/2/3 (Exp4 giữ nguyên); viết Notion khi thử nghiệm xong. Phạm vi/quyết định:
+[decisions](../decisions.md) (hai dòng 2026-10-30, gồm việc **bỏ** phương án đổi nguồn điện host).
 
-## Đã xong (offline/harness, không mạng)
+## Trạng thái khi dừng (đã kiểm)
 
-- [Nguyên nhân KS](../analysis/ks-root-cause-20261030.md): ba lớp gồm đa kiểm định, nền không dừng
-  trên đường frontend→Attacker, và KS nhạy jitter µs của IPI đã pace. Redirect không lớn hơn
-  control-vs-control ở Attacker.
-- P1 harness 3 lặp: A khuếch đại/orphan, C đạt invariant. [README](../../results/trial/pipeline/p1_clone_admission_20261030/README.md).
-- P2 fixture + offline Exp3: A lọt 13/13, B 0; faithful Llama 0% asset deploy được. [README](../../results/trial/pipeline/p2_artifact_gate_20261030/README.md).
-- P3 harness netns 3 lặp: A 8/8 unauthorized (gồm SSH victim qua mgmt0), B 0/8. [README](../../results/trial/pipeline/p3_mgmt_isolation_20261030/README.md).
-- [Tiêu chí mới + P4/E2-combo/P5/P6](../analysis/pipeline-proposals-20261030.md).
-- Code: `lab/clone_manager.py` (flag `RCD_CLONE_ADMISSION`, `RCD_ARTIFACT_GATE`, `RCD_MGMT_POLICY`),
-  `rcd/honeydata/gate.py`, `tests/test_pipeline_guards.py`. 113 tests PASS.
-- Đang chạy/xong tùy thời điểm: detectability AUC Exp3 (`scripts/eval_detectability_20261030.py`,
-  log scratchpad; kết quả ở `results/trial/exp3/detectability_20261030/auc.json`).
+- Git: mọi thay đổi đã commit/push (xem `git log`, đầu phiên `06f1c4f`). 117 tests PASS.
+- Docker daemon bật, container `rcd-lab` đang chạy, không có VM/QEMU sống (chỉ zombie QEMU dưới PID 1 của
+  container, vô hại; mất khi recreate container). Không có network campaign, analyzer hay watcher nào chạy.
+- Kaggle: kernel duy nhất phiên này `nguyenminhtran060113/rcd-format-repair-eval-20261030` COMPLETE, đã pull/import
+  ([ledger](kaggle-runs.md)). Không còn session GPU của dự án.
+- Notion đã cập nhật: [publication 30/10](notion-publication-20261030/README.md).
+- Artefact lớn ngoài Git: image trial `lab/images/victim-no-honeydata-rtcsync{,-v2}.qcow2`,
+  `victim-golden-restore.qcow2`, state `lab/images/restore/{exp2-v1,exp2-v2,exp2-rtcsync-v1,exp2-rtcsync-v2,golden-wiped-v1}`
+  (git-ignored, **chưa Release backup**). Dựng lại bằng `lab/vm/build_exp2_rtcsync.sh` + `lab/build_restore_state.py`.
+
+## Kết quả phiên (đầu mối)
+
+- [Nguyên nhân KS](../analysis/ks-root-cause-20261030.md): đa kiểm định + nền không dừng + KS đo jitter µs;
+  tiêu chí song song KS-placebo 4/6, 5/6; KS-local 6/6, 5/6; primary 0/6 giữ nguyên.
+- [Đề xuất + tiêu chí P1–P6](../analysis/pipeline-proposals-20261030.md), trial ở `results/trial/pipeline/`,
+  `results/trial/exp3/{detectability,format_repair}_20261030`, `results/trial/exp1_tls/{ks_root_cause,stealth_monitor}_20261030`
+  ([chỉ mục](../../results/trial/README.md)).
+- Official **không đổi**; mọi module mới nằm sau flag mặc định tắt (`RCD_CLONE_ADMISSION`, `RCD_ARTIFACT_GATE`,
+  `RCD_MGMT_POLICY`, `RCD_CLONE_RESTORE`).
 
 ## Việc tay của user
 
-1. Docker đã bật 30/10 (user). Lệnh nếu cần lại:
-   `sudo systemctl start docker && docker compose up -d --no-build lab`.
-2. Đã chốt 30/10: **bỏ** phương án đổi nguồn điện host (C-state/governor); không chạy P6a.
+Không bắt buộc. Nếu máy khởi động lại: `sudo systemctl start docker && docker compose up -d --no-build lab`.
+Nếu muốn giữ image/state trial lâu dài: cho phép backup Release mới (chưa làm).
 
-## Thứ tự tiếp (user 30/10: làm theo thứ tự, Notion viết khi thử nghiệm hoàn tất)
+## Việc tiếp theo đề xuất (chưa chạy; chờ user chọn)
 
-1. ✅ Chính sách sink C/I: wipe + attestation ([README](../../results/trial/pipeline/sink_attest_20261030/README.md)).
-2. ✅ P1 fail-fast: 502 sau 0.22 s; cleanup chờ QEMU thoát.
-3. ✅ P4: rtcsync + gating đồng hồ, Exp2 full 3 arm × 3 ([README](../../results/trial/pipeline/p4_restore_20261030/README.md)).
-4. ✅ CC đầy đủ P5 trên Kaggle: CC primary +0.002, FC/SS tăng, ledger đã ghi.
-5. ✅ Đề xuất khác (user: chạy luôn): tiêu chí KS mới trên H2, P6b monitor offline, P4 + honeydata hot-plug.
-6. Notion: viết khi user xác nhận thử nghiệm đã đủ. Page con cho mọi trial mới, sửa P1–P3 từ NOT RUN;
-   đọc manifest, không tạo trùng.
-7. Còn mở (chưa chạy): P6b online trong controller + rollback; P4 mgmt IP riêng/nhiều clone; Exp2 với LLM
-   honeydata thật qua restore; nguyên nhân RSS +10.55% của quiet console; controller gửi `op_id`
-   (cần rebuild image controller).
-
-## Git
-
-Đầu phiên `06f1c4f`. Thay đổi phiên này chưa commit khi viết checkpoint; xem `git status`.
+1. P6b online: đưa monitor vào controller/IDS mirror, rollback khi vượt ngưỡng; đo độ trễ phát hiện, cost,
+   false alarm trên Exp1 full. Tiêu chí: power positive control ≥ offline, false alarm ≤ 1/12.
+2. P4: mgmt IP riêng cho từng clone restore (nhiều clone đồng thời); Exp2 với honeydata LLM thật qua restore;
+   đo hiệu ứng TCP timestamp/uptime sau resume.
+3. Controller gửi `op_id` (rebuild image controller) để kích hoạt idempotency end-to-end; Exp2 N≥3.
+4. Nguyên nhân RSS +10.55% của direct+quiet (smaps), trước khi chọn tổ hợp coldboot.
+5. Cân nhắc chọn official cải tiến (Exp2 async+restore, Exp3 P5) — cần user quyết định, N hiện 3/2×1000.

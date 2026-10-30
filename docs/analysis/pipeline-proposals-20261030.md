@@ -63,7 +63,9 @@ CRNG (`RNDRESEEDCRNG`); flag `RCD_RESTORE_IDENTITY`. **Kết quả ([README](../
 3 clone restore đồng thời × 3 lặp đạt 9/9, readiness 1.29–1.63 s, IP/MAC riêng, cô lập 0/18. Phát hiện: 16 byte
 urandom đầu sau resume chỉ có 3 giá trị trên 9 clone (CRNG tái phát); sau reseed 9/9 khác. Còn lộ: `boot_id` chung,
 `permaddr` của NIC mgmt. TCP timestamp: tốc độ 1 kHz giữ, không lộ uptime, nhưng TSval đứng yên trong khoảng dừng
-(blocking −3.3…−4.6 s so với thời gian thực, async+restore −0.05…−0.11 s) → thử `ts_wallclock` ở controller.
+(blocking −3.3…−4.6 s so với thời gian thực, async+restore −0.05…−0.11 s) → `ts_wallclock` ở controller sửa còn
+−2.8…−5.3 ms (blocking) và −1.0…+1.2 ms (async+restore, bản v2 lấy thời điểm nhận SYN/ACK). Exp2 thêm N=8: async+restore
+readiness 1.04±0.33 s, cut 104–111, RTTmax ~159 ms; blocking_ack 4.13±0.34 s, cut 101, RTTmax ~4.16 s.
 
 ### P4d — honeydata pool (đợt 2, 30/10)
 

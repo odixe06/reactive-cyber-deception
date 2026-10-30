@@ -124,3 +124,8 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 | [Sink C/I + fail-fast](pipeline/sink_attest_20261030/README.md) | Đổi pipeline: wipe+attestation chặn file thật ở clone C/I; fail-fast 0.22 s; KVM N=1/ca |
 | [P4 Exp2 full](pipeline/p4_restore_exp2_20261030/) | Nhánh kiến trúc: 3 arm×3; async+restore cut106–111, RTTmax~159ms; xem README P4 |
 | [Stealth monitor P6b](exp1_tls/stealth_monitor_20261030/README.md) | Đổi pipeline (đề xuất module giám sát), đánh giá offline 18 flow H2: power/false alarm/redirect thật |
+| [RSS direct boot](pipeline/rss_diag_20261030/README.md) | Chẩn đoán smaps 3 arm×3: +~27 MiB = bản sao kernel + initrd mmap ở QEMU; quiet không đổi RSS |
+| [P1 op_id Exp2](pipeline/p1_opid_exp2_20261030/README.md) | Đổi pipeline: controller op_id + retry, 4 arm×3 full; manager gốc + retry → không redirect 3/3 |
+| [P4c identity](pipeline/p4_identity_20261030/README.md) | Đổi pipeline: 3 clone restore đồng thời×3; CRNG tái phát trước reseed; audit TCP timestamp |
+| [P4 + Gemini, P4d pool](pipeline/p4_honeydata_exp2_20261030/README.md) | Đổi pipeline: Exp2 honeydata live 2 arm×3 + pool×3; cold_hd không kịp chuyển; pool cut112–114 |
+| [P6b online](exp1_tls/p6b_online_20261030/README.md) | Đổi pipeline: monitor live + rollback CRIU 4 arm×3; cơ chế đạt, false alarm 2/3 (không đạt) |

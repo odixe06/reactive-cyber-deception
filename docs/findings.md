@@ -251,3 +251,12 @@ hỗ trợrequestcap góp đóngphiên sớm. Chưa fullhandover vớicapcao, st
   0/6. Monitor cùng flow phát hiện jitter thêm 5 µs nhưng không cờ redirect thật ở Attacker (0/6).
 - P4 + honeydata: snapshot đã wipe + hot-plug ISO approve + attest cho clone C/I sẵn sàng 0.7–1.35 s so với
   4.5 s coldboot. P5 trên GPU đủ 2×1000: CC primary +0.002, FC +0.004, SS +0.008 so canonical.
+
+## Pipeline đợt 2 — 2026-10-30 (chi tiết: README từng trial)
+
+- Direct kernel boot +~27 MiB RSS QEMU/clone = bản sao kernel trong QEMU (13.5 MiB anon) + initrd mmap (13.9 MiB, page cache chung); RAM guest như BIOS; `quiet` không đổi RSS → [rss_diag](../results/trial/pipeline/rss_diag_20261030/README.md).
+- Manager gốc + client retry (timeout) → retry lấy lại tên clone đang boot, xóa overlay dưới QEMU đang chạy, 500; flow ở lại victim. op_id + admission full: retry gắn vào boot đang chạy, 1 QEMU → [p1_opid](../results/trial/pipeline/p1_opid_exp2_20261030/README.md).
+- Clone restore từ cùng snapshot tái phát cùng chuỗi CRNG (16 byte urandom đầu: 3 giá trị/9 clone) tới lần reseed; seed + `RNDRESEEDCRNG` khi resume sửa được (9/9 khác). `boot_id` vẫn chung → [p4_identity](../results/trial/pipeline/p4_identity_20261030/README.md).
+- Controller dịch TSval (`dts`) nên không lộ uptime clone, nhưng TS clock đứng yên trong lúc chờ clone: TSval hụt so với thời gian thực đúng bằng khoảng dừng (blocking −3.3…−4.6 s; async+restore −0.05…−0.11 s). Sửa `ts_wallclock` (cộng thời gian từ gói victim cuối tới lúc nhận SYN/ACK của clone): −2.8…−5.3 ms (blocking), −1.0…+1.2 ms (async+restore); dùng `now` thay thời điểm SYN/ACK thì tính trùng khi có bắt tay lúc alert (+85…+108 ms).
+- Exp2 async + LLM live: LLM (Gemini ~2.5 s) chiếm ~70% readiness restore; coldboot + LLM không kịp trong 25 gói còn lại sau alert (teardown giết clone đang boot). Pool honeydata sinh trước → readiness 1.5–1.9 s, cut 112–114 → [p4_honeydata](../results/trial/pipeline/p4_honeydata_exp2_20261030/README.md).
+- P6b online: ngưỡng placebo hiệu chỉnh ở cohort khác → false alarm 2/3 phiên mới; redirect thật và netem 50 µs phía backend không tách khỏi nhiễu ở frontend (FQ pacing hấp thụ); jitter cộng tại điểm đo 3/3; rollback CRIU 0.15–0.18 s an toàn → [p6b_online](../results/trial/exp1_tls/p6b_online_20261030/README.md).

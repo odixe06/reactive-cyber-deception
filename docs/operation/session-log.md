@@ -1,5 +1,20 @@
 # Nhật ký phiên
 
+## 2026-10-30 (đợt 2) — chạy thử 5 đề xuất còn mở
+
+User: "thực hiện thử nghiệm với tất cả các đề xuất trên" (5 việc của handover). Docker được user bật lại sau reboot.
+Chốt: Exp2 honeydata live dùng Gemini flash-lite ([decisions](../decisions.md)).
+
+- #4 RSS direct boot: smaps → bản sao kernel + initrd mmap trong QEMU (+~27 MiB), quiet không ảnh hưởng.
+- #3 op_id: controller `clone.op_id` + `retry_timeouts_s`, image controller build lại (tag cũ `pre-opid-20261030`);
+  4 arm×3 Exp2: manager gốc + retry không redirect 3/3, full 1 QEMU cut 101.
+- #2 P4: identity (ISO `RCDID`, `rcd-idwatch`, reseed CRNG), image `victim-golden-restore-id.qcow2`, snapshot
+  `golden-wiped-id-v1`; pilot 3 clone đồng thời 9/9; phát hiện CRNG tái phát; audit TCP timestamp; Exp2 + Gemini
+  (service `HONEYDATA_METHOD=combo`, image honeydata build lại, tag cũ `pre-combo-20261030`); đề xuất mới P4d pool
+  (cut 112–114). Controller thêm `ts_wallclock` (image build lại, tag `opid-20261030` cho bản trước).
+- #1 P6b online: monitor stdlib + rollback CRIU; cơ chế đạt, false alarm 2/3 → không chọn.
+- #5: thêm N Exp2 (blocking_ack_cold, async_restore → N=8) + arm ts_wallclock N=3 để user quyết định official.
+
 ## 2026-10-30 — phân tích nguyên nhân KS, P1/P2/P3 harness, đề xuất pipeline mới
 
 User yêu cầu phân tích sâu KS, test P1–P3 và đề xuất pipeline Exp1/2/3. Chốt 4 quyết định

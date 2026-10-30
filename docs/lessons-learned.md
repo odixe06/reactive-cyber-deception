@@ -278,3 +278,9 @@ fitquota từlatency/CPU/RAMhình. Giữmọi log vàđánh dấuđủrawkhông�
 | Đồng hồ guest sau restore | Lùi bằng tuổi snapshot; `hwclock --get` mất ~1 s nên service sửa giờ chậm | Đọc RTC qua sysfs; manager chỉ báo ready khi lệch < 1 s |
 | Kaggle watcher | Kernel COMPLETE nhưng pull lỗi ConnectTimeout, watcher thoát | Kiểm status rồi pull tay bằng helper; xác nhận 0 missing trước import |
 | Builder gọi gate trong container | `rcd` không có trên sys.path khi chạy script lab | Truyền `-e PYTHONPATH=/work` cho mọi lệnh lab dùng gate |
+| Exp2 async + LLM: manager báo "QEMU exited during readiness" 3/3 | **Đã xác nhận** (lượt debug, PID clone là zombie): phiên còn ~3.75 s sau alert, LLM+coldboot ~7 s; teardown `exp2.py` `pkill -f qemu-system` giết clone đang boot | Đọc lỗi fail-fast cùng thời điểm client kết thúc; lỗi giờ kèm PID/trạng thái; so readiness với thời lượng phiên còn lại trước khi kết luận lỗi manager |
+| Ngưỡng monitor hiệu chỉnh từ cohort cũ dùng cho phiên mới | **Đã xác nhận:** false alarm 2/3 (offline LOO 1/12); phân bố null của r trôi theo phiên | Hiệu chỉnh trong cùng phiên/cùng flow; không mang ngưỡng qua phiên |
+| `df.flags` trên DataFrame pandas | Trùng thuộc tính `DataFrame.flags` (không phải cột) → TypeError | Luôn `df["flags"]` |
+| Parse `ip -o link` để lấy MAC | Dòng có thêm `permaddr` khi MAC đã đổi → lệch vị trí trường | Giữ raw output; parse theo nhãn, không theo vị trí |
+| Retry phía client với manager không idempotent | Retry tái dùng tên/port của boot đang chạy, phá overlay | Chỉ bật retry cùng op_id + admission full |
+

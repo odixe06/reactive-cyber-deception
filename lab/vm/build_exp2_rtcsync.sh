@@ -4,8 +4,15 @@
 # follows the host. The service steps the system clock from the RTC whenever they differ by > 2 s.
 # Source image stays unchanged. Run inside privileged rcd-lab, with no VMs running.
 set -euo pipefail
-SOURCE=/work/lab/images/victim-no-honeydata.qcow2
-OUT=/work/lab/images/victim-no-honeydata-rtcsync${RTCSYNC_VERSION:+-$RTCSYNC_VERSION}.qcow2
+# RTCSYNC_SOURCE=golden builds the restore variant of the honeydata-capable golden image, adding
+# rcd-hdwatch: a HONEYDATA2 disk hot-plugged after resume replaces /srv/corp (P4 + honeydata).
+if [ "${RTCSYNC_SOURCE:-}" = golden ]; then
+    SOURCE=/work/lab/images/victim-golden.qcow2
+    OUT=/work/lab/images/victim-golden-restore.qcow2
+else
+    SOURCE=/work/lab/images/victim-no-honeydata.qcow2
+    OUT=/work/lab/images/victim-no-honeydata-rtcsync${RTCSYNC_VERSION:+-$RTCSYNC_VERSION}.qcow2
+fi
 mkdir -p /var/lib/rcd-vms
 WORK=$(mktemp -d /var/lib/rcd-vms/rtcsync-image.XXXXXX)
 RCD_LOOP=
@@ -47,6 +54,32 @@ Restart=always
 WantedBy=multi-user.target
 UNIT
 ln -sf /etc/systemd/system/rcd-rtcsync.service "$WORK/root/etc/systemd/system/multi-user.target.wants/rcd-rtcsync.service"
+if [ "${RTCSYNC_SOURCE:-}" = golden ]; then
+cat > "$WORK/root/usr/local/sbin/rcd-hdwatch" <<'SH'
+#!/bin/sh
+# Hot-plugged honeydata after snapshot resume: replace /srv/corp once per HONEYDATA2 disk.
+DEV=/dev/disk/by-label/HONEYDATA2
+while true; do
+    if [ -e "$DEV" ] && [ ! -e /run/rcd-hdwatch.done ]; then
+        mkdir -p /mnt/hd2 && mount -o ro "$DEV" /mnt/hd2 && [ -f /mnt/hd2/MANIFEST ] &&
+            find /srv/corp -mindepth 1 -delete && cp -a /mnt/hd2/files/. /srv/corp/ &&
+            umount /mnt/hd2 && touch /run/rcd-hdwatch.done
+    fi
+    sleep 0.1
+done
+SH
+chmod 0755 "$WORK/root/usr/local/sbin/rcd-hdwatch"
+cat > "$WORK/root/etc/systemd/system/rcd-hdwatch.service" <<'UNIT'
+[Unit]
+Description=RCD trial: apply honeydata hot-plugged after snapshot resume
+[Service]
+ExecStart=/usr/local/sbin/rcd-hdwatch
+Restart=always
+[Install]
+WantedBy=multi-user.target
+UNIT
+ln -sf /etc/systemd/system/rcd-hdwatch.service "$WORK/root/etc/systemd/system/multi-user.target.wants/rcd-hdwatch.service"
+fi
 sync
 umount "$WORK/root"
 losetup -d "$RCD_LOOP"

@@ -45,12 +45,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--settle", type=float, default=10.0)
+    ap.add_argument("--wipe", action="store_true",
+                    help="boot with an empty-manifest ISO so the saved state holds no real /srv/corp file")
     a = ap.parse_args()
     out = Path(a.out)
     assert not out.exists(), f"refuse to overwrite {out}"
     out.mkdir(parents=True)
     subprocess.run("ovs-vsctl --may-exist add-br s1", shell=True, check=True)
-    info = cm.boot("restoresrc", "victim1", IDX, IDX, None)
+    cm.ARTIFACT_GATE = a.wipe  # wipe ISO path of honeydata_iso; restored clones replay the same drive
+    info = cm.boot("restoresrc", "victim1", IDX, IDX, {} if a.wipe else None)
+    corp = subprocess.run(["ssh", "-i", cm.ATTEST_KEY, "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
+                           "-o", "BatchMode=yes", f"corp@10.99.0.{IDX}", "ls /srv/corp | wc -l"],
+                          capture_output=True, text=True).stdout.strip()
     time.sleep(a.settle)
     call = qmp(str(cm.RUNTIME / "restoresrc.qmp"))
     # No "stop" first: a paused source carries runstate=paused in the stream and the clone would
@@ -63,7 +69,7 @@ def main():
     time.sleep(1)
     shutil.copyfile(cm.RUNTIME / "restoresrc.qcow2", out / "disk.qcow2")
     subprocess.run(f"ovs-vsctl --if-exists del-port s1 vm{IDX}d; ip link del vm{IDX}m", shell=True)
-    meta = {"mgmt_idx": IDX, "golden": str(cm.GOLDEN["victim1"]), "settle_s": a.settle, "created": time.time(),
+    meta = {"mgmt_idx": IDX, "iso_drive": a.wipe, "srv_corp_files_at_save": corp, "golden": str(cm.GOLDEN["victim1"]), "settle_s": a.settle, "created": time.time(),
             "source_boot": info, "vm_mem_mb": cm.VM_MEM_MB,
             "sha256": {f: hashlib.sha256((out / f).read_bytes()).hexdigest() for f in ["state.bin", "disk.qcow2"]}}
     (out / "meta.json").write_text(json.dumps(meta, indent=1))

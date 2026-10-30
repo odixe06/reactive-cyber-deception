@@ -257,6 +257,39 @@ def p2b(out):
     return rows
 
 
+def p4hd(out, restore_dir="/work/lab/images/restore/golden-wiped-v1",
+         golden="/work/lab/images/victim-golden-restore.qcow2"):
+    """P4 + honeydata: restored clone from a wiped snapshot gets approved files on a hot-plugged disk."""
+    rows, good = [], fake_files()
+    bad = {**good, ASSET["docs"][0]["name"]: good[ASSET["docs"][0]["name"]] + "\n" + ASSET["docs"][0]["pii"][0]["value"]}
+    plan = [(rep, arm) for rep in range(3) for arm in (["cold_files", "restore_files"] if rep % 2 == 0
+                                                        else ["restore_files", "cold_files"])]
+    plan += [(0, "restore_no_files"), (0, "restore_pii_files")]
+    for rep, arm in plan:
+        env = {"RCD_GOLDEN_IMAGE": golden, "RCD_ARTIFACT_GATE": "1"}
+        if arm.startswith("restore"):
+            env["RCD_CLONE_RESTORE"] = restore_dir
+        files = {"cold_files": good, "restore_files": good, "restore_no_files": None, "restore_pii_files": bad}[arm]
+        m = Manager(out, f"p4hd_{arm}_r{rep + 1}", **env)
+        try:
+            t = time.time()
+            st, info = http("POST", "/clone", {"pillar": "C", **({"files": files} if files else {})})
+            row = {"rep": rep + 1, "arm": arm, "status": st, "seconds": round(time.time() - t, 3),
+                   "qemu_after": len(qemu_pids())}
+            if st == 200:
+                row.update({k: info.get(k) for k in ["kpi2_ready_s", "clock_sync_s", "attest_s", "kpi1_rss_mb_peak"]},
+                           guest_files=len(guest(info["mgmt_ip"], "ls /srv/corp").split()),
+                           real_value_in_guest=bool(guest(info["mgmt_ip"], "grep -rlF " + json.dumps(
+                               ASSET["docs"][0]["pii"][0]["value"]) + " /srv/corp")))
+            else:
+                row["detail"] = str(info)[:300]
+            rows.append(row)
+            print(json.dumps(row), flush=True)
+        finally:
+            m.stop()
+    return rows
+
+
 def p4(out, restore_dir, golden="/work/lab/images/victim-no-honeydata.qcow2"):
     rows = []
     for rep in range(3):
@@ -305,6 +338,8 @@ def main():
             result["p3"] = p3(args.out)
         elif part == "p2b":
             result["p2b"] = p2b(args.out)
+        elif part == "p4hd":
+            result["p4hd"] = p4hd(args.out)
         elif part == "p4":
             result["p4"] = p4(args.out, args.restore_dir, args.golden)
         print(part, json.dumps(result[part], default=str)[:3000], flush=True)

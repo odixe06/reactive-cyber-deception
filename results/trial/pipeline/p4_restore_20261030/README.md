@@ -63,3 +63,21 @@ là phương án (c) suspended machine, không phải coldboot (b) của bài; k
 
 Restore + honeydata (hot-plug sau resume, rồi attest), mgmt IP riêng cho từng clone, và đo hiệu ứng TCP
 timestamp/uptime mà attacker có thể thấy sau resume.
+
+## Restore + honeydata cho clone C/I (pilot, gate bật)
+
+Image `victim-golden-restore.qcow2` (`RTCSYNC_SOURCE=golden lab/vm/build_exp2_rtcsync.sh`): golden có
+honeydata + rtcsync v2 + `rcd-hdwatch` (đĩa nhãn `HONEYDATA2` xuất hiện thì thay `/srv/corp`). Snapshot
+`golden-wiped-v1` dựng bằng `build_restore_state.py --wipe`: boot với ISO wipe, nên lúc lưu `/srv/corp`
+có 0 file; state không chứa dữ liệu thật. Clone restore dựng lại đúng drive của nguồn, ready khi đồng hồ
+đúng; manager hot-plug ISO honeydata đã approve qua QMP, rồi attest (retry ≤10 s).
+`docker exec -e PYTHONPATH=/work rcd-lab python3 /work/lab/pilot_pipeline_guards.py --parts p4hd --out …`
+
+| Arm (pillar C) | Đầu-cuối (s) | Ready / sync / attest (s) | File trong guest |
+|---|---|---|---|
+| Coldboot + file approve ×3 | 4.49 / 4.46 / 4.48 | 4.26 / 4.24 / 4.26; attest 0.21–0.23 | 5 approve, 0 giá trị thật |
+| Restore + hot-plug ×3 | **0.72 / 1.35 / 0.69** | 0.57 / 1.19 / 0.55; sync 0.21–0.95; attest 0.14–0.15 | 5 approve, 0 giá trị thật |
+| Restore, không file | 1.22 | 1.07 | 0 |
+| Restore, file chứa PII | **422 sau 0.035 s**, không spawn QEMU | — | — |
+
+Đã gỡ giới hạn 409 cũ. Chưa chạy Exp2 full với LLM honeydata thật (Exp2 không LLM).

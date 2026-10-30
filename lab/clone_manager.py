@@ -95,7 +95,7 @@ def tcp_open(ip: str, port: int) -> bool:
         return False
 
 
-def honeydata_iso(name: str, files: dict[str, str], asset: str = "victim1") -> Path:
+def honeydata_iso(name: str, files: dict[str, str], asset: str = "victim1", label: str = "HONEYDATA") -> Path:
     d = RUNTIME / f"{name}-hd"
     if ARTIFACT_GATE and not files:  # wipe-only ISO: nothing to approve, guest empties /srv/corp
         decision = {"asset": asset, "approved": True, "files": [], "rejected": {}, "wipe": True}
@@ -120,7 +120,7 @@ def honeydata_iso(name: str, files: dict[str, str], asset: str = "victim1") -> P
             raise HTTPException(422, {"error": "artifact_changed_after_approval", "files": changed})
     (d / "MANIFEST").write_text("\n".join(sorted(files)) + "\n")
     iso = RUNTIME / f"{name}-hd.iso"
-    sh(f"genisoimage -quiet -V HONEYDATA -r -J -o {iso} {d}")
+    sh(f"genisoimage -quiet -V {label} -r -J -o {iso} {d}")
     return iso
 
 
@@ -159,14 +159,17 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
     backing = Path(RESTORE) / "disk.qcow2" if restore else GOLDEN[asset]
     sh(f"qemu-img create -q -f qcow2 -b {backing} -F qcow2 {overlay}")
     t_overlay = time.time()  # overlay_s below also contains honeydata generation if t0 preceded it
-    iso = honeydata_iso(name, files, asset) if files or (ARTIFACT_GATE and files == {}) else None
+    hot_iso = None
+    if restore:  # same drives as the snapshot source; honeydata goes on a disk hot-plugged after resume
+        iso = honeydata_iso(f"{name}-base", {}, asset) if restore.get("iso_drive") else None
+        hot_iso = honeydata_iso(f"{name}-hot", files, asset, "HONEYDATA2") if files else None
+    else:
+        iso = honeydata_iso(name, files, asset) if files or (ARTIFACT_GATE and files == {}) else None
     t_honeydata = time.time()
     tap, mtap = f"vm{idx}d", f"vm{idx}m"
     mgmt_idx = restore["mgmt_idx"] if restore else idx
     mgmt_ip = f"10.99.0.{mgmt_idx}"
     pidfile = RUNTIME / f"{name}.pid"
-    if restore and iso:  # an extra drive would not match the saved device state
-        raise HTTPException(409, {"error": "restore_cannot_attach_honeydata"})
     hd = f"-drive file={iso},if=virtio,format=raw,readonly=on" if iso else ""
     direct_boot = os.environ.get("RCD_VM_DIRECT_BOOT")
     kernel_args = ""
@@ -179,7 +182,7 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
        f"{kernel_args}"
        f"-pidfile {pidfile} -serial file:{RUNTIME}/{name}.console.log "
        + (f"-incoming {shlex.quote('exec:cat ' + str(Path(RESTORE) / 'state.bin'))} " if restore else "")
-       + (f"-qmp unix:{RUNTIME}/{name}.qmp,server=on,wait=off " if os.environ.get("RCD_VM_QMP") else "") +
+       + (f"-qmp unix:{RUNTIME}/{name}.qmp,server=on,wait=off " if restore or os.environ.get("RCD_VM_QMP") else "") +
        f"-drive file={overlay},if=virtio,format=qcow2 {hd} "
        f"-netdev tap,id=d0,ifname={tap},script=no,downscript=no -device virtio-net-pci,netdev=d0,mac={VICTIM_MAC} "
        f"-netdev tap,id=m0,ifname={mtap},script=no,downscript=no "
@@ -207,6 +210,11 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
                 raise HTTPException(504, f"{name}: guest clock not synced after restore")
             time.sleep(0.1)
         clock_sync_s = round(time.time() - t_sync, 3)
+        if hot_iso:
+            qmp(RUNTIME / f"{name}.qmp", [
+                ("blockdev-add", {"driver": "raw", "node-name": "hot", "read-only": True,
+                                  "file": {"driver": "file", "filename": str(hot_iso)}}),
+                ("device_add", {"driver": "virtio-blk-pci", "drive": "hot", "id": "hotdev"})])
     t_ready = time.time()
     info = {"name": name, "asset": asset, "port": port, "mgmt_ip": mgmt_ip, "pid": proc.pid,
             "direct_boot": direct_boot, "restored_from": RESTORE if restore else None, "clock_sync_s": clock_sync_s,
@@ -269,23 +277,50 @@ def sink_files(req: CloneReq, files: dict[str, str] | None) -> dict[str, str] | 
     return {} if ARTIFACT_GATE and req.pillar in ("C", "I") and not files else files
 
 
+def qmp(path: Path, commands: list[tuple[str, dict]]) -> None:
+    s = socket.socket(socket.AF_UNIX)
+    s.connect(str(path))
+    f = s.makefile("rw")
+    f.readline()
+    for cmd, args in [("qmp_capabilities", {})] + commands:
+        f.write(json.dumps({"execute": cmd, **({"arguments": args} if args else {})}) + "\n")
+        f.flush()
+        while True:
+            msg = json.loads(f.readline())
+            if "error" in msg:
+                raise HTTPException(502, {"error": "qmp", "command": cmd, "detail": msg["error"]})
+            if "return" in msg:
+                break
+    s.close()
+
+
 def attest(req: CloneReq, info: dict, files: dict[str, str] | None) -> None:
-    """Hash /srv/corp inside the ready clone; it must hold exactly the approved files."""
+    """Hash /srv/corp inside the ready clone; it must hold exactly the approved files.
+    A restored clone gets its honeydata from a hot-plugged disk, so it may take a few tries."""
     if not (ARTIFACT_GATE and req.pillar in ("C", "I")):
         return
     t = time.time()
-    out = subprocess.run(["ssh", "-i", ATTEST_KEY, "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
-                          "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", f"corp@{info['mgmt_ip']}",
-                          "cd /srv/corp && find . -maxdepth 1 -type f -exec sha256sum {} +"],
-                         capture_output=True, text=True, timeout=30)
-    found = {l.split()[1][2:]: l.split()[0] for l in out.stdout.splitlines() if len(l.split()) == 2}
-    expected = {n: hashlib.sha256(x.encode()).hexdigest() for n, x in (files or {}).items()}
+    while True:
+        out, found, expected = _attest_once(info, files)
+        if (not out.returncode and found == expected) or not info.get("restored_from") or time.time() - t > 10:
+            break
+        time.sleep(0.2)
     info["attest_s"] = round(time.time() - t, 3)
     if out.returncode or found != expected:
         raise HTTPException(422, {"error": "attestation_failed", "ssh_rc": out.returncode,
                                   "unexpected": sorted(found.keys() - expected.keys())[:10],
                                   "missing": sorted(expected.keys() - found.keys())[:10],
                                   "changed": sorted(n for n in found.keys() & expected.keys() if found[n] != expected[n])})
+
+
+def _attest_once(info: dict, files: dict[str, str] | None):
+    out = subprocess.run(["ssh", "-i", ATTEST_KEY, "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
+                          "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", f"corp@{info['mgmt_ip']}",
+                          "cd /srv/corp && find . -maxdepth 1 -type f -exec sha256sum {} +"],
+                         capture_output=True, text=True, timeout=30)
+    found = {l.split()[1][2:]: l.split()[0] for l in out.stdout.splitlines() if len(l.split()) == 2}
+    expected = {n: hashlib.sha256(x.encode()).hexdigest() for n, x in (files or {}).items()}
+    return out, found, expected
 
 
 def audit(event: str, **kw) -> None:
@@ -366,8 +401,9 @@ def cleanup(name: str, port: int) -> None:
     subprocess.run(f"ovs-vsctl --if-exists del-port s1 vm{port}d; ip link del vm{port}d; ip link del vm{port}m",
                    shell=True, capture_output=True)
     (RUNTIME / f"{name}.qcow2").unlink(missing_ok=True)
-    (RUNTIME / f"{name}-hd.iso").unlink(missing_ok=True)
-    subprocess.run(f"rm -rf {RUNTIME / (name + '-hd')}", shell=True)
+    for stem in (name, f"{name}-base", f"{name}-hot"):
+        (RUNTIME / f"{stem}-hd.iso").unlink(missing_ok=True)
+        subprocess.run(f"rm -rf {RUNTIME / (stem + '-hd')}", shell=True)
 
 
 def fetch_honeydata(asset: str) -> tuple[dict[str, str], dict]:

@@ -238,3 +238,12 @@ hỗ trợrequestcap góp đóngphiên sớm. Chưa fullhandover vớicapcao, st
 - Exp3: classifier ký tự tách bản gốc khỏi mọi generator (AUC≈1) qua định dạng giá trị. Hybrid
   official có 39–41% giá trị khuôn mẫu (gốc 1.6%); canonical 13–19%. FC/CC/SS không thấy điều này.
   [Trial](../results/trial/exp3/detectability_20261030/README.md).
+- KVM: clone manager gốc kẹt sau một boot lỗi (port OVS mồ côi làm request kế tiếp 500); QEMU chết vẫn
+  chờ 180 s. Không gate thì PII gốc vào `/srv/corp` guest; clone đọc được API manager và SSH victim qua
+  mgmt0. Guard P1–P3 giữ chức năng Exp2 3/3, overhead ~+0.02 s. Exp2 không LLM: clone mang file thật
+  (hd_leak=1.0). [Pilot](../results/trial/pipeline/kvm_pilot_20261030/README.md),
+  [hồi quy](../results/trial/pipeline/exp2_guarded_20261030/README.md).
+- P4 restore: readiness ~0.25 s so với ~4 s coldboot, nhưng đồng hồ guest lùi bằng tuổi snapshot; state
+  lấy sau `stop` khiến clone kẹt paused. [Trial](../results/trial/pipeline/p4_restore_20261030/README.md).
+- P5: sinh giá trị theo chữ ký định dạng đưa khuôn mẫu 13–19% → ~1%, FC/SS/CC-subset tăng nhẹ, nhưng
+  ~50% giá trị trường do chương trình sinh. [Trial](../results/trial/exp3/format_repair_20261030/README.md).

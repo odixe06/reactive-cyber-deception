@@ -76,6 +76,10 @@ bản và tính nhất quán giữa các trường. Đánh giá: FC/CC/SS (hồi
 fidelity (JSD/khuôn mẫu/độ khác nhau) và entity consistency; so với canonical và Faker-style cùng
 renderer. Làm offline trên output có sẵn; Kaggle chỉ khi cần prompt mới.
 
+**Đã chạy 30/10 ([README](../../results/trial/exp3/format_repair_20261030/README.md)):** khuôn mẫu
+13–19% → 0.9–1.4%, SĐT khác nhau 52–73% → 86–91%, FC/SS tăng nhẹ, CC subset Llama .910 → .917,
+gate 100%. Đổi lại, ~50% giá trị trường do chương trình sinh. Chưa có CC đầy đủ (cần GPU).
+
 ### P6 — Exp1 TLS: nền đo ổn định timing + stealth monitor (đề xuất)
 
 **Rút ra từ:** [phân tích KS](ks-root-cause-20261030.md): nền không dừng nằm trên đường

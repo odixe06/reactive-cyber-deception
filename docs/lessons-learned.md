@@ -271,3 +271,7 @@ fitquota từlatency/CPU/RAMhình. Giữmọi log vàđánh dấuđủrawkhông�
 | Chuẩn hóa IPI theo mean block | Trượt 87–96% do ties µs bị dịch | Không chia scale trên dữ liệu số nguyên nhiều ties |
 | Harness P3 trong netns | `pkill -f <tên script>` khớp chính shell gọi và giết nó (exit 144); `sh -c` trong ngoặc kép nuốt `$4` của awk; nft cũ cần mỗi rule một dòng | Không pkill theo pattern có trong lệnh hiện tại; parse output bằng Python; viết nft nhiều dòng |
 | Harness P1 | 500 text/plain từ race làm client parse JSON crash; set chia sẻ đổi kích thước khi duyệt | Coi 500 không-JSON là kết quả đo; copy dưới lock |
+| QEMU `-daemonize` trong container | Thành zombie dưới PID 1; `pgrep` đếm cả zombie, ca kill QEMU kill nhầm (run0) | Lọc trạng thái Z khi đếm; giữ run lỗi riêng |
+| Snapshot `stop` rồi `migrate` | Runstate paused đi theo stream, clone restore kẹt paused 0/3 | Live-migrate không stop; kiểm `query-status` trên đích |
+| CC BERT trên CPU | ~20 phút/arm/200 tài liệu; chặn lượt đo mạng phải chạy một mình | CC đầy đủ để GPU; local chỉ cặp nhỏ khóa trước |
+| `until pgrep -f <pattern>` chờ tiến trình | Pattern khớp chính shell chờ nên vòng lặp không bao giờ dừng | Neo pattern bằng đường dẫn interpreter `^/…/python scripts/…` |

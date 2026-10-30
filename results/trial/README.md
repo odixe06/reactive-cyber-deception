@@ -119,3 +119,5 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 | [Exp3 detectability](exp3/detectability_20261030/README.md) | Metric ngoài bài: classifier thật-vs-giả offline, không gọi LLM |
 | [KVM pilot P1–P3](pipeline/kvm_pilot_20261030/README.md) | Đổi pipeline: VM thật N=1/ca; run0 số đếm QEMU sai do zombie, giữ riêng |
 | [P4 restore](pipeline/p4_restore_20261030/README.md) | Nhánh kiến trúc: pilot v1 0/3 (paused), v2 0.25 s nhưng đồng hồ guest lùi |
+| [P5 format repair](exp3/format_repair_20261030/README.md) | Đổi pipeline: stage sau canonical, offline 2×3×1000; khuôn mẫu ~1%, FC/SS/CC subset tăng nhẹ |
+| [Exp2 guarded](pipeline/exp2_guarded_20261030/README.md) | Hồi quy P1+P2+P3: 3 cặp full, chức năng 3/3 cả hai arm, overhead nhỏ |

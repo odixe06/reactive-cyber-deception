@@ -68,3 +68,11 @@ Release published, proof đã lưu docs/Git và Notion cập nhật link: xóa t
 `/home/odixe/rcd-backup-20261030-v2/` (archive, bản restore conda, helpers/cache/log tạm).
 Một số thư mục inventory do Docker root tạo; xóa qua container chỉ mount đúng workspace này.
 Giữ proof trong docs và Release trước xóa. Không cần xin phép lại.
+
+## User dừng theo dõi, giữ luồng
+
+User yêu cầu giữ luồng chạy, không theo dõi thêm; user sẽ báo khi xong. Đã dừng monitor,
+giữ `upload_parts.py` và `finalize_release.py` chạy nền. Finalizer tự kiểm metadata/publish
+khi đủ mọi proof. Chưa cleanup: khi user báo xong, kiểm `work/backup-published.json`,
+lưu VERIFIED/ASSETS/checksums vào docs, cập nhật link Notion, rồi xóa workspace tạm theo yêu cầu trước.
+Không mở monitor lại khi chưa được yêu cầu.

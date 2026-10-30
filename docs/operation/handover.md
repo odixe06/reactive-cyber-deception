@@ -49,3 +49,8 @@ User đã yêu cầu backup Release thứ hai; không cần xin phép lại. `.e
 4. P6b: nếu tiếp tục thì hiệu chỉnh ngưỡng trong cùng phiên/flow; hiện không khuyến nghị.
 5. Hoàn tất backup v2: archive project + quyền thư mục, upload, tải ngược kiểm SHA256 và từng file trong tar;
    cập nhật bằng chứng/Notion/commit bàn giao. Không chạy experiment trong lúc backup.
+
+## Steering cuối: giữ luồng, dừng theo dõi
+
+User sẽ báo khi xong. Upload/finalizer chạy nền, monitor đã dừng; không poll thêm.
+Tiếp tục theo [STATUS v2](backup-20261030-v2/STATUS.md) khi user quay lại.

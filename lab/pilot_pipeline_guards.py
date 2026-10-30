@@ -319,6 +319,94 @@ def p4(out, restore_dir, golden="/work/lab/images/victim-no-honeydata.qcow2"):
     return rows
 
 
+def p4id(out, restore_dir="/work/lab/images/restore/golden-wiped-id-v1",
+         golden="/work/lab/images/victim-golden-restore-id.qcow2"):
+    """P4 per-clone identity: 3 restored clones at once, each on its own mgmt MAC/IP with a reseeded RNG."""
+    rows = []
+    env = {"RCD_GOLDEN_IMAGE": golden, "RCD_CLONE_RESTORE": restore_dir, "RCD_RESTORE_IDENTITY": "1",
+           "RCD_CLONE_ADMISSION": "full", "RCD_CLONE_BUDGET": "3", "RCD_ARTIFACT_GATE": "1", "RCD_MGMT_POLICY": "1"}
+    pii = ASSET["docs"][0]["pii"][0]["value"]
+    for rep in range(3):
+        m = Manager(out, f"p4id_r{rep + 1}", **env)
+        try:
+            t = time.time()
+            res, peak = concurrent([{"pillar": "C", "files": fake_files(), "op_id": f"r{rep}-{i}"} for i in range(3)])
+            row = {"rep": rep + 1, "seconds": round(time.time() - t, 3), "peak_qemu": peak,
+                   "status": [s for s, _ in res], "clones": []}
+            ok = [i for s, i in res if s == 200]
+            for info in ok:
+                g = guest(info["mgmt_ip"], "ip -o link show | grep -o '52:54:00:99:00:..'; cat /run/rcd-idwatch.log; "
+                          "cut -d' ' -f1 /proc/uptime; cat /proc/sys/kernel/random/boot_id; ls /srv/corp | wc -l; "
+                          f"grep -rlF {json.dumps(pii)} /srv/corp | wc -l").split("\n")
+                peers = [o["mgmt_ip"] for o in ok if o is not info]
+                reach = guest(info["mgmt_ip"], "for p in " + " ".join(peers) +
+                              "; do timeout 2 bash -c \"</dev/tcp/$p/22\" 2>/dev/null && echo open || echo closed; done").split()
+                log = dict(kv.split("=") for kv in g[1].split()) if len(g) > 1 and "=" in g[1] else {}
+                row["clones"].append({"port": info["port"], "mgmt_ip": info["mgmt_ip"], "kpi2_ready_s": info["kpi2_ready_s"],
+                                      "clock_sync_s": info.get("clock_sync_s"), "attest_s": info.get("attest_s"),
+                                      "mac": g[0], "rng_before": log.get("before"), "rng_after": log.get("after"),
+                                      "uptime_s": g[2] if len(g) > 2 else None, "boot_id": g[3] if len(g) > 3 else None,
+                                      "corp_files": g[4] if len(g) > 4 else None,
+                                      "real_value_files": g[5] if len(g) > 5 else None, "peer_ssh": reach, "raw": g})
+            row["detail"] = [str(i)[:200] for s, i in res if s != 200]
+            rows.append(row)
+            print(json.dumps(row), flush=True)
+        finally:
+            m.stop()
+    return rows
+
+
+def smaps(pid):
+    """QEMU RSS split: guest RAM (the anon mapping of -m size), other anon (heap, fw_cfg copies), file-backed."""
+    parts, cur = {"guest_ram": 0, "other_anon": 0, "file": 0}, None
+    biggest = []
+    for line in open(f"/proc/{pid}/smaps"):
+        f = line.split()
+        if "-" in f[0] and not f[0].endswith(":"):
+            lo, hi = (int(x, 16) for x in f[0].split("-"))
+            cur = {"size": hi - lo, "path": f[5] if len(f) > 5 else ""}
+        elif f[0] == "Rss:":
+            rss = int(f[1]) * 1024
+            path = cur["path"]
+            kind = ("guest_ram" if cur["size"] >= 2048 * 2**20 and not path.startswith("/") else
+                    "file" if path.startswith("/") else "other_anon")
+            parts[kind] += rss
+            biggest.append((rss, path or "[anon]", cur["size"]))
+    out = {k: round(v / 2**20, 1) for k, v in parts.items()}
+    out["top"] = [[round(r / 2**20, 1), p, round(s / 2**20, 1)] for r, p, s in sorted(biggest, reverse=True)[:6]]
+    return out
+
+
+def rss(out, golden="/work/lab/images/victim-no-honeydata.qcow2"):
+    """Diagnose the +10.55% QEMU RSS of direct kernel + quiet (quiet_console_resumed_20261027): which mappings grow."""
+    dirs = {"bios": None, "direct": "/work/lab/images/exp2-direct-boot",
+            "direct_quiet": "/work/results/trial/exp2/quiet_console_20261027/raw/boot"}
+    rows = []
+    for rep in range(3):
+        arms = list(dirs)[rep:] + list(dirs)[:rep]
+        for arm in arms:
+            env = {"RCD_GOLDEN_IMAGE": golden, **({"RCD_VM_DIRECT_BOOT": dirs[arm]} if dirs[arm] else {})}
+            m = Manager(out, f"rss_{arm}_r{rep + 1}", **env)
+            try:
+                st, info = http("POST", "/clone", {"pillar": "A"})
+                row = {"rep": rep + 1, "arm": arm, "status": st}
+                if st == 200:
+                    row.update({k: info.get(k) for k in ["kpi2_ready_s", "kpi1_rss_mb_at_ready", "kpi1_rss_mb_peak"]},
+                               smaps_ready=smaps(info["pid"]))
+                    mem = dict(l.split(":") for l in guest(info["mgmt_ip"], "cat /proc/meminfo").splitlines() if ":" in l)
+                    row["guest_mib"] = {k: round(int(mem[k].split()[0]) / 1024, 1) for k in
+                                        ["MemTotal", "MemFree", "Cached", "Buffers", "AnonPages", "Slab"] if k in mem}
+                    time.sleep(10)
+                    row["smaps_10s"] = smaps(info["pid"])
+                else:
+                    row["detail"] = str(info)[:300]
+                rows.append(row)
+                print(json.dumps(row), flush=True)
+            finally:
+                m.stop()
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -342,6 +430,10 @@ def main():
             result["p4hd"] = p4hd(args.out)
         elif part == "p4":
             result["p4"] = p4(args.out, args.restore_dir, args.golden)
+        elif part == "p4id":
+            result["p4id"] = p4id(args.out)
+        elif part == "rss":
+            result["rss"] = rss(args.out)
         print(part, json.dumps(result[part], default=str)[:3000], flush=True)
         json.dump(result, open(f"{args.out}/pilot.json", "w"), indent=1, default=str)
     result["finished"] = time.time()

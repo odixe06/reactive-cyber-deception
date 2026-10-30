@@ -181,3 +181,40 @@ def test_prehandshake_is_not_reused_when_the_client_moved_on():
     h.start()
     assert not pre.usable(h)
     assert not PreHandshake(f, port=3).usable(h)     # never used: no SYN/ACK, other port
+
+
+def test_ts_wallclock_advances_tsval_by_the_pause(monkeypatch):
+    import rcd_controller.tcpstate as ts
+    f = established_flow()
+    cseq, _ = exchange(f, 3)
+    last = f.s_tsval
+    honey = Seg(seq=4_000_000_000, ack=cseq, flags=SYN | ACK, tsval=12, tsecr=0, wscale=7)
+    monkeypatch.setattr(ts, "TS_WALLCLOCK", False)
+    h = Handover(f, port=2)
+    h.start()
+    h.on_synack(honey)
+    assert f.xlate.to_client(Seg(seq=4_000_000_001, ack=cseq, flags=ACK, tsval=12)).tsval == add(last, 1)
+    f = established_flow()
+    cseq, _ = exchange(f, 3)
+    f.s_tsval_t -= 4.2                                  # clone took 4.2 s
+    monkeypatch.setattr(ts, "TS_WALLCLOCK", True)
+    h = Handover(f, port=2)
+    h.start()
+    h.on_synack(honey)
+    assert f.xlate.to_client(Seg(seq=4_000_000_001, ack=cseq, flags=ACK, tsval=12)).tsval - add(f.s_tsval, 1) in range(4200, 4210)
+
+
+def test_ts_wallclock_uses_prehandshake_synack_time(monkeypatch):
+    import rcd_controller.tcpstate as ts
+    monkeypatch.setattr(ts, "TS_WALLCLOCK", True)
+    f = established_flow()
+    cseq, _ = exchange(f, 3)
+    p = PreHandshake(f, port=2)
+    p.syn()
+    p.on_synack(Seg(seq=4_000_000_000, ack=cseq, flags=SYN | ACK, tsval=12, tsecr=0, wscale=7))
+    p.synack_t = f.s_tsval_t - 0.050                    # SYN/ACK 50 ms before the victim's last segment
+    h = Handover(f, port=2)
+    h.start()
+    h.on_synack(p.synack, synack_t=p.synack_t)
+    # backend TSval 12 maps to the victim's clock 50 ms before its last segment: no double count of the pause
+    assert (f.xlate.to_client(Seg(seq=4_000_000_001, ack=cseq, flags=ACK, tsval=12)).tsval - add(f.s_tsval, 1)) % (1 << 32) == (1 << 32) - 50

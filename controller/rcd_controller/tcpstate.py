@@ -13,9 +13,13 @@ current backend's space:
 """
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 
 MOD = 1 << 32
+# trial 2026-10-30 (P4c): advance the client-facing TSval by the wall time the flow waited (Linux TS
+# clock = 1 kHz), so the TS clock does not stand still across the handover pause; off = paper behaviour
+TS_WALLCLOCK = False
 FIN, SYN, RST, PSH, ACK = 0x01, 0x02, 0x04, 0x08, 0x10
 
 
@@ -99,6 +103,7 @@ class Flow:
     s_nxt: int = 0                   # next server byte (client-facing space)
     s_ws: int = 0                    # window scale the client was told by the first server
     s_tsval: int | None = None       # last server TSval (client-facing)
+    s_tsval_t: float = 0.0           # wall time it was seen
     b_ack: int = 0                   # last ack from the backend = its rcv_nxt (client space)
     pending: bytearray = field(default_factory=bytearray)   # client bytes not yet answered
     pending_seq: int = 0
@@ -142,7 +147,7 @@ class Flow:
         if s.payload:
             self.pending.clear()     # the outstanding request has been answered
         if s.tsval is not None:
-            self.s_tsval = s.tsval
+            self.s_tsval, self.s_tsval_t = s.tsval, time.time()
 
     def on_backend_ack(self, s: Seg) -> None:
         if s.flags & ACK:
@@ -184,7 +189,7 @@ class Handover:
         self.old_port, self.old_b_ack = f.backend_port, f.b_ack
         return client_syn(f, self.syn_seq)
 
-    def on_synack(self, s: Seg, mss: int = 1400) -> tuple[list[Seg], list[Seg]]:
+    def on_synack(self, s: Seg, mss: int = 1400, synack_t: float | None = None) -> tuple[list[Seg], list[Seg]]:
         """Return ([segments to the new backend], [RSTs for the old backend]).
 
         The old backend's rcv_nxt lies between its last observed ack and the last client byte
@@ -192,6 +197,8 @@ class Handover:
         f = self.flow
         h_nxt = add(s.seq, 1)
         dts = 0 if s.tsval is None or f.s_tsval is None else sub(add(f.s_tsval, 1), s.tsval)
+        if TS_WALLCLOCK and s.tsval is not None and f.s_tsval_t:  # victim TS clock at the SYN/ACK's arrival
+            dts = (dts + round(((synack_t or time.time()) - f.s_tsval_t) * 1000)) % MOD
         f.xlate = Translator(dseq=sub(f.s_nxt, h_nxt), dts=dts, ws_backend=s.wscale or 0, ws_client_view=f.s_ws)
         base = add(self.syn_seq, 1)
         ts = dict(tsval=f.c_tsval, tsecr=s.tsval) if s.tsval is not None else {}
@@ -219,6 +226,7 @@ class PreHandshake:
     port: int
     syn_seq: int = 0
     synack: Seg | None = None
+    synack_t: float = 0.0
 
     def syn(self) -> Seg:
         self.syn_seq = sub(self.flow.c_nxt, 1)
@@ -227,7 +235,7 @@ class PreHandshake:
     def on_synack(self, s: Seg) -> Seg:
         """Store the backend's SYN/ACK and return the ACK that completes the handshake; the
         backend then idles until the cut."""
-        self.synack = s
+        self.synack, self.synack_t = s, time.time()
         ts = dict(tsval=self.flow.c_tsval, tsecr=s.tsval) if s.tsval is not None else {}
         return Seg(seq=add(self.syn_seq, 1), ack=add(s.seq, 1), flags=ACK, window=self.flow.c_syn.window, **ts)
 

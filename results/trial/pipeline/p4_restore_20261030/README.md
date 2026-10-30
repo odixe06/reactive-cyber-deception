@@ -50,6 +50,16 @@ v1 đọc RTC bằng `hwclock --get` (~1 s mỗi lần); v2 đọc `/sys/class/r
 | `async_cold` | **125** (không kịp chuyển) | 160 / 167 / 162 | 4.28 / 4.26 / 4.24 | **0** | 333.1 / 328.5 / 316.4 |
 | `async_restore` | **107 / 106 / 111** | **158 / 159 / 160** | 1.03 / 0.81 / 1.62 | 19 / 20 / 15 | 324.6 / 315.3 / 324.5 |
 
+**Thêm N (đợt 2, 30/10, `scripts/run_exp2_ext_ts_20261030.py`, cùng image/snapshot/config, xoay thứ tự):**
+reps 4–8 cho blocking_ack_cold và async_restore → N=8; arm TSval xem [P4c](../p4_identity_20261030/README.md).
+
+| N=8 | Readiness TB±SD (s) | Cut tại gói | RTTmax TB (ms) | RSS peak TB (MiB) |
+|---|---|---|---|---|
+| blocking_ack_cold | 4.132±0.343 | 101 ×8 | 4159 (3296–4310) | 334.4 |
+| async_restore | **1.038±0.328** | 104–111 (TB 107.2) | **158.7** (158–161) | 319.0 |
+
+Mọi 16 lượt: không mất gói/RST/retrans. Kết luận N=3 giữ nguyên ở N=8.
+
 Mọi lượt: không mất gói, không RST, 0 server retrans, IP/MAC/TTL giữ. Async + restore là tổ hợp duy nhất
 vừa giữ latency phẳng (gần Fig. 5) vừa chuyển sang decoy gần gói 101. Async coldboot không chuyển được
 trong 125 gói, tức toàn bộ phiên tấn công sau alert do victim thật phục vụ.

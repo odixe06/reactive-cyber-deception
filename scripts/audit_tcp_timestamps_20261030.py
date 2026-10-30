@@ -13,7 +13,7 @@ import numpy as np
 from rcd.netexp.analyze_exp1_tls import read_flow
 
 ROOT = Path("results/trial/pipeline")
-COHORTS = {"p4_restore_exp2_20261030": ["blocking_ack_cold", "async_cold", "async_restore"],
+COHORTS = {"p4_restore_exp2_20261030": ["blocking_ack_cold", "async_cold", "async_restore", "blocking_ack_ts", "async_restore_ts", "async_restore_ts2"],
            "p1_opid_exp2_20261030": ["control"]}
 OUT = ROOT / "p4_identity_20261030/tcp_timestamps.json"
 

@@ -55,5 +55,19 @@ a1.pcap của [p4_restore_exp2](../p4_restore_exp2_20261030/README.md) và contr
 Controller dịch TSval của clone (`dts`) nên không lộ uptime clone và không có TSval lùi. Nhưng `dts` được tính để
 TSval nối liền giá trị cuối của victim, nên **đồng hồ TS đứng yên suốt khoảng dừng**: so với thời gian thực,
 TSval bị hụt đúng bằng thời gian chờ clone. Blocking hụt 3.3–4.6 s, attacker đo TSval theo thời gian thấy được.
-Restore async hụt 0.05–0.11 s, nhỏ hơn RTT 150 ms. Sửa khả dĩ (chưa thử): controller tính `dts` cộng thêm thời
-gian trôi qua từ gói cuối của victim.
+Restore async hụt 0.05–0.11 s, nhỏ hơn RTT 150 ms.
+
+### Sửa: `ts_wallclock` ở controller (đã thử)
+
+Flag config `ts_wallclock: true` (mặc định tắt; `tcpstate.TS_WALLCLOCK`): `dts` cộng thời gian từ gói server cuối
+của victim tới lúc nhận SYN/ACK của clone (Linux TS clock 1 kHz). Config `exp2_blocking_ack_ts.yaml`, `exp2_ts.yaml`.
+
+| Arm (N=3) | Bước TSval tại cắt | Ghi chú |
+|---|---|---|
+| blocking_ack_ts (v1) | **−2.8 / −5.3 / −3.9 ms** | trước: −3.3…−4.6 s |
+| async_restore_ts (v1) | +94 / +108 / +85 ms | **vượt**: SYN/ACK đến từ bắt tay lúc alert, đồng hồ backend đã chạy một phần khoảng dừng; v1 lấy `now` nên tính trùng |
+| async_restore_ts2 (v2) | **−0.0 / +1.2 / −1.0 ms** | v2 lấy thời điểm nhận SYN/ACK (`PreHandshake.synack_t`) |
+
+Mọi lượt: không TSval lùi, tốc độ 1 kHz, cut/readiness/RTT như arm không sửa (bảng ở
+[p4_restore_exp2](../p4_restore_exp2_20261030/)). Image controller: `rcd/controller:dev` sau sửa v2; bản v1 tag
+`rcd/controller:ts1-20261030`, bản trước TS tag `rcd/controller:opid-20261030`.

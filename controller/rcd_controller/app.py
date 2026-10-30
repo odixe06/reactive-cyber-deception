@@ -27,6 +27,7 @@ from ryu.lib import hub, snortlib
 from ryu.lib.packet import arp, ether_types, ethernet, ipv4, packet, tcp
 from ryu.ofproto import ofproto_v1_3
 
+from . import tcpstate
 from .analyzer import Analyzer
 from .tcpstate import ACK, ESTABLISHED, HANDOVER, PSH, RST, SYN, Endpoint, Flow, Handover, PreHandshake, Seg, Translator, add
 
@@ -169,6 +170,7 @@ class RcdController(app_manager.RyuApp):
         # RCD_HANDSHAKE_AT_ALERT=0 selects the earlier cut-time handshake for comparison
         env = os.environ.get("RCD_HANDSHAKE_AT_ALERT", "")
         self.handshake_at_alert = env.lower() in ("1", "true", "yes") if env else cfg.get("handshake_at_alert", True)
+        tcpstate.TS_WALLCLOCK = bool(cfg.get("ts_wallclock"))
         self.snort = kwargs["snortlib"]
         self.snort.set_config({"unixsock": True})
         self.snort.start_socket_server()
@@ -354,9 +356,9 @@ class RcdController(app_manager.RyuApp):
         frame = build_frame(f.server, f.client, cs, ip.ttl, ip.identification)
         self.out([f.client_port, self.ids_port], frame)
 
-    def finish_handover(self, key, f: Flow, h: Handover, synack: Seg):
+    def finish_handover(self, key, f: Flow, h: Handover, synack: Seg, synack_t: float | None = None):
         old_port = h.old_port
-        segs, rsts = h.on_synack(synack)
+        segs, rsts = h.on_synack(synack, synack_t=synack_t)
         for s in segs:
             self.out([h.port], build_frame(f.client, f.server, s))
         for rst in rsts:
@@ -494,7 +496,7 @@ class RcdController(app_manager.RyuApp):
         self.rec.event("handover_start", key, port=port, reason=why, quiescent=f.quiescent,
                        pending=len(f.pending), c2s_pkts=f.c2s_data_pkts, prehandshake=reuse)
         if reuse:
-            return self.finish_handover(key, f, h, p.synack)
+            return self.finish_handover(key, f, h, p.synack, p.synack_t)
         if p is not None and p.synack is not None:  # the client moved on: drop the stale backend socket
             self.out([p.port], build_frame(f.client, f.server, Seg(seq=add(p.syn_seq, 1), ack=0, flags=RST, window=0)))
         self.out([port], build_frame(f.client, f.server, h.syn))

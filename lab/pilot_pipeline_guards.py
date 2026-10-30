@@ -212,11 +212,56 @@ def p3(out):
     return rows
 
 
-def p4(out, restore_dir):
+def p2b(out):
+    """C/I sink policy (wipe + attestation) and P1 fail-fast when QEMU dies during readiness."""
+    rows, golden, exp2 = [], "/work/lab/images/victim-golden.qcow2", "/work/lab/images/victim-no-honeydata.qcow2"
+    cases = [("gate_off_C_no_files", golden, {}, {"pillar": "C"}),
+             ("gate_C_no_files_golden", golden, {"RCD_ARTIFACT_GATE": "1"}, {"pillar": "C"}),
+             ("gate_C_no_files_exp2_image", exp2, {"RCD_ARTIFACT_GATE": "1"}, {"pillar": "C"}),
+             ("gate_C_approved_files", golden, {"RCD_ARTIFACT_GATE": "1"}, {"pillar": "C", "files": fake_files()}),
+             ("gate_A_no_files", golden, {"RCD_ARTIFACT_GATE": "1"}, {"pillar": "A"})]
+    for case, image, env, body in cases:
+        m = Manager(out, f"p2b_{case}", RCD_GOLDEN_IMAGE=image, **env)
+        try:
+            t = time.time()
+            st, info = http("POST", "/clone", body)
+            row = {"case": case, "status": st, "seconds": round(time.time() - t, 3), "qemu_after": len(qemu_pids()),
+                   "instances": len(http("GET", "/instances")[1]), "after": leftovers()}
+            if st == 200:
+                files = guest(info["mgmt_ip"], "ls /srv/corp").split()
+                row.update(guest_files=len(files), attest_s=info.get("attest_s"),
+                           real_file_in_guest=bool(guest(info["mgmt_ip"], "grep -rlF " + json.dumps(
+                               ASSET["docs"][0]["pii"][0]["value"]) + " /srv/corp")))
+            else:
+                row["detail"] = str(info)[:300]
+            rows.append(row)
+            print(json.dumps(row), flush=True)
+        finally:
+            m.stop()
+    m = Manager(out, "p2b_failfast", RCD_GOLDEN_IMAGE=exp2, RCD_CLONE_ADMISSION="full")
+    try:
+        box = {}
+        th = threading.Thread(target=lambda: box.update(r=http("POST", "/clone", {"op_id": "ff", "pillar": "A"})))
+        th.start()
+        while not qemu_pids():
+            time.sleep(0.05)
+        time.sleep(1.0)
+        sh("kill -9 " + " ".join(map(str, qemu_pids())))
+        t_kill = time.time()
+        th.join()
+        rows.append({"case": "failfast_qemu_killed", "status": box["r"][0], "seconds_after_kill": round(time.time() - t_kill, 3),
+                     "detail": str(box["r"][1])[:200], "after": leftovers()})
+        print(json.dumps(rows[-1]), flush=True)
+    finally:
+        m.stop()
+    return rows
+
+
+def p4(out, restore_dir, golden="/work/lab/images/victim-no-honeydata.qcow2"):
     rows = []
     for rep in range(3):
         for arm in (["coldboot", "restore"] if rep % 2 == 0 else ["restore", "coldboot"]):
-            env = {"RCD_GOLDEN_IMAGE": "/work/lab/images/victim-no-honeydata.qcow2"}
+            env = {"RCD_GOLDEN_IMAGE": golden}
             if arm == "restore":
                 env["RCD_CLONE_RESTORE"] = restore_dir
             m = Manager(out, f"p4_{arm}_r{rep + 1}", **env)
@@ -226,9 +271,12 @@ def p4(out, restore_dir):
                 if st == 200:
                     g = guest(info["mgmt_ip"], "date +%s.%N; systemctl is-active rcd-echo ssh; cat /etc/machine-id")
                     lines = g.split()
-                    row.update({k: info.get(k) for k in ["kpi2_ready_s", "boot_s", "kpi1_rss_mb_at_ready", "kpi1_rss_mb_peak"]},
+                    row.update({k: info.get(k) for k in ["kpi2_ready_s", "boot_s", "clock_sync_s", "kpi1_rss_mb_at_ready", "kpi1_rss_mb_peak"]},
                                guest_clock_offset_s=round(float(lines[0]) - time.time(), 3) if lines else None,
                                services=lines[1:3], machine_id=lines[3] if len(lines) > 3 else None)
+                    time.sleep(3)
+                    later = guest(info["mgmt_ip"], "date +%s.%N").split()
+                    row["guest_clock_offset_after_3s"] = round(float(later[0]) - time.time(), 3) if later else None
                 else:
                     row["detail"] = str(info)[:300]
                 rows.append(row)
@@ -243,6 +291,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--parts", default="p1,p2,p3")
     ap.add_argument("--restore-dir", default="/work/lab/images/restore/exp2-v1")
+    ap.add_argument("--golden", default="/work/lab/images/victim-no-honeydata.qcow2")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     sh("ovs-vsctl --may-exist add-br s1")
@@ -254,8 +303,10 @@ def main():
             result["p2"] = p2(args.out)
         elif part == "p3":
             result["p3"] = p3(args.out)
+        elif part == "p2b":
+            result["p2b"] = p2b(args.out)
         elif part == "p4":
-            result["p4"] = p4(args.out, args.restore_dir)
+            result["p4"] = p4(args.out, args.restore_dir, args.golden)
         print(part, json.dumps(result[part], default=str)[:3000], flush=True)
         json.dump(result, open(f"{args.out}/pilot.json", "w"), indent=1, default=str)
     result["finished"] = time.time()

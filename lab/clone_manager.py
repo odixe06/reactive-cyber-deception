@@ -44,6 +44,10 @@ ADMISSION = os.environ.get("RCD_CLONE_ADMISSION", "")
 # P2 (2026-10-30, outside the paper, off by default): honeydata must pass rcd.honeydata.gate at the
 # ISO sink; any rejected file fails the clone closed (422) and the files go to quarantine.
 ARTIFACT_GATE = os.environ.get("RCD_ARTIFACT_GATE") == "1"
+# With the gate, a C/I clone also gets a sink check (2026-10-30, after Exp2 guarded showed hd_leak=1.0):
+# no honeydata -> empty-manifest ISO so the guest wipes /srv/corp; after readiness /srv/corp is hashed
+# over mgmt SSH and must equal the approved set, otherwise the clone is destroyed (422).
+ATTEST_KEY = os.environ.get("RCD_ATTEST_KEY", "/work/results/keys/client_key")
 # P3 (2026-10-30, outside the paper, off by default): guests on mgmt0 may only answer connections the
 # host opened (readiness probe); no guest-initiated traffic to host services, other guests or beyond.
 MGMT_POLICY = os.environ.get("RCD_MGMT_POLICY") == "1"
@@ -93,7 +97,9 @@ def tcp_open(ip: str, port: int) -> bool:
 
 def honeydata_iso(name: str, files: dict[str, str], asset: str = "victim1") -> Path:
     d = RUNTIME / f"{name}-hd"
-    if ARTIFACT_GATE:
+    if ARTIFACT_GATE and not files:  # wipe-only ISO: nothing to approve, guest empties /srv/corp
+        decision = {"asset": asset, "approved": True, "files": [], "rejected": {}, "wipe": True}
+    elif ARTIFACT_GATE:
         from rcd.honeydata.gate import approve
         decision = approve(asset, files, json.loads((IMAGES / "assets" / f"{asset}.json").read_text())["docs"])
         (RUNTIME / f"{name}-gate.json").write_text(json.dumps(decision, indent=1))
@@ -118,6 +124,29 @@ def honeydata_iso(name: str, files: dict[str, str], asset: str = "victim1") -> P
     return iso
 
 
+def qemu_alive(proc: psutil.Process) -> bool:
+    try:
+        return proc.is_running() and proc.status() != psutil.STATUS_ZOMBIE
+    except psutil.NoSuchProcess:
+        return False
+
+
+def guest_clock(mgmt_ip: str) -> float:
+    out = subprocess.run(["ssh", "-i", ATTEST_KEY, "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
+                          "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", f"corp@{mgmt_ip}", "date +%s.%N"],
+                         capture_output=True, text=True, timeout=20)
+    return float(out.stdout.strip() or 0)
+
+
+def wait_dead(proc: psutil.Process, seconds: float) -> bool:
+    end = time.time() + seconds
+    while time.time() < end:
+        if not qemu_alive(proc):
+            return True
+        time.sleep(0.05)
+    return False
+
+
 def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | None, t0: float | None = None) -> dict:
     """Overlay + QEMU + taps + readiness probe; returns timings and resource figures.
     t0: time the clone was requested (KPI#2 includes honeydata generation when it precedes boot)."""
@@ -130,7 +159,7 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
     backing = Path(RESTORE) / "disk.qcow2" if restore else GOLDEN[asset]
     sh(f"qemu-img create -q -f qcow2 -b {backing} -F qcow2 {overlay}")
     t_overlay = time.time()  # overlay_s below also contains honeydata generation if t0 preceded it
-    iso = honeydata_iso(name, files, asset) if files else None
+    iso = honeydata_iso(name, files, asset) if files or (ARTIFACT_GATE and files == {}) else None
     t_honeydata = time.time()
     tap, mtap = f"vm{idx}d", f"vm{idx}m"
     mgmt_idx = restore["mgmt_idx"] if restore else idx
@@ -165,12 +194,22 @@ def boot(name: str, asset: str, port: int, idx: int, files: dict[str, str] | Non
     while not (tcp_open(mgmt_ip, 11111) and tcp_open(mgmt_ip, 22)):
         if time.time() - t_started > 180:
             raise HTTPException(504, f"{name} not ready after 180 s")
+        if ADMISSION and not qemu_alive(proc):
+            raise HTTPException(502, f"{name}: QEMU exited during readiness")  # P1 fail-fast
         peak_rss = max(peak_rss, proc.memory_info().rss)
         cpu_samples.append(psutil.cpu_percent())
         time.sleep(0.05)
+    clock_sync_s = None
+    if restore:  # a resumed guest keeps the snapshot's clock until rcd-rtcsync steps it: not ready before
+        t_sync = time.time()
+        while abs(guest_clock(mgmt_ip) - time.time()) > 1.0:
+            if time.time() - t_sync > 15:
+                raise HTTPException(504, f"{name}: guest clock not synced after restore")
+            time.sleep(0.1)
+        clock_sync_s = round(time.time() - t_sync, 3)
     t_ready = time.time()
     info = {"name": name, "asset": asset, "port": port, "mgmt_ip": mgmt_ip, "pid": proc.pid,
-            "direct_boot": direct_boot, "restored_from": RESTORE if restore else None,
+            "direct_boot": direct_boot, "restored_from": RESTORE if restore else None, "clock_sync_s": clock_sync_s,
             "honeydata_files": len(files or {}),
             "t_request": t0, "t_ready": t_ready,
             "kpi2_ready_s": round(t_ready - t0, 3),
@@ -214,9 +253,39 @@ def clone(req: CloneReq):
         port = free[0]
         name = f"clone{port}"
     files, hd = (req.files, {}) if req.files or not req.honeydata else fetch_honeydata(req.asset)
+    files = sink_files(req, files)
     info = boot(name, req.asset, port, port, files, t0=t_req)
     info.update(pillar=req.pillar, honeydata=hd)
+    try:
+        attest(req, info, files)
+    except HTTPException:
+        cleanup(name, port)
+        raise
     return info
+
+
+def sink_files(req: CloneReq, files: dict[str, str] | None) -> dict[str, str] | None:
+    """With the gate, a C/I clone never keeps the image's real files: no honeydata means wipe ({})."""
+    return {} if ARTIFACT_GATE and req.pillar in ("C", "I") and not files else files
+
+
+def attest(req: CloneReq, info: dict, files: dict[str, str] | None) -> None:
+    """Hash /srv/corp inside the ready clone; it must hold exactly the approved files."""
+    if not (ARTIFACT_GATE and req.pillar in ("C", "I")):
+        return
+    t = time.time()
+    out = subprocess.run(["ssh", "-i", ATTEST_KEY, "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
+                          "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", f"corp@{info['mgmt_ip']}",
+                          "cd /srv/corp && find . -maxdepth 1 -type f -exec sha256sum {} +"],
+                         capture_output=True, text=True, timeout=30)
+    found = {l.split()[1][2:]: l.split()[0] for l in out.stdout.splitlines() if len(l.split()) == 2}
+    expected = {n: hashlib.sha256(x.encode()).hexdigest() for n, x in (files or {}).items()}
+    info["attest_s"] = round(time.time() - t, 3)
+    if out.returncode or found != expected:
+        raise HTTPException(422, {"error": "attestation_failed", "ssh_rc": out.returncode,
+                                  "unexpected": sorted(found.keys() - expected.keys())[:10],
+                                  "missing": sorted(expected.keys() - found.keys())[:10],
+                                  "changed": sorted(n for n in found.keys() & expected.keys() if found[n] != expected[n])})
 
 
 def audit(event: str, **kw) -> None:
@@ -259,8 +328,10 @@ def admitted_clone(req: CloneReq, t_req: float) -> dict:
     name = f"clone{port}"
     try:
         files, hd = (req.files, {}) if req.files or not req.honeydata else fetch_honeydata(req.asset)
+        files = sink_files(req, files)
         info = boot(name, req.asset, port, port, files, t0=t_req)
         info.update(pillar=req.pillar, honeydata=hd, op_id=op_id)
+        attest(req, info, files)
     except Exception as e:
         cleanup(name, port)
         status, detail = (e.status_code, e.detail) if isinstance(e, HTTPException) else (500, repr(e)[:300])
@@ -281,9 +352,16 @@ def admitted_clone(req: CloneReq, t_req: float) -> dict:
 
 def cleanup(name: str, port: int) -> None:
     """Release what a failed boot of `name` may have created: QEMU, OVS port, taps, overlay, ISO."""
+    instances.pop(name, None)  # a failure after readiness (attestation) leaves no phantom instance
     pidfile = RUNTIME / f"{name}.pid"
-    if pidfile.exists():
-        subprocess.run(f"kill {pidfile.read_text().strip()}", shell=True, capture_output=True)
+    if pidfile.exists():  # the VM must be gone before the error returns: SIGTERM, then SIGKILL after 5 s
+        try:
+            proc = psutil.Process(int(pidfile.read_text().strip()))
+            proc.terminate()
+            if qemu_alive(proc) and not wait_dead(proc, 5):
+                proc.kill()
+        except (psutil.NoSuchProcess, ValueError):
+            pass
         pidfile.unlink(missing_ok=True)
     subprocess.run(f"ovs-vsctl --if-exists del-port s1 vm{port}d; ip link del vm{port}d; ip link del vm{port}m",
                    shell=True, capture_output=True)

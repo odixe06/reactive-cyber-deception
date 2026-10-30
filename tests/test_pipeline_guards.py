@@ -61,3 +61,38 @@ def test_format_repair_redraws_card_security_code():
     assert new.split("\n")[3] != "CID: 5553" and new.split("\n")[1] == "Ann Lee"
     odd = regenerate("CREDIT_CARD", original, "VISA: John Doe\n4111 1111 1111 1111", random.Random(1), Faker())
     assert "4111" not in odd and "John Doe" not in odd
+
+
+def test_ci_clone_without_honeydata_is_wiped_and_attested(tmp_path, monkeypatch):
+    import hashlib
+    import subprocess
+    import types
+    import pytest
+    from fastapi import HTTPException
+    monkeypatch.setattr(cm, "ARTIFACT_GATE", True)
+    monkeypatch.setattr(cm, "RUNTIME", tmp_path)
+    monkeypatch.setattr(cm, "sh", lambda cmd: "")
+    req = cm.CloneReq(pillar="C")
+    assert cm.sink_files(req, None) == {} and cm.sink_files(cm.CloneReq(pillar="A"), None) is None
+    cm.honeydata_iso("clone20", {}, "victim1")  # wipe ISO: manifest only, nothing to approve
+    assert (tmp_path / "clone20-hd/MANIFEST").exists() and not list((tmp_path / "clone20-hd/files").iterdir())
+    listing = {"stdout": ""}
+    monkeypatch.setattr(cm.subprocess, "run", lambda *a, **k: types.SimpleNamespace(returncode=0, stdout=listing["stdout"]))
+    cm.attest(req, {"mgmt_ip": "10.99.0.20"}, {})  # empty /srv/corp passes
+    listing["stdout"] = "abc  ./memo_d0000.txt\n"  # the image kept a real file
+    with pytest.raises(HTTPException) as e:
+        cm.attest(req, {"mgmt_ip": "10.99.0.20"}, {})
+    assert e.value.status_code == 422 and e.value.detail["unexpected"] == ["memo_d0000.txt"]
+    good = {"a.txt": "fake"}
+    listing["stdout"] = f"{hashlib.sha256(b'fake').hexdigest()}  ./a.txt\n"
+    cm.attest(req, {"mgmt_ip": "10.99.0.20"}, good)
+    cm.attest(cm.CloneReq(pillar="A"), {"mgmt_ip": "x"}, None)  # availability clones are not attested
+
+
+def test_qemu_alive_detects_exit():
+    import subprocess
+    import psutil
+    p = subprocess.Popen(["sleep", "0.01"])
+    proc = psutil.Process(p.pid)
+    p.wait()
+    assert not cm.qemu_alive(proc)

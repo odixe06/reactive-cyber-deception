@@ -3,7 +3,8 @@
 Inputs: results/trial/exp3/entity_normalized_repair_20261027 run{1,2}, three models (no LLM call).
 Writes generations with provenance and compares canonical vs P5 vs Faker (same corpus) on format
 fidelity, gate acceptance, FC, SS_doc, model-value retention, and CC (BERT, paper encoder) on a fixed
-200-ID paired subset chosen before scoring (every 5th ID). Full CC needs the GPU scorer.
+200-ID paired subset chosen before scoring (every 5th ID), Llama run1 pair only (CPU cost).
+Full CC needs the GPU scorer.
 """
 import hashlib
 import json
@@ -28,6 +29,7 @@ def load(path):
 
 
 def score(name, texts, corpus, po, cc_ids, embedder):
+    """CC (CPU BERT, ~20 min/arm) only when an embedder is passed: Llama run1 pair; full CC on GPU scorer."""
     pf = profile(list(texts.values()))
     nums = [v for k in ['phone', 'ssn', 'id'] for v in pf[k][1]]
     gate = [approve('c', {i: texts[i]}, [{'name': i, 'text': corpus[i]['text'], 'pii': corpus[i]['pii']}])['approved']
@@ -54,7 +56,7 @@ def main():
         embedder = None
     rows = []
     faker = {i: r['output'] for i, r in load(FAKER).items()}
-    rows.append({'run': 'run1', 'model': 'faker_style_control', **score('faker', faker, corpus, po, cc_ids, embedder)})
+    rows.append({'run': 'run1', 'model': 'faker_style_control', **score('faker', faker, corpus, po, cc_ids, None)})
     for run in ['run1', 'run2']:
         (OUT / run / 'generations').mkdir(parents=True, exist_ok=True)
         for model in MODELS:
@@ -72,7 +74,8 @@ def main():
                                          'parent_sha256': hashlib.sha256(base[i]['output'].encode()).hexdigest()}) + '\n')
             canon = {i: r['output'] for i, r in base.items()}
             for name, texts in [('canonical', canon), ('canonical+format', out)]:
-                row = {'run': run, 'model': model, **score(name, texts, corpus, po, cc_ids, embedder)}
+                cc = embedder if (run, model) == ('run1', MODELS[0]) else None
+                row = {'run': run, 'model': model, **score(name, texts, corpus, po, cc_ids, cc)}
                 if name != 'canonical':
                     row['model_value_retention'] = stats['kept_model'] / stats['fields']
                 rows.append(row)

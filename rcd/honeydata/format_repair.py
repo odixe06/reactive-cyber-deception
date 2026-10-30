@@ -84,8 +84,10 @@ def regenerate(kind: str, original: str, model: str, rng: random.Random, fake: F
     if kind == "CREDIT_CARD":
         lines = original.split("\n")
         model_lines = model.split("\n")
-        if len(lines) >= 2 and len(model_lines) >= 2:
-            lines[1] = model_lines[1]  # cardholder name from the model
+        if len(lines) >= 2:  # cardholder name from the model only when that line really is a name
+            name = model_lines[1].strip() if len(model_lines) >= 2 else ""
+            ok = re.fullmatch(r"[A-Za-z][A-Za-z .'-]+", name) and not stereotyped(name)
+            lines[1] = name if ok else fake.name()
         out = []
         for line in lines:
             m = re.match(r"^(\d{12,19})(.*)$", line)

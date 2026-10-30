@@ -59,3 +59,5 @@ def test_format_repair_redraws_card_security_code():
     original = "American Express\nHerbert Brown\n343510429054475 09/33\nCID: 5553"
     new = regenerate("CREDIT_CARD", original, "AMEX\nAnn Lee\n1\nCID: 1", random.Random(1), Faker())
     assert new.split("\n")[3] != "CID: 5553" and new.split("\n")[1] == "Ann Lee"
+    odd = regenerate("CREDIT_CARD", original, "VISA: John Doe\n4111 1111 1111 1111", random.Random(1), Faker())
+    assert "4111" not in odd and "John Doe" not in odd

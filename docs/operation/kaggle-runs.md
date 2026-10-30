@@ -6,6 +6,7 @@ Mỗi account tối đa 2 GPU session cùng lúc.
 
 | Kernel | Push | Việc | Trạng thái | Output → nơi dùng |
 |---|---|---|---|---|
+| `nguyenminhtran060113/rcd-format-repair-eval-20261030` v1 | 2026-10-30T10:41:31+07:00 | P5 format repair + canonical control + Faker, 2×7×1000; private 2T4/GUARD35min | COMPLETE v1, 748 s; watcher pull lỗi ConnectTimeout, pull tay 20/0 missing, 14 CSV×1000 import | `kaggle/out/rcd-format-repair-eval-20261030/` → `results/trial/exp3/format_repair_20261030/` |
 | `anhtruong1909/rcd-canonical-eval-20261027` v1 | 2026-10-27T13:58:28.596276+07:00 | CanonicalPHONErepair+entityv1+hybrid+Faker,2×10×1000;private2T4/GUARD45min | COMPLETEv1;pull26/0missing,20CSV×1000/import/pairedqualityauditPASS | `kaggle/out/rcd-canonical-eval-20261027/` → `results/trial/exp3/entity_normalized_repair_20261027/` |
 | `anhtruong1909/rcd-quality-eval-20261027` | 2026-10-27T09:15:01.462047+07:00 | Typed/entity repair:2×1000/model,3models+hybrid controls+Faker,10files/run; GUARD45min,private2T4 | COMPLETEv1; pull exit0,26files/0missing; đủ2×10×1000CSV, đãimport/auditquality exit0 | `kaggle/out/rcd-quality-eval-20261027/` → `results/trial/exp3/quality_eval_20261027/` |
 | `accanniez/rcd-constrained-eval-20261026` | 2026-10-26T21:07:57+07:00 | Chấm output cũ: 2×100, 9 phương án/run; guard20min | COMPLETE/pull exit0; đủ CSV/summary/ID, import trial | `kaggle/out/rcd-constrained-eval-20261026/` → `results/trial/exp3/constrained_json_20261026/` |

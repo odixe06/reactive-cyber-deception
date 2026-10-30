@@ -21,8 +21,21 @@ giờ trả lại giá trị gốc. Seed theo tài liệu và placeholder.
 | Qwen canonical → +format | 13.2 → **0.9%** | 73 → 91% | .72 → .48 | .989 → .992 | .927 → .935 | — | 48.5% |
 | Faker-style control | 1.4% | 96% | .40 | .991 | .929 | — | — |
 
-Gate P2 chấp nhận 100% ở mọi arm. CC chỉ tính tập 200 ID cố định trước (mỗi ID thứ 5) cho cặp Llama
-run1, vì BERT trên CPU mất ~20 phút/arm; CC đầy đủ cần scorer GPU Kaggle.
+Gate P2 chấp nhận 100% ở mọi arm. Bảng trên: CC tập 200 ID (CPU, cột `CC_bert_line_idx`).
+
+**Chấm GPU đầy đủ** (`scripts/build_format_repair_eval_20261030.py`, kernel
+`nguyenminhtran060113/rcd-format-repair-eval-20261030`, 2×7×1000 cùng runtime, 748 s; P5, canonical
+parent và Faker): `gpu_scores_summary.json`, metric từng tài liệu ở `run*/metrics/`.
+
+| Model, run1/run2 | FC | CC primary (`CC_bert_text_idx`) | SS_doc |
+|---|---|---|---|
+| Llama canonical → P5 | .9878/.9875 → .9914/.9916 | .9511/.9505 → **.9528/.9522** | .9253 → .9333 |
+| gpt-oss canonical → P5 | .9889/.9889 → .9925/.9924 | .9513/.9501 → **.9535/.9523** | .9225 → .9323 |
+| Qwen canonical → P5 | .9885/.9883 → .9918/.9919 | .9463/.9468 → **.9479/.9484** | .9268 → .9349 |
+| Faker-style control | .9906 | .9507 | .9292 |
+
+P5 tăng nhẹ cả ba metric bài trên mọi model, đồng thời giảm mạnh giá trị khuôn mẫu. Llama/gpt-oss P5
+ngang hoặc hơn Faker-style control ở FC/CC/SS. Leak 0, residue 0.
 
 **Giới hạn:** JSD phone ≈0 là **do cách xây dựng** (sinh theo chữ ký gốc), không phải bằng chứng độc
 lập; chỉ số độc lập hơn là tỉ lệ khuôn mẫu, độ khác nhau, FC/SS/CC. Khoảng một nửa giá trị trường là

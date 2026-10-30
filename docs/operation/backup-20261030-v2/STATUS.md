@@ -69,10 +69,11 @@ Release published, proof đã lưu docs/Git và Notion cập nhật link: xóa t
 Một số thư mục inventory do Docker root tạo; xóa qua container chỉ mount đúng workspace này.
 Giữ proof trong docs và Release trước xóa. Không cần xin phép lại.
 
-## User dừng theo dõi, giữ luồng
+## Cleanup đã hoàn tất
 
-User yêu cầu giữ luồng chạy, không theo dõi thêm; user sẽ báo khi xong. Đã dừng monitor,
-giữ `upload_parts.py` và `finalize_release.py` chạy nền. Finalizer tự kiểm metadata/publish
-khi đủ mọi proof. Chưa cleanup: khi user báo xong, kiểm `work/backup-published.json`,
-lưu VERIFIED/ASSETS/checksums vào docs, cập nhật link Notion, rồi xóa workspace tạm theo yêu cầu trước.
-Không mở monitor lại khi chưa được yêu cầu.
+User yêu cầu: "up lên xong rồi xóa trong file tạm".
+Release đã publish public: `https://github.com/odixe06/reactive-cyber-deception/releases/tag/backup-2026-10-30-v2`.
+- Toàn bộ 89 parts + runtime payloads + metadata (111 assets / 49,678,628,281 bytes) đã tải ngược và đối soát SHA-256 PASS.
+- Proof đã lưu đầy đủ trong git repo: [VERIFIED.json](VERIFIED.json), [ASSETS.json](ASSETS.json), [SHA256SUMS](SHA256SUMS), [RESTORE.md](RESTORE.md).
+- Workspace tạm `/home/odixe/rcd-backup-20261030-v2/` (49 GB) đã được dọn sạch an toàn sau publish.
+

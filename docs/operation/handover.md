@@ -50,7 +50,8 @@ User đã yêu cầu backup Release thứ hai; không cần xin phép lại. `.e
 5. Hoàn tất backup v2: archive project + quyền thư mục, upload, tải ngược kiểm SHA256 và từng file trong tar;
    cập nhật bằng chứng/Notion/commit bàn giao. Không chạy experiment trong lúc backup.
 
-## Steering cuối: giữ luồng, dừng theo dõi
+## Backup v2 hoàn tất và published
 
-User sẽ báo khi xong. Upload/finalizer chạy nền, monitor đã dừng; không poll thêm.
-Tiếp tục theo [STATUS v2](backup-20261030-v2/STATUS.md) khi user quay lại.
+Release [backup-2026-10-30-v2](https://github.com/odixe06/reactive-cyber-deception/releases/tag/backup-2026-10-30-v2) đã publish thành công (111 assets, 49.68 GB, 100% SHA-256 download-verified).
+Proof lưu tại [`docs/operation/backup-20261030-v2/`](backup-20261030-v2/STATUS.md). Workspace tạm đã dọn sạch theo yêu cầu user.
+

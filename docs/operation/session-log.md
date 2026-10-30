@@ -7,6 +7,9 @@ User yêu cầu cập nhật cải tiến/kết quả lên Notion và tạo back
 P1/P4/P6b/trang mẹ; mỗi trang dẫn bằng chứng commit `5ec9e0b`, giữ thất bại/giới hạn và N riêng.
 [Publication](notion-publication-20261030-round2/README.md). Backup v2 độc lập bản 24/10:
 project/raw/PCAP/VM/P4c, Docker images+4 filesystem+volume, conda và HF cache; loại credentials thật.
+Kiểm conda restore prefix mới: 95/95 tests PASS, pip check PASS; Git bundle verify PASS.
+Inventory cũ dừng vì 2 symlink raw/boot trỏ kernel/initrd nội bộ; đã kiểm target và dùng
+scanner tạm 4 worker có checkpoint + manifest symlink, không sửa helper nguồn.
 Tiến trình/bằng chứng hiện hành ở [handover](handover.md), [restore v2](backup-20261030-v2/RESTORE.md).
 
 ## 2026-10-30 (đợt 2) — chạy thử 5 đề xuất còn mở

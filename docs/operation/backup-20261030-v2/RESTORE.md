@@ -29,6 +29,8 @@ sha256sum -c SHA256SUMS
 
 Thiếu phần hoặc hash sai: tải lại, chưa giải nén. `ASSETS.json` ghi size/SHA256 mọi payload.
 `SNAPSHOT.json` ghi commit nguồn và phạm vi; `project-files.jsonl` ghi từng file.
+`project-symlinks.json` ghi 2 symlink kernel/initrd nội bộ, giữ liên kết khi giải nén;
+`project-directories.json`/archive thư mục giữ quyền, gồm thư mục kết quả chỉ đọc.
 `SHA256SUMS` không tự checksum chính nó.
 
 ## Project và quyền thư mục
@@ -70,6 +72,13 @@ Container exports dùng cứu filesystem/đối chiếu; không giữ RAM tiến
 Compose + image mới là đường chạy chính. `runtime-metadata.tar.gz` có image IDs, trạng thái container,
 package versions, log đã lọc; không lưu giá trị Env container. Volume snortsock là trạng thái tạm;
 để Compose tạo sạch khi chạy mới. Nếu cần đối chiếu volume cũ, chỉ khôi phục khi container RCD đã dừng.
+
+Sau khi kiểm manifest, lấy lại tài liệu vận hành mới nhất (bằng chứng được tạo sau snapshot):
+
+```bash
+git fetch origin
+git restore --source=origin/main --worktree -- docs/
+```
 
 Không tự mở campaign/Gemini sau restore. Official không đổi; Exp2 async+restore N=8 và P5 giữ trial,
 chờ user chốt. Đọc [handover](../handover.md), [restart](../restart.md),

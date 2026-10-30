@@ -17,8 +17,11 @@ LLM cho Exp2 honeydata: Gemini flash-lite ([decisions](../decisions.md)).
   `RTCSYNC_SOURCE=golden RCD_IDWATCH=1 lab/vm/build_exp2_rtcsync.sh` + `build_restore_state.py --wipe`.
 - Notion đợt 2 đã cập nhật: 5 page mới, sửa P1/P4/P6b và trang mẹ; [publication](notion-publication-20261030-round2/README.md).
 - Theo yêu cầu user, đang tạo backup độc lập thứ hai: [restore v2](backup-20261030-v2/RESTORE.md).
-  Workspace `/home/odixe/rcd-backup-20261030-v2/`; inventory credential-safe đang chạy, runtime đã đóng gói.
-  Kiểm log `work/inventory.log`, `work/runtime.log`; chỉ coi xong khi Release có `VERIFIED.json` verified.
+  Workspace `/home/odixe/rcd-backup-20261030-v2/`; inventory credential-safe 4 worker đang chạy, runtime đã đóng gói; conda đã restore sang prefix mới,
+  95/95 tests PASS và pip check PASS. Helper cũ dừng ở 2 symlink boot nội bộ; đã kiểm target,
+  dùng scanner tạm `work/inventory_parallel.py` + `project-symlinks.json`, không sửa source helper.
+  Kiểm log `work/inventory.log`, `work/project.log`, `work/upload-parts.log`,
+  `work/verify-project.log`, `work/verify-runtime.log`; chỉ coi xong khi Release có `VERIFIED.json` verified.
 
 ## Kết quả đợt 2 (đầu mối)
 

@@ -15,6 +15,7 @@ import json
 import os
 import threading
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -501,11 +502,24 @@ class RcdController(app_manager.RyuApp):
     def request_clone(self, key, f: Flow, pillar: str) -> int:
         c = self.cfg["clone"]
         # honeydata only when confidentiality or integrity is at risk (Algorithm 1, line 15)
-        body = json.dumps({"asset": self.protected[f.server.ip]["asset"],
-                           "honeydata": c.get("honeydata", True) and pillar in ("C", "I"), "pillar": pillar}).encode()
-        self.rec.event("clone_requested", key, pillar=pillar)
-        req = urllib.request.Request(c["manager_url"] + "/clone", data=body, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=c.get("timeout_s", 120)) as r:
-            info = json.loads(r.read())
+        body = {"asset": self.protected[f.server.ip]["asset"],
+                "honeydata": c.get("honeydata", True) and pillar in ("C", "I"), "pillar": pillar}
+        if c.get("op_id"):  # trial 2026-10-30 (P1): every retry of this flow's clone carries one key
+            body["op_id"] = "%s:%d-%s:%d" % key
+        self.rec.event("clone_requested", key, pillar=pillar, op_id=body.get("op_id"))
+        req = urllib.request.Request(c["manager_url"] + "/clone", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        timeouts = c.get("retry_timeouts_s") or [c.get("timeout_s", 120)]  # default: one attempt, as before
+        for i, timeout in enumerate(timeouts):
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    info = json.loads(r.read())
+                break
+            except urllib.error.HTTPError:
+                raise
+            except (OSError, urllib.error.URLError) as e:  # timeout or connection error: retry, same op_id
+                self.rec.event("clone_retry", key, attempt=i + 1, timeout_s=timeout, error=repr(e))
+                if i == len(timeouts) - 1:
+                    raise
         self.rec.event("clone_ready", key, clone=info)
         return int(info["port"])

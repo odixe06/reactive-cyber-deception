@@ -6,14 +6,16 @@ không xin phép lại. Official/campaign giữ nguyên. Notion đợt 2 đã c�
 
 ## Nguồn và phạm vi đã khóa
 
-- Snapshot source khóa khi đóng gói lại; commit chính xác ở asset `SNAPSHOT.json`, bundle cùng checkpoint.
+- Snapshot source `9aa130d3f67f96b73e50198b49cb2f27d255da29`; bundle cùng checkpoint.
+  Docs tạo sau snapshot nằm trên main/Release.
 - 19.184 file / 63.917.367.952 byte, 2 symlink boot nội bộ; chỉ `.env` bị loại. Danh mục cuối ở assets.
 - Có image P4c `victim-golden-restore-id.qcow2` và `golden-wiped-id-v1/{state.bin,disk.qcow2}`.
 - 9/9 runtime assets đã upload/tải ngược kiểm SHA256: conda, Docker images, 4 filesystem,
   snortsock volume, HF hub cache, runtime metadata. Conda restore prefix mới: 95 tests PASS,
   pip check PASS; Git bundle verify PASS. Không claim đã boot lại VM từ backup này.
 - Hướng dẫn/manifests/bundle đã upload. Project tar.gz đóng gói lại với Docker `--log-driver none` đã hoàn tất: 89 phần,
-  47.475.761.276 byte nén; đang upload/tải ngược và kiểm nội dung tar.
+  47.475.761.276 byte nén; đang upload/tải ngược. Kiểm toàn bộ nội dung tar đã PASS,
+  [report](archive-verification.json).
   Release `backup-2026-10-30-v2` vẫn draft, chưa có VERIFIED.json.
 
 ## Tiếp tục / kiểm tiến trình
@@ -34,7 +36,9 @@ gh release view backup-2026-10-30-v2 --repo odixe06/reactive-cyber-deception --j
 - `verify_project_archive.py`: launcher chờ project-complete rồi đọc toàn bộ tar/gzip, đối chiếu
   file hash/size/mode, directory modes và 2 symlink; report `work/project-archive-verification.json`.
 - `work/downloaded-runtime.json` có proof 9 runtime assets.
-- Còn cần: bằng chứng + ASSETS/VERIFIED/SHA256SUMS; tải ngược kiểm metadata; publish draft;
+- `finalize_release.py` đang chờ mọi part tải ngược đạt rồi tự tạo bằng chứng + ASSETS/VERIFIED/SHA256SUMS,
+  tải ngược kiểm metadata và publish draft; không dừng worker khi thấy upload đủ mà chưa verified.
+- Còn cần sau published:
   bổ sung link/proof lên Notion; cập nhật bàn giao/session-log và push docs.
 
 Không sửa/ghi lại archive part đã upload. Nếu worker bị gián đoạn, kiểm asset remote và receipts trước retry.

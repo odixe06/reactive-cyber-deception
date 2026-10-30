@@ -48,13 +48,18 @@ offset đồng hồ guest sau restore, attestation honeydata, và bảng secret 
 (machine-id, entropy seed, SSH host key). Đối chứng: blocking_ack official và async coldboot cùng phiên.
 **Rủi ro:** tái dùng state giữa clone; không còn là coldboot nên phải báo riêng, không trộn KPI#2.
 
-### E2-combo — Exp2 giữ coldboot: tổ hợp các kỹ thuật đã hiệu quả
+**Pilot 30/10 ([README](../../results/trial/pipeline/p4_restore_20261030/README.md)):** readiness 0.22–0.25 s
+so với 3.3–4.3 s coldboot, RSS tương đương; nhưng đồng hồ guest lùi bằng tuổi snapshot (−11 tới −30 s).
+Snapshot lấy sau `stop` thì clone kẹt paused (lỗi v1). Cần chỉnh đồng hồ trước khi chạy Exp2 full.
 
-**Rút ra từ:** ACK splitting (retrans 4→0, đã official), quiet console (−24.75% readiness, RSS
-+10.55%), direct kernel (TB nhanh hơn nhưng RSS tăng, không đều), mask/repack (−33.8%). Từng kỹ
-thuật được đo riêng, **tương tác chưa đo**. Thiết kế factorial 2×2 (direct × quiet), cố định
-ACK + mask/repack + CoW + 2048 MiB/1 vCPU, N=3 cặp/ô, đảo thứ tự. Chọn theo readiness **và** RSS,
-không chỉ theo thời gian. Cộng P1 `full` + P3 policy để kiểm hồi quy chức năng.
+### E2-combo — Exp2 giữ coldboot: tổ hợp đã có, còn mở chi phí RAM
+
+Kiểm lại 30/10: `quiet` là tham số cmdline nên chỉ áp được qua direct kernel; ô bootloader+quiet
+cần sửa grub trong image. Tổ hợp ACK + mask/repack + direct + quiet **đã đo đủ 3 cặp full** ở
+[quiet_console_resumed](../../results/trial/exp2/quiet_console_resumed_20261027/README.md):
+readiness −24.75%, QEMU RSS +10.55%. Không chạy lại factorial trùng. Phần còn mở là nguyên nhân
+RSS tăng (smaps/guest memory theo đường boot) trước khi chọn; đó là đo chẩn đoán, không phải pipeline mới.
+Hồi quy chức năng của P1–P3 trên Exp2 chạy ở cohort `exp2_guarded_20261030`.
 
 ### P5 — Exp3: bộ kỹ thuật honeydata kết hợp + metric detectability
 
@@ -75,8 +80,7 @@ renderer. Làm offline trên output có sẵn; Kaggle chỉ khi cần prompt m�
 
 **Rút ra từ:** [phân tích KS](ks-root-cause-20261030.md): nền không dừng nằm trên đường
 frontend→Attacker; frontend dừng và là nơi duy nhất thấy dấu vết redirect (23% so với ~9%).
-(a) **Giữ pipeline:** cohort C-state/governor để kiểm giả thuyết jitter host (cần root, chờ user).
-(b) **Đổi pipeline:** module giám sát trên mirror IDS tính KS-placebo/effect-D giữa cửa sổ trước
+(Phương án đổi C-state/governor host đã bị user loại 2026-10-30.) **Đổi pipeline:** module giám sát trên mirror IDS tính KS-placebo/effect-D giữa cửa sổ trước
 alert và sau handover ở phía frontend. Nếu vượt ngưỡng hiệu chỉnh placebo thì kích hoạt restore
 (bài có nêu khả năng đảo kết nối). Tiêu chí: power với positive control (tiêm thêm jitter netem sau
 handover), false alarm trên control, độ trễ phát hiện. Chưa code.

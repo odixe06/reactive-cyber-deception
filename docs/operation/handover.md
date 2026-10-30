@@ -21,20 +21,20 @@ Docker daemon **tắt**.
 
 ## Việc tay của user
 
-1. Bật Docker để chạy KVM pilot/full Exp2:
+1. Docker đã bật 30/10 (user). Lệnh nếu cần lại:
    `sudo systemctl start docker && docker compose up -d --no-build lab`.
-2. **Cần chốt:** có cho phép cohort Exp1 đổi cấu hình power host **chỉ trong phiên đo**
-   (giữ `/dev/cpu_dma_latency=0` từ container privileged, governor `performance`, tự trả lại khi
-   dừng) để kiểm giả thuyết jitter C-state không?
+2. Đã chốt 30/10: **bỏ** phương án đổi nguồn điện host (C-state/governor); không chạy P6a.
 
 ## Thứ tự tiếp (mỗi bước có tiêu chí hoàn tất)
 
-1. KVM pilot P1/P2/P3 trong `rcd-lab` (cần bước tay 1): 2 op trùng → 1 VM; lỗi readiness → 0 orphan;
-   ISO approved → hash `/srv/corp` khớp; clone không tới `10.99.0.254:8081`/`10.99.0.1:22` khi bật P3.
-2. Full Exp2 `blocking_ack` + P1 full + P2 + P3, N=3 cặp so official: giữ 125 reply/alert100/
+1. ✅ KVM pilot P1/P2/P3 xong ([README](../../results/trial/pipeline/kvm_pilot_20261030/README.md)).
+   Tiếp P1: fail-fast khi QEMU chết (hiện chờ 180 s).
+2. Full Exp2 `blocking_ack` + P1 full + P2 + P3, N=3 cặp so official
+   (`scripts/run_guarded_exp2_20261030.py`, chạy một mình sau P5): giữ 125 reply/alert100/
    cut101/noRST/0 retrans, báo overhead readiness/RSS.
-3. E2-combo factorial direct×quiet, N=3/ô; rồi P4 snapshot restore (code mới).
-4. P6a cohort C-state (cần bước tay 2): 3 rep×(redirect+2 control)×2 arm, chấm primary + KS-placebo.
+3. E2-combo đã có ở quiet_console_resumed (không chạy lại). P4 pilot xong (restore 0.25 s, đồng hồ guest
+   lùi); tiếp: chỉnh đồng hồ sau restore, rồi Exp2 full async+restore N=3.
+4. (Đã bỏ theo user: cohort C-state P6a.)
 5. P5 combo Exp3 offline: canonical + sinh giá trị theo chữ ký định dạng + gate; đạt khi khuôn mẫu
    và JSD phone/email tiến gần Faker mà FC/CC/SS không giảm quá 0.01. AUC classifier đã bão hòa,
    không dùng ([trial](../../results/trial/exp3/detectability_20261030/README.md)).

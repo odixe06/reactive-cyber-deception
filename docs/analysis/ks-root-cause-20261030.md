@@ -82,12 +82,9 @@ balance_performance), C-state tới C10 với exit latency 170–230 µs, tức 
 Giấc ngủ/thức của CPU xử lý netem watchdog/softirq và thay đổi tần số có thể tạo các chế độ jitter
 kéo dài nhiều giây như quan sát được. Đây là giả thuyết; PCAP không chứa trạng thái C-state.
 
-**Phép thử phân biệt (giữ pipeline, chỉ đổi cấu hình host trong phiên đo):** giữ
-`/dev/cpu_dma_latency=0` (hoặc tắt C6+) và governor `performance` chỉ trong cohort B; A giữ
-nguyên. Dùng cùng cohort 3 rep×(redirect+2 control), đảo thứ tự, cùng metric như trên. Dự báo
-nếu đúng: đường cong khoảng cách ở Attacker phẳng gần frontend, và control-vs-control giảm rõ
-khỏi 30%. Nếu không đổi thì bác bỏ C-state và chuyển sang trace softirq/hrtimer. Cần quyền root
-(xem handover).
+Phép thử phân biệt bằng đổi cấu hình nguồn điện host (C-state/governor) **đã bị user loại
+2026-10-30** vì không phải mục tiêu dự án ([decisions](../decisions.md)). Giả thuyết giữ ở trạng
+thái **chưa kiểm**; không suy nó thành nguyên nhân đã xác nhận.
 
 ## Hệ quả cho đánh giá pipeline mới
 

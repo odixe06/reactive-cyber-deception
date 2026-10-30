@@ -117,3 +117,5 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 | [P2 artifact gate](pipeline/p2_artifact_gate_20261030/README.md) | Đổi pipeline: fixture qua sink thật + offline mọi output Exp3; pilot chưa chạy |
 | [P3 mgmt isolation](pipeline/p3_mgmt_isolation_20261030/README.md) | Đổi pipeline: harness netns3lặp A/B; probe VM thật chưa chạy |
 | [Exp3 detectability](exp3/detectability_20261030/README.md) | Metric ngoài bài: classifier thật-vs-giả offline, không gọi LLM |
+| [KVM pilot P1–P3](pipeline/kvm_pilot_20261030/README.md) | Đổi pipeline: VM thật N=1/ca; run0 số đếm QEMU sai do zombie, giữ riêng |
+| [P4 restore](pipeline/p4_restore_20261030/README.md) | Nhánh kiến trúc: pilot v1 0/3 (paused), v2 0.25 s nhưng đồng hồ guest lùi |

@@ -10,6 +10,8 @@ project/raw/PCAP/VM/P4c, Docker images+4 filesystem+volume, conda và HF cache; 
 Kiểm conda restore prefix mới: 95/95 tests PASS, pip check PASS; Git bundle verify PASS.
 Inventory cũ dừng vì 2 symlink raw/boot trỏ kernel/initrd nội bộ; đã kiểm target và dùng
 scanner tạm 4 worker có checkpoint + manifest symlink, không sửa helper nguồn.
+Sự cố đóng gói: Docker ghi tar binary thành log ~132 GB, đầy đĩa; đã xóa container backup/part dở,
+giữ runtime verified, thêm `--log-driver none` và preflight dung lượng. Chi tiết ở [STATUS](backup-20261030-v2/STATUS.md).
 Tiến trình/bằng chứng hiện hành ở [handover](handover.md), [restore v2](backup-20261030-v2/RESTORE.md).
 
 ## 2026-10-30 (đợt 2) — chạy thử 5 đề xuất còn mở

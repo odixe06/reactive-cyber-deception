@@ -6,13 +6,13 @@ không xin phép lại. Official/campaign giữ nguyên. Notion đợt 2 đã c�
 
 ## Nguồn và phạm vi đã khóa
 
-- Snapshot source `44eff53fe27d943fb6887e66359db3f598594450`; bundle cùng checkpoint.
-- 19.183 file thường, 63.917.364.082 byte, 2 symlink boot nội bộ; chỉ `.env` bị loại.
+- Snapshot source khóa khi đóng gói lại; commit chính xác ở asset `SNAPSHOT.json`, bundle cùng checkpoint.
+- Khoảng 19 nghìn file / 64 GB, 2 symlink boot nội bộ; chỉ `.env` bị loại. Danh mục cuối ở assets.
 - Có image P4c `victim-golden-restore-id.qcow2` và `golden-wiped-id-v1/{state.bin,disk.qcow2}`.
 - 9/9 runtime assets đã upload/tải ngược kiểm SHA256: conda, Docker images, 4 filesystem,
   snortsock volume, HF hub cache, runtime metadata. Conda restore prefix mới: 95 tests PASS,
   pip check PASS; Git bundle verify PASS. Không claim đã boot lại VM từ backup này.
-- Hướng dẫn/manifests/bundle đã upload. Project tar.gz đang nén/chia phần 512 MiB và upload.
+- Hướng dẫn/manifests/bundle đã upload. Project tar.gz đóng gói lại với Docker `--log-driver none`, chia phần 512 MiB và upload.
   Release `backup-2026-10-30-v2` vẫn draft, chưa có VERIFIED.json.
 
 ## Tiếp tục / kiểm tiến trình
@@ -28,7 +28,7 @@ gh release view backup-2026-10-30-v2 --repo odixe06/reactive-cyber-deception --j
 ```
 
 - `build_project.py`: archive từ final-inventory, tạo `work/project-complete.json` khi thành công.
-- `upload_parts.py`: 3 worker; chỉ upload phần đã đóng; tải ngược kiểm hash rồi ghi
+- `upload_parts.py`: 6 worker; chỉ upload phần đã đóng; tải ngược kiểm hash rồi ghi
   `work/downloaded-parts.json` và `uploaded-parts.json`. Không coi upload đơn thuần là verified.
 - `verify_project_archive.py`: launcher chờ project-complete rồi đọc toàn bộ tar/gzip, đối chiếu
   file hash/size/mode, directory modes và 2 symlink; report `work/project-archive-verification.json`.
@@ -48,3 +48,10 @@ và thêm manifest. Scanner JWT nhận nhầm README example của PyJWT trong 6
 `bf145d9380bbe05bdc1a72525796b224f8a8c93ae0e9e102eafbc255ac1af9e8`.
 Scanner tạm 4 worker có checkpoint nằm trong workspace; không sửa helper source của repo.
 Chi tiết reviewed fixture ở asset `credential-review.json`.
+
+## Sự cố đóng gói đã khắc phục
+
+Docker logging driver mặc định ghi luồng tar nhị phân thành JSON log (~132 GB), làm đầy đĩa.
+Đã xóa đúng container backup sinh log, thu hồi dung lượng; dữ liệu project gốc không xóa.
+Archive dở và các part remote của lần lỗi đã gỡ, runtime verified giữ nguyên. Lần đóng gói lại
+bắt buộc `--log-driver none`, kiểm free space trước nén. Chưa publish Release trong sự cố.

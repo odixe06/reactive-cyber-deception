@@ -36,3 +36,26 @@ def test_mgmt_policy_only_when_enabled():
     cm.MGMT_POLICY = True
     assert cm.mgmt_port_cmd("vm20m").endswith("bridge link set dev vm20m isolated on")
     cm.MGMT_POLICY = False
+
+
+def test_format_repair_never_returns_original_and_keeps_shape():
+    from rcd.honeydata.format_repair import FormatRepair, signature, stereotyped
+    doc = {"doc_id": "t1", "text": "Project: Aurora-84. Call 001-626-254-2351x16155. SSN 605-90-3781.",
+           "pii": [{"type": "PROJECT", "value": "Aurora-84"}, {"type": "PHONE", "value": "001-626-254-2351x16155"},
+                   {"type": "SSN", "value": "605-90-3781"}]}
+    fr = FormatRepair()
+    fr.used = {("PROJECT", str(n)) for n in range(10, 100)}  # saturated pool must not force the original
+    out, stats = fr.repair(doc, "Project: Project Nova. Call (555) 901-2345. SSN 987-65-4321.")
+    assert "Aurora-84" not in out and "605-90-3781" not in out and "2351x16155" not in out
+    assert stats["regenerated"] == 3
+    phone = out.split("Call ")[1].split(". SSN")[0]
+    assert signature(phone) == signature("001-626-254-2351x16155") and not stereotyped(phone)
+
+
+def test_format_repair_redraws_card_security_code():
+    import random
+    from faker import Faker
+    from rcd.honeydata.format_repair import regenerate
+    original = "American Express\nHerbert Brown\n343510429054475 09/33\nCID: 5553"
+    new = regenerate("CREDIT_CARD", original, "AMEX\nAnn Lee\n1\nCID: 1", random.Random(1), Faker())
+    assert new.split("\n")[3] != "CID: 5553" and new.split("\n")[1] == "Ann Lee"

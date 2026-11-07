@@ -1,0 +1,82 @@
+{
+  "recorded_at": "2026-11-06T13:35:10.009304+07:00",
+  "inspection": "read_only",
+  "host_changes": [],
+  "machine": {
+    "sys_vendor": "LENOVO",
+    "product_name": "82S9",
+    "product_version": "IdeaPadGaming3-15IAH7",
+    "bios_version": "JMCN48WW(V3.11)"
+  },
+  "platform_profile": "performance",
+  "profile_choices": "low-power balanced performance custom",
+  "legacy_fan_mode": {
+    "path": "/sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/fan_mode",
+    "value": "133",
+    "writable_by_current_user": false,
+    "upstream_documented_values": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "write_attempted": false
+  },
+  "hwmon_fan_pwm_files": [],
+  "firmware_attribute_devices": [],
+  "acpi_fans": [
+    {
+      "cooling_device": "/sys/class/thermal/cooling_device3",
+      "device": "/sys/devices/platform/PNP0C0B:00",
+      "current_state": "0",
+      "max_state": "1",
+      "acpi_path": "\\_TZ_.FAN0",
+      "fine_grain_control": null,
+      "performance_states": []
+    },
+    {
+      "cooling_device": "/sys/class/thermal/cooling_device4",
+      "device": "/sys/devices/platform/PNP0C0B:01",
+      "current_state": "0",
+      "max_state": "1",
+      "acpi_path": "\\_TZ_.FAN1",
+      "fine_grain_control": null,
+      "performance_states": []
+    },
+    {
+      "cooling_device": "/sys/class/thermal/cooling_device5",
+      "device": "/sys/devices/platform/PNP0C0B:02",
+      "current_state": "0",
+      "max_state": "1",
+      "acpi_path": "\\_TZ_.FAN2",
+      "fine_grain_control": null,
+      "performance_states": []
+    },
+    {
+      "cooling_device": "/sys/class/thermal/cooling_device6",
+      "device": "/sys/devices/platform/PNP0C0B:03",
+      "current_state": "0",
+      "max_state": "1",
+      "acpi_path": "\\_TZ_.FAN3",
+      "fine_grain_control": null,
+      "performance_states": []
+    },
+    {
+      "cooling_device": "/sys/class/thermal/cooling_device7",
+      "device": "/sys/devices/platform/PNP0C0B:04",
+      "current_state": "0",
+      "max_state": "1",
+      "acpi_path": "\\_TZ_.FAN4",
+      "fine_grain_control": null,
+      "performance_states": []
+    }
+  ],
+  "conclusion": "No verified independent fan speed interface on current installation. Legacy value 133 is undocumented; no safe round-trip restore established. ACPI binary states do not specify RPM. Do not infer physical fan count or fan stoppage from logical ACPI devices.",
+  "sources": [
+    "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/ABI/testing/sysfs-platform-ideapad-laptop",
+    "https://raw.githubusercontent.com/torvalds/linux/master/drivers/platform/x86/lenovo/ideapad-laptop.c",
+    "https://docs.kernel.org/admin-guide/acpi/fan_performance_states.html",
+    "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/wmi/devices/lenovo-wmi-gamezone.rst",
+    "https://download.lenovo.com/pccbbs/pubs/ip_gaming3_7/html_en/EN/performance_mode.html"
+  ]
+}

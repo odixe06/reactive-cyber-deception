@@ -1,9 +1,43 @@
 # Lượt chạy thử: không phải kết quả chính thức
 
+Exp1WARNINGruntimevalidation: [baseline_warning_validation_20261106](exp1/baseline_warning_validation_20261106/README.md),
+14run/đủ6ca+probe,authorbaseline, trialtrướcchọnruntimeofficial.
+
+Exp1loggerdiagnosis: [baseline_logging_diagnosis_20261106](exp1/baseline_logging_diagnosis_20261106/README.md),
+4runINFO/WARNING/WARNING/INFO, fixedhardware/load/sourceauthor, trialonly.
+
+Exp1 timeoutdiagnosis mới: [baseline_timeout_diagnosis_20261105](exp1/baseline_timeout_diagnosis_20261105/README.md),
+3runfixedprofile đểkiểmconfig/one-vs-two control trướcchạylạiofficial.
+
+**Mốc 2026-11-05:** toàn bộ raw cũ đều là trial/tham khảo, gồm cả raw giữ vật lý
+ở `results/official/`. [Registry](../classification.json) là trạng thái hiện hành;
+không dùng tên thư mục cũ để xác định official. Giữ raw lịch sử, trừ hai baseline campaign plaintext user cho xóa ngày2026-11-06; receipt tại docs/operation/baseline-reset-20261106/.
+
+
 Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đây, xếp theo thí nghiệm, rồi theo đợt. Kết quả chính thức: [../official/](../official/README.md). Số liệu và bàn luận về các đợt thử: [docs/results-trial.md](../../docs/results-trial.md).
 
 | Thư mục | Thí nghiệm | Thời gian | Sai / thử điều gì |
 |---|---|---|---|
+| [isolation_pilot_20261107](exp1/isolation_pilot_20261107/README.md) | Exp1 khóa CPU/RAM/partition/quota | 2026-11-07 | root+Kagglequota24/24 audit,6CI±1%đạt;rawcũ/partialgiữ,noimports |
+| [baseline_runtime_validation_3600_20261107](exp1/baseline_runtime_validation_3600_20261107/README.md) | Exp1 runtimevalidation14 trước freshbaseline | 2026-11-07 | pipeline154424:validate14→đợiKaggleempty→280official;khôngimporttrial |
+| [resource_capability_20261106](exp1/resource_capability_20261106/README.md) | Exp1 khả năng cô lập tài nguyên | 2026-11-06 | CPUID khôngCAT/MBA;RAMprotection/noswapcode+201testspass,Docker/hostverified9GiB+swap0;khôngmeasurement |
+| [runtime_robustness_20261106](exp1/runtime_robustness_20261106/README.md) | Exp1 chịu ngoại tải | 2026-11-06 | User yêu cầu kiểm4,0/3,9/3,8GHz với CPU/RAMproxy nhẹ/vừa;paired6rep;cả3cap dừng1/24 do operationalbound;diagnostic3,8GHz đủ12pairN6,mean/throughputpass,p99chưa;freshN8 dừng8/32 dooutsideCPU/swap;chờuserxongpull/auditKaggle |
+| [cap4000_guard98_validation_20261106](exp1/cap4000_guard98_validation_20261106/README.md) | Exp1 vận hành | 2026-11-06 | Audit14/14complete,0exclusion,56SHA/policy/resources đúng;methodfaults giữ,không official |
+| [cap4000_guard95_validation_20261106](exp1/cap4000_guard95_validation_20261106/README.md) | Exp1 vận hành | 2026-11-06 | Controlledpause0/14complete,3attempt vượt95 tại96°C;policycap4GHz đúng;không official |
+| [frequency_cap_4000_20261106](exp1/frequency_cap_4000_20261106/README.md) | Exp1 vận hành | 2026-11-06 | Cap4GHz6/6complete,audit54SHA;so uncappedN3/case,đạt tolerance sơ bộ;không official |
+| [fan_capability_20261106](exp1/fan_capability_20261106/README.md) | Exp1 vận hành | 2026-11-06 | Kiểm chỉ đọc giao diện quạt, chưa xác minh chỉnh RPM riêng; không đổi máy |
+| [guard_calibration_20261106](exp1/guard_calibration_20261106/README.md) | Exp1 vận hành | 2026-11-06 | Trial95/98°C,one/two loadedcontrols×3 mỗi guard; CPU/RAM/profile/fan giữ nguyên, chưa official |
+| [performance_check_20261106](exp1/performance_check_20261106/README.md) | Exp1 cấu hình | 2026-11-06 | User đổiPerformance;2loadedcontrols,N1/case,cùngguard/workload/resources,không official |
+| `exp1/runtime_exclusions/paper_baseline_locked_20261106/` | Exp1 vận hành | 2026-11-06 | 3attemptblock1 bị guard hủy; ngoài cây phân tích,chưa có admittedsample; receipt ởdocs/operation |
+| [runtime_gate_validation_20261106](exp1/runtime_gate_validation_20261106/README.md) | Exp1 vận hành | 2026-11-06 | Một admittedrun+2fault-injections,kiểm startup/midworkload abort trước freshbaseline;không nhập officialN |
+| [thermal_diagnosis_20261106](exp1/thermal_diagnosis_20261106/README.md) | Exp1 tài nguyên | 2026-11-06 | Probe3run về thermal counters/temp sensor; sau audit CPUlock14run, chưa official |
+| [locked_runtime_validation_20261106](exp1/locked_runtime_validation_20261106/README.md) | Exp1 baseline | 2026-11-06 | Kiểm shared CPU lock mới,14run/6case+probe, trial N1 trước fresh official |
+| [d_pilot_20261106](exp1_spe/d_pilot_20261106/README.md) | Exp1 mã hóa D | 2026-11-06 | F có/không honey content + control, H2, N2, tiêu chí khóa trước |
+| [mss_diag_20261106](exp1_spe/mss_diag_20261106/README.md) | Exp1 mã hóa chẩn đoán | 2026-11-06 | Xác nhận MSS 524 của socket restore bằng `ss` và đổi MTU giữa phiên |
+| [f_pilot_20261106](exp1_spe/f_pilot_20261106/README.md) | Exp1 mã hóa F vs B1 | 2026-11-06 | Block B1+F, N2/giao thức/nhánh, profile Exp1 + khóa CPU, tiêu chí khóa trước |
+| [icmp_capacity_20261105](exp1/icmp_capacity_20261105/README.md) | Exp1 load calibration | 2026-11-05 | Chọn ICMP offered load từ capacity control, cùng fixed hardware; không tune để khớp Fig4 |
+| [author_baseline_20261105](exp1/author_baseline_20261105/README.md) | Exp1 author-derived pilot | 2026-11-05 | Kiểm lớp bao tối thiểu theo bài, source TCP tác giả nguyên hash; chưa phải official20/cell |
+| [paper_rule_selection_20261105](exp1/paper_rule_selection_20261105/README.md) | Exp1 detector calibration | 2026-11-05 | So rule chung/riêng với react:false; không phải baseline redirection; pilot thiếu đuôi PCAP giữ riêng |
 | `exp1_tls/h2_request_cap_20261027/` | H2 app config | 2026-10-27 | 4control-only cap1000/100000, requestlifetime/RST; ngoài paper, không fullstealth |
 | `exp1_tls/mqtt_byte_offsets_20261027/` | MQTT measurement | 2026-10-27 | TCP byte-offset qua split/coalesce; diagnostic PUBLISH-completion, primary không đổi |
 | `exp1_tls/h2_loadcalibration_20261027/` | H2 calibration + KS | 2026-10-27 | Fresh52/53.64Mbit,18run; kiểm sample definitions, ECDF, ACF/block permutation |
@@ -129,3 +163,13 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 | [P4c identity](pipeline/p4_identity_20261030/README.md) | Đổi pipeline: 3 clone restore đồng thời×3; CRNG tái phát trước reseed; audit TCP timestamp |
 | [P4 + Gemini, P4d pool](pipeline/p4_honeydata_exp2_20261030/README.md) | Đổi pipeline: Exp2 honeydata live 2 arm×3 + pool×3; cold_hd không kịp chuyển; pool cut112–114 |
 | [P6b online](exp1_tls/p6b_online_20261030/README.md) | Đổi pipeline: monitor live + rollback CRIU 4 arm×3; cơ chế đạt, false alarm 2/3 (không đạt) |
+
+- `exp1/module_pilot_20261105/`: pilot các tổ hợp T/H/L và probe/control, chưa chọn full/ablation; không phải official.
+
+- `exp1/module_pilot_20261105_v2/`: pilot sau sửa mountpoint; root đầu giữ lỗi trước workload, không có số đo module.
+
+- `exp1/timestamp_clock_pilot_20261105/`: thử module căn đồng hồ TS còn lệch sau pilot23, N=1 kiểm hồi quy; chưa chọn full.
+
+- `exp1/module_screening_20261105/`: sàng lọc6 ứng viên×3 workload và controls,20 block/520run, trước chọn full/ablation; toàn bộ trial.
+
+- `exp1/module_screening_20261105_boot2/`: tiếp4block r5–r8 sau reboot để đạt8/cell theo user; boot riêng, paired trong block, không phải official.

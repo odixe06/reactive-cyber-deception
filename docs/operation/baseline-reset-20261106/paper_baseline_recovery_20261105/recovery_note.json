@@ -1,0 +1,70 @@
+{
+  "status": "owner_selected_WARNING_prelaunch",
+  "default_log_level": 30,
+  "scope": "baseline/full/three grouped ablations/all controls",
+  "unchanged_method_metric_rule_workload_sources": [
+    "experiments/exp1/baseline/author_baseline.py",
+    "experiments/exp1/baseline/author_source_manifest.json",
+    "experiments/exp1/baseline/snort.rules",
+    "experiments/exp1/baseline/controller.yaml",
+    "experiments/exp1/baseline/controller_seq.yaml",
+    "experiments/exp1/baseline/control.yaml",
+    "experiments/exp1/baseline/control_seq.yaml",
+    "experiments/exp1/compose.common.yaml",
+    "compose.yaml",
+    "lab/exp1.py",
+    "rcd/netexp/analyze_exp1_integrity.py",
+    "rcd/netexp/latency_client.py",
+    "rcd/netexp/echo_server.py",
+    "rcd/netexp/icmp_paced.py",
+    "controller/rcd_controller/app.py",
+    "controller/rcd_controller/tcpstate.py"
+  ],
+  "source_change_reason": "Owner-approved CLI logging30 and startup/deadline/provenance checks; no change to author TCP core or common metric formulas.",
+  "original_parent": "results/official/exp1/paper_baseline_20261105",
+  "original_parent_manifest_sha256": "0cd3058b478d9722a1350d7f6d8c3ab05749bb76a4ae3d29148d82ba019713a6",
+  "fresh_total_runs": 280,
+  "primary_runs": 120,
+  "controls": 120,
+  "supplementary": 40,
+  "repetitions_per_cell": 20,
+  "imported_trial_runs": 0,
+  "imported_original_runs": 0,
+  "prior_INFO_attempts_preserved": 2,
+  "tests_passed": 148,
+  "preflight": "results/trial/exp1/runtime_startup_preflight_20261106/verification.json",
+  "warning_validation": "results/trial/exp1/baseline_warning_validation_20261106/review/verification.json",
+  "previous_pre_warning_preparation": {
+    "parent": "results/official/exp1/paper_baseline_20261105",
+    "parent_status": "failed",
+    "parent_manifest_sha256": "0cd3058b478d9722a1350d7f6d8c3ab05749bb76a4ae3d29148d82ba019713a6",
+    "unchanged_source_files": 45,
+    "changed_source_files": {
+      "rcd/netexp/run_exp1.py": {
+        "previous": "0115cbf986fc9a2aed82047a9c96b57c6a91a36425ce37ed648ded9e2e340b3b",
+        "current": "a9b85325df18d5f76d9a5dae6be2664696c077cdbc516d6287dee7b4a0c28033"
+      }
+    },
+    "same_boot": true,
+    "imported_trial_runs": 0,
+    "imported_original_observations": 0,
+    "fresh_planned": 280,
+    "preserved_prior_attempts": [
+      {
+        "run": "controls/baseline/one_sat_r1",
+        "outcome": "completed250"
+      },
+      {
+        "run": "baseline/one_sat_r1",
+        "outcome": "timeout1200;210correct;0redirect;incomplete_generator_reports"
+      }
+    ],
+    "owner_request": "Rerun failed run to keep equal counts; explain Clock.",
+    "restart_policy": "Restart first matched pair and all unattempted tasks; keep prior two attempts separately. Fully recorded subsequent method timeouts remain outcomes, no retry until success.",
+    "checks": {
+      "pytest_passed": 141,
+      "container_timeout_finally": "passed; exit124; elapsed0.231s",
+      "frozen_method_config_profile": "45/46 match; only timeout driver changed"
+    }
+  }
+}

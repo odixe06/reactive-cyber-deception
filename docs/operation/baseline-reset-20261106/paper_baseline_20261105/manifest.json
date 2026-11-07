@@ -1,0 +1,2040 @@
+{
+  "stage": "baseline_campaign",
+  "status": "official_baseline",
+  "seed": 20261105,
+  "count": 250,
+  "icmp": {
+    "request_pps": 2000,
+    "sources": 30,
+    "payload": 56
+  },
+  "boot_id": "dd2f754f-62e2-4a7d-b62b-c352b44c891b",
+  "kernel": "7.0.0-42-generic",
+  "images": {
+    "/rcd-controller": "sha256:9be14d8107495bd8662f97947e2c1701d50d268e48ac005914ae3d2780ee0153",
+    "/rcd-lab": "sha256:1d5b821ef00fb164b5549bbde8fa0a1dba7f24eb7d264768e03b672b3dee4e4a",
+    "/rcd-ids": "sha256:a4b25c3bc8f2ae757ff361ded4e9dddfc8a99964d46a8567b13f94ef22af1f28"
+  },
+  "source_hashes": {
+    "experiments/exp1/run.py": "608c7f7bd19e1aa5c796ddb08eb18548822e420150c0cceb71d9b7de36e1f4af",
+    "experiments/exp1/study.py": "3a6a41d685d67095395c5ac2655d7cbdbe92c4247e11fcbb38e9dc1440c85d3d",
+    "rcd/netexp/run_exp1.py": "0115cbf986fc9a2aed82047a9c96b57c6a91a36425ce37ed648ded9e2e340b3b",
+    "rcd/netexp/analyze_exp1_integrity.py": "c897ff2a11894979344e1bf4aa5ae3d6d4072026bc4538a55fa2da97e33a8fed",
+    "rcd/netexp/echo_server.py": "cf8c55af9f8f05f51765c639c31445992fcef5ddc0702cf199960863df346b69",
+    "rcd/netexp/snort_stats.py": "64e6c628f32f9345acf54f2a28b215fc41d0ec84c5be45fbe25ff44c972922f8",
+    "rcd/netexp/latency_client.py": "b2b57ebde37a8bd1f018422f02fe102ec02bde1f422e6c042eeff163320d3aab",
+    "rcd/netexp/icmp_paced.py": "092385e22c7ff303ae704c97f36cea3e5e20985529ccd433d181f951935688aa",
+    "lab/exp1.py": "2636cfc1db6f86bb5b05262efdf186e7b5ea78c5a863fa9f48ab7a044e0d7661",
+    "controller/rcd_controller/app.py": "2aaa3e2586249cb3889e495455e0c185022b65dae896892b8c9cdcacc81eacea",
+    "controller/rcd_controller/tcpstate.py": "3fd226a9601bdaaf279518fd5f14363b73cae52230d68e690da235685a09fa96",
+    "experiments/exp1/baseline/author_baseline.py": "06481aeb83552caea69ec682db86baae0d195dd7134dc3cfaed8caff667cede3",
+    "experiments/exp1/baseline/author_source_manifest.json": "a59784d4817d2184ad7eef1c633d9d86a9d0e7efa68864b7cb6cb1094ae35454",
+    "compose.yaml": "426e56738b9381b7a9819ad33752777b9b3b5816789e81addaba2f1d57a2b2dc",
+    "experiments/exp1/compose.common.yaml": "43ae86990f80b7b51cecc512de45f87879519a4cbf57fb68952cb8a99511e9ad",
+    "experiments/exp1/baseline/compose.yaml": "bb045c4a2b7951f052cd1eec41a272bfacf4274348082e8bee8a58bbb74b54ec",
+    "controller/config/experiments/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/exp1/screening_protocol.json": "5bf032616a6e0095be90a3259cdf09214ba6333e2adf8b4a6c1ef02535eac9d2",
+    "ids/run.sh": "efe87ef7e6d7d02a58f102cd759179fa3ff67e68137c67ea93268b5c6c1fb452",
+    "experiments/exp1/full/compose.yaml": "f165b53368faca300bc1b041c5036838469f19fd0e077a58f3cdc72726bd47f3",
+    "experiments/exp1/baseline/snort.rules": "1bba3374a5e4439170418e3576c3d31cfa2d469dad4b1dc662a77cf982051b7d",
+    "experiments/exp1/baseline/prepare_source.py": "445af3a68c08887460478cd977c8a9c487334f67b8e0d7f61162dbc2bad1edb0",
+    "experiments/exp1/resources.py": "fdc19f22c1189e6757aafbb66fe08f1b96fd2df937e7446f63e8864a5bfd8805",
+    "experiments/exp1/ablation_no_transport/compose.yaml": "f165b53368faca300bc1b041c5036838469f19fd0e077a58f3cdc72726bd47f3",
+    "experiments/exp1/ablation_no_handover/compose.yaml": "f165b53368faca300bc1b041c5036838469f19fd0e077a58f3cdc72726bd47f3",
+    "experiments/exp1/ablation_no_isolation/compose.yaml": "f165b53368faca300bc1b041c5036838469f19fd0e077a58f3cdc72726bd47f3",
+    "experiments/exp1/candidates/timestamp_clock/compose.yaml": "f165b53368faca300bc1b041c5036838469f19fd0e077a58f3cdc72726bd47f3",
+    "experiments/exp1/baseline/controller.yaml": "16009d4949d17c50aba896bc8ab02af091a87da2f3bcfeba4a308e66e8749b07",
+    "experiments/exp1/baseline/controller_seq.yaml": "819bc197fb5110976711874de0e612aec4cd8ec9256c7d22b69ef183d89d7889",
+    "experiments/exp1/full/controller.yaml": "4fac761bd3077fd19450073db0c2a4c1df453d4e448ac887421f926ae9f99d81",
+    "experiments/exp1/full/controller_seq.yaml": "d33dd70368a0a42f05812898a3acd2918c22f6a13397fba15b4b4968bbaebc64",
+    "experiments/exp1/ablation_no_transport/controller.yaml": "a085a959b7e048970d084af74cfcd121d794a86dcc6c47735ca04229df642e3d",
+    "experiments/exp1/ablation_no_transport/controller_seq.yaml": "31ee4ef4990d7ac00a87f5087c6bf3671560a40af3f513b7d2353d5674c5d655",
+    "experiments/exp1/ablation_no_handover/controller.yaml": "db82a7ee6199c009021984da6cebf69469586ce02d429f2458d7276b7ed1ef60",
+    "experiments/exp1/ablation_no_handover/controller_seq.yaml": "628740621847c8e58947bf13b235205f873c28b61368608d7d62c97a77ddc75e",
+    "experiments/exp1/ablation_no_isolation/controller.yaml": "e3802185512fef8f5f6969b2e6c42592172ddb39b0e435696422694cf2beb488",
+    "experiments/exp1/ablation_no_isolation/controller_seq.yaml": "8122bb0c49b35d1771ad0abec278404c9d3e5dd4e0a2eecd38123079922d704e",
+    "experiments/exp1/candidates/timestamp_clock/controller.yaml": "cf6915738a10391a0f5bdd9611de2842c93428f655a8740bd6da6cfb13ece55f",
+    "experiments/exp1/candidates/timestamp_clock/controller_seq.yaml": "64779c54735a82378457f93d5462c3a151a3e4707d134d973e66a0703ee5f6c3",
+    "experiments/exp1/baseline/control.yaml": "edf7ecbd98d0726693e748a2c0beb03a7c6f163d2ab9f41d087549a9de8baafa",
+    "experiments/exp1/baseline/control_seq.yaml": "f57bd2402b7619999d0d53ce8d145f7aa98c7b86505eaa7b6881621ad91b9a67",
+    "experiments/exp1/full/control.yaml": "8271ae8b230c817456a393cfd4a2c09ac2a8dbcc13af47152f87c21cccb83c63",
+    "experiments/exp1/full/control_seq.yaml": "e41b63a0d60dcbdaa027ad44e96f6cf04a9d2a48cea3fc38f92c3f20403113a1",
+    "experiments/exp1/ablation_no_isolation/control.yaml": "5a3b9e854f9398ed17725447378672101930e562ba7301b7fc7c50733cc04522",
+    "experiments/exp1/ablation_no_isolation/control_seq.yaml": "bdaf5928c521f4ef44f09aee25196d81a0c7f042665366bb7acd412c2e28ab41",
+    "experiments/exp1/baseline_protocol.json": "e658aec223be9e054d269a8fd57533832705245a349de5a84e193c9d824697a8"
+  },
+  "host_python": "3.11.17 (main, Oct 13 2026, 16:45:47) [GCC 15.3.0]",
+  "host_packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "dpkt": "1.9.8",
+    "psutil": "7.2.2",
+    "PyYAML": "6.0.3"
+  },
+  "clocksource": "tsc",
+  "first_rep": 1,
+  "last_rep": 20,
+  "reps": 20,
+  "plan": [
+    {
+      "rep": 1,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 1,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 1,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 2,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 3,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 3,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 4,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 4,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 4,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 5,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 5,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 5,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 5,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 5,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 5,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 5,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 5,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 5,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 5,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 5,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 5,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 5,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 5,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 6,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 6,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 6,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 6,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 6,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 6,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 6,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 6,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 6,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 6,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 6,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 6,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 6,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 6,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 7,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 7,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 7,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 7,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 7,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 7,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 7,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 7,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 7,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 7,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 7,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 7,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 7,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 7,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 8,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 8,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 8,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 8,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 8,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 8,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 8,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 8,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 8,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 8,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 8,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 8,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 8,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 8,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 9,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 9,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 10,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 10,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 10,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 10,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 10,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 10,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 10,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 10,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 10,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 10,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 10,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 10,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 10,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 10,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 11,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 11,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 11,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 11,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 11,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 11,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 11,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 11,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 11,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 11,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 11,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 11,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 11,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 11,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 12,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 12,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 12,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 12,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 12,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 12,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 12,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 12,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 12,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 12,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 12,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 12,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 12,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 12,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 13,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 13,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 13,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 13,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 13,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 13,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 13,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 13,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 13,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 13,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 13,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 13,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 13,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 13,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 14,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 14,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 14,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 14,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 14,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 14,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 14,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 14,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 14,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 14,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 14,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 14,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 14,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 14,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 15,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 15,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 15,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 15,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 15,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 15,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 15,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 15,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 15,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 15,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 15,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 15,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 15,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 15,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 16,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 16,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 16,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 16,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 16,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 16,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 16,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 16,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 16,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 16,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 16,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 16,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 16,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 16,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 17,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 17,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 17,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 17,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 17,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 17,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 17,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 17,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 17,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 17,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 17,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 17,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 17,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 17,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 18,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 18,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 18,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 18,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 18,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 18,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 18,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 18,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 18,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 18,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 18,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 18,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 18,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 18,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 19,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 19,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 20,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 20,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 20,
+      "arm": "baseline",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 20,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 20,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 20,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "nosat",
+      "echo_probe": true
+    },
+    {
+      "rep": 20,
+      "arm": "baseline",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 20,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 20,
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 20,
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat",
+      "echo_probe": false
+    },
+    {
+      "rep": 20,
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 20,
+      "arm": "baseline",
+      "case": "two",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 20,
+      "arm": "baseline",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    },
+    {
+      "rep": 20,
+      "arm": "baseline_control",
+      "case": "seq",
+      "env": "sat",
+      "echo_probe": false
+    }
+  ]
+}

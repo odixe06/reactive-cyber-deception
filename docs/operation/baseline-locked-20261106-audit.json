@@ -1,0 +1,78 @@
+{
+  "status": "paused_environment",
+  "job_contract_succeeded_not_campaign_complete": true,
+  "source_snapshots_verified": 52,
+  "preflight_all_checks_passed": true,
+  "primary_runs_planned": 120,
+  "controls_planned": 120,
+  "probe_runs_planned": 40,
+  "balanced_runs": 0,
+  "completed_blocks": 0,
+  "next_rep": 1,
+  "excluded_attempts": [
+    {
+      "attempt": 1,
+      "source": "results/trial/exp1/runtime_exclusions/paper_baseline_locked_20261106/block01_attempt01/controls/baseline/one_sat_r1",
+      "reason": "temperature_limit",
+      "observed_c": 91.0,
+      "phase": "workload",
+      "returncode": 137,
+      "partial_metadata_present": false,
+      "startup_resources_verified": true
+    },
+    {
+      "attempt": 2,
+      "source": "results/trial/exp1/runtime_exclusions/paper_baseline_locked_20261106/block01_attempt02/controls/baseline/one_sat_r1",
+      "reason": "temperature_limit",
+      "observed_c": 93.0,
+      "phase": "workload",
+      "returncode": 137,
+      "partial_metadata_present": false,
+      "startup_resources_verified": true
+    },
+    {
+      "attempt": 3,
+      "source": "results/trial/exp1/runtime_exclusions/paper_baseline_locked_20261106/block01_attempt03/controls/baseline/one_sat_r1",
+      "reason": "temperature_limit",
+      "observed_c": 92.0,
+      "phase": "workload",
+      "returncode": 137,
+      "partial_metadata_present": false,
+      "startup_resources_verified": true
+    }
+  ],
+  "docker_states": {
+    "/rcd-controller": {
+      "Running": false,
+      "OOMKilled": false,
+      "ExitCode": 137,
+      "Error": ""
+    },
+    "/rcd-ids": {
+      "Running": false,
+      "OOMKilled": false,
+      "ExitCode": 0,
+      "Error": ""
+    },
+    "/rcd-lab": {
+      "Running": false,
+      "OOMKilled": false,
+      "ExitCode": 137,
+      "Error": ""
+    }
+  },
+  "operator_action": "Improve cooling conditions before retry; retain existing frozen allocation/workload/policy; do not relaunch unchanged repeatedly.",
+  "guard_interpretation_review": {
+    "reviewed_at": "2026-11-06",
+    "current_policy_unchanged": true,
+    "guard_90_c_is": "Agent-selected conservative admission limit, not a measured CPU performance-loss threshold",
+    "processor_tjunction_spec_c": 100,
+    "actual_coretemp_crit_c": 100,
+    "interpretation": "A reading above90C alone does not prove performance loss or invalid deception measurements. Thermal trip depends on CPU/BIOS; prior observed thermal events remain real. Raising the admission guard reduces exclusions, not thermal limiting.",
+    "candidate_not_applied": "Trial98C with same remaining policy/profile/workload; requires choosing the new operational policy before official campaigns.",
+    "sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/96141/intel-core-i512500h-processor-18m-cache-up-to-4-50-ghz/specifications.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000005597/processors.html"
+    ]
+  }
+}

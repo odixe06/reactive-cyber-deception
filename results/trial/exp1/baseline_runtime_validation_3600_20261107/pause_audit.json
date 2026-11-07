@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-11-07T12:59:52.098131+07:00",
+  "status": "paused_by_owner_for_shutdown",
+  "job": "rcd-exp1-baseline3600-pipeline-20261107",
+  "job_status": "cancelled",
+  "cancel_effective_at": "2026-11-07T12:58:57+07:00",
+  "last_pipeline_phase": {
+    "phase": "waiting_for_local_kaggle_tasks_to_exit",
+    "official_started": false,
+    "validation_completed": true
+  },
+  "isolation_completed_runs": 24,
+  "runtime_validation_checked_runs": 14,
+  "official_completed_runs": 0,
+  "official_manifest_exists": false,
+  "snapshot_source_hashes_match": true,
+  "active_source_hashes_match": true,
+  "containers": {
+    "/rcd-controller": {
+      "running": false,
+      "oom_killed": false
+    },
+    "/rcd-ids": {
+      "running": false,
+      "oom_killed": false
+    },
+    "/rcd-lab": {
+      "running": false,
+      "oom_killed": false
+    }
+  },
+  "raw_preserved": true,
+  "manual_shutdown_safe_for_this_experiment": true,
+  "resume_note": "Runtime locks vanish after reboot. Restore/verify CPU-RAM/frequency/partition/budget first. OfficialN0 starts fresh;do not import validation or older cohorts. Resolve strict populated0 wait versus validated bounded-background profile before relaunching a long wait.",
+  "owner_correction": "Owner confirmed Kaggle work was already finished. Agent incorrectly treated nonempty cgroup as unfinished work;this caused unnecessary waiting and officialN0.",
+  "post_pause_fix": {
+    "empty_group_wait_removed": true,
+    "strict_empty_group_run_guard_removed": true,
+    "cpu_ram_irq_partition_budget_guards_retained": true,
+    "regression_tests_passed": 42,
+    "no_experiment_restarted": true,
+    "old_source_snapshots_unchanged": true
+  }
+}

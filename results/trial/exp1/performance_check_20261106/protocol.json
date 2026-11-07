@@ -1,0 +1,19 @@
+{
+  "status": "trial_operational_configuration_check_only",
+  "owner_change": "User changed machine from balanced to performance; verified platform_profile=performance. Prior balanced mode is owner-reported, not previously captured in sysfs artifacts.",
+  "test_cases": [
+    "baseline_control/one/sat",
+    "baseline_control/two/sat"
+  ],
+  "reps_per_case": 1,
+  "stop_on_guard_rejection": true,
+  "count_per_attacker": 250,
+  "request_pps": 2000,
+  "icmp_sources": 30,
+  "icmp_payload_bytes": 56,
+  "cpu_ram_images_rules_workload_and_metrics": "Unchanged fixed Exp1 profile",
+  "guard_policy": "experiments/measurement_limits.json",
+  "selection_criterion": "Original saturated controls complete under the same guard, source/resources/mode stable, workload/capture/DAQ coverage verified. Not selected by redirect or stealth outcome.",
+  "official_imported_samples": 0,
+  "reporting": "Operational logs only; no temperature/throttling in official results."
+}

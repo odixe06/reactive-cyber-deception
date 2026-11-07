@@ -30,7 +30,7 @@ def policies(tmp_path, monkeypatch):
     return before
 
 
-@pytest.mark.parametrize('maximum_khz',[3600000,4000000])
+@pytest.mark.parametrize('maximum_khz',[3400000,3600000,4000000])
 def test_cap_changes_only_reserved_maximums(policies,maximum_khz):
     after = freq.target(policies,maximum_khz)
     for cpu in range(16):
@@ -197,7 +197,7 @@ def test_persistent_mismatch_times_out_within_bounded_wait(policies, monkeypatch
     assert 2 <= freq.time.monotonic() < 2.1
 
 
-@pytest.mark.parametrize('maximum_khz',[3600000,3900000])
+@pytest.mark.parametrize('maximum_khz',[3400000,3600000,3900000])
 def test_retarget_preserves_original_snapshot_and_touches_only_lab(policies,tmp_path,monkeypatch,maximum_khz):
     before=freq.target(policies)
     saved={'before':copy.deepcopy(policies),'applied':before}
@@ -225,3 +225,14 @@ def test_retarget_rolls_back_if_atomic_snapshot_commit_fails(policies,tmp_path,m
     assert len(calls)==2 and calls[1]==(calls[0][1],before)
     assert json.loads(state.read_text())==saved
     assert not list(tmp_path.glob('*.tmp'))
+
+
+def test_plan_accepts_3400_without_writing_host_policy(policies, monkeypatch, capsys):
+    monkeypatch.setattr(freq, 'snapshot', lambda: policies)
+    monkeypatch.setattr('sys.argv', ['exp1_cpu_frequency.py', 'plan', '--max-mhz', '3400'])
+    monkeypatch.setattr(freq, 'set_maximum', lambda *_: pytest.fail('plan must stay read-only'))
+    freq.main()
+    plan = json.loads(capsys.readouterr().out)
+    assert plan['read_only'] is True
+    assert plan['writes'] == {f'cpu{n}/cpufreq/scaling_max_freq': ['4500000', '3400000']
+                              for n in range(2, 8)}

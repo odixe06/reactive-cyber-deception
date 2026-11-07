@@ -1,7 +1,11 @@
 # Bàn giao — 2026-11-07T23:42:37.111403+07:00
 
-**Đã dừng: kernel43 chưa qua timinggate; không retry/validation14/official.**
-User yêu cầu bất thường thì dừng; source/ngưỡng/profile không tự đổi.
+**Chuẩn bị thử cap3,4GHz theo yêu cầu mới; officialN0.**
+User cho chẩnđoán/thửkhóakhác,đãretargetsudo3400;readback16policy/CPU-RAM/
+IRQ/partition/images/budgetPASS.272testsPASS. Chưalaunch24mới;pushcode/protocol
+trướckhifreeze. Giữngưỡng±1%,N6pair/case/seed/proxy/workload/metric;khôngretry.
+[Plan](../analysis/exp1-kernel43-cap3400-20261107.md). Canonicalbaseline3600giữ,
+trialexpectedpolicychỉoverride6max3400;khôngđổiCPUhost/governor/EPP/C-state/NTP.
 Không measurementprocess/stressor còn chạy;3containerRunningfalse/OOMfalse.
 
 ## Kết quả kiểm nghiệm kernel43
@@ -23,17 +27,16 @@ Không measurementprocess/stressor còn chạy;3containerRunningfalse/OOMfalse.
 
 ## Việc tiếp
 
-1. Giữdừng vàbáouser: blockingcondition làtiêu chíCIp99chưađạt,khôngphảithiếu
-   sudo/credentials/artifact. BaselineN0,validation14chưabắtđầu;raw24giữnguyêntrial.
-2. Chỉchạyphépđomới khiuserchốthướngchẩnđoán;khônglặppilotđếnpass,khôngnới
-   biên1% hoặcgiảmcap/đổikernelâmthầm. Cóthểđềxuấtdiagnostic phânbiệt tailtiming/
-   sharedload nhưng khônghứanguyênnhânkhichưathử.
-3. Nếuprofilemớiđượcchốt vàkiểmnghiệmđạt: validation14→audit→freshbaseline280;
-   pushsource/configtrướcofficial. Methodfailuresvẫnlàoutcome,khôngchọnđiểmđẹp.
+1. Pushhelper/runtime/protocol/tests/diagnosisdocs đãkiểmtrướccohortmới.
+2. Launchfresh24cap3400qua long-jobs/taskset8–15/inhibit,sourcefreeze/rootmới,
+   diagnosticreport/gate6CIgiữ. Khôngnhập24cũ/khôngauto-nextcap.
+3. Completionauditraw/62source/policy/alloc/infra/CI/cleanup;failthìdừngbáouser.
+   Nếuđạt chọnprofilechung rồivalidation14→audit→freshofficial280.
+4. BaselineN0;trial3400khôngtựnhậpNofficial. NoH/noL+Clockcònchờ.
 
 Rawkernel42đãxóa theo user;[receipt](baseline-reset-20261107/README.md),Nnew0,
 khôngcontinuation182. Kernel43locksđãapplycùngboot,khôngapplychồngsnapshot.
-CheckpointcodeGitHubdf6d6f7 đãpushtrướcpilot;chỉdocs/evidence đổi trongphiên này.
+Cohort3600sourcefreeze giữnguyên;activehelper/runtime/protocolđãthêmcandidate3400 saukhipilotcũdừng,khôngghiđèbằngchứngcũ.
 
 ## Phần việc khác
 

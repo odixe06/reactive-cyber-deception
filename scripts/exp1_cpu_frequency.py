@@ -190,7 +190,7 @@ def require_idle_lock():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['plan', 'apply', 'restore', 'probe', 'retarget'])
-    parser.add_argument('--max-mhz',type=int,choices=[3600,3800,3900,4000],default=4000)
+    parser.add_argument('--max-mhz',type=int,choices=[3400,3600,3800,3900,4000],default=4000)
     args = parser.parse_args()
     before = snapshot()
     if args.action == 'plan':

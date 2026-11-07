@@ -42,9 +42,10 @@ def test_isolation_protocol_records_external_load_and_keeps_lab_guards():
     assert p['ceiling_mhz_candidates']==[3800,3600]
 
 
-def test_3600_not_implicitly_authorized_for_old_timing_protocol(tmp_path,monkeypatch):
+@pytest.mark.parametrize('ceiling',[3400,3600])
+def test_extra_caps_not_implicitly_authorized_for_old_timing_protocol(tmp_path,monkeypatch,ceiling):
     from experiments.exp1.runtime_robustness import main
-    monkeypatch.setattr(sys,'argv',['runtime','--ceiling-mhz','3600','--timing-diagnostic','--out',str(tmp_path/'new')])
+    monkeypatch.setattr(sys,'argv',['runtime','--ceiling-mhz',str(ceiling),'--timing-diagnostic','--out',str(tmp_path/'new')])
     with pytest.raises(AssertionError,match='not authorized by selected protocol'):main()
 
 
@@ -54,7 +55,7 @@ def test_partition_pilot_preserves_workload_and_timing_criteria():
     assert {k for k in old if old[k]!=new[k]}=={
         'status','ceiling_mhz_candidates','selection','scope','required_checks'}
     assert new['infrastructure']['lab_scheduler_partition']=='root'
-    assert new['ceiling_mhz_candidates']==[3600]
+    assert new['ceiling_mhz_candidates']==[3600,3400]
 
 
 def test_partition_guard_rejects_unbudgeted_local_launcher(tmp_path,monkeypatch):

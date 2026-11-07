@@ -1,5 +1,14 @@
 # Nhật ký phiên
 
+## 2026-11-07T23:55:05.750377+07:00 — chẩn đoán offline và chuẩn bị trialcap3400
+
+User cho thửkhóakhác. RawRTTp99loopredtáihiệnCI1,260%;rank3hypotheses,
+offline thấypair2p90+2,81ms/median+0,880ms,clockstep0,005ms,controller≈96–99%.
+Chưakếtluậncausalpower/kernel/IRQ. Chọnonetrial3400chỉ6labmaximums,N6/24/
+seed/proxy/metric/±1%giữ. AddcandidateCLI+protocol,safeguardtestsred→green,
+272testsPASS. Userretargetsudo3400/readback16policy/resources/infra/imagesđúng.
+Pushsnapshottrướclaunch;official0,khôngnextcap/retryuntilpass. [Bàn giao](handover.md).
+
 ## 2026-11-07T23:42:37.111403+07:00 — auditkernel43 failedCI, dừngđúngprotocol
 
 Jobfailed23:39:51 sau24complete,CIonep99upper+1,260%>1%;5/6CIđạt.

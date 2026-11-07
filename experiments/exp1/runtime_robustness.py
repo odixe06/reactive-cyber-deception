@@ -88,7 +88,7 @@ def operational_checks(run,metric,protocol):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--ceiling-mhz',type=int,choices=(4000,3900,3800,3600),required=True)
+    ap.add_argument('--ceiling-mhz',type=int,choices=(4000,3900,3800,3600,3400),required=True)
     ap.add_argument('--out',type=Path,required=True)
     ap.add_argument('--timing-diagnostic',action='store_true')
     ap.add_argument('--confirmation',action='store_true')

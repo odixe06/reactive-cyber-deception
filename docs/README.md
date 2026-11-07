@@ -8,6 +8,7 @@ chính thức của campaign mới.
 |---|---|
 | [decisions.md](decisions.md) | Yêu cầu/ràng buộc đã chốt |
 | [experiments](../experiments/README.md) | Source/config/Compose và entrypoint |
+| [Chẩn đoán kernel43/cap3,4GHz](analysis/exp1-kernel43-cap3400-20261107.md) | Feedback loop,3giảthuyết,evidence vàtrialmới trước baseline |
 | [Phương án cô lập khác](analysis/exp1-isolation-alternatives-20261107.md) | Root partition/caps nhóm Kaggle, helper/protocol và giới hạn |
 | [MemGuard/PMU hybrid](analysis/exp1-memguard-pmu-compatibility-20261107.md) | Event P/E, init failure path, counting-only probe chưa thực thi |
 | [Công cụ quạt đúng model](analysis/exp1-fan-control-tools-20261107.md) | Audit hỗ trợ82S9/JMCN,khôngforceEC hoặc suyfan_mode4=maxfan |

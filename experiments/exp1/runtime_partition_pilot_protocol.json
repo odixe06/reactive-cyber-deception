@@ -1,7 +1,8 @@
 {
   "status": "trial_only_scheduler_root_partition_and_owner_approved_local_kaggle_budget_20261107",
   "ceiling_mhz_candidates": [
-    3600
+    3600,
+    3400
   ],
   "repetitions_per_case_condition": 6,
   "cases": [
@@ -48,7 +49,7 @@
   "timing_analysis": "Per case and rep pair challenge/background. For RTTmean,RTTp99 and total completed requests per active second, bootstrap mean log ratio across6paired reps with seeded10000resamples. Entire95%CI must lie within +/-1%. Preserve all samples;N6 interval is preliminary, not a universal equivalence guarantee.",
   "early_stop": "Stop on guard98,labOOM/swap,configured allocation/policy/source drift,workload/data quality failure,challenge delivery failure or availableRAMfloor violation. No automatic retry. Whole-host CPU/swap and thermal-state counters recorded without stopping this intentionally concurrent workload trial.",
   "selection": "Fresh24 attempts,N6pairs/case,combined runtime infrastructure pilot. Same workload,metrics,seed,guard98 and +/-1% CI;no prior samples imported. Test incremental proxy load while lab has exclusive balanced scheduler partition and identified local Kaggle trees share CPU/I/O budget. Does not identify separate causal effects of partition vs quotas or guarantee LLC/DRAM isolation. qualified always false;no adaptive reruns.",
-  "scope": "Owner permits CPU/I/O caps only local Kaggle trees. Other apps unchanged;no RAM hard cap added to Kaggle,no remote GPU actions,no kernel module/boot changes. Existing author TCP core,rules,network load and metric formulas retained. New launcher outside shared budget or changed root partition blocks trial. Freeze and retain raw on failure;temperature operational trial only.",
+  "scope": "Owner permits CPU/I/O caps only local Kaggle trees. Owner2026-11-07 additionally requests a different locked configuration after kernel43 cap3600 failed one-p99CI. Test one fresh cap3400 cohort;only CPU2-7 maximum changes,all other settings and +/-1% bound unchanged. No adaptive reruns. Other apps unchanged;no RAM hard cap added to Kaggle,no remote GPU actions,no kernel module/boot changes. Existing author TCP core,rules,network load and metric formulas retained. New launcher outside shared budget or changed root partition blocks trial. Freeze and retain raw on failure;temperature operational trial only.",
   "thermal_state_record_only": true,
   "record_only_checks": [
     "thermal_bound",

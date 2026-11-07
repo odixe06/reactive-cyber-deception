@@ -1,5 +1,13 @@
 # Phát hiện đã kiểm chứng
 
+## Kernel43 taildiagnosis từ raw — 2026-11-07 23:54
+
+ReplayRTTCSV táihiệnone-p99CIgate<1s. Pair2p90 cũngtăng2,81ms,median0,880ms,
+khôngchỉ3cựcđại; clockstep≈0,005mskhôngđủgiảithích. Controller≈96–99%CPU,
+senderpair2missedslots0;200mshosttelemetrykhôngchứngminhcausalfrequency/IRQ.
+Usercho thử ứngviên3,4GHz (chỉ6labmaximums);sudo/readbackđúng,272testsPASS.
+Chưa cókếtquả3,4. [Chẩnđoán/giảthuyết/protocol](analysis/exp1-kernel43-cap3400-20261107.md).
+
 ## Kernel43 đủ24; one-p99 CI chưa đạt biên — 2026-11-07 23:41
 
 N6paired/caseone/twosat,24complete/12pairs;62SHA,CPU/RAM/IRQ/rootpartition/

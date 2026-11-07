@@ -1,7 +1,7 @@
 """Byte-level joins must retain coalesced messages and reject missing TCP bytes."""
 import pytest
 
-from scripts.audit_mqtt_byte_offsets_20261027 import completion_indices
+from scripts.audits.audit_mqtt_byte_offsets_20261027 import completion_indices
 
 
 def test_split_coalesced_and_control_bytes_across_sequence_wrap():

@@ -13,6 +13,7 @@ import array
 import csv
 import json
 import os
+import re
 import threading
 import time
 import urllib.error
@@ -171,6 +172,8 @@ class RcdController(app_manager.RyuApp):
         env = os.environ.get("RCD_HANDSHAKE_AT_ALERT", "")
         self.handshake_at_alert = env.lower() in ("1", "true", "yes") if env else cfg.get("handshake_at_alert", True)
         tcpstate.TS_WALLCLOCK = bool(cfg.get("ts_wallclock"))
+        tcpstate.PRESERVE_METADATA = cfg.get("preserve_transport_metadata", True)
+        self.handover_integrity = cfg.get("handover_integrity", True)
         self.snort = kwargs["snortlib"]
         self.snort.set_config({"unixsock": True})
         self.snort.start_socket_server()
@@ -295,6 +298,13 @@ class RcdController(app_manager.RyuApp):
                 self.flows[key] = f
                 self.rec.event("flow_new", key)
             if f.state == HANDOVER:
+                if not self.handover_integrity:
+                    # Ablation: keep forwarding to the current backend instead of holding
+                    # bytes until the new connection is ready (the source demo's approach).
+                    f.on_client(s)
+                    frame = data if f.xlate == IDENTITY else build_frame(f.client, f.server, f.xlate.to_backend(s), ip.ttl, ip.identification)
+                    self.rec.event("handover_unbuffered_forward", key, payload_bytes=len(payload))
+                    return self.out([f.backend_port, self.ids_port], frame)
                 if (self.cfg.get("clone", {}).get("ack_during_clone") and key in self.migrating
                         and key not in self.handovers and t.bits in (ACK, ACK | PSH)):
                     # Trial: release only ACKs of bytes the client already received; keep
@@ -310,7 +320,7 @@ class RcdController(app_manager.RyuApp):
                 self.buffers.setdefault(key, []).append(data)
                 return
             f.on_client(s)
-            if key in self.cuts and f.quiescent:
+            if key in self.cuts and (f.quiescent or not self.handover_integrity):
                 # this request is not delivered to the old backend: it is in f.pending and the
                 # new backend receives it as the replay
                 self.out([self.ids_port], data)
@@ -419,9 +429,10 @@ class RcdController(app_manager.RyuApp):
             key = (ip.dst, t.dst_port, ip.src, t.src_port)
         f = self.flows.get(key)
         pillar = self.analyzer.classify(text)
+        request_id = re.search(rb"sent=(\d+) Hello, server1 test", bytes(pkt.protocols[-1])) if isinstance(pkt.protocols[-1], (bytes, bytearray)) else None
         self.rec.event("alert", key, msg=text, pillar=pillar,
                        c2s_pkts=f.c2s_data_pkts if f and key not in self.fast_flows else None,
-                       alert_seq=t.seq, alert_ack=t.ack)
+                       alert_seq=t.seq, alert_ack=t.ack, alert_request_id=int(request_id[1]) if request_id else None)
         if f is None or key in self.migrating or f.state != ESTABLISHED:
             return
         if not self.cfg.get("react", True):  # control runs: the alert is logged, the flow stays on the victim
@@ -456,7 +467,7 @@ class RcdController(app_manager.RyuApp):
             # server byte starts the handover from packet-in (handle_tcp); polling misses the
             # ~1 ms windows of a request/response exchange.
             self.cuts[key] = (port, why)
-            if f.quiescent or f.state == HANDOVER:
+            if not self.handover_integrity or f.quiescent or f.state == HANDOVER:
                 self.start_handover(key, f)
             deadline = time.time() + self.cfg.get("handover_wait_quiescent_s", 2.0)
             while key in self.cuts and time.time() < deadline:
@@ -489,7 +500,7 @@ class RcdController(app_manager.RyuApp):
     def start_handover(self, key, f: Flow) -> None:
         port, why = self.cuts.pop(key)
         h = Handover(f, port)
-        h.syn = h.start()
+        h.syn = h.start(replay_latest=not self.handover_integrity)
         self.handovers[key] = h
         p = self.pre.pop(key, None)
         reuse = p is not None and p.usable(h)

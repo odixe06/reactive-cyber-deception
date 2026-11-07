@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from scripts.audit_mqtt_intervals_20261027 import components, validate_stream
+from scripts.audits.audit_mqtt_intervals_20261027 import components, validate_stream
 
 
 def test_components_recover_known_jitter_and_ignore_absolute_capture_offsets():

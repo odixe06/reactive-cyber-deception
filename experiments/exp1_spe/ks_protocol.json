@@ -1,0 +1,35 @@
+{
+  "status": "v2, locked before reading any KS value of the F block; v1 values seen: B1 smoke N=1 only",
+  "locked_at": "2026-11-06",
+  "scope": "B1 baseline, full, all ablations and pilots of Exp1 encrypted/adaptive-window; rebuild convention, not the paper's unpublished method",
+  "tap": "attacker a1 PCAP",
+  "sample": "inter-packet intervals of payload packets in the bulk direction",
+  "ipi_per_sample": 500,
+  "too_few_ipi": "N/A, never counted as pass; no padding or merging flows",
+  "comparison": "redirect vs matched control, same offset after handover_done",
+  "primary_window": "first 500 IPI after handover_done; one D per run",
+  "test": "D is the score. The asymptotic/exact SciPy p assumes independent continuous samples and is reported for reference only",
+  "null_reference": "for redirect run i at offset o_i: D of every pair of OTHER controls (j<k, j,k != i) in the same branch and protocol, same offset o_i; the run is the unit of exchange, so within-run dependence is preserved",
+  "verdict": "detection rate = share of redirect runs with run_p <= 0.10 (target false positive rate 0.10). Not detected when detection rate <= 0.15; Wilson 95% CI always reported. Per branch and protocol, no pooling",
+  "secondary": [
+    "all 500-IPI windows in 20 s, including the every-p>0.10 rule",
+    "detection rate at target 0.01",
+    "frontend tap where available"
+  ],
+  "calibration_rule": "any change of this protocol uses control-vs-control only, never redirect p-values",
+  "scale_check": "before a campaign, confirm every protocol reaches 500 IPI after handover within the run; a protocol that cannot is reported N/A and raised with the owner",
+  "resources": "experiments/exp1/compose.common.yaml for every experiment: controller CPU2/2GiB, lab CPU4-7/6GiB, IDS CPU4-7/1GiB",
+  "paper_values": "Table 2 p-values are reference only; the paper publishes no sampling or aggregation",
+  "score": "two-sample KS statistic D = max_x |F_redirect(x) - F_control(x)| on the primary window, integer ticks",
+  "run_p": "(b + 1) / (m + 1), b = null D >= observed D, m = number of null pairs (Phipson and Smyth 2010)",
+  "min_controls": "6 per cell, so that m + 1 >= 10; fewer gives N/A, D is descriptive only",
+  "contribution": "excess D = median redirect D - median null D, compared between branches over paired blocks",
+  "order": "runs of a cell are exchangeable only if branch order is randomised per block in official campaigns",
+  "limit": "KS sees the shape of the IPI distribution, not their order",
+  "sources": [
+    "Gianvecchio and Wang, CCS 2007: KS distance to legitimate traffic, cutoff at a percentile of legitimate scores, false/true positive rates",
+    "Phipson and Smyth 2010: (b+1)/(m+1)",
+    "Chandy et al. 2025, arXiv:2511.05733: standard KS null assumes independence"
+  ],
+  "sources_full": "docs/paper/references.md"
+}

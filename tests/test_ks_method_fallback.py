@@ -2,7 +2,7 @@
 import warnings
 from types import SimpleNamespace
 
-from scripts import audit_fresh_h2_ks_20261027 as audit
+from scripts.audits import audit_fresh_h2_ks_20261027 as audit
 
 
 def test_exact_fallback_is_reported_without_changing_returned_value(monkeypatch):

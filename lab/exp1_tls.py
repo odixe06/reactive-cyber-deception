@@ -7,7 +7,7 @@ Same Mininet topology as exp1.py (victim h1 and honey h2 share 10.0.0.1 / :01, a
     h2    HTTP/2 over TLS served by nginx, repeated downloads on one connection (h2load)
     mqtt  continuous MQTT publish feed to mosquitto (paho, QoS 0)
 The service runs on the victim under one supervisor process tree; the honey starts empty. The Snort
-MIGRATE rule (100th client PSH/ACK) makes the controller (config exp1_tls.yaml) hold the client's packets
+MIGRATE rule (100th client PSH/ACK) makes the controller (config experiments/exp1_spe/baseline/controller.yaml) hold the client's packets
 and call this script's agent (POST lab:8082/migrate), which moves the tree with its TCP sockets to the
 honey with CRIU, so the application session continues there. a1-side PCAP is analysed by
 rcd.netexp.analyze_exp1_tls.

@@ -20,6 +20,7 @@ MOD = 1 << 32
 # trial 2026-10-30 (P4c): advance the client-facing TSval by the wall time the flow waited (Linux TS
 # clock = 1 kHz), so the TS clock does not stand still across the handover pause; off = paper behaviour
 TS_WALLCLOCK = False
+PRESERVE_METADATA = True  # Exp1 transport ablation; defaults retain existing behavior
 FIN, SYN, RST, PSH, ACK = 0x01, 0x02, 0x04, 0x08, 0x10
 
 
@@ -72,6 +73,8 @@ class Translator:
 
     def to_backend(self, s: Seg) -> Seg:
         """Client -> backend: the ack, the echoed timestamp and SACK edges refer to server bytes."""
+        if not PRESERVE_METADATA and self != Translator():
+            return Seg(seq=s.seq, ack=sub(s.ack, self.dseq), flags=s.flags, window=s.window, payload=s.payload)
         return Seg(seq=s.seq, ack=sub(s.ack, self.dseq), flags=s.flags, window=s.window, payload=s.payload,
                    tsval=s.tsval, tsecr=None if s.tsecr is None else sub(s.tsecr, self.dts),
                    sack=[(sub(a, self.dseq), sub(b, self.dseq)) for a, b in s.sack],
@@ -79,6 +82,8 @@ class Translator:
 
     def to_client(self, s: Seg) -> Seg:
         """Backend -> client: seq and TSval move into the client-facing space, window is rescaled."""
+        if not PRESERVE_METADATA and self != Translator():
+            return Seg(seq=add(s.seq, self.dseq), ack=s.ack, flags=s.flags, window=s.window, payload=s.payload)
         win = min(0xFFFF, (s.window << self.ws_backend) >> self.ws_client_view)
         return Seg(seq=add(s.seq, self.dseq), ack=s.ack, flags=s.flags, window=win, payload=s.payload,
                    tsval=None if s.tsval is None else add(s.tsval, self.dts), tsecr=s.tsecr,
@@ -111,6 +116,9 @@ class Flow:
     c2s_data_pkts: int = 0
     redirected: bool = False
     migrations: int = 0
+    last_payload: bytes = b""       # retained for explicit replay-latest ablation only
+    last_payload_seq: int = 0
+    last_request_ack: int = 0
 
     # -- tracking -------------------------------------------------------------------------
     def on_client(self, s: Seg) -> None:
@@ -118,6 +126,7 @@ class Flow:
             self.c_nxt = add(s.seq, 1)
             return
         if s.payload:
+            self.last_payload, self.last_payload_seq, self.last_request_ack = bytes(s.payload), s.seq, s.ack
             self.c2s_data_pkts += 1
             end = add(s.seq, len(s.payload))
             if after(end, self.c_nxt):
@@ -162,6 +171,8 @@ class Flow:
 def client_syn(f: Flow, seq: int) -> Seg:
     """A SYN on behalf of the client, with the options of its original SYN."""
     c = f.c_syn
+    if not PRESERVE_METADATA:
+        return Seg(seq=seq, ack=0, flags=SYN, window=c.window)
     return Seg(seq=seq, ack=0, flags=SYN, window=c.window, tsval=f.c_tsval, tsecr=0 if c.tsval is not None else None,
                mss=c.mss, wscale=c.wscale, sack_perm=c.sack_perm)
 
@@ -176,14 +187,21 @@ class Handover:
     old_b_ack: int = 0
     replay: bytes = b""
     cut_c_nxt: int = 0
+    server_base: int = 0
 
-    def start(self) -> Seg:
+    def start(self, replay_latest: bool = False) -> Seg:
         """Snapshot the cut point. From now on the old backend's packets must be dropped, so
         the unanswered request is answered by the new backend only."""
         f = self.flow
         f.state = HANDOVER
         base = f.pending_seq if f.pending else f.c_nxt
         self.replay = bytes(f.pending)
+        self.server_base = f.s_nxt
+        if replay_latest and f.last_payload:
+            base, self.replay = f.last_payload_seq, f.last_payload
+            # Replayed reply belongs at the ACK in that request, as in the source
+            # demo. Already-delivered bytes must not become a new application reply.
+            self.server_base = f.last_request_ack
         self.cut_c_nxt = f.c_nxt
         self.syn_seq = sub(base, 1)
         self.old_port, self.old_b_ack = f.backend_port, f.b_ack
@@ -199,7 +217,7 @@ class Handover:
         dts = 0 if s.tsval is None or f.s_tsval is None else sub(add(f.s_tsval, 1), s.tsval)
         if TS_WALLCLOCK and s.tsval is not None and f.s_tsval_t:  # victim TS clock at the SYN/ACK's arrival
             dts = (dts + round(((synack_t or time.time()) - f.s_tsval_t) * 1000)) % MOD
-        f.xlate = Translator(dseq=sub(f.s_nxt, h_nxt), dts=dts, ws_backend=s.wscale or 0, ws_client_view=f.s_ws)
+        f.xlate = Translator(dseq=sub(self.server_base, h_nxt), dts=dts, ws_backend=s.wscale or 0, ws_client_view=f.s_ws)
         base = add(self.syn_seq, 1)
         ts = dict(tsval=f.c_tsval, tsecr=s.tsval) if s.tsval is not None else {}
         out = [Seg(seq=base, ack=h_nxt, flags=ACK, window=f.c_syn.window, **ts)]

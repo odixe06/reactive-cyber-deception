@@ -1,5 +1,5 @@
 """Actual Pi4 reference recipes must match workers before CPU-budget calibration."""
-from scripts.validate_pi4_references_20261026 import ROOT, audit
+from scripts.audits.validate_pi4_references_20261026 import ROOT, audit
 
 
 def test_real_reference_pair_rejects_hidden_four_workers():

@@ -1,5 +1,5 @@
 """Audit must catch semantic collisions hidden by differently formatted values."""
-from scripts.audit_entity_trials_20261027 import quality
+from scripts.audits.audit_entity_trials_20261027 import quality
 
 
 def phone_doc(value):

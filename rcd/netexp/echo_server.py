@@ -13,12 +13,21 @@ import threading
 import time
 
 
-def serve(conn, addr, writer, lock, name):
+def serve(conn, addr, writer, lock, name, echo_lines=False):
     with conn:
+        pending = b""
         while True:
             data = conn.recv(4096)
             if not data:
                 break
+            if echo_lines:
+                pending += data
+                while b"\n" in pending:
+                    line, pending = pending.split(b"\n", 1)
+                    conn.sendall(line + b"\n")
+                    with lock:
+                        writer.writerow([f"{time.time():.6f}", f"{addr[0]}:{addr[1]}", line.decode(errors="replace")])
+                continue
             conn.sendall(b"Hello, %s! This is %s" % (addr[0].encode(), name.encode()))
             with lock:
                 writer.writerow([f"{time.time():.6f}", f"{addr[0]}:{addr[1]}", data.decode(errors="replace")])
@@ -30,6 +39,7 @@ def main():
     ap.add_argument("--port", type=int, default=11111)
     ap.add_argument("--name", default="server1")
     ap.add_argument("--log", required=True)
+    ap.add_argument("--echo-lines", action="store_true", help="supplementary ID probe; newline-framed echo")
     a = ap.parse_args()
     fh = open(a.log, "a", newline="", buffering=1)
     writer, lock = csv.writer(fh), threading.Lock()
@@ -39,7 +49,7 @@ def main():
     s.listen(64)
     while True:
         conn, addr = s.accept()
-        threading.Thread(target=serve, args=(conn, addr, writer, lock, a.name), daemon=True).start()
+        threading.Thread(target=serve, args=(conn, addr, writer, lock, a.name, a.echo_lines), daemon=True).start()
 
 
 if __name__ == "__main__":

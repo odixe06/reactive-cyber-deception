@@ -25,7 +25,7 @@ def handler():
     return namespace["handle_tcp"]
 
 
-def drive(handler, enabled=True, payload=b"request101", flags=T.ACK | T.PSH, cutting=False):
+def drive(handler, enabled=True, payload=b"request101", flags=T.ACK | T.PSH, cutting=False, integrity=True):
     client = T.Endpoint("10.0.0.3", 33333, "00:00:00:00:00:03")
     server = T.Endpoint("10.0.0.1", 11111, "00:00:00:00:00:01")
     key = (client.ip, client.port, server.ip, server.port)
@@ -33,7 +33,7 @@ def drive(handler, enabled=True, payload=b"request101", flags=T.ACK | T.PSH, cut
                   c_syn=T.Seg(seq=100, ack=0, flags=T.SYN))
     flow.state, flow.c_nxt, flow.c_ack, flow.s_nxt = T.HANDOVER, 101, 500, 532
     sent = []
-    controller = NS(flows={key: flow}, buffers={}, migrating={key},
+    controller = NS(flows={key: flow}, buffers={}, migrating={key}, handover_integrity=integrity,
                     handovers={key: object()} if cutting else {}, ids_port=4,
                     cfg={"clone": {"enabled": True, "blocking": True, "ack_during_clone": enabled}},
                     out=lambda ports, data: sent.append((ports, data)), rec=NS(event=lambda *args, **kwargs: None))
@@ -57,6 +57,12 @@ def test_split_ack_keeps_request_buffered(handler):
 def test_pure_ack_does_not_enter_replay_buffer(handler):
     flow, buffered, sent = drive(handler, payload=b"", flags=T.ACK)
     assert len(sent) == 1 and not buffered and flow.c_ack == 532
+
+
+def test_exp1_no_handover_integrity_forwards_instead_of_buffering(handler):
+    flow, buffered, sent = drive(handler, cutting=True, integrity=False)
+    assert buffered == [] and sent == [([1, 4], b"original-frame")]
+    assert flow.c_nxt == 101 + len(b"request101")
 
 
 @pytest.mark.parametrize("options", [{"enabled": False}, {"cutting": True}, {"flags": T.ACK | T.FIN},

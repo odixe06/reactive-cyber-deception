@@ -5,7 +5,7 @@ honey by QEMU live migration of the whole victim VM instead of CRIU.
 CRIU restores a process's TCP sockets but not the kernel's dynamic TCP state (the restored sockets ACK every
 segment, docs/findings.md), which the attacker can see. Here the services of lab/exp1_tls.py run in a VM
 (lab/vm/build_tls_golden.sh) whose data NIC is OVS port 1 (victim); a second QEMU waits with -incoming on
-port 2 (honey), same MAC and disk. The controller (exp1_tls.yaml, unchanged) holds the client's packets and
+port 2 (honey), same MAC and disk. The controller (experiments/exp1_spe/baseline/controller.yaml, unchanged) holds the client's packets and
 calls the agent (POST lab:8082/migrate), which live-migrates the VM over a unix socket; the guest kernel, TCP
 state included, resumes on the honey port. Attacker, Snort rule, workloads and capture as in exp1_tls.py.
 

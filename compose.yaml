@@ -1,6 +1,6 @@
 # Reactive cyber deception testbed (docs/architecture.md).
 # RUN_DIR: host directory (under results/) that receives this run's controller logs and PCAPs.
-# RCD_CONFIG: controller config file inside /etc/rcd (controller/config/*.yaml).
+# RCD_CONFIG: controller config file inside /etc/rcd (controller/config or experiments/).
 name: rcd
 
 services:
@@ -36,11 +36,13 @@ services:
     container_name: rcd-controller
     hostname: controller
     environment:
-      RCD_CONFIG: /etc/rcd/${RCD_CONFIG:-exp1.yaml}
+      RCD_CONFIG: /etc/rcd/${RCD_CONFIG:-experiments/exp1/full/controller.yaml}
       RCD_HANDSHAKE_AT_ALERT: ${RCD_HANDSHAKE_AT_ALERT:-}   # empty = config value (default on)
     volumes:
       - snortsock:/tmp
       - ./controller/config:/etc/rcd:ro
+      # The nested mountpoint must exist in the read-only parent (config/experiments/.gitkeep).
+      - ./experiments:/etc/rcd/experiments:ro
       - ${RUN_DIR:-./results/live}/controller:/data/metrics
     networks: [ctrl]
     # Exp4 (Raspberry Pi 4 emulation) sets these; 0 = unlimited

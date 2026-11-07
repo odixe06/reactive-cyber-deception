@@ -48,6 +48,42 @@ def test_tracking_and_quiescence():
     assert f.quiescent and not f.pending and f.c2s_data_pkts == 5
 
 
+def test_transport_ablation_keeps_sequence_translation(monkeypatch):
+    import rcd_controller.tcpstate as ts
+    f = established_flow()
+    cseq, sseq = exchange(f, 3)
+    monkeypatch.setattr(ts, "PRESERVE_METADATA", False)
+    h = Handover(f, port=2)
+    syn = h.start()
+    assert syn.tsval is None and syn.wscale is None and not syn.sack_perm
+    h.on_synack(Seg(seq=9000, ack=cseq, flags=SYN | ACK, window=1000))
+    incoming = Seg(seq=9001, ack=cseq, flags=PSH | ACK, window=1000, payload=b"reply")
+    translated = f.xlate.to_client(incoming)
+    assert translated.seq == sseq and translated.ack == cseq and translated.payload == b"reply"
+    assert translated.window == 1000 and translated.tsval is None
+    outgoing = f.xlate.to_backend(Seg(seq=cseq, ack=sseq, flags=ACK, tsval=99, tsecr=100, sack=[(sseq, sseq+3)]))
+    assert outgoing.ack == 9001 and outgoing.tsval is None and outgoing.sack == []
+
+
+def test_handover_ablation_replays_already_answered_request():
+    import copy
+    f = established_flow()
+    exchange(f, 3)
+    assert not f.pending
+    ablated = copy.deepcopy(f)
+    full = Handover(f, port=2)
+    full.start()
+    without_integrity = Handover(ablated, port=2)
+    syn = without_integrity.start(replay_latest=True)
+    assert full.replay == b""
+    assert without_integrity.replay == b"sent=2 hello"
+    assert add(syn.seq, 1) == ablated.last_payload_seq
+    without_integrity.on_synack(Seg(seq=9000, ack=add(syn.seq, 1), flags=SYN | ACK, wscale=7))
+    replayed_reply = ablated.xlate.to_client(Seg(seq=9001, ack=ablated.c_nxt, flags=PSH | ACK, payload=b"hello back 2"))
+    assert replayed_reply.seq == ablated.last_request_ack
+    assert add(replayed_reply.seq, len(replayed_reply.payload)) == ablated.s_nxt
+
+
 def test_handover_without_pending_request():
     f = established_flow()
     cseq, sseq = exchange(f, 3)

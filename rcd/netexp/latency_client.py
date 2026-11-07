@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--start-at", type=float, default=0.0, help="unix time to start (synchronises attackers)")
     ap.add_argument("--timeout", type=float, default=10.0)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--echo-lines", action="store_true", help="supplementary ID probe; read one complete echoed line")
     a = ap.parse_args()
     for attempt in range(5):
         try:
@@ -34,6 +35,7 @@ def main():
             csv.writer(fh).writerows([["i", "t_send", "rtt_ms", "reply"], [0, f"{time.time():.6f}", "", f"CONNECT_FAILED {err}"]])
         return
     s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    reader = s.makefile("rb") if a.echo_lines else None
     while time.time() < a.start_at:
         time.sleep(0.001)
     with open(a.out, "w", newline="") as fh:
@@ -41,18 +43,27 @@ def main():
         w.writerow(["i", "t_send", "rtt_ms", "reply"])
         for i in range(1, a.count + 1):
             t0 = time.time()
-            s.sendall(f"sent={i} Hello, server1 test".encode())
+            monotonic_start = time.perf_counter()
+            s.sendall((f"sent={i} Hello, server1 test" + ("\n" if a.echo_lines else "")).encode())
             try:
-                reply = s.recv(4096)
+                reply = reader.readline(4096) if reader else s.recv(4096)
             except socket.timeout:
                 w.writerow([i, f"{t0:.6f}", "", "TIMEOUT"])
                 break
-            rtt = (time.time() - t0) * 1000
-            w.writerow([i, f"{t0:.6f}", f"{rtt:.3f}", reply.decode(errors="replace")])
+            rtt = (time.perf_counter() - monotonic_start) * 1000
+            reply_text = reply.decode(errors="replace")
+            if a.echo_lines:
+                if reply.endswith(b"\n"):
+                    reply_text = reply_text.removesuffix("\n")
+                elif reply:
+                    reply_text = "FRAMING_ERROR " + reply_text
+            w.writerow([i, f"{t0:.6f}", f"{rtt:.3f}", reply_text])
             if not reply:
                 break
             if a.interval:
                 time.sleep(a.interval)
+    if reader:
+        reader.close()
     s.close()
 
 

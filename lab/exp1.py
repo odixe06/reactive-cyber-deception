@@ -87,6 +87,9 @@ def main():
     ap.add_argument("--sat-payload", type=int, default=0, help="ICMP payload bytes for hping3; trial uses56 to match ping; default preserves old hping size")
     ap.add_argument("--delay", default="150ms")
     ap.add_argument("--warmup", type=float, default=5.0, help="saturation warm-up before the attack traffic (s)")
+    ap.add_argument("--capture-drain-s", type=float, default=0.0, help="post-workload capture drain; no change to request pacing")
+    ap.add_argument("--echo-lines", action="store_true", help="supplementary line-framed ID echo probe")
+    ap.add_argument("--capture-snaplen", type=int, default=128, help="attacker capture length; 0 captures complete packets")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     if args.saturators > 40:
@@ -127,8 +130,9 @@ def main():
                                     (f"in_port=1,ip,nw_proto=1,nw_src=10.0.0.1,nw_dst={host.IP()}", 10+k)):
                     subprocess.run(["ovs-ofctl", "-O", "OpenFlow13", "add-flow", "s1",
                                     f"priority=50,{match},actions=output:{port},output:4"], check=True)
-        h1.cmd(f"python3 {TOOLS}/echo_server.py --bind 10.0.0.1 --log {args.out}/victim.csv &")
-        h2.cmd(f"python3 {TOOLS}/echo_server.py --bind 10.0.0.1 --log {args.out}/honey.csv &")
+        echo_flag = " --echo-lines" if args.echo_lines else ""
+        h1.cmd(f"python3 {TOOLS}/echo_server.py --bind 10.0.0.1 --log {args.out}/victim.csv{echo_flag} &")
+        h2.cmd(f"python3 {TOOLS}/echo_server.py --bind 10.0.0.1 --log {args.out}/honey.csv{echo_flag} &")
         time.sleep(3)  # servers listening, Snort attached to ids0
         for h in sats:
             if args.sat_mode == "paced":
@@ -147,14 +151,16 @@ def main():
         if sats:
             time.sleep(args.warmup)
         for a in attackers:  # attacker-side capture for the stealth checks (IP/MAC, size, TTL, loss, RST)
-            a.cmd(f"tcpdump -i {a.name}-eth0 -s 128 -U -w {args.out}/{a.name}.pcap tcp port 11111 >/dev/null 2>&1 &")
+            a.cmd(f"tcpdump -i {a.name}-eth0 -s {args.capture_snaplen} -U -w {args.out}/{a.name}.pcap tcp port 11111 >/dev/null 2>&1 &")
         time.sleep(1)
         start_at = time.time() + 1.0
         procs = [a.popen(["python3", f"{TOOLS}/latency_client.py", "--server", "10.0.0.1", "--count", str(args.count),
-                          "--start-at", f"{start_at}", "--out", f"{args.out}/rtt_{a.name}.csv"])
+                          "--start-at", f"{start_at}", "--out", f"{args.out}/rtt_{a.name}.csv"] + (["--echo-lines"] if args.echo_lines else []))
                  for a in attackers]
         for p in procs:
             p.wait()
+        if args.capture_drain_s:
+            time.sleep(args.capture_drain_s)  # let libpcap deliver the final kernel capture block
         stop_paced()
         for h in sats:
             h.cmd("pkill -INT ping; pkill -INT hping3")
@@ -162,6 +168,9 @@ def main():
             a.cmd("pkill -INT tcpdump")
         time.sleep(1)
         meta = {"case": args.case, "count": args.count, "saturators": args.saturators,
+                "workload": "echo_lines" if args.echo_lines else "paper",
+                "capture_snaplen": args.capture_snaplen,
+                "capture_drain_s": args.capture_drain_s,
                 "icmp_fastpath": args.icmp_fastpath,
                 "sat_payload": args.sat_payload, "sat_mode": args.sat_mode, "sat_preload": args.sat_preload, "sat_interval": args.sat_interval, "delay": args.delay, "controller_ip": ctrl_ip,
                 "attackers": [a.name for a in attackers], "finished": time.time()}

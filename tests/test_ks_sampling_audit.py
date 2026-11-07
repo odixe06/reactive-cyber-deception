@@ -1,9 +1,9 @@
 """Lock sample semantics independently of whether a particular capture passes KS."""
 import numpy as np
 
-from scripts.audit_ks_sampling_20261027 import before_after, ecdf_d, indexed, selected
-from scripts.audit_ks_null_20261027 import permutation_p
-from scripts.audit_ks_time_order_20261027 import ipi
+from scripts.audits.audit_ks_sampling_20261027 import before_after, ecdf_d, indexed, selected
+from scripts.audits.audit_ks_null_20261027 import permutation_p
+from scripts.audits.audit_ks_time_order_20261027 import ipi
 
 
 def test_ecdf_handles_ties_and_maximum_separation():

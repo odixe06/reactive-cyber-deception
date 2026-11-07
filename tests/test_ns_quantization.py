@@ -1,4 +1,4 @@
-from scripts.summarize_ns_capture_20261027 import intervals
+from scripts.audits.summarize_ns_capture_20261027 import intervals
 
 
 def test_quantization_applies_to_timestamps_before_forming_intervals():

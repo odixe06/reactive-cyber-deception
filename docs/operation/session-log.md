@@ -12,7 +12,8 @@ khôngcontinuationkernel42. Kernel43 cầnvalidationtrước fresh280.
 secretpatternscan0match. VersionCONTEXT/instructions/
 skillsproject vàsource/config/docs/provenance,khôngenv/credentials/cache/rawbulk.
 Archivekhôngđọc/index;oldtrackedscriptđãmove/deletegiữtrongGithistory.
-Checkpointtrênmain,remotephảikhớpHEADtrước bất kỳ đo mới. [Bàn giao](handover.md).
+Checkpointtrênmainđãpush,remoteSHAverified;receipt ởchecksreset20261107.
+Chưa chạy baseline. [Bàn giao](handover.md).
 
 ## 2026-11-07T22:10:54.861186+07:00 — xác nhận kernelupdate; chờchốtscopebaseline reset
 

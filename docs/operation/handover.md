@@ -1,6 +1,6 @@
 # Bàn giao — 2026-11-07T22:19:03.460606+07:00
 
-**Raw đã reset, context/docs đã gọn; checkpoint GitHub trước baseline mới.**
+**Raw đã reset, context/docs đã gọn và checkpoint đã push GitHub. Chưa chạy lại baseline.**
 Không có job Exp1 chạy; controller/IDS/lab đều dừng. Kernel hiện tại
 `7.0.0-43-generic`, boot `910a6078-571f-4c29-b797-7c875e3e6fc6`.
 
@@ -23,9 +23,9 @@ Không có job Exp1 chạy; controller/IDS/lab đều dừng. Kernel hiện tạ
 
 ## Việc tiếp, theo thứ tự
 
-1. Checkpoint `main` gồm source/config/tests/docs/instructions/provenance;268tests
-   và currentlinkcheck PASS. Trước đo mới kiểm remoteSHA khớp HEAD tại
-   `odixe06/reactive-cyber-deception`; nếu chưa khớp thì push, không tự đo trước.
+1. Checkpoint `main` đãpush vàremoteSHAđãverify; [checks](baseline-reset-20261107/checks.json)
+   lưucommit.268tests/24Composeconfigs/currentlinksPASS,secretpatternscan0match.
+   Sau bất kỳ source/configchange mới, kiểm/push lại trước phép đo official.
 2. Sau push mới chuẩn bị kiểm nghiệm/validation kernel43 với cùng profile đã chọn,
    root trial mới, giữ stopfirstoperational/harness; audit trước freshbaseline280.
    Không sửa ngưỡng/metric để đạt hoặc xem validation42 là validation43.

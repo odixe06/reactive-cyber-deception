@@ -1,5 +1,7 @@
 # Lượt chạy thử: không phải kết quả chính thức
 
+- [Kernel43 isolation24](exp1/isolation_kernel43_20261107/README.md): 24/24đủ,one-p99CIupper+1,260%>1%;dừng,validation14/official0. [Trạngthái](../../docs/operation/handover.md).
+
 Exp1WARNINGruntimevalidation: [baseline_warning_validation_20261106](exp1/baseline_warning_validation_20261106/README.md),
 14run/đủ6ca+probe,authorbaseline, trialtrướcchọnruntimeofficial.
 

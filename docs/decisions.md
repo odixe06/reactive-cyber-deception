@@ -4,7 +4,7 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 
 | Chủ đề | Quyết định | Ngày |
 |---|---|---|
-| Reset kernel43 và checkpoint GitHub | User cho xóa raw campaign193finalized+1pending, giữprovenance/trial; freshN0 trênkernel43, khôngresume182kernel42. GọnCONTEXT/docs,commit/pushGitHub trước chạy lại baseline. Receipt20261107 có inventorySHA vàmetricreference; cần validation kernel mới | 2026-11-07 |
+| Reset kernel43 và checkpoint GitHub | User cho xóa raw campaign193finalized+1pending, giữprovenance/trial; freshN0 trênkernel43, khôngresume182kernel42. GọnCONTEXT/docs,commit/pushGitHub trước chạy lại baseline. Receipt20261107 có inventorySHA vàmetricreference; user đã yêu cầu kiểm nghiệm kernel mới: freshisolation24→audit→validation14→audit→baseline280,khôngretry/anomaly | 2026-11-07 |
 | Profile Exp1 hiện hành | CapCPU2–7=3,6GHz/rootexclusive; controllerCPU2/2GiB,CPU3reserved,lab4–7/6GiB,IDS4–7/1GiB; parentMemoryMin=Max9GiB/SwapMax0,DockerSwap=RAM. Host0–1,8–15,IRQ/workqueueff03; Performance/AC,powersave/EPPbalance_performance/min400MHz/turbo giữ,khôngđổiC-state/NTP. Isolation24+validation14 đãđạt trênkernel42,chưa kiểm định kernel43 | 2026-11-07 |
 | Guard và outcomes Exp1 | Stop ngay lỗi vận hành/harness,khôngretry; giữmethod/detector/appfailures. Guard98°C,admission≤80°C×10s/wait900s; blockvi phạm giữtrial ngoài official. Khôngđưanhiệt/throttling vàoofficialtable/plot,khôngtựnớiguard/chạyđếnpass | 2026-11-07 |
 | Budget task nền | Chỉ nhómKagglelocalrcdkaggle.slice:8–15,CPU200%,NVMe16MiB/s đọc/ghi mỗi chiều. Khôngcapdesktop/IDE/RAMhardcap,khôngkillprocess/đụngremoteGPU. Khôngchờcgroupempty;populated1khôngchứngminhcôngviệcchưaxong | 2026-11-07 |

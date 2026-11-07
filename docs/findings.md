@@ -1,5 +1,16 @@
 # Phát hiện đã kiểm chứng
 
+## Kernel43 đủ24; one-p99 CI chưa đạt biên — 2026-11-07 23:41
+
+N6paired/caseone/twosat,24complete/12pairs;62SHA,CPU/RAM/IRQ/rootpartition/
+images/16policy/budgetgiữ. Recompute24rawintegrity/metrics/checks và6CI khớp;
+blockingruntimechecksđềuđạt,khôngguardabort/timeout/labswap/OOM/DAQdrop/replyloss.
+5/6CI95% trong±1%;one/satRTTp99ratio1,00641488,CI[1,00229710;1,01260265]
+(+0,230%→+1,260%) nênkhôngđượcmởvalidation14/official. Pair2 +2,126%,khôngloại.
+Record-onlythermal23falsekhôngphảigatefailure. Chưaquynhânquảchokernelupgrade;
+N6/externalCPU-RAMproxy hữu hạn. Đãdừng,khôngretry/retune/đổingưỡng.
+[Raw/audit/CI](../results/trial/exp1/isolation_kernel43_20261107/README.md).
+
 ## Reboot đổi kernel; continuation chặn đúng — 2026-11-07 22:05
 
 Sau reboot, CPU/RAM/IRQ/partition/budget/images/hostpolicy/Python/packages/

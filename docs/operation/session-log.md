@@ -1,5 +1,24 @@
 # Nhật ký phiên
 
+## 2026-11-07T23:42:37.111403+07:00 — auditkernel43 failedCI, dừngđúngprotocol
+
+Jobfailed23:39:51 sau24complete,CIonep99upper+1,260%>1%;5/6CIđạt.
+Recompute24raw/metrics/checks/6CIkhớp,62SHA/allocations/policy/infrafixed,
+allblockingruntimePASS. Khôngharnesscrash/guardabort/timeout/OOM/labswap/
+replyloss/DAQdrop. Record-onlythermal23khôngphảilýdojobfail. Cleanup3container/
+stressormatches,noactiveprocess. Official0/validation14chưabắtđầu;khôngretry.
+Raw/audit/sensitivitygiữtrial,khôngloạipair2/nớingưỡng/quynhânquảkernel.
+[Bàn giao](handover.md).
+
+## 2026-11-07T23:00:29.736201+07:00 — launch kiểm nghiệm kernel43 trước baseline
+
+User yêu cầu kiểm nghiệm rồi baseline. Actualpreflight CPU/RAM9noswap/
+partition/IRQ/budget/images/16policy đúng;sourceGitHubdf6d6f7remoteverified.
+Launch `rcd-exp1-kernel43-isolation24-20261107`,PID11622,queuerunningverify1lần.
+Fresh24/N6pairedcase,cùngprotocolcap3600/guard98/6CI±1%,62frozenSHAverified.
+Localworker đo→report→gate24/CI/artifacts;khôngmodelpoll. Completionaudit,
+đạt mớivalidation14 rồifreshofficial280;anomalystopnoretry. [Bàn giao](handover.md).
+
 ## 2026-11-07T22:21:54.748253+07:00 — reset raw kernel42, gọn context và checkpoint GitHub
 
 User authorize xóa raw campaignhiện tại, gọncontext/docs,pushtrướcbaseline.

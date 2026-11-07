@@ -1,38 +1,39 @@
-# Bàn giao — 2026-11-07T22:19:03.460606+07:00
+# Bàn giao — 2026-11-07T23:42:37.111403+07:00
 
-**Raw đã reset, context/docs đã gọn và checkpoint đã push GitHub. Chưa chạy lại baseline.**
-Không có job Exp1 chạy; controller/IDS/lab đều dừng. Kernel hiện tại
-`7.0.0-43-generic`, boot `910a6078-571f-4c29-b797-7c875e3e6fc6`.
+**Đã dừng: kernel43 chưa qua timinggate; không retry/validation14/official.**
+User yêu cầu bất thường thì dừng; source/ngưỡng/profile không tự đổi.
+Không measurementprocess/stressor còn chạy;3containerRunningfalse/OOMfalse.
 
-## Exp1 plaintext
+## Kết quả kiểm nghiệm kernel43
 
-- User đã cho xóa raw campaign `paper_baseline_3600_20261107` và chạy fresh N0
-  trên kernel hiện tại; **không còn continuation từ 182 lượt kernel42**.
-- [Receipt reset](baseline-reset-20261107/README.md): xóa đúng raw baseline/controls;
-  giữ manifest/source/log, inventory SHA và metric tham khảo. Trial khác giữ nguyên.
-- CPU/RAM/rootpartition/IRQ/budget/images/source/Python/packages/clocksource đã
-  verify sau reboot; chỉ kernel42→43 khác. Không bỏ kernel guard để ghép cohort.
-- Locks đã apply trong boot hiện tại; không apply chồng snapshot `/run`.
-  Governor/EPP/C-state/NTP, rule/load/metric/images giữ nguyên. Profile và phương
-  pháp ở [quyết định](../decisions.md), lệnh ở [runbook](../runbook.md).
-- Evidence kernel42: isolation24 đạt6CI±1%, runtimevalidation14 đủ artifact.
-  Đây là bằng chứng lịch sử, chưa chứng minh runtime kernel43; không nhập N mới.
-- Job cũ `rcd-exp1-baseline3600-official-20261107-1539` cancelled20:04:04.
-  State ở `/home/odixe/.codex/long-jobs/jobs/rcd-exp1-baseline3600-official-20261107-1539/state.json`.
-  Queue notification cũ không phải yêu cầu relaunch.
+- Job `rcd-exp1-kernel43-isolation24-20261107` failed23:39:51 do CIgate,
+  khôngphảiharnesscrash.24/24 complete,12pairs; [audit](../../results/trial/exp1/isolation_kernel43_20261107/audit.json).
+- 62SHA snapshot+active đúng; recompute24rawintegrity/metrics/operationalchecks và
+  cả6pairedCI khớp. CPU/RAM9noswap/IRQ/rootpartition/images/16policy/budget fixed.
+  Mọi blockingruntimecheck đạt; khôngtimeout/guardabort/labswap/OOM/replyloss/
+  DAQdrop/captureloss. Record-onlythermal23false khôngphảilýdochặnjob.
+- 5/6endpoint CI95% nằmtrong±1%. **One/sat RTTp99:** ratio1,00641488,
+  CI95%[1,00229710;1,01260265] = [+0,230%;+1,260%], vượtbiên1%.
+  Pair2 +2,126% (154,785→158,075ms); giữmọimẫu,khôngdrop/đổiN/retune/retry.
+- Chưađủkếtluận kernel43 gây lệch;N6paired hữu hạn,ngoạitải/điện/LLC/DRAM
+  vàthờiđiểmboot còn giới hạn. Khônggọikhóatàinguyênthấtbại haymiễnnhiễumọitải.
+- [Sensitivity](../../results/trial/exp1/isolation_kernel43_20261107/sensitivity.json), [log](../../results/trial/exp1/isolation_kernel43_20261107/pilot.log).
+  State `/home/odixe/.codex/long-jobs/jobs/rcd-exp1-kernel43-isolation24-20261107/state.json`.
+  Queuefailed đãxửlý;khôngphéprelaunch từnotification này.
 
-## Việc tiếp, theo thứ tự
+## Việc tiếp
 
-1. Checkpoint `main` đãpush vàremoteSHAđãverify; [checks](baseline-reset-20261107/checks.json)
-   lưucommit.268tests/24Composeconfigs/currentlinksPASS,secretpatternscan0match.
-   Sau bất kỳ source/configchange mới, kiểm/push lại trước phép đo official.
-2. Sau push mới chuẩn bị kiểm nghiệm/validation kernel43 với cùng profile đã chọn,
-   root trial mới, giữ stopfirstoperational/harness; audit trước freshbaseline280.
-   Không sửa ngưỡng/metric để đạt hoặc xem validation42 là validation43.
-3. Fresh official N0: 120primary+120matchedcontrols+40echo-ID, không import raw cũ.
-   Dùng long-jobs/taskset8–15/inhibit; stop/cleanup khi bất thường, không retry.
-4. Sau baseline: pilot noH/noL cóClock trước officialfull/ablation; so baseline–full
-   trước ablation. Full đã chốt, không cần hỏi chọn module lại.
+1. Giữdừng vàbáouser: blockingcondition làtiêu chíCIp99chưađạt,khôngphảithiếu
+   sudo/credentials/artifact. BaselineN0,validation14chưabắtđầu;raw24giữnguyêntrial.
+2. Chỉchạyphépđomới khiuserchốthướngchẩnđoán;khônglặppilotđếnpass,khôngnới
+   biên1% hoặcgiảmcap/đổikernelâmthầm. Cóthểđềxuấtdiagnostic phânbiệt tailtiming/
+   sharedload nhưng khônghứanguyênnhânkhichưathử.
+3. Nếuprofilemớiđượcchốt vàkiểmnghiệmđạt: validation14→audit→freshbaseline280;
+   pushsource/configtrướcofficial. Methodfailuresvẫnlàoutcome,khôngchọnđiểmđẹp.
+
+Rawkernel42đãxóa theo user;[receipt](baseline-reset-20261107/README.md),Nnew0,
+khôngcontinuation182. Kernel43locksđãapplycùngboot,khôngapplychồngsnapshot.
+CheckpointcodeGitHubdf6d6f7 đãpushtrướcpilot;chỉdocs/evidence đổi trongphiên này.
 
 ## Phần việc khác
 

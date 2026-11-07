@@ -1,0 +1,422 @@
+{
+  "design": {
+    "status": "trial_only_scheduler_root_partition_and_owner_approved_local_kaggle_budget_20261107",
+    "ceiling_mhz_candidates": [
+      3600
+    ],
+    "repetitions_per_case_condition": 6,
+    "cases": [
+      "one",
+      "two"
+    ],
+    "conditions": [
+      "background",
+      "challenge"
+    ],
+    "guard_c": 98,
+    "guard_candidates_for_later_confirmation": [
+      95,
+      98
+    ],
+    "resume_c": 80,
+    "cool_stable_s": 10,
+    "admission_timeout_s": 900,
+    "challenge_cpu_ids": [
+      0,
+      1,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "challenge_cpu_duty_fraction_per_logical_cpu": 0.25,
+    "challenge_resident_bytes": 2147483648,
+    "challenge_warmup_s": 10,
+    "minimum_available_ram_bytes": 4294967296,
+    "maximum_housekeeping_cpu_p95_pct": 50,
+    "maximum_core_thermal_active_fraction_per_run": 0.001,
+    "maximum_paired_timing_change_fraction": 0.01,
+    "bootstrap_repetitions": 10000,
+    "confidence_level": 0.95,
+    "seed": 20261106,
+    "workload": "Original author no-redirect controls;250requests/attacker,30ICMPsources/2000aggregatePPS/56B;canonicalCPU/RAM/images/rule/metrics unchanged",
+    "order": "Within each rep shuffle case pairs, then challenge/background order within each case. Same schedule for every ceiling; profiles sequential due manual root changes, so cross-profile time confounding remains.",
+    "required_checks": "All24planned attempts complete;CPU/RAM min=max9GiB+swap0,containers2/6/1GiB+noswap,images/CLI/source/16policy/IRQ lock fixed. Lab swap.current=0 and OOM event deltas0;guard98,availableRAMfloor4GiB,capture/replies/routes/alerts/DAQ/actualsender/challenge delivery checks remain blocking. Outside CPU and whole-host swap counters are recorded exposure, not exclusion criteria, because owner explicitly requests Kaggle remain running. Additional infrastructure guard:root/exclusive2-7,localKaggle shared200% CPU on8-15/read16MiB/s/write16MiB/s,all discovered allowlisted tasktrees enrolled;before/after infrastructure and separate CPUlock receipts retained.",
+    "timing_analysis": "Per case and rep pair challenge/background. For RTTmean,RTTp99 and total completed requests per active second, bootstrap mean log ratio across6paired reps with seeded10000resamples. Entire95%CI must lie within +/-1%. Preserve all samples;N6 interval is preliminary, not a universal equivalence guarantee.",
+    "early_stop": "Stop on guard98,labOOM/swap,configured allocation/policy/source drift,workload/data quality failure,challenge delivery failure or availableRAMfloor violation. No automatic retry. Whole-host CPU/swap and thermal-state counters recorded without stopping this intentionally concurrent workload trial.",
+    "selection": "Fresh24 attempts,N6pairs/case,combined runtime infrastructure pilot. Same workload,metrics,seed,guard98 and +/-1% CI;no prior samples imported. Test incremental proxy load while lab has exclusive balanced scheduler partition and identified local Kaggle trees share CPU/I/O budget. Does not identify separate causal effects of partition vs quotas or guarantee LLC/DRAM isolation. qualified always false;no adaptive reruns.",
+    "scope": "Owner permits CPU/I/O caps only local Kaggle trees. Other apps unchanged;no RAM hard cap added to Kaggle,no remote GPU actions,no kernel module/boot changes. Existing author TCP core,rules,network load and metric formulas retained. New launcher outside shared budget or changed root partition blocks trial. Freeze and retain raw on failure;temperature operational trial only.",
+    "thermal_state_record_only": true,
+    "record_only_checks": [
+      "thermal_bound",
+      "outside_scope",
+      "no_swapout"
+    ],
+    "required_runtime_checks": [
+      "lab_no_swap",
+      "lab_no_oom"
+    ],
+    "infrastructure": {
+      "lab_scheduler_partition": "root",
+      "lab_exclusive_cpus": "2-7",
+      "local_kaggle_slice": "rcdkaggle.slice",
+      "kaggle_allowed_cpus": "8-15",
+      "kaggle_cpu_quota_percent": 200,
+      "kaggle_io_device": "/dev/nvme0n1",
+      "kaggle_read_bytes_per_s": 16777216,
+      "kaggle_write_bytes_per_s": 16777216,
+      "kaggle_memory_hard_limit_added": false,
+      "require_selected_kaggle_launchers_enrolled_before_and_after": true,
+      "unrelated_new_launchers_automatically_enrolled": false
+    }
+  },
+  "ceiling_mhz": 3600,
+  "expected_policy": {
+    "profile": "performance",
+    "no_turbo": "0",
+    "ac_online": "1",
+    "policies": {
+      "0": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "4500000",
+        "related_cpus": "0",
+        "affected_cpus": "0"
+      },
+      "1": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "4500000",
+        "related_cpus": "1",
+        "affected_cpus": "1"
+      },
+      "2": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3600000",
+        "related_cpus": "2",
+        "affected_cpus": "2"
+      },
+      "3": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3600000",
+        "related_cpus": "3",
+        "affected_cpus": "3"
+      },
+      "4": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3600000",
+        "related_cpus": "4",
+        "affected_cpus": "4"
+      },
+      "5": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3600000",
+        "related_cpus": "5",
+        "affected_cpus": "5"
+      },
+      "6": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3600000",
+        "related_cpus": "6",
+        "affected_cpus": "6"
+      },
+      "7": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3600000",
+        "related_cpus": "7",
+        "affected_cpus": "7"
+      },
+      "8": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "8",
+        "affected_cpus": "8"
+      },
+      "9": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "9",
+        "affected_cpus": "9"
+      },
+      "10": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "10",
+        "affected_cpus": "10"
+      },
+      "11": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "11",
+        "affected_cpus": "11"
+      },
+      "12": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "12",
+        "affected_cpus": "12"
+      },
+      "13": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "13",
+        "affected_cpus": "13"
+      },
+      "14": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "14",
+        "affected_cpus": "14"
+      },
+      "15": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "15",
+        "affected_cpus": "15"
+      }
+    }
+  },
+  "images": {
+    "/rcd-controller": "sha256:9be14d8107495bd8662f97947e2c1701d50d268e48ac005914ae3d2780ee0153",
+    "/rcd-lab": "sha256:1d5b821ef00fb164b5549bbde8fa0a1dba7f24eb7d264768e03b672b3dee4e4a",
+    "/rcd-ids": "sha256:a4b25c3bc8f2ae757ff361ded4e9dddfc8a99964d46a8567b13f94ef22af1f28"
+  },
+  "queue": [
+    {
+      "case": "two",
+      "rep": 1,
+      "condition": "challenge"
+    },
+    {
+      "case": "two",
+      "rep": 1,
+      "condition": "background"
+    },
+    {
+      "case": "one",
+      "rep": 1,
+      "condition": "challenge"
+    },
+    {
+      "case": "one",
+      "rep": 1,
+      "condition": "background"
+    },
+    {
+      "case": "two",
+      "rep": 2,
+      "condition": "challenge"
+    },
+    {
+      "case": "two",
+      "rep": 2,
+      "condition": "background"
+    },
+    {
+      "case": "one",
+      "rep": 2,
+      "condition": "background"
+    },
+    {
+      "case": "one",
+      "rep": 2,
+      "condition": "challenge"
+    },
+    {
+      "case": "one",
+      "rep": 3,
+      "condition": "background"
+    },
+    {
+      "case": "one",
+      "rep": 3,
+      "condition": "challenge"
+    },
+    {
+      "case": "two",
+      "rep": 3,
+      "condition": "challenge"
+    },
+    {
+      "case": "two",
+      "rep": 3,
+      "condition": "background"
+    },
+    {
+      "case": "two",
+      "rep": 4,
+      "condition": "challenge"
+    },
+    {
+      "case": "two",
+      "rep": 4,
+      "condition": "background"
+    },
+    {
+      "case": "one",
+      "rep": 4,
+      "condition": "challenge"
+    },
+    {
+      "case": "one",
+      "rep": 4,
+      "condition": "background"
+    },
+    {
+      "case": "one",
+      "rep": 5,
+      "condition": "challenge"
+    },
+    {
+      "case": "one",
+      "rep": 5,
+      "condition": "background"
+    },
+    {
+      "case": "two",
+      "rep": 5,
+      "condition": "challenge"
+    },
+    {
+      "case": "two",
+      "rep": 5,
+      "condition": "background"
+    },
+    {
+      "case": "one",
+      "rep": 6,
+      "condition": "challenge"
+    },
+    {
+      "case": "one",
+      "rep": 6,
+      "condition": "background"
+    },
+    {
+      "case": "two",
+      "rep": 6,
+      "condition": "background"
+    },
+    {
+      "case": "two",
+      "rep": 6,
+      "condition": "challenge"
+    }
+  ],
+  "source_hashes": {
+    "experiments/exp1/run.py": "404a881a2ded9811058ca4496d6027c5188ea204ce183a3a5598352a4c30d170",
+    "experiments/exp1/study.py": "05f72e8c2a00d678dcbfd578e4e097053919c7fd01cfe6d7fbfcd5334db35e6a",
+    "rcd/netexp/run_exp1.py": "39a11e3190f315ca52e9d49850aff5636d926a4f40f1d3dd98e55429489bbb9e",
+    "rcd/netexp/analyze_exp1_integrity.py": "c897ff2a11894979344e1bf4aa5ae3d6d4072026bc4538a55fa2da97e33a8fed",
+    "rcd/netexp/echo_server.py": "cf8c55af9f8f05f51765c639c31445992fcef5ddc0702cf199960863df346b69",
+    "rcd/netexp/snort_stats.py": "64e6c628f32f9345acf54f2a28b215fc41d0ec84c5be45fbe25ff44c972922f8",
+    "rcd/netexp/latency_client.py": "b2b57ebde37a8bd1f018422f02fe102ec02bde1f422e6c042eeff163320d3aab",
+    "rcd/netexp/icmp_paced.py": "092385e22c7ff303ae704c97f36cea3e5e20985529ccd433d181f951935688aa",
+    "lab/exp1.py": "2636cfc1db6f86bb5b05262efdf186e7b5ea78c5a863fa9f48ab7a044e0d7661",
+    "controller/rcd_controller/app.py": "2aaa3e2586249cb3889e495455e0c185022b65dae896892b8c9cdcacc81eacea",
+    "controller/rcd_controller/tcpstate.py": "3fd226a9601bdaaf279518fd5f14363b73cae52230d68e690da235685a09fa96",
+    "experiments/exp1/baseline/author_baseline.py": "06481aeb83552caea69ec682db86baae0d195dd7134dc3cfaed8caff667cede3",
+    "experiments/exp1/baseline/author_source_manifest.json": "a59784d4817d2184ad7eef1c633d9d86a9d0e7efa68864b7cb6cb1094ae35454",
+    "compose.yaml": "426e56738b9381b7a9819ad33752777b9b3b5816789e81addaba2f1d57a2b2dc",
+    "experiments/exp1/compose.common.yaml": "43ae86990f80b7b51cecc512de45f87879519a4cbf57fb68952cb8a99511e9ad",
+    "experiments/exp1/baseline/compose.yaml": "fa126d9dee9fccd48408a148692ba958144f0226192c043b8c918e4e86b272a0",
+    "controller/config/experiments/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/exp1/screening_protocol.json": "5bf032616a6e0095be90a3259cdf09214ba6333e2adf8b4a6c1ef02535eac9d2",
+    "ids/run.sh": "efe87ef7e6d7d02a58f102cd759179fa3ff67e68137c67ea93268b5c6c1fb452",
+    "experiments/exp1/full/compose.yaml": "09243906eacaa669006f3b5eb7795363c5fa6b56b5411279fc8b8db0716f2846",
+    "experiments/exp1/baseline/snort.rules": "1bba3374a5e4439170418e3576c3d31cfa2d469dad4b1dc662a77cf982051b7d",
+    "experiments/exp1/baseline/prepare_source.py": "445af3a68c08887460478cd977c8a9c487334f67b8e0d7f61162dbc2bad1edb0",
+    "experiments/exp1/resources.py": "ff5b93ec2aa4435063eadcd214fab082edf6283ab55a37a5d41805c77d2e5c03",
+    "experiments/cpu_lock.py": "3bb92995e718fe29ed8a55fe261a2e4e22e15f67390dc55862d8ead379ebc4ec",
+    "experiments/compose.locked.yaml": "4fe8f3eb7660c7bcb1a0604df51ebf439623b4aa892e38305ef74cf30fc26be3",
+    "scripts/lock_cpus.sh": "e92659f5d9f4f045246bda34aaa6b8c002aa8bf34660d46d901ba3c8dfc7f6c0",
+    "experiments/exp1/image_manifest.json": "7f81f01c7052b32a3b04004ddec50de904cf69233a11249867787236a189460b",
+    "experiments/exp1/baseline_protocol.json": "7c4d1f3cb15fadb3b4d61d920f531304014a36c56516b3e632c0325508582c1b",
+    "experiments/measurement_limits.json": "89ed890594b0eefff9e8fe59b4d2c577199c47d63126d7ea6c8883e74f1f1fe1",
+    "rcd/netexp/measurement_guard.py": "c4e44a39969e7ca8a64519491d40d66faf90ae2f25224819f8df14c8abab821a",
+    "experiments/exp1/host_policy.py": "c1c0b7bde99d4ccc75d00de47ec91358baef2aab78d3724387062a2c4c012a2b",
+    "experiments/exp1/host_policy.json": "6aac455f1cbf90afdc11bfee2870b186f7ad672ae6191f14e2a202d298665978",
+    "experiments/exp1/ablation_no_transport/compose.yaml": "09243906eacaa669006f3b5eb7795363c5fa6b56b5411279fc8b8db0716f2846",
+    "experiments/exp1/ablation_no_handover/compose.yaml": "09243906eacaa669006f3b5eb7795363c5fa6b56b5411279fc8b8db0716f2846",
+    "experiments/exp1/ablation_no_isolation/compose.yaml": "09243906eacaa669006f3b5eb7795363c5fa6b56b5411279fc8b8db0716f2846",
+    "experiments/exp1/candidates/timestamp_clock/compose.yaml": "09243906eacaa669006f3b5eb7795363c5fa6b56b5411279fc8b8db0716f2846",
+    "experiments/exp1/baseline/controller.yaml": "16009d4949d17c50aba896bc8ab02af091a87da2f3bcfeba4a308e66e8749b07",
+    "experiments/exp1/baseline/controller_seq.yaml": "819bc197fb5110976711874de0e612aec4cd8ec9256c7d22b69ef183d89d7889",
+    "experiments/exp1/full/controller.yaml": "cf6915738a10391a0f5bdd9611de2842c93428f655a8740bd6da6cfb13ece55f",
+    "experiments/exp1/full/controller_seq.yaml": "64779c54735a82378457f93d5462c3a151a3e4707d134d973e66a0703ee5f6c3",
+    "experiments/exp1/ablation_no_transport/controller.yaml": "a085a959b7e048970d084af74cfcd121d794a86dcc6c47735ca04229df642e3d",
+    "experiments/exp1/ablation_no_transport/controller_seq.yaml": "31ee4ef4990d7ac00a87f5087c6bf3671560a40af3f513b7d2353d5674c5d655",
+    "experiments/exp1/ablation_no_handover/controller.yaml": "95c8eab81eb5381d1f2ff3e8986eeb361a034afc2f50d3aac9a8a16f570602aa",
+    "experiments/exp1/ablation_no_handover/controller_seq.yaml": "7ad21435983e695e8f0e66ce5497bb8a0f65d67e1ba6de5a6027baa001bdbca3",
+    "experiments/exp1/ablation_no_isolation/controller.yaml": "19414a4dcb2d4d6bd77b119fac7a723e5dee436e3734967d9a2e1a08c45bb7ed",
+    "experiments/exp1/ablation_no_isolation/controller_seq.yaml": "5e3deb6ac496a9be8957592e660d0144ebc5204bf3884db600a43eb61a477912",
+    "experiments/exp1/candidates/timestamp_clock/controller.yaml": "cf6915738a10391a0f5bdd9611de2842c93428f655a8740bd6da6cfb13ece55f",
+    "experiments/exp1/candidates/timestamp_clock/controller_seq.yaml": "64779c54735a82378457f93d5462c3a151a3e4707d134d973e66a0703ee5f6c3",
+    "experiments/exp1/baseline/control.yaml": "edf7ecbd98d0726693e748a2c0beb03a7c6f163d2ab9f41d087549a9de8baafa",
+    "experiments/exp1/baseline/control_seq.yaml": "f57bd2402b7619999d0d53ce8d145f7aa98c7b86505eaa7b6881621ad91b9a67",
+    "experiments/exp1/full/control.yaml": "8125feb70ed19194ed668520bb704d3fdbe93ab7640b53a159fe9c31e5840d2d",
+    "experiments/exp1/full/control_seq.yaml": "170ea381a8f5c0ea25f5850c2f0566f7b9c098f578b48c36d28af1683b9e23de",
+    "experiments/exp1/ablation_no_isolation/control.yaml": "d807eb21abc95d9e838e1fb7f3610f92e1fc42d140b56048a070c4b9eea2c869",
+    "experiments/exp1/ablation_no_isolation/control_seq.yaml": "c79c8cffea68b916df8c6b01bc07c565c23f798386c956edabec58910470209e",
+    "experiments/exp1/baseline/runtime_validation_protocol.json": "1cd1f0bade0b08d28789afe459d38700a8f451904f12cc2e9762baf051dd2f6e",
+    "experiments/exp1/baseline/trial_logging_warning.compose.yaml": "ae28cbfba52c3db7c266aae24f69accce22d04884d6b2be92e02c3b2f19512af",
+    "experiments/exp1/runtime_robustness.py": "ac050c066b8f79b1f7e203fb30a7a1cc308c4b7c5aeb5039ee5cfe3b5ee8e618",
+    "experiments/exp1/runtime_partition_pilot_protocol.json": "2ebb02053c2793888d01fa296cb01959ffbaf6911aba24fdec30291e1d1e11df",
+    "experiments/exp1/background_challenge.py": "dfdd171ba3d248ebcd290a743b61dacc4e2bae828ccd6777ee7c943acc7f5c95",
+    "experiments/exp1/report_runtime_robustness.py": "6240226d8df9dd7c58b89265c2812c60572deb840e115c4ee841a59f39ca4aa6",
+    "scripts/exp1_scheduler_partition.py": "a408fa4c10d4bf5750bde4a5bdd14234de5029b0700b6cea0d37577bb01e43c5",
+    "scripts/exp1_kaggle_budget.py": "880d706f9f19e10823ca4d0b040a65910b63473d85e8da96e0adc27ea05dc78d"
+  },
+  "official_imported_samples": 0,
+  "boot_id": "910a6078-571f-4c29-b797-7c875e3e6fc6"
+}

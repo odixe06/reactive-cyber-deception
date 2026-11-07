@@ -1,5 +1,7 @@
 # Lượt chạy thử: không phải kết quả chính thức
 
+- [Kernel43/cap3400](exp1/isolation_kernel43_cap3400_20261107/README.md): 24/24đủ,4/6CIđạt;one/twop99vượt±1%,blockingruntimePASS. Dừng,khôngretry/auto-nextcap. [Trạng thái](../../docs/operation/handover.md).
+
 - [Kernel43 isolation24](exp1/isolation_kernel43_20261107/README.md): 24/24đủ,one-p99CIupper+1,260%>1%;dừng,validation14/official0. [Trạngthái](../../docs/operation/handover.md).
 
 Exp1WARNINGruntimevalidation: [baseline_warning_validation_20261106](exp1/baseline_warning_validation_20261106/README.md),

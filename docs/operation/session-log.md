@@ -1,5 +1,24 @@
 # Nhật ký phiên
 
+## 2026-11-08T00:43:26+07:00 — audit cap3400 thất bại gate, giữ baseline dừng
+
+Job kết thúc00:39:34 exit1 tại assertion CI;24attempt đều exit0.
+Recompute24raw/metrics/checks/6CI khớp;62SHA/source/profile/allocations/infra
+đúng, mọi blocking runtime check PASS.4/6endpoint đạt, one/two p99 đều fail.
+3container/stressor dừng; không harness crash, không retry/auto-nextcap.
+Actual3400/canonical3600 giữ; validation14 chưa chạy, officialN0.
+Receipt và giới hạn causal lưu [trial](../../results/trial/exp1/isolation_kernel43_cap3400_20261107/README.md);
+checkpoint docs/bàn giao, chỉ version evidence nhẹ, giữ bulkraw tại chỗ.
+
+## 2026-11-07T23:57:20.216691+07:00 — launch trialcap3400 sauuserroot/readback
+
+Userretarget3400success;only6labmaxchanges,16policy/resources/IRQ/partition/
+images/budgetreadbackđúng.272testsPASS,push4bf7c56remoteverifiedtrướclaunch.
+Job `rcd-exp1-kernel43-cap3400-20261107`,PID63867,queuerunningverify1lần,
+62sourcefreezeverified. Fresh24sameprotocol/CI±1%;noretry/auto-nextcap,
+khôngclaimfixtrướcevidence. Canonical3600giữtớikichọn,chưaofficial.
+[Bàn giao](handover.md).
+
 ## 2026-11-07T23:55:05.750377+07:00 — chẩn đoán offline và chuẩn bị trialcap3400
 
 User cho thửkhóakhác. RawRTTp99loopredtáihiệnCI1,260%;rank3hypotheses,

@@ -1,12 +1,22 @@
 # Phát hiện đã kiểm chứng
 
+## Kernel43 cap3,4GHz đủ24, hai p99 CI không đạt — 2026-11-08 00:41
+
+24/24 complete, recompute raw/metrics/checks/6CI khớp;62SHA/profile/allocations/
+infra giữ, mọi blocking runtime check PASS. RTTmean/request/s đạt cả hai case;
+one p99CI[−0,508%;+5,402%],two[−3,344%;+5,255%] vượt biên±1%.
+ControllerCPUmean99,35–100,01% theo24 run; dấu hiệu ít headroom, chưa chứng minh
+nguyên nhân tail. Hai cap đo tuần tự; không suy hạ cap gây biến động.
+Không retry/loại mẫu/nới gate; validation14/official0. Containers/stressor dừng.
+[Raw/audit/CI/giới hạn](../results/trial/exp1/isolation_kernel43_cap3400_20261107/README.md).
+
 ## Kernel43 taildiagnosis từ raw — 2026-11-07 23:54
 
 ReplayRTTCSV táihiệnone-p99CIgate<1s. Pair2p90 cũngtăng2,81ms,median0,880ms,
 khôngchỉ3cựcđại; clockstep≈0,005mskhôngđủgiảithích. Controller≈96–99%CPU,
 senderpair2missedslots0;200mshosttelemetrykhôngchứngminhcausalfrequency/IRQ.
 Usercho thử ứngviên3,4GHz (chỉ6labmaximums);sudo/readbackđúng,272testsPASS.
-Chưa cókếtquả3,4. [Chẩnđoán/giảthuyết/protocol](analysis/exp1-kernel43-cap3400-20261107.md).
+Kết quả3,4 ở mục trên. [Chẩnđoán/giảthuyết/protocol](analysis/exp1-kernel43-cap3400-20261107.md).
 
 ## Kernel43 đủ24; one-p99 CI chưa đạt biên — 2026-11-07 23:41
 

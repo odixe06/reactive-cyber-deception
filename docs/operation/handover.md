@@ -1,52 +1,41 @@
-# Bàn giao — 2026-11-07T23:42:37.111403+07:00
+# Bàn giao — 2026-11-08T00:43:26+07:00
 
-**Chuẩn bị thử cap3,4GHz theo yêu cầu mới; officialN0.**
-User cho chẩnđoán/thửkhóakhác,đãretargetsudo3400;readback16policy/CPU-RAM/
-IRQ/partition/images/budgetPASS.272testsPASS. Chưalaunch24mới;pushcode/protocol
-trướckhifreeze. Giữngưỡng±1%,N6pair/case/seed/proxy/workload/metric;khôngretry.
-[Plan](../analysis/exp1-kernel43-cap3400-20261107.md). Canonicalbaseline3600giữ,
-trialexpectedpolicychỉoverride6max3400;khôngđổiCPUhost/governor/EPP/C-state/NTP.
-Không measurementprocess/stressor còn chạy;3containerRunningfalse/OOMfalse.
+**Baseline dừng: kernel43 cap3400 đủ24 nhưng hai CI p99 không đạt. OfficialN0.**
+User cho chẩn đoán/thử một khóa khác; trial đã xong, không tự retry/đổi cap tiếp.
 
-## Kết quả kiểm nghiệm kernel43
+## Trạng thái dừng
 
-- Job `rcd-exp1-kernel43-isolation24-20261107` failed23:39:51 do CIgate,
-  khôngphảiharnesscrash.24/24 complete,12pairs; [audit](../../results/trial/exp1/isolation_kernel43_20261107/audit.json).
-- 62SHA snapshot+active đúng; recompute24rawintegrity/metrics/operationalchecks và
-  cả6pairedCI khớp. CPU/RAM9noswap/IRQ/rootpartition/images/16policy/budget fixed.
-  Mọi blockingruntimecheck đạt; khôngtimeout/guardabort/labswap/OOM/replyloss/
-  DAQdrop/captureloss. Record-onlythermal23false khôngphảilýdochặnjob.
-- 5/6endpoint CI95% nằmtrong±1%. **One/sat RTTp99:** ratio1,00641488,
-  CI95%[1,00229710;1,01260265] = [+0,230%;+1,260%], vượtbiên1%.
-  Pair2 +2,126% (154,785→158,075ms); giữmọimẫu,khôngdrop/đổiN/retune/retry.
-- Chưađủkếtluận kernel43 gây lệch;N6paired hữu hạn,ngoạitải/điện/LLC/DRAM
-  vàthờiđiểmboot còn giới hạn. Khônggọikhóatàinguyênthấtbại haymiễnnhiễumọitải.
-- [Sensitivity](../../results/trial/exp1/isolation_kernel43_20261107/sensitivity.json), [log](../../results/trial/exp1/isolation_kernel43_20261107/pilot.log).
-  State `/home/odixe/.codex/long-jobs/jobs/rcd-exp1-kernel43-isolation24-20261107/state.json`.
-  Queuefailed đãxửlý;khôngphéprelaunch từnotification này.
+- Job `rcd-exp1-kernel43-cap3400-20261107`: failed exit1 lúc
+  2026-11-08 00:39:34 UTC+7, assertion CI sau24/24 attempt exit0.
+- State `/home/odixe/.codex/long-jobs/jobs/rcd-exp1-kernel43-cap3400-20261107/state.json`.
+- [Raw/audit/CI/log](../../results/trial/exp1/isolation_kernel43_cap3400_20261107/README.md):
+  recompute24raw/metrics/checks/6CI và62SHA/profile/allocations/infra khớp.
+  Mọi blocking runtime check PASS;4/6 timing endpoint PASS, hai p99 FAIL.
+- 3container dừng, không còn measurement/challenge process; không job đo đang chạy.
+  Cap3600 trước cũng đã dừng, [audit](../../results/trial/exp1/isolation_kernel43_20261107/README.md).
 
-## Việc tiếp
+## Profile hiện tại
 
-1. Pushhelper/runtime/protocol/tests/diagnosisdocs đãkiểmtrướccohortmới.
-2. Launchfresh24cap3400qua long-jobs/taskset8–15/inhibit,sourcefreeze/rootmới,
-   diagnosticreport/gate6CIgiữ. Khôngnhập24cũ/khôngauto-nextcap.
-3. Completionauditraw/62source/policy/alloc/infra/CI/cleanup;failthìdừngbáouser.
-   Nếuđạt chọnprofilechung rồivalidation14→audit→freshofficial280.
-4. BaselineN0;trial3400khôngtựnhậpNofficial. NoH/noL+Clockcònchờ.
+Actual capCPU2–7=3400MHz, canonical `host_policy.json` vẫn3600; chưa chọn
+profile baseline. User đã retargetsudo, snapshot root gốc giữ; không apply chồng
+hoặc tự restore. CPU/RAM9noswap/IRQ/partition/budget/images/host policy khác giữ.
+Source thử3400 đã push `4bf7c56` trước đo;272tests PASS.
+[Thiết kế và kết luận chẩn đoán](../analysis/exp1-kernel43-cap3400-20261107.md).
 
-Rawkernel42đãxóa theo user;[receipt](baseline-reset-20261107/README.md),Nnew0,
-khôngcontinuation182. Kernel43locksđãapplycùngboot,khôngapplychồngsnapshot.
-Cohort3600sourcefreeze giữnguyên;activehelper/runtime/protocolđãthêmcandidate3400 saukhipilotcũdừng,khôngghiđèbằngchứngcũ.
+## Việc tiếp / tiêu chí
 
-## Phần việc khác
+1. Báo blocker: cả hai cap chưa đạt gate kernel43. Cần chốt thiết kế chẩn đoán
+   tiếp với user; không tự hạ xung, lặp tới pass, loại outlier hoặc nới±1%.
+   Controller gần100%CPU là dấu hiệu, chưa chứng minh nguyên nhân p99.
+2. Chỉ sau profile đạt isolation24: đồng nhất actual/canonical, freeze/push,
+   validation14→audit→fresh official280. Không nhập trial/historical cohort.
+   Baseline→full trước ablation; noH/noL+Clock còn chờ. Methodfailures giữ outcome;
+   lỗi vận hành/harness dừng ngay, không retry theo yêu cầu user.
 
-Exp1 mã hóa đang dừng sau pilotF/D; A rồiP chưa chạy. Trạng thái, giới hạn và
-việc tiếp ở [exp1_spe](../../experiments/exp1_spe/README.md).
-Exp2–4 chưa có yêu cầu chạy mới; historicalcohort giữ trial theo registry.
+## Phạm vi / việc tay
 
-## Việc tay / phạm vi phiên
-
-Hiện không cần user thao tác tay. Sau reboot mới cần 5lệnh ở runbook;
-không đổi bootdefault hay quay kernel42 nữa. Không đọc/đụng `archive/`.
-Push chỉ source/config/tests/docs/instructions và provenance/summaries cần thiết;
-không `.env`, credentials thật, cache, VM hoặc rawbulk. Dữ liệu local khác giữ nguyên.
+Hiện không cần lệnh tay; baseline chưa được mở. Sau reboot phải đọc actual và
+snapshot mới trước hướng dẫn apply. Không tự khôi phục3600 khi chưa chốt profile.
+Raw baseline kernel42 đã xóa đúng phạm vi; [receipt](baseline-reset-20261107/README.md).
+Exp1SPE dừng sauF/D,A→P chờ: [state](../../experiments/exp1_spe/README.md).
+Exp2–4 không chạy mới. Không đọc archive; env/credentials/cache/rawbulk ngoài Git.

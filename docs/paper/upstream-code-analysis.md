@@ -7,6 +7,14 @@ tree chỉ README và hai bộ TCP migration, vẫn không có TLS/HTTP2/MQTT/KS
 benchmark. [Repo nguồn](https://github.com/pedrobeltranl/Reacting-through-Deception-TCP-Stealth-Redirection-to-on-demand-Honeypots).
 
 ## Có gì
+
+Kiểm trực tiếp lại **2026-11-05**, HEAD vẫn là
+`e4e3eb16061c59fd780274b41919caefa17def61`. Tree gồm README và hai bộ TCP
+migration; `mini.py` chỉ đọc pickle rồi dọn Mininet. Không có harness tái lập
+đầy đủ 3 ca × 2 môi trường của Exp1: topology chỉ một attacker `h3`, không có
+bộ phát tải ICMP hay script cho hai attacker. Controller Mininet có nhánh
+redirect/đảo chiều khi nhận alert tiếp, nhưng không có runner đóng gói ca
+100/200 như bài. Đây là kiểm nguồn, chưa phải kết quả chạy baseline nguyên bản.
 | File | Vai trò |
 |---|---|
 | `tcp_redirection.py` | Ryu app (OF 1.3) + `ryu.lib.snortlib` (alert qua Unix socket `/tmp/snort_alert`) |

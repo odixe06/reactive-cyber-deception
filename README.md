@@ -7,7 +7,12 @@ Rebuild of Beltrán-López et al., *"Reactive cyber deception: Stealth-based ada
 - LLM honeydata (Gemini, GroqCloud; self-hosted models planned) evaluated with FC / CC / SS
 - Experiments 1–4 of the paper in Docker (Mininet testbed, KVM, cgroup-emulated Raspberry Pi 4)
 
-Start with the docs index [docs/README.md](docs/README.md), results in [docs/results.md](docs/results.md), how to rerun in [docs/runbook.md](docs/runbook.md).
+Start with [CONTEXT.md](CONTEXT.md) and [handover](docs/operation/handover.md); the full [docs index](docs/README.md), [results](docs/results.md), and [runbook](docs/runbook.md) provide details.
+
+Active experiments: [experiments/](experiments/README.md). Exp1 full method is selected; kernel43 runtime validation
+precedes a fresh baseline and the remaining ablation pilots. All historical raw is trial/reference;
+fresh official campaigns start after protocol freeze. See [classification](results/classification.json).
+Superseded launchers/configs are archived; agents exclude `archive/` from default context/search.
 
 ## Khôi phục từ backup
 

@@ -1,9 +1,8 @@
-# Local agent configuration and instructions (keep on disk, outside Git)
-.agents/
-.claude/
-AGENTS.md
-CLAUDE.md
-CONTEXT.md
+# Machine-local agent settings stay local; project instructions/context/skills are versioned.
+.agents/*
+!.agents/skills/
+.claude/*
+!.claude/skills/
 
 # Secrets and local environment
 .env
@@ -34,6 +33,8 @@ data/cache/
 results/**/raw/
 results/**/*.pcap
 results/**/*.pcapng
+# Bulk per-packet controller logs: keep locally with raw captures, exclude from Git.
+results/**/controller_stdout.txt
 lab/images/*.qcow2
 lab/images/restore/
 lab/images/*.img

@@ -1,10 +1,100 @@
 # Bài học rút ra
 
+## Không đồng nhất tiến trình còn tồn tại với công việc chưa xong — 2026-11-07
+
+Gateđợi cgroup.populated0 giữ baseline ở0 dù userđãxongKaggle. Cgroupnonempty
+chỉnóicònprocess,khôngchứngminh task còn làm việc. Khôngtựthêmabsoluteempty
+condition thay điều kiện tải thực tế/profileđãkiểm. Đã bỏwait/strictemptygate,
+giữquotas/CPU-RAM/IRQ/partitionguards;42regressiontestsPASS,raw14validationgiữ.
+
+## Nhiều lượt smoke test chưa chứng minh chịu ngoại tải — 2026-11-06
+
+4GHz đạt screening6 và14case nhưng không có ngoại tải chủ động;chưa đủ chốt
+ổn định nhất khi user vẫn dùng máy. User yêu cầu pause official,so bật/tắt
+challenge theo cặp vànhiều trần trước restart. Không coi guard98 là chống
+giảm xung hoặc bootstrapN6 là miễn nhiễu mọi tiến trình.
+
+Proxy multiprocessing từng lỗi shutdown:Event.set trong signalhandler có thể
+reenter Conditionlock;đổi sang RawValue mộtbyte. Sau SIGTERM,worker dừng phải
+được phân biệt với worker chết bất ngờ trong healthcheck. Preflightv3 đo đúng
+CPU/RAM/affinity,exit0/childrenstopped mới đưa vào calibration;không sửa trong
+lượt đo hoặc giấu lỗi công cụ thành lỗi phương pháp.
+
+## Helper đổi tài nguyên host — 2026-11-06
+
+Unit test vàread-onlyplan không chứng minh kernel nhận đúng giá trị ghi.
+Applycap4GHz thất bại nhưng thông báo cũ thiếu readbackdiff, mất bằng chứng
+để xác định nguyên nhân. Cần lưu expected/actual,verifyrollback,giữsnapshot
+root; nếu root cầnuser thì chuẩn bị probe tựrestore trước khi yêu cầu chạy.
+Không nới kiểm tra hoặc suy cap không hỗ trợ khi chưa có diff thực tế.
+Rootprobe choCPU2/3readbackmaxcũ ngay sauwrite,khớptarget sau250ms. Cần
+boundedwait+stablefullreadback trước phát workload,khôngchỉoneshotsnapshot
+hoặcsleepmù. Giữfailfast khifieldngoài6labmaximums đổi.
+
 Ghi cả thành công và thất bại; phân biệt nguyên nhân đã kiểm chứng với giả thuyết.
 Số đo đầy đủ ở [results.md](results.md), [results-trial.md](results-trial.md),
 PCAP/log/manifest ở từng trial. Cơ chế ngoài bài được khai báo trong
 [deviations.md](deviations.md). Cập nhật mục tương ứng khi có bằng chứng mới,
 không xóa thất bại cũ hoặc chỉ giữ lượt đẹp.
+
+## Job workflow thành công không đồng nghĩa đủ mẫu — 2026-11-06
+
+Marker`EXP1_ENVIRONMENT_PAUSED` là đường controlledexit,córeceipt vàexcluded
+raw. Phải audit marker/checkpoint/validrunfiles trước báoN;không lấy jobexit0
+làm chứng cứ đủ20/cell. Guardkilllabexit137 được phân biệtOOM bằngevent/
+State.OOMKilled;invalidattempt nằmngoài rootofficial đểanalyzer rglob không
+nhậplại. [Audit](operation/baseline-locked-20261106-audit.json).
+
+## Khóa tài nguyên và xóa baseline — 2026-11-06
+
+`cpuset` của container chỉ giới hạn container; không ngăn host dùng chung CPU.
+Baseline cũ hoàn tất168 lượt vẫn chưa có khóa host nên không dùng lại cho cohort
+mới. Khóa CPU2–7 cho `rcd.slice`, host sang0–1,8–15; kiểm cả effective CPUs,
+MemoryMin9GiB, cgroup parent, workqueue/IRQ masks trước/sau traffic. MemoryMin
+là bảo vệ khỏi reclaim, không phải RAM vật lý được cấp sẵn hay khóa băng thông.
+IRQ không chuyển được/cache/RAM bandwidth/nhiệt/công suất vẫn có thể gây nhiễu.
+User dùng máy đồng thời: ghi tải CPU ngoài lab, available RAM và swap-out; không
+hứa mọi lượt hoàn toàn giống nhau. Giữ nguyên công thức metric cũ.
+
+Trước xóa raw, kiểm SHA snapshot, giữ manifest/inventory/receipt và tách image
+manifest khỏi đường dẫn kết quả; runner mã hóa từng phụ thuộc baseline plaintext.
+Chỉ xóa hai root được duyệt, không xóa trial giải thích lựa chọn rule/load/module/
+logging. [Hồ sơ](operation/baseline-reset-20261106/README.md).
+
+## Cảm biến nhiệt không dùng số thứ tự cố định — 2026-11-06
+
+Trong boot hiện tại,thermal_zone10 là Wi-Fi,không phảiCPU;14run dùng field
+package_temp_millideg cũ không có nhiệtCPU đáng tin. Chọn sensor coretemp
+Package id0 hoặc typex86_pkg_temp,ghi đường dẫn,thiếu thìN/A. Không suy cùng
+ánh xạ sang boot cũ. Đọc thêm thermal cumulative-ms và tần số trong request
+window; endpoints hoặc nhiệt200ms thấp không loại trừ spike ngắn. Thermal
+do workload có thể là outcome phương pháp,không mặc định ngoại nhiễu để loại
+lượt. [Audit](../results/trial/exp1/locked_runtime_validation_20261106/README.md).
+
+## CPU lock không cố định xung/nhiệt — 2026-11-06
+
+CùngCPU/RAM/IRQ,có tảiICMP vẫn đo97–98°C và≈18/38s thermal state ở no-redirect
+controls,tải ngoài trung bình≈3%;no-load0event. Chính workload có thể làm CPU
+đổi trạng thái nhiệt/xung. Không coi mọi event là nhiễu ngoài để chạy lại tới
+pass; ghi cùng outcomes hoặc chốt môi trường làm mát/power mới trước toàn bộ
+baseline/full/ablation. User chưa cho đổi powerpolicy,trầnxung phải chốt riêng.
+[Audit](../results/trial/exp1/thermal_diagnosis_20261106/README.md).
+
+
+Làm rõ guard:90°C là admissionlimit agent chọn thận trọng,không phải ngưỡng
+giảm hiệu năng đã đo. Intel i5-12500H Tjunction100°C,coretempcrit cũng100°C;
+trip phụthuộc CPU/BIOS. Vượt90 không tự chứng minh kết quả sai. Tăngguard
+chỉ giảmhủy,không ngăn throttling. Review/citations ở
+[operatoraudit](operation/baseline-locked-20261106-audit.json);policy90chưa đổi.
+
+## Baseline Exp1: hoàn tất không đồng nghĩa hết bottleneck — 2026-11-06
+
+Hosttimeout/thiếumetadatađãsửa;3lượttrialđủartefactvẫnthấyno-redirectcontrol
+875–1145s/250request,CPUcontroller~100%,thiếualert. Khônggọilượtchạyxonglà
+baselineđãổnhoặclỗimethodredirect. Calibration150requestkhôngđảmbảotiming
+duytrì250request; fixedcpuset/RAMkhônggiữtầnCPU/nhiệttuyệtđối. Kiểmactualrate,
+controlvàruntimecosttrướcrestartdài; thửloggingbằngCLIriêng,khaibáorõ,không
+sửacoreauthor/tuneoutcomes. [Evidence](analysis/exp1-timeout-diagnosis-20261106.md).
 
 ## TLS / đo mạng
 
@@ -18,6 +108,8 @@ không xóa thất bại cũ hoặc chỉ giữ lượt đẹp.
 | MQTT CRIU trên native lỗi; bản broker lab tương thích chuyển được | **Đã có log:** AppArmor chặn config `/dev/shm`, sau đó chặn UNIX seqpacket của CRIU parasite. Helper cũ còn chờ tiến trình không bị kill sau dump lỗi | Đọc log dump trước sửa giao thức. Dùng đường dẫn config chuẩn; executable copy riêng cùng binary dưới profile lab, ghi provenance. Chỉ waitpid sau dump thành công. [Trial](../results/trial/exp1_tls/tcp_proxy_mqtt_compat_20261025/README.md) |
 | Thêm fq pacing: trượt throughput và KS | **Đã đo:** ΔTh −2.99%, p min ~6.48e-142 dù kernel nhận qdisc. **Chưa xác định** nguyên nhân vi mô; chưa đủ kết luận microburst là nguồn lỗi chính | Qdisc được cài thành công chưa chứng minh hiệu quả; giữ matched control và bỏ phương án kém theo số đo. [Trial](../results/trial/exp1_tls/fq_pacing_20261026/README.md) |
 | Pin ứng dụng CPU 2: ΔRTT +4.42 ms, KS vẫn trượt | **Đã đo** cấu hình pin chung core; **chưa cô lập** đóng góp scheduler/OVS/contending processes | Không mặc định affinity giảm jitter. Kiểm RTT cùng Th/KS; không chọn khi một tiêu chí mới trượt. [Trial](../results/trial/exp1_tls/cpu_affinity_20261026/README.md) |
+| B1 H2 mất 50% Th và phát lại 1–1.4% nhưng KS D=0.012, analyzer retrans 0% | **Đã đo:** packet rate gần như không đổi nên IPI giống control; `retrans_rate` so trùng seq, không thấy dữ liệu cắt lại segment | Không dùng một chỉ số đơn: đọc KS cùng Th, segment và retrans theo dải byte (`experiments/exp1_spe/wire.py`). Unwrap seq trước khi đếm. [Trial](../results/trial/exp1_spe/f_pilot_20261106/README.md) |
+| Container `cpuset` đúng profile vẫn dính tải ngoài 6 run | **Đã đo:** cpuset chỉ giới hạn container, không cấm host dùng CPU đó | Khóa bằng `scripts/lock_cpus.sh` trước mọi đo mạng; kiểm allowed CPU của thread, không đọc `psr` vì tiến trình ngủ giữ số cũ. [Quyết định](decisions.md) |
 | MQTT một lượt đạt KS, nhưng control–control vẫn trượt; H2 median p cao nhưng min thấp | **Đã kiểm:** kết quả nhạy pairing/windows; bài thiếu raw PCAP và cách aggregate. Nhiều phép thử làm tiêu chí “mọi p>0.10” rất nghiêm; IPI cũng có phụ thuộc | Không chọn N=1 may mắn, không thay min bằng median, không bỏ cửa sổ xấu/đổi ngưỡng. Cần artefact Table 2 của tác giả để đối chiếu định nghĩa, hiện KS vẫn mở. [Phân tích](../results/trial/exp1_tls/comparison_20261026/README.md) |
 | So trước/sau trong một phiên và đồng hồ WSL tạo kết luận sai | **Đã kiểm:** pre còn handshake/slow-start; WSL realtime nhảy giây dù process không đứng, tên clocksource đúng vẫn chưa đủ | Kiểm clock bằng probe và monitor suốt lô, tách cohort host, giữ trial bị nhiễu. Native `tsc` đã ổn; không áp workaround WSL lên native. [Findings](findings.md), [restart](operation/restart.md) |
 

@@ -1,11 +1,358 @@
 # Phát hiện đã kiểm chứng
 
+## Reboot đổi kernel; continuation chặn đúng — 2026-11-07 22:05
+
+Sau reboot, CPU/RAM/IRQ/partition/budget/images/hostpolicy/Python/packages/
+clocksource/57sourceSHA khớp nhưngkernel7.0.0-42→7.0.0-43. Strictguard chặn
+trướctraffic;không đủgọi cùngruntime. Kernel42vẫncàisẵn;chờuserchọnboot42
+hoặclậpvalidation/cohortriêng cho43,khôngtựbỏkernelcheck.
+[Receipt](../results/official/exp1/paper_baseline_3600_20261107/resume_preflight_20261107_2205.json).
+
+Log`/var/log/apt/history.log` ghi `dist-upgrade` doUID1000 yêu cầu ngày2026-11-07
+15:26:49–15:27:58,càilinux-image-7.0.0-43-generic vànânglinux-generic42→43.
+Baseline15:39vẫnđangkernel42;rebootsauđókíchhoạtkernel43. KhôngphảikhóaCPUđổikernel.
+
+## Rootpartition+Kagglequota: đủ24,6CI đạt±1% — 2026-11-07 04:58
+
+N6paired/caseone/twosat,24/24 complete,12pairs;RTTmean/p99/request/s cả6CI95%
+nằmtrong±1%,worst0,559%. Rawintegrity/metrics/checksrecompute24khớp,62SHA/
+policy/resources/IRQ/partition/budgetpre-postđúng;khôngtimeout/guardabort/OOM/
+labswap/replyloss/DAQdrop. Cleanupstressor/containerđúng. Chọncandidatecho
+validation14rồifreshbaseline,dedicatedhostconditioncònphảikiểm. Khôngsuy
+LLC/DRAMpartition,miễnnhiễumọitải hoặcquyriêngcausalbenefit từngcontrol.
+[Raw/audit/CI/giới hạn](../results/trial/exp1/isolation_pilot_20261107/scheduler_budget_cap3600_restart_20261107/README.md).
+
+## Scheduler partition và quota Kaggle được kernel nhận — 2026-11-07
+
+Userrootapply:labpartitionroot/exclusive2–7 hợp lệ,giữbalancing;Kagglecommon
+slice CPUmax200000/100000,8–15,blockIOread/write16777216B/s,chưa capRAM.
+Agentverify16policy3,6/images/resources/CPU-RAMnoswap/IRQ/knowncoveragekhớp;
+khôngcóknownlauncheroutsidegroup. Chưađủkếtluậnhiệunăng/LLC/DRAMisolation.
+[Prelaunch](../results/trial/exp1/isolation_pilot_20261107/scheduler_budget_cap3600/prelaunch.json).
+
+## Pilot 3,6GHz đủ24 lượt; p99 one chưa đạt biên — 2026-11-07 03:13
+
+CPU/RAM/policy60SHA giữ,24/24 complete,12 cặp; raw integrity/metrics/checks
+recompute khớp. Không timeout/guardabort/OOM/labswap/replyloss/DAQdrop.
+RTTmean và request/s CI trong±1% cảhai ca; p99 one +1,237%, CI95%
+[−0,165%;+2,882%], nên chưa xác nhận ổn định theo tiêu chí đã khóa.
+Không suy nhân quả từ thermal counters, không import official hay tựretry.
+[Full audit/CI và giới hạn receipt](../results/trial/exp1/isolation_pilot_20261107/ram_cpu_lock_cap3600/README.md).
+
+## MemGuard default event sai nền tảng — 2026-11-07
+
+Đối chiếu source upstream và Intel ADL: raw0x08b0 không là memory read
+được tài liệu hóa trên P/E; trênP chọn B0/08 divider-family nhưng thiếu
+cmask1 của event được Intel mô tả. Raw0x40b0 không có mapping P/E trongmap.
+Không dùng count mặc định làm DRAM byte. Upstream Linux predicts raw4/CPU8
+reject theo PMU mask; errno kernel Ubuntu còn cần runtime probe. Init partial
+failure có đường BUG_ON NULL. Chưa nạp module, không hạ paranoid hay probe
+khi measurement chạy. [Audit primary sources/gates](analysis/exp1-memguard-pmu-compatibility-20261107.md).
+
+## RAMlock giữđúng5attempt,pilotdừngguard — 2026-11-07 02:21
+
+CPU/RAM9min=max,noswap/cap3,8GHz dướiKaggle:4complete/5attempt trên24planned;
+5th99°C>98guard,exit137/khôngtimeout. DockerOOMKilledfalse,swap/OOMlab0
+cả5.60SHA/current16policy/resources/IRQ/image/CLIđúng,4metricrecomputekhớp;
+stressor/3containerđãdừng. ParentRAMpeak≈441MiB,chưaépđến9GiB;khôngsuy
+chứngminhRAMprotectionunderallpressure. KhôngđủpairedN6/CI±1%/fullisolation.
+Sau đó user chọn3,6GHz; xem kết quả mới ở trên. Không tự nâng guard/retry.
+[Raw/audit](../results/trial/exp1/isolation_pilot_20261107/ram_cpu_lock/README.md).
+
+## MemGuard compilegate và quạt đúngmodel — 2026-11-07
+
+MemGuard upstream613be205… build7.0failin_irq/hrtimer_init. APIcompatworktree
+buildpassnhưngchưaload;PMUraw4P/Etype4/10/eventsemanticsvàNULLinitfailpath
+chưaverifyansafe,exclude_kernel1chưađếmRAMkernel. Khôngdùngcompilepassđểgọi
+modulehoạtđộng. [Audit](../results/trial/exp1/isolation_pilot_20261107/memguard/README.md).
+[Fanresearch](analysis/exp1-fan-control-tools-20261107.md):chưatìmbằngchứng
+support82S9/JMCN;Performance/native133giữ,chưađổiEC/driverfancurve.
+UserchophéppilotCPU/RAMlockdướiKaggle,vậnhànhmớikhóaprotocolriêng;
+208testspass,actualprofile/bootstrapđúng,đo24lượtchưacókếtquả.
+
+## RAMprofilemới đãapply;softwarekernel khôngđồngnghĩaRDT — 2026-11-06 21:17
+
+Userapplylockscript;readbackMemoryMin/Max=9663676416B,SwapMax0,
+CPUlock/resources/DockerNoSwap/actual16policy(cap3,8GHz)verified.3containersdừng,
+chưachạymạng,chờuserKagglexong. [Receipt](../results/trial/exp1/resource_capability_20261106/ram_profile_applied.json).
+ThiếuCAT/MBAchặnđườngRDT/pqos,khôngphủnhậnmọigiảiphápsoftware. Có
+[MemGuard](https://github.com/heechul/memguard) dùngPMUđiềutiếtbăngthông và
+[PALLOC](https://github.com/heechul/palloc) allocator/pagecoloringkernel;
+chưaverifytươngthíchmáy/kernel7.0,cầnpilot/overhead riêng,chưacài/khônghứa
+hoàntoàncáchly. KhônggọiđãhỗtrợchỉtừREADMEcôngcụ.
+
+## Máy khôngexpose CAT/MBA;RAMguard cũ chưacấmswap — 2026-11-06
+
+CPUIDuserprobe P0/E8:leaf7EBX12/15false,0xF/0x10 toàn0;kernelcóresctrl
+nhưngkhôngregisterfs/flags/interface.1NUMAnode;CPU2L1/L2chung2–3đãreserved,
+L3chung0–15. KhôngphânvùngLLC/RAMbandwidth bằngCAT/MBAtrênmáyhiệntại.
+Parentmemory.min9GiB,max/swap.max=max;DockerMemorySwap2×RAMlimit nênchưa
+cấmswap. MemoryMin khôngpreallocatepool9GiB. UsergiữDocker/tăngRAMprotection:
+codeparent9min/max+swap0,overlaypercontainernền2/6/1noswap,failfastguards.
+201testspass,actualDockercontainers recreated/stopped+verified;hostparent
+chờsudo. Khôngnetworkmeasurement/khôngđụngusertasks,khônghứamiễnnhiễu.
+[Audit/prepared](../results/trial/exp1/resource_capability_20261106/README.md).
+Nguồn:[cgroupv2](https://docs.kernel.org/admin-guide/cgroup-v2.html),
+[resctrl](https://docs.kernel.org/filesystems/resctrl.html).
+
+## Khóa CPU đúng nhưng outside-CPU không đo việc xâm nhập lab — 2026-11-06
+
+Readback hiện tại:hostsystem/user/init0–1,8–15;rcd.slice2–7;
+controller2,lab/IDS4–7,CPU3reserved,memory.min9GiB. `housekeeping_cpu_pct`
+ởHostMonitor làmeanpercpu trên10CPUlogicngoàilab;78,45% làp95củachuỗimean
+này trongactivewindow,gồmproxy/orchestration/nềnmáy,khôngCPU2–7 vàkhông
+attributionriêngKaggle. CpusetgiớihạnCPUtaskđượcchạy,khôngphânvùngcacheLLC/
+băngthôngRAM haymọinguồndùngchung. CPUngoàicaokhôngchứngminhcpusetfail.
+Ngưỡng50%/swap0 làđiềukiệnvậnhànhkhóatrước;vượtngưỡngkhôngtựchứngminh
+RTTbịsai. Cáchgọi trướcđó“lượtbịnhiễu” quá mạnh;đúnglàvi phạmenvelope,
+chưađịnhlượng ảnhhưởngnhânquả. Khôngđổi protocol hồi tố/tựretry.
+Nguồn:[cgroupv2](https://docs.kernel.org/admin-guide/cgroup-v2.html#cpuset-interface-files),
+[resctrl](https://docs.kernel.org/filesystems/resctrl.html). TạmdừngchờuserKagglexonggiữ.
+
+## FreshN8 dừng8/32 do envelope ngoài lab — 2026-11-06
+
+Lượt8outsideCPU p9578,45%>50%,swapout4KiB>0. RAMavailable≥6803MiB,
+khôngsuythiếuRAM/OOM.8workloadcomplete/0timeout/replyloss/DAQdrop;
+60SHA/policy/resources/CLI/CPUlock/metricsrecompute đúng. Khôngdo cấu hình
+trầnxung đọc sai hoặc guardabort;khôngđủN8đểchốtequivalence. Userxácnhận
+pull/auditKaggle đồngthời;khôngperprocesstraceđểquynguyênnhântuyệtđối.
+Tạmdừngchờuserbáoxong;khôngtựretry/nớicheck/ghépsample.
+[Audit/vậnhành](../results/trial/exp1/runtime_robustness_20261106/cap3800_confirmation8/README.md).
+
+## Diagnostic3,8GHz đủ12pair:mean/throughput ổn trongbiên,p99 chưa đủ — 2026-11-06
+
+Audit24selected=12pair,allnonthermalchecks/resources/images/lock/CLI/policy/
+source/metricsrecompute đúng.25rawgiữ gồm singleton;khôngpairquaboot.
+RTTmean pairedratio changeone/two −0,123/−0,268%;throughput+0,123/+0,261%;
+CI95% đều trong±1%. RTTp99 −0,490/−0,295%,CI[-1,257;+0,257]/[-1,040;+0,472]%
+chưa nằmtrọn±1%. Khônglà slowdown1,26% (CIvượtphíaâm),không thaycriteria.
+N6/2boot/proxygiới hạn;profilechưachốt,qualifiedfalse theo diagnostic.
+UserchọnfreshN8/case32lượt mộtboot,giữthreshold/guard98;khônggộpN6/retrytớiđẹp.
+[Audit/bảng/giới hạn](../results/trial/exp1/runtime_robustness_20261106/cap3800_timing_boot2/README.md).
+
+## Grid3cap khôngđạt bound;chưađịnhlượng actualtimingeffect — 2026-11-06
+
+3,8GHz cũngdừng1/24:workloadcomplete,khôngtimeout/mấtgói,CPU2counter2091ms/
+38,608s mẫuactive.60SHA/CPU-RAM/images/lock/policy đúng. Khôngcapnàođạtbound
+thermal0,1%;khôngbackgroundpair nênkhôngCI/slowdownestimate. Đây không
+chứngminh chínhcounter làmRTTsai. Userđãduyệtdiagnostic6cặp/case3,8GHz,
+guard98giữ,counterchỉrecord;trialonly/khôngautopromoteofficial.
+[Grid](../results/trial/exp1/runtime_robustness_20261106/screening_summary.json),
+[protocol/giới hạn](analysis/exp1-runtime-robustness-20261106.md).
+
+## 3,9GHz chưa đạt kiểm chịu ngoại tải — 2026-11-06
+
+Dừng1/24planned;workload đủreply/khôngtimeout/khôngmấtgói. CPU2 thermal-state
+counter2792ms/38,410s vượtbound0,1%. Source60SHA/protocol/queue khớp4GHz,
+CPU/RAM/images/policy đúng;proxy thực2,494CPUlogic. Khôngbackgroundpair,
+không suy slowdown hoặc cải thiện nhân quả từ2lượt/cap tuần tự. Tiếp3,8GHz,
+không tăngguard épđạt. Chỉ vận hànhtrial,không kết quả chính thức.
+[Audit](../results/trial/exp1/runtime_robustness_20261106/cap3900/audit.json).
+
+## 4 GHz chưa đạt kiểm chịu ngoại tải — 2026-11-06
+
+Screening dừng sớm1/24planned, không phải lỗi workload: đủ reply, không
+timeout/mất gói/DAQdrop. Proxy giao2,494CPUlogic/RSS2064,625MiB; CPU/RAM và
+60sourceSHA đúng. CPU2 thermal-state tăng5382ms/38,213s mẫu active, vượt
+bound0,1% khóa trước; không phải phần trăm mất hiệu năng. Chưa có background
+pair nên không định lượng tác động timing hoặc quy nguyên nhân riêng cho
+challenge. Guard98 không ngăn thermal-state xuất hiện. Không chốt4GHz chỉ
+từ validation14 nền nhẹ; tiếp kiểm3,9/3,8GHz. Chỉ là dữ liệu vận hành trial.
+[Audit](../results/trial/exp1/runtime_robustness_20261106/cap4000/audit.json),
+[phân tích](analysis/exp1-runtime-robustness-20261106.md).
+
+## Profile cap4GHz/guard98 đạt validation14 — 2026-11-06
+
+Audit14/14 complete,0exclusion,56sourceSHA/actualCPU-RAM/images/CLI/CPUlock/
+configuredhostpolicy đúng trước–sau. PCAP/IDS thiếu0,DAQdrop0,sender≈2000PPS,
+alert/route đúng. Baselineecho sai4replyID vàbackendmissing2;seq/satmissing2;
+giữ như methodoutcomes,không sửa core hoặc lọc để chọn runtime. Clockstepmax
+≈0,0811ms. Active thermal-state tổng0,010s/14run,loadedCPU2median4GHz,nosat
+0,4GHz làgovernoridle;không khẳng định ảnh hưởng bằng0 ở mọi điều kiện host.
+N1/case chỉvalidate đo lường;outsideCPU p95max5,91% ở batch này. Chọn profile
+chung trước freshbaseline20/cell,không nhậptrial.
+[Audit/raw/metric/giới hạn](../results/trial/exp1/cap4000_guard98_validation_20261106/README.md).
+
+## Guard95 không qua validation dù cap4GHz đúng — 2026-11-06
+
+Job14:48:07UTC+7 succeeded workflow nhưng controlledpause:0/14 complete,
+3attemptone/sat/control vượt95 tại96°C.56sourceSHA snapshot đúng;policy
+16CPU/profile/AC trước–sau khớp cap4GHz;startupallocation/CLI/CPUlock đúng.
+Không có postallocationreceipt hoặc DAQ/RTT hoàn chỉnh cho abortedattempt;
+partialCSV125/125/0 không là completedruns. Fullmonitor outsidep9544,41%
+lượt1,19,10/16,98%lượt2/3;không đủ quy nguyên nhân cho riêng hostload.
+[Audit](../results/trial/exp1/cap4000_guard95_validation_20261106/audit.json).
+Ứng viên95 chưa đủ ổn định. Chuyển98 đã nằm trong calibration,giữ cap4GHz
+vàmọi phương pháp/workload/metric,validationrootmới đang chạy. Không tăng
+trên98 hoặc coi guard98 là bảo đảm không giảm xung:guard chỉ abort;captrial
+vẫn có thermal-state nhỏ,không phải thời gian mất hiệu năng đã định lượng.
+
+## Cap4GHz: đủ điều kiện vận hành sơ bộ — 2026-11-06
+
+Audit raw6/6 complete,0guardreject;54sourceSHA vàallocation/CLI/CPUlock/profile
+khớp. Cùnganalyzer/control:RTTp99 tăng0,657/0,612%,throughput giảm0,280/0,203%
+ởone/two so uncapped;đạt giới hạn5% đã khóa. Thermal-state9,159→0,0167s và
+14,148→0,1713s/lượt;không phải slowdown được khắc phục tương ứng. Tmax91–93°C,
+CPU2median4GHz. Một outsideCPU p95=36,05% vẫn giữ;N3/case vàbatchconfounding.
+[Audit/CSV/giới hạn](../results/trial/exp1/frequency_cap_4000_20261106/README.md).
+Chọn cap4GHz/guard95 làm ứng viên,validation14 đang chạy. Runner mới kiểm
+hostpolicy tại campaignstart/pre/post,không tự chỉnh host;208testsPASS.
+
+## Helper cap: readback hội tụ trễ, sửa kiểm quá sớm — 2026-11-06
+
+User rootprobe xác nhận immediateCPU2/3max4,5GHz trong khi expected4GHz,
+sau250ms toàn bộsnapshot khớp;restore4,5GHz cũng khớp,stalesnapshot đã xóa.
+Không cóworkload. [Receipt thật](../results/trial/exp1/guard_calibration_20261106/frequency_probe.json).
+Lỗi helper là chỉ kiểm tức thì nên false-reject; chưa quy sâu cho thành phần
+kernel/firmware nào. Sửa chờ tối đa2s,fullpolicy phải khớp liên tục≥250ms;
+chỉ dung sai thời gian hội tụ của6labmaximums,fieldngoàilabmax lệch thì failngay.
+Rollback cũng chờxácnhận;không nới targetvalues.15testsPASS, regressionpattern
+CPU2/3 đãđỏ→xanh, replayfullreceipt thật pass khôngfalse rollback. Chưa có
+applythật trong lúc sửa;sauđó userđãapplythànhcông. Agentkiểmactualfullpolicy
+khớptarget,CPU/RAM/images/lock/source52SHA đúng;captrial6 đãlaunch,
+trạng thái ởhandover. Canonical90/officialN0 giữ.
+
+## Guard95/98: hoàn tất khác ảnh hưởng hiệu năng — 2026-11-06
+
+Trial12attempt tuần tự cùngallocation/profile/source52SHA:95°C complete1/6,
+reject5/6;98°C complete6/6 vàintegrity/loadchecks đúng. Guard98 đủ điều kiện
+sơ bộ của trial, chưa chốt vận hành cuối. RTTmeanone/two152,471/153,410ms;
+core thermal-state mean9,159/14,148s trên~38s, không phải mất từng đó thời gian.
+135/135cửa sổ2s có thermal-counter tăng; thiếu coolwindow cùng tải để tách
+latency penalty do riêng nhiệt. Một lượt outsideCPU p95=20,55%; không loại
+hồi tố. Canonical90 giữ, officialN0. Cần so cap4,0GHz đã được phép trênCPU2–7;
+sudo cần thao tác user, chưa áp dụng. [Audit/số liệu/giới hạn](../results/trial/exp1/guard_calibration_20261106/README.md).
+
+## Kiểm giao diện quạt Lenovo 82S9 — 2026-11-06
+
+Chỉ đọc, không thay cấu hình. IdeaPadGaming3-15IAH7/BIOSJMCN48WW(V3.11),
+platform Performance. Không có hwmon RPM/PWM hoặc firmware-attributes; WMI
+Gamezone chỉ expose profile. Legacy fan_mode trả133 ngoài ABI0/1/2/4; upstream
+store từ chối133, chưa có round-trip restore. ACPI chỉ binary0/1, không có
+performance states/finegrain/RPM. Chưa xác minh điều khiển riêng tốc độ quạt;
+không suy cur_state0 là quạt dừng. Giữ firmware tự điều khiển, không ghi thử.
+[Bằng chứng và nguồn](../results/trial/exp1/fan_capability_20261106/README.md).
+
+## Kiểm Performance ở tầng vận hành — 2026-11-06
+
+User đổi platformmodePerformance đã xácnhận sysfs trước–sau;52sourceSHA và
+actualallocation/CLI/CPUlock khớp. Loadedno-redirectcontrol đầu vẫn không
+đápứng guard,probe dừng theo protocol;chưa có lượt hoàn tất để địnhlượng lợiích
+RTT/throughput. Không suy modevôích từ1abortedcase. Chỉ operationalevidence,
+không metric/cải tiến/phần kết quả chính thức.
+[Audit](../results/trial/exp1/performance_check_20261106/audit.json).
+
+## Thermal limiting có thật trong control có tải — 2026-11-06
+
+Audit3/3complete/51SHA/actualCPUlock/CLI/raw khớp,0harnessfailure. Đo đúng
+coretemp Package id0: no-load active0event,Tmax68°C; no-redirect controls
+one/two sat,Tmax97/98°C,core thermal cumulative17,704/18,132s trên38s.
+HousekeepingCPUmean chỉ2,87/3,35%,CPU2 median≈4,1GHz. Dữ liệu hỗ trợ nhiệt
+gắn với workload ICMP,không cần redirection để xuất hiện;chưa chứng minh
+nguyên nhân duy nhất. Không loại outcome do phương pháp tự sinh tải. Không
+suy phần trăm thermal time thành giảm throughput. Đang chọn điều kiện vận hành
+qua trial; nhiệt/throttling không xuất hiện trong kết quả chính thức theo user.
+[Audit/phạm vi/công thức](../results/trial/exp1/thermal_diagnosis_20261106/README.md).
+
+## CPU lock validation: đủ artefact, nhiệt chưa đủ căn cứ — 2026-11-06
+
+14/14lượt/52snapshotSHA/allocation/lock trước–sau/CLI/raw đúng;0harnesserror,
+6/6primaryroute đúng,alert100/200 mọi flow. Tải ngoài p95max11,455%,RAM
+availablemin8215MiB,swap0. Tuy nhiên thermal counters tăng cả14lượt. Đã xác
+nhận field nhiệtCPU đọc nhầm Wi-Fi (thermal_zone10 trong boot này); số nhiệt
+cũ không chứng minh CPU mát. Hai regression test tái hiện đỏ rồi xanh sau
+chọn coretemp theo label/type. Thêm telemetry200ms; không đổi power policy.
+Chưa kết luận nguyên nhân throttling hoặc duyệt official; trial3run tiếp theo
+tách nhiệt trong workload/setup/drain và tương quan tải ngoài.
+[Audit](../results/trial/exp1/locked_runtime_validation_20261106/README.md),
+[protocol](../results/trial/exp1/thermal_diagnosis_20261106/README.md).
+
+## INFO logging góp phần đẩy baseline tới trầnCPU — 2026-11-06
+
+ABBA2cặp, source/CPU/RAM/rule/loadgiữ: INFO382/114s→WARNING38.21/38.32s
+cho250request; p99mean2798→160ms,CPU100→91.46%. Audit47snapshot/raw/CLI/
+allocation/image4/4đúng,0DAQdrop/missingID. Hiệuứngcùngchiềucảhaicặp;
+chưagọilàduynhấtmọnguyênnhân,N2CIrộng. CanonicalbaselinechưađổiINFO;
+tiếpvalidateWARNINGcóredirectđủ6ca+probe trướckhoáofficialruntime.
+[Sốliệu/giớihạn](analysis/exp1-timeout-diagnosis-20261106.md).
+
+## Timeout baseline: control có tải cũng chậm — 2026-11-06
+
+Audit3trialđúng46sourceSHA/resources/images/raw,DAQknown/drop0, đủcapture/IDS,
+actualICMP~2000PPS. No-loadbaseline250reply/1redirect~39s; no-redirectcontrols
+one/two đủ250reply/clientnhưng875/1145s,CPU~100%, thiếualert. Khôngquyngay
+chobộchuyểngiao. Phântáchlogging/capacity/runtime bằngABBAtrial,khôngtựđổi
+baseline/load/hardware. [Sốliệu vàgiảthuyết](analysis/exp1-timeout-diagnosis-20261106.md).
+
+## Screening đủ8/cell — 2026-11-05
+
+208run audit khớp source/image/allocation/raw. T giữ fingerprint; H loại repeated
+seq/execution trùng; L tiết kiệmCPU nhưng pairedp99−control chưa thấy lợi ích
+attacker. Clock giảmresidual thật, chưa quy thành khả năng giảmnhậndiện. User
+đãchốtFullTHL+Clock sau review; khôngclaim stealth tuyệt đối. Baseline
+trial córeplyID/detector/route failures, không tính thiếu redirect làstealthpass.
+[Số liệu/CI/giới hạn](analysis/exp1-module-selection-20261105.md).
+[Công thức metric chung cảbaseline](analysis/exp1-metrics-20261105.md).
+
+
+## Pilot clock-correction Exp1 — 2026-11-05
+
+Cohort6run đã audit raw/source/resource/DAQ. Clock correction giảm residual rõ
+ở echo, giảm nhỏ ở paper; không thấy lỗi app/route/repeatedseq trong pilot N=1.
+Chưa đủ chọn full hay chứng minh không hồi quy. Đưa vào screening20/cell, giữ
+full cũ/control và mọi ứng viên khác; dữ liệu lựa chọn riêng với official sau.
+[Số liệu/receipt](../results/trial/exp1/timestamp_clock_pilot_20261105/README.md).
+DAQ instrumentation mount đã hoạt động; không còn coi unknown như zero drop.
+
+
+## Module Exp1 pilot — 2026-11-05
+
+23run đã kiểm source/image/resource/coverage, không exception. T giữ fingerprint;
+H giảm execution trùng/repeated seq, chưa khác reply-ID giữa các engine cải tiến;
+L giảm CPU nhưng chưa thấy lợi ích RTT ở cùng offered load. Không gộp ba kết luận
+thành mọi module đều cải thiện deception. Baseline primary reply cố định che
+lỗi request; echo-ID lộ sai response. Timestamp còn clock offset vài ms dù
+options giữ nguyên. N=1/case, cần thực nghiệm lặp trước chọn tổ hợp.
+[Bằng chứng/giới hạn và số liệu](../results/trial/exp1/module_pilot_20261105_v2/README.md).
+DAQ stats v2 unknown do image chứa script cũ; cohort kế mount instrumentation
+script cùng profile cho mọi ứng viên, không đổi rule/image/resource.
+
+
+## Docker config Exp1 sau cleanup (2026-11-05)
+
+Nested bind `/etc/rcd/experiments` không start khi parent `/etc/rcd` readonly và
+thiếu mountpoint thật. `docker compose config` chỉ render nên không phát hiện.
+Tạo `controller/config/experiments/.gitkeep` làm mountpoint có sẵn; chạy container
+thực với baseline/full đều đọc đúng RCD_CONFIG. Không đổi image/resource/workload.
+Root module_pilot_20261105 giữ lỗi trước workload; chạy mới root `_v2`.
+
+
 Những điều đã đo hoặc thử ra, để không phải khám phá lại. Mỗi mục: hiện tượng → nguyên nhân / cách xử lý. Lựa chọn kỹ thuật kèm lý do nằm ở [deviations.md](deviations.md); chi tiết tự host LLM ở [llm-hosting.md](llm-hosting.md).
 
 Bài học thực hành, thất bại cần tránh và mức chắc chắn của nguyên nhân:
 [lessons-learned.md](lessons-learned.md).
 
 ## Mạng / controller
+
+- Pilot author-derived plaintext N=1/case: đủ reply/noRST vẫn không đủ bảo đảm
+  request backend coverage. Nối recv chunks rồi kiểm requestID ở seq thấy
+  thiếu2 ID dù PCAP client có đủ; header/window cũng đổi sau handover. Đây là
+  observation, chưa xác định nguyên nhân; không tự sửa baseline transport.
+  [Raw/kết quả](../results/trial/exp1/author_baseline_20261105/README.md).
+- Aggregate legacy Exp1 đếm attacker rows: two một run thành rounds=2. Cohort
+  mới phải dùng run_metrics.csv/aggregate_by_run.csv từ integrity analyzer,
+  không xem flow hay packet là replicate. Không sửa các kết quả lịch sử tại
+  chỗ trong phiên này; [protocol](analysis/exp1-ablation-protocol-20261105.md).
+
+- Listing1 một SID/by_dst đếm gộp hai attacker cùng victim, không giữ mốc100
+  mỗi flow; rule tách source/SID giữ by_dst khớp lịch trên cohort20/arm.
+  Đã audit PCAP/alert_seq/allocations/source hash; chỉ kết luận detector, chưa
+  kết luận redirection. [Kết quả đầy đủ](../results/trial/exp1/paper_rule_selection_20261105/README.md).
+
+- Hiệu chuẩn IDS Exp1 2026-11-05: kết thúc client rồi SIGINT tcpdump ngay có
+  thể mất đuôi capture dù đủ reply. Opt-in drain2s sau workload khôi phục đủ
+  PA và ghép alert trong pilot cùng cấu hình. Không tính thiếu capture thành
+  mất gói mạng. [Pilot và raw](../results/trial/exp1/paper_rule_selection_20261105/README.md).
 
 - OpenFlow/OVS không set được `tcp_seq/ack` → dịch trong controller (code tác giả cũng vậy).
 - Cắt handover ở thời điểm **quiescent**, hướng sự kiện từ packet-in; gói client kích hoạt cắt được replay sang honey; trong lúc cắt bỏ mọi gói backend. **Bắt tay honey phải làm lúc alert** (SYN-ACK về ~2 ms), nếu không +~4 ms trên gói 101. Lượt 1 chính thức (2026-10-22, không bão hòa): ΔRTT tại attack 1.1–2.8 ms, mọi tiêu chí của bài đạt.
@@ -41,6 +388,23 @@ Bài học thực hành, thất bại cần tránh và mức chắc chắn của
 - **Live migration VM thay CRIU (thử, 2026-10-23, `lab/exp1_tls_vm.py`, image `lab/vm/build_tls_golden.sh`):** dịch vụ trong VM Debian 12 (1 vCPU, 1 GiB) trên port victim, QEMU đích `-incoming` trên port honey, cùng MAC/đĩa; controller không đổi. Smoke mqtt: migrate 0.248 s (downtime 14 ms, 251 MB), phiên tiếp tục, không RST, tỉ lệ dữ liệu/ACK giữ nguyên (1.90 → 1.88).
 
 - Exp2 KPI#2 nhạy với tải nền trên host (2026-10-23): lượt có phân tích/vẽ chạy song song (CPU host TB 9–77 %) cho KPI#2 11.8–17.2 s; lượt sạch (CPU 3–5 %) 7.2–9.7 s. Các lần đo khác của lượt 6 cũng có CPU host 40–81 %. → Khi campaign chạy **không chạy gì nặng song song** (kể cả phân tích, script đọc file lớn); lượt bị tải chuyển vào `results/trial/*/host_load/`. `rtt_max` = KPI#2 là đúng thiết kế: ở chế độ blocking, gói của attacker chờ VM boot.
+
+## CRIU làm giảm MSS phía server — 2026-11-06
+
+Sau restore, socket giữ `mss:524` dù `advmss:1460`, `pmtu:1500`: H2 server→Attacker tụt segment 1448→524, Th −57%, −50% (B1, N=2). cwnd tính theo gói nên Th ≈ cwnd × 524 / RTT.
+**Đã xác nhận** bằng đổi MTU route giữa phiên: kernel tính lại, `mss:1348`, Th 23.3→49.6 Mbit/s. 524 khớp 536 − 12 byte timestamp; nguồn gốc 536 chưa đo trực tiếp.
+Rất có thể là nguyên nhân H2 −17…−27% chưa rõ trước đây, chưa kiểm trên raw cũ. SSH/MQTT bulk là client→server nên không thấy.
+[Chẩn đoán](../results/trial/exp1_spe/mss_diag_20261106/README.md), [B1 vs F](../results/trial/exp1_spe/f_pilot_20261106/README.md).
+
+F giữ 1448 tại Attacker dù backend private vẫn 524: relay che, không sửa.
+
+Socket restore còn phát lại dữ liệu đã cắt lại segment: B1 H2 retrans 1.38%, 0.98% (control 0.02–0.03%, F bằng control). `analyze_exp1_tls.retrans_rate` so trùng seq nên báo 0%; dùng `experiments/exp1_spe/wire.py` đếm theo dải byte.
+
+KS trên IPI có thể không thấy các lỗi này: B1 H2 r1 D=0.012 dù Th −57%, vì packet rate gần như không đổi. Phải đọc KS cùng Th, segment và retrans.
+
+## Nội dung honey trong phiên mã hóa — 2026-11-06
+
+Bind-mount file honey cùng kích thước đè `blob.bin` trong mount namespace của honey lúc setup: CRIU restore thành công, nginx đọc nội dung honey qua cùng đường dẫn, phiên TLS/H2 không đứt, không thêm thời gian handover. Sau handover 0 response thật so với 888–896 khi không có D (N=2, H2). [Pilot D](../results/trial/exp1_spe/d_pilot_20261106/README.md).
 
 ## TLS native — các nguyên nhân đã tách
 

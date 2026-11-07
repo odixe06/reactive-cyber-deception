@@ -4,6 +4,11 @@ Mỗi dòng: chỗ bài bỏ ngỏ hoặc không làm được → lựa chọn 
 
 ## Mạng / redirection
 
+RuntimeExp1chuẩn2026-11-06: userchốtRyuCLI`--default-log-level30`(WARNING)
+chungbaseline/full/3ablation/control sauINFOloggingtrial vàvalidation14run.
+SourceauthorTCPgiữSHA;khácdefaultINFOrepo,bàikhôngnêuverbosity. Khôngthêm
+modulephươngpháp/khôngnhậncônglogfixchoT*/H/L. [Bằngchứng](analysis/exp1-timeout-diagnosis-20261106.md).
+
 | # | Bài | Rebuild | Lý do |
 |---|---|---|---|
 | N1 | "OpenFlow rule áp seq offset" | Dịch seq/ack/TSval/SACK/window **trong controller** (packet-in/out) | OF1.3/OVS không có set_field cho tcp_seq/ack; code tác giả cũng làm vậy |
@@ -28,6 +33,7 @@ Mỗi dòng: chỗ bài bỏ ngỏ hoặc không làm được → lựa chọn 
 | N20 | §4.2.3 chỉ nói rewrite L3/L4, không mô tả chuyển trạng thái mã hóa | **Trial:** TCP relay `socat` cố định + private TCP/OVS switch `s2`; CRIU chuyển backend dịch vụ/khóa/TLS, socket TCP public giữ nguyên; controller không giữ gói public | Tách kernel TCP mà attacker nhìn thấy khỏi fingerprint TCP_REPAIR. Đây là kiến trúc proxy thêm ngoài bài; TLS không giải mã tại relay. [Trial và kiểm honey thực sự nhận traffic](../results/trial/exp1_tls/tcp_proxy_20261025/README.md) |
 | N21 | Table 2 không công bố HTTP/2 concurrency/object size/shaper | **Trial:** `h2load -c 1 -m 4`, response 256 KiB, TBF return path giữ netem 150 ms; tách khỏi proxy `m=1` | `m=1` có giới hạn response/RTT ~14 Mbit/s, TBF attacker cũ không shape trực tiếp download. [Trial](../results/trial/exp1_tls/duplex_multiplex_20261025/README.md); giữ nguyên phép đo KS/throughput |
 | N22 | Rule forwarding cụ thể và cấu hình host không công bố | **Trial riêng:** OVS public flow + IDS mirror trên frontend cố định; thêm nhánh 16 stream, fq pacing hoặc CPU affinity; MQTT dùng binary copy cùng phiên bản dưới profile container tương thích CRIU | Tách bottleneck packet-in, BDP, burst, scheduler và AppArmor. Mỗi nhánh giữ matched/repeat control; không đổi ngưỡng/KS. [Tổng hợp và giới hạn](../results/trial/exp1_tls/comparison_20261026/README.md); chưa promote TLS |
+| N23 | §4.2.3 mô tả seq offset L3/L4, không mô tả chuyển trạng thái ứng dụng/khóa | **B1 (`exp1_spe`):** Snort MIGRATE gói 100 → controller giữ gói → CRIU dump/restore cây dịch vụ trong netns qua đường `migrate` của engine rebuild; không dùng author TCP core, thay VM N17 | Redirect literal làm gãy tầng ứng dụng nên không đo được hậu handover; user chốt B1 2026-11-06. Chung tài nguyên `experiments/exp1/compose.common.yaml`, WARNING30 |
 
 Các trial tiếp26/10: [KS definition/precision audit](../results/trial/exp1_tls/ks_definition_audit_20261026/README.md),
 [netem serialization](../results/trial/exp1_tls/netem_serialization_20261026/README.md),

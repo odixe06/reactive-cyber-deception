@@ -1,5 +1,16 @@
 # Rà soát độ trung thành với bài báo (2026-10-21)
 
+Thiết kế baseline Exp1 không mã hóa mới 2026-11-05 ưu tiên bài khi xung đột:
+[nguồn từng cấu hình và lớp bao source tác giả](analysis/exp1-baseline-reconstruction-20261105.md).
+Chọn rule separate sau20/arm; chưa có kết quả baseline redirection mới. Các
+bảng lịch sử bên dưới mô tả rebuild cũ, không mặc định là baseline mới này.
+
+RuntimeExp1đãchốt2026-11-06: **⚙️RyuWARNING30** thaydefaultINFOcủarepo,
+theouserchọnsaucontrolledloggingtrial+14runđủ6ca/probe. Cùngbaseline/full/
+3ablation/control; TCPcoreauthornguyênSHA,khôngthayrule/load/hardware/metric.
+Đâylàsettingngoàithôngsốbàicôngbố,khônggọilàdefaultinvocationnguyênrepo.
+[Evidence/quyếtđịnh](analysis/exp1-timeout-diagnosis-20261106.md).
+
 Phạm vi: bảng gốc ghi baseline và các việc sửa tại thời điểm rà soát. Từ
 2026-10-25, user cho phép thử kỹ thuật ngoài bài; [quyết định hiện hành](decisions.md)
 và [bản đồ trial](results-trial.md) phân biệt baseline, cải tiến và official.
@@ -42,7 +53,7 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 |---|---|---|---|
 | SSH-in-TLS (stunnel), HTTP/2 (nginx), MQTT; alert gói 100 | §4.2.3 | đúng các công cụ này | ✅ |
 | RTT, throughput, retrans, KS mỗi 500 IPI | §4.2.3 | có, so với lần đối chứng | ⚙️ bài không nói mẫu pre/post và cặp KS → deviations N14 |
-| Phiên ứng dụng tiếp tục trên honey | bài khẳng định, **không mô tả cơ chế** (honey là instance khác thì không có khóa phiên) | live migration VM (QEMU/KVM) | ⚙️ cơ chế ngoài bài, báo cáo ghi rõ (deviations N17). CRIU (2026-10-21) đổi sang VM 2026-10-23: CRIU làm h2 −27 % throughput |
+| Phiên ứng dụng tiếp tục trên honey | bài mô tả seq offset L3/L4, **không mô tả chuyển trạng thái ứng dụng/khóa** (honey là instance khác thì không có khóa phiên) | B1 (`exp1_spe`, 2026-11-06): redirect + CRIU trực tiếp trong netns qua đường `migrate` của engine rebuild; VM N17 chỉ còn là trial cũ | ⚙️ cơ chế ngoài bài, báo cáo ghi rõ; B1 không dùng author TCP core. CRIU làm segment H2 tụt 1448→524 ([findings](findings.md)) |
 | Băng thông ~9.9 / 51 / 1.2 Mbit/s | Table 2, không nói cách đạt | tbf 10 / 52 / 10 Mbit/s | ⚙️ |
 
 ## Exp2 — Redirection + copy on-demand (§4.3, Fig. 5)

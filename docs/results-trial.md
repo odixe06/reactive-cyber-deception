@@ -48,6 +48,7 @@ quyết định. Chỉ phương án được kiểm và lựa chọn mới đưa
   [mask chờ ISO + repack](../results/trial/exp2/no_honeydata_wait_20261025/README.md),
   [control repack](../results/trial/exp2/repack_control_20261026/README.md).
   Phương án thứ hai đã chọn sau 3 cặp full; số liệu tại [results.md](results.md).
+- **Exp1 mã hóa dựng lại (2026-11-06):** [F vs B1](../results/trial/exp1_spe/f_pilot_20261106/README.md), [chẩn đoán 524](../results/trial/exp1_spe/mss_diag_20261106/README.md), [Pilot D](../results/trial/exp1_spe/d_pilot_20261106/README.md). N=2, chưa official.
 - **TLS:** [bảng tổng hợp mọi phương án](../results/trial/exp1_tls/comparison_20261026/README.md)
   gồm VM, proxy/CRIU, multiplex/duplex, OVS 4/16 stream, MQTT compatibility,
   FQ pacing, CPU affinity. Đã đo 1 redirect + 2 control/cấu hình; tốt nhất H2

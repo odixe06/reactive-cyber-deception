@@ -1,5 +1,671 @@
 # Nhật ký phiên
 
+## 2026-11-07T22:21:54.748253+07:00 — reset raw kernel42, gọn context và checkpoint GitHub
+
+User authorize xóa raw campaignhiện tại, gọncontext/docs,pushtrướcbaseline.
+Xóa đúngbaseline/controls:10765files/55345287bytes. Trước xóa export193metrics,
+fileinventorySHA;57frozenSHA/manifest/log/receipts giữ,trialkhác nguyên vẹn.
+CONTEXT12dòng,bàngiao47dòng,runbook97dòng;loạiquyếtđịnhvậnhànhđãthaythế,
+giữevidence/lịchsử trongfindings/sessionlog. Registryrawdeleted,Nnew0,
+khôngcontinuationkernel42. Kernel43 cầnvalidationtrước fresh280.
+268activetestspass,24Composeconfigspass,linkcheckngữcảnhhiệnhànhpass;614stagedblobs
+secretpatternscan0match. VersionCONTEXT/instructions/
+skillsproject vàsource/config/docs/provenance,khôngenv/credentials/cache/rawbulk.
+Archivekhôngđọc/index;oldtrackedscriptđãmove/deletegiữtrongGithistory.
+Checkpointtrênmain,remotephảikhớpHEADtrước bất kỳ đo mới. [Bàn giao](handover.md).
+
+## 2026-11-07T22:10:54.861186+07:00 — xác nhận kernelupdate; chờchốtscopebaseline reset
+
+Aptlogdist-upgrade15:26–15:27ngày2026-11-07 cài43;bootmớikíchhoạt43.
+Userđềcậpxóa/chạylạibaseline;inventoryroot193finalized+1pending,81MiB.
+Đãhỏi xóachỉrawbaseline/controls(giữprovenance/trial)haygiữraw/newrootN0,
+trênkernel43cầnvalidationtrướcfresh280. Chưaxóa/chưalaunch.
+[Bàn giao](handover.md).
+
+## 2026-11-07T22:08:14.084947+07:00 — hướng dẫn boot kernel baseline
+
+Usermuốnđúngcấuhìnhtrước. MáyUEFI,GRUBhidden/timeout0;kernel42vẫncài.
+Hướngdẫnreboot/Esc/Advancedoptions/chọn42khôngrecovery,verifyuname,
+áp lại5lệnhkhóa.Chưatraffic/khôngđổibootdefault;grub.cfgrootonlysudocầnuser.
+[Bàn giao](handover.md).
+
+## 2026-11-07T22:05:47.761745+07:00 — user reboot/khóa, continuation bịkernelguard chặn
+
+User áp5lệnhsudo thànhcông. ReadbackCPU/RAM/IRQ/rootpartition/budget/images/
+16policy đúng;Python/packages/clocksource/57sourceSHAkhớp. Kernel42→43,
+strictcontinuationrejectkernel;khôngtraffic/khônglaunch/3containerđãdừng.
+Kernel42vẫncàisẵn. Đãhỏiuserboot42tiếp13blocks hoặcgiữ43lậpcohortriêng;
+khôngnớiguardhoặctrộnbootkernel. [Bàn giao](handover.md).
+
+## 2026-11-07T20:04:49.013366+07:00 — user yêu cầu pause để tắt máy
+
+Cancel `rcd-exp1-baseline3600-official-20261107-1539` hiệu lực20:04:04;controllerescalateSIGKILL,
+explicitdockerstop3verifiedRunningfalse/OOMfalse,khôngmeasurementprocess.
+193finalized,13completeblocks=182balanced;block14có11finalized+1pendingrawmeta
+thiếuoutcome/integrity/study/backgroundafter.57snapshot+activeSHAverified.
+Giữraw/log,saveowner_pause_audit,registry/docs/handover;khôngautoresume.
+Chờuserbắtđầulại,khóasau reboot,newrootcontinuechỉcompatiblecompleteblocks.
+[Bàn giao](handover.md).
+
+## 2026-11-07T15:40:13.091603+07:00 — launch officialbaseline3,6GHz sau reboot
+
+User xác nhận đã khóa và chọn stopfirstoperational/harness, giữ methodoutcomes.
+ActualCPU/RAM/IRQ/rootpartition/budget/images/16policyverified;79testsPASS.
+Thêm runnerstopflag+official-onlypipeline, cleanup bắt lỗi; giữ scientificsettings.
+Prelaunch/snapshot57SHA verified; launch `rcd-exp1-baseline3600-official-20261107-1539`
+PID30474,queue,taskset8–15/inhibit; statusrunningverify1lần.
+Fresh280/rootpaper_baseline_3600_20261107,khôngrepeat14/24,khôngimporttrial.
+Long-jobs chờ local; anomaly dừng không retry/relaunch. [Bàn giao](handover.md).
+
+## 2026-11-07 15:35 UTC+7 — đọc context, preflight baseline sau reboot
+
+User yêu cầu officialbaseline cấu hình khóa qua long-jobs, dừng bất thường.
+Đọc context/handover/decisions/lessons/findings/protocol/source/receipt liên quan.
+Recheck14validation đủ, frozenSHA nguyên vẹn; active3diff chỉ bỏ emptygroupgate/
+metadata. Runtime Python/kernel/packages/clocksource khớp;47testsPASS.
+Chưa launch: Docker chưa bật, /runlocks mất, sudo cần user nhập mật khẩu.
+Đã gửi5lệnhsetup và hỏi stop phạm vi operational/harness hay cả methodoutcomes;
+runner cũ retry3 nên cần chốt trước run. [Bàn giao](handover.md).
+
+## 2026-11-07 13:00 — userpauseđểtắtmáy; sửa incorrectKagglewait
+
+Cancelledbaselinepipeline12:58:57,explicitdockerstop3containersverified.
+Isolation24đãxong,validation14/14auditreceiptđủ,official0/chưamanifest.
+PipelineđãchờnonemptyKagglegroupnhiềugiờ. UserxácnhậnKaggleđãxong;agentnhầm
+processpresencevớiunfinishedwork,đãnhậnlỗi. Bỏloopemptygroup vàstrictflag,
+giữCPU/RAM/IRQ/partition/budgetguards,42testsPASS;khôngrestarttask.
+Source/rawoldfreeze giữ,pauseaudit/registry/handoversaved;usercóthểtắtmáy.
+[Bàn giao](handover.md).
+
+## 2026-11-07 05:01 — isolation24 đạtCI,auditxong;launchbaselinepipeline
+
+Jobisolationrestart kếtthúc04:57:22;24/24,12pairs,6CI95%±1%đạt,worst0,559%.
+Recompute24rawkhớp;62SHA/cpu-ram/irq/rootpartition/budget/knowncoverageđúng,
+0timeout/guard/OOM/labswap/replyloss/DAQdrop,cleanupđúng. Recordonlythermal23
+khôngblocking,reportqualifiedfalsevìdiagnostic,nosuperclaim. Ownerđãauthorize
+baseline sauisolation;Kagglelocalgroupvẫnpop1. Chuẩnpipelinevalidation14trước,
+đợiKagglegrouprỗngtrướcofficial280,strictquietguardcampaingstart/pre/post;
+100relatedtestspass. Launch `rcd-exp1-baseline3600-pipeline-20261107`,PID154424,
+deliveryqueue,trialrootbaseline_runtime_validation_3600_20261107,officialroot
+paper_baseline_3600_20261107 đăngkýpreparedN0,khôngimporttrial. [Bàn giao](handover.md).
+
+## 2026-11-07 04:14 — owner làm rõ isolation trước baseline; restart24fresh
+
+Useryêucầubaselinekhi máyriêngvàbáorảnh;agentcancelpilotđểchuyển04:07:47,
+explicitdockerstopcleanup,3finalized+1rawunfinalized giữ,source snapshot62đúng,
+reportincomplete/noCI. GroupKagglevẫnIO22MiB/15s,CPU0,006core;nêufact/hỏiwait.
+Userlàmrõ **isolationtrước** nênchưabaseline. Chuẩnbịbaselineguardresourceprofile/
+pipelinevalidation14→official280,nocorerulemetricchange;98relatedtestsPASS.
+Canonicalmax6labgiờ3600(cùngactualtrước),baselineproto trạngtháipreparedpending.
+Launch `rcd-exp1-isolation-locked-restart-20261107`,PID105793,deliveryqueue,
+24fresh/N6pair/case,cùngprotocol/CI±1%/hardware,noimports. Khôngsourceedit khiđo.
+[Bàn giao](handover.md).
+
+## 2026-11-07 04:02 — userapply thànhcông, launchpartition-budgetpilot
+
+Userrootapply2helpers;readback04:01:43 đầyđủ partitionroot/exclusive2–7,
+Kagglecommon200%CPU/E8–15/16MiB/s mỗi chiềuIO,knowncoverageđủ;16policy/
+CPU-RAM/IRQ/images/sourceđúng. Launch `rcd-exp1-partition-budget-cap3600-20261107`,
+PID96810,deliveryqueue,24fresh/N6/case,samescenario/metrics/CI±1%/guard98.
+Successpatternchỉfull24JSON,khôngconditionalphase-complete. Officialpaused,
+khôngPMU/perf/sourceedit/budgetchangesđođangchạy. [Bàn giao](handover.md).
+
+## 2026-11-07 — chuẩn bị phương án scheduler partition + cap Kaggle
+
+User yêu cầu thử cách khác; cho CPU/I/O cap nhómKagglelocal. Researchprimary
+xácnhậnrootpartitiongiữbalancing,isolatedcầnpinning;systemd259khôngnative
+CPUSetPartition. Chuẩn bị2helpersrootapply/undo,PIDFDscope+dùngslicequota
+chung200%/E8–15/16MiB/s mỗi chiềuIO,noRAMcap,noStopUnit. Known parent
+run_y50_transfer.py+wrappers/children,khôngIDE/session. Read-onlyplans/introspect
+và127testspass;chưahostapply/chưatrialmới. Workerfreeze/guardpartitionbudget,
+separateCPUlockbefore receipt+2helpersSHA;freshprotocol24/N6/±1%/guard98.
+Đãhỏiuserchạy2lệnhsudo;khôngbypasspassword. [Bàn giao](handover.md).
+
+## 2026-11-07 03:13 — audit pilot3,6GHz hoàn tất
+
+Jobcap3600 kết thúc03:11:04,24/24 complete,12 cặp.60SHA và16policy/resources/
+images/CPU-RAMnoswap đúng;raw24 integrity/metrics/checks recompute khớp;
+khôngtimeout/guard/OOM/labswap/DAQdrop. CI p99 one vượt±1%, cácmetrickhácđạt;
+chưa chốt profile, giữtrial/officialpaused,khôngautorerun. StressorPID/container
+đãdừng. Ghi hạn chế cpu_lock pre receipt bịoverwrite; chưa sửa frozen source.
+ResearchPMU đãxong,index note; defaultMemGuardevent khôngmatchADL,initfailpath
+cầnfix;khôngprobe/load/đổiquạt/sysctl/Kaggle. [Bàn giao](handover.md).
+
+## 2026-11-07 02:30 — launchpilot3,6GHz;userhỏicôngcụRAM/cache/bw
+
+Userretarget3600 thànhcông,prelaunch16policy/resources/IRQ/CPU-RAM9noswap
+verified,211testspass. Launch `rcd-exp1-isolation-cap3600-20261107`,PID33347,
+deliveryqueue,24planned,source60SHAfresh/cáckhácgiữ. Khitraođổivẫntạodoc
+handovervàlaunchtheoauthđãcó. Userhỏicôngcụ:dùngcgroupsRAMđãthật,MemGuard
+cònPMU/initgate. Giao1researchagent chỉđọctìmIntelPMUhybrid/defaultIDs,
+khôngbuild/perf/benchmark/moduleloadtronglúcpilot. [Bàn giao](handover.md).
+
+## 2026-11-07 — userchọn3,6GHz;chuẩnbịretarget
+
+Thêm3600vàohelper/runner/isolationcandidates;oldtimingprotocolgiữ3800gate.
+211testsPASS,read-onlyplan6labmax3800→3600,containerstopped/rootstatecòn.
+Đãhỏiuserchạyretarget3600bằngsudo,actualvẫn3800,chưađo. Fresh24plannguồn
+ram_cpu_lock_cap3600,sameCPU-RAM/guard/workload/metrics/Kagglebackground.
+[Bàn giao](handover.md).
+
+## 2026-11-07 02:23 — auditpilotRAMlock controlledstop
+
+Jobworkflowexit0 nhưngcandidatefailed_guard,4complete/5attempt trên24planned;
+r5two/r2/challenge99>98,137khôngtimeout/OOM. Swap/OOMlab0cả5,60SHA/policy/
+CPU-RAM/IRQ/image/CLIđúng,4metricrecomputekhớp. Peakparent≈441MiB,chưatest
+đến9GiB. CleanupPID/3containersđúng,reportincomplete/khôngN6CI. Đãhỏiuser
+thử3,6GHz(đềxuất)hoặcgiữ3,8làmmát;chưachọn/chưađổicodepresets/chưađổicap.
+Khôngtựretry/nângguard/nhậpofficial. [Bàn giao](handover.md).
+
+## 2026-11-07 02:14 — pilotCPU/RAMlockdướiKaggle + quạt/toolaudit
+
+UserchophéptrialdướiKaggle;máyreboot,Dockeroff/lockmất/cap4,5. Userbootstrap
+thànhcông sau lỗiCLIxuốngdòng;actualCPU/RAM9noswap/16policy3,8/imagesđúng.
+MemGuardgốccompilefail,APIcompatbuildpass,chưanạpvìPMU/failpathgates.
+Researchskilldelegate1agentread-onlyquạt:khôngverified82S9/JMCN,giữPerformance,
+khôngEC/driverwrite. Thêmprotocolisolation:hostCPU/swaprecord,labNoSwap/OOM
+blocking;208testsPASS,core/stressor/metricgiữ. Launch
+`rcd-exp1-isolation-ramlock-20261107`,PID18111,deliveryqueue,24planned.
+KhácprotocolN8cũ,khôngretrofit/importofficial. [Bàn giao](handover.md).
+
+## 2026-11-06 21:17 — RAMapplyverified,giảithíchcôngcụsoftware
+
+Userchạylockscript,parentMemoryMin/Max9GiB+SwapMax0verified,cùngDocker
+2/6/1NoSwap/CPUlock/16policy3,8.3containersdừng,khôngchạymạng/chờKaggle.
+Giảithíchpqos/resctrl cầnRDT;MemGuard/PALLOCsoftwarekernelcóthật nhưng
+chưaverifyhybrid/kernel7.0,khôngtựcài hoặcđổicampaign. Nguồnprimarylưu
+capabilityREADME;đây làgiảithíchkhảnăng,khôngquyếtđịnhpilotmới.
+[Bàn giao](handover.md).
+
+## 2026-11-06 — audit tài nguyên, tăngbảovệRAMtheouser
+
+Read-onlyCPUIDP/E choRDT/CAT/MBA khôngexpose,L3chungall16/1NUMA. MemoryMin9
+khôngreservephysical;parentmax/swapmaxcònmax,DockerSwap2×RAMcaps. Userchọn
+giữDocker,tăngRAMprotection. Patchparentmin/max9swap0+overlaymemswap=RAM,
+root/stoppedguard/readback/unlock;cpu_lock/resourcesfailfast. Bashsyntaxvà
+201testspass (2fixtureMemorySwapcũđãcậpnhật). Dockercomposemerge kiểmđúng;
+create--no-build3stoppedcontainers,pinnedIDs/RAM/swapđúng,khôngtraffic.
+Hostparentchưaapply;đãyêucầuuser `sudo bash scripts/lock_cpus.sh`. Vẫnchờ
+userKagglexongtrướcmọiđo;khôngVM/hostRAMcap/đụngKaggletasks.
+[Bàn giao](handover.md),[audit](../../results/trial/exp1/resource_capability_20261106/README.md).
+
+## 2026-11-06 — làm rõ khóaCPU và ngưỡngngoạitải
+
+UserhỏiCPUđãkhóa thìcôngviệckhác dùnglabCPUđược không. ReadbackCPUset đúng;
+78,45%đo10CPUlogicngoàilab,gồmproxy+nền,khôngchứngminhxâmnhậplabCPU hoặc
+RTTbịsai. Ghi rõ“lượtbịnhiễu”trướcđóquámạnh;viphạmenvelope,chưacausalimpact.
+Cache/RAMbandwidth/sharedplatformcònchung. Khôngđổicheck/launch,tiếptụcchờ
+userbáoKaggleđãxong. [Findings](../findings.md).
+
+## 2026-11-06 20:53 — N8 dừng8/32;chờuserxongKaggle
+
+JobN8workflowexit0 nhưngcandidatefailoperational,lượt8outsidep9578,45%/50,
+swapout4096B>0.8workloadscomplete,0timeout/loss;60SHA/resources/policy/CLI/
+lock/metricsrecompute đúng;khôngguardabort. KhôngsuythiếuRAM (available6803MiB)
+hoặcfrequencyfail. Userxácnhậnpull/auditKaggle,sẽbáoxongđểtiếp;paused,
+khôngrerun/đổicheck/canthiệpKaggletasks. Raw8giữ/reportincomplete,cleanup
+PID/3containers đúng. Khiuserresume cầnpreflightnền+freshconfirmationroot,
+khônggộp8cũ. [Bàn giao](handover.md).
+
+## 2026-11-06 20:37 — auditN6 đủ12pair;userchọnfreshN8
+
+Boot2jobxong20:33:01,6/6mới+9paircũ=24selected/12pair,25rawgiữ.
+Auditrecompute24metrics đúng,quality/resources/CLI/lock/policy/hashđúng,
+stressor/containersdừng. MeanRTT/throughputCI±1%pass;p99CI còn vượtbiênphíaâm,
+khônglàslowdown%. Userchọnfresh8pair/case32lượt mộtboot,guard98/±1%giữ,
+khôngimportN6 hoặcrepeatđạt. Thêmprotocolconfirmation+flag/reportN;32testspass.
+Prelaunchđúng;launch `rcd-exp1-timing-confirm8-cap3800-20261106`,PID22641,
+deliveryqueue. Officialpaused/profilepending. [Bàn giao](handover.md).
+
+## 2026-11-06 20:23 — tiếp tục diagnostic sau reboot
+
+Userresume; bootmới d5d2284d… Dockerchạy nhưngCPUlockmất/cap4,5. Userchạy
+lock_cpus.sh+apply3800; readback16policy/resources/images/lock đúng. IRQfixed18,
+recordkhácboot. Thêmcontinuationfreshroot giữ9paircũ,6lượtmới đủ3pair,không
+pair singleton qua boot; parentSHA/sourcefreeze.27targetedtestspass.
+Launch `rcd-exp1-timing-cap3800-boot2-20261106`,supervisorPID9407,deliveryqueue.
+Officialvẫnpaused;chưachốtprofile. [Bàn giao](handover.md).
+
+## 2026-11-06 17:38 — dừng ngay để user tắt máy
+
+Userđổi yêu cầu sangdừngngay/tiếpsaumởmáy. Canceljobdiagnosticqua longjobs,
+SIGTERM17:37:38;worker/stressor hết,explicitdockerstop3 vàverifydừng.
+Audit19/24finalized=9pairđủ+singletontwo/r5challenge;attempt20background
+chưa rawrun.60SHAđúng,nonthermalchecksallpass. Reportincomplete/qualifiedfalse,
+khôngCIcuối. Raw/sourcegiữ,paused. Bàn giao3paircònphải đo đủtrongbootmới
+(two/r5,one/r6,two/r6),khôngghépsingletonqua2boot;runnerchưaresume,chưa
+implementcontinuation. Docker/CPUlock/apply3800manualsaureboot,profilepending.
+Khôngjobmới/khôngshutdownmáythayuser.
+[Bàn giao](handover.md),[audit](../../results/trial/exp1/runtime_robustness_20261106/cap3800_timing/pause_audit.json).
+
+## 2026-11-06 — user yêu cầu dừng sau diagnostic hiện tại
+
+Để `rcd-exp1-timing-cap3800-20261106` hoàn tất,audit/tổnghợp rồi tạm dừng
+cho user tắt máy. Khônglaunchmeasurementtiếp hoặc restartofficial. Chưa
+báo antoànshutdown khi job cònchạy;callback xácnhậncleanup vàghi bàn giao.
+[Bàn giao](handover.md).
+
+## 2026-11-06 — auditgrid;launchdiagnostic timing3,8GHz theo user
+
+3,8screen1/24failthermalbound,counter2091ms/38,608s;workloadcomplete,
+60SHA/policy/resources/proxyđúng,11PID/3containersdừng. Gridkhôngprofileđạt,
+khôngpairedtiming. Userchọn6cặp/case tại3,8GHz,guard98giữ,counterrecordonly,
+khôngautopromoteofficial. Thêmprotocolriêng+workerflag+reportdiagnostic;
+25targetedtestspass (17helper+8robustness). Prelaunch3,8GHz/lock/images đúng,
+measurementcore/stressor khôngđổi. Launch`rcd-exp1-timing-cap3800-20261106`,
+PID285552,deliveryqueue,24planned. Officialpaused/rawgiữ.
+[Bàn giao](handover.md).
+
+## 2026-11-06 — launch kiểm định3,8GHz
+
+Userretarget3800 thành công. Prelaunch16policy/resources/images/lock đúng,
+60sourceSHA khớp4GHz,stack/processđo idle. Launchjob
+`rcd-exp1-robustness-cap3800-20261106`,supervisorPID282287,deliveryqueue,
+24planned cùngprotocol/queue/guard98. Officialpaused/rawgiữ;không thay
+source/method hoặc test song song trongphase.
+[Bàn giao](handover.md).
+
+## 2026-11-06 — audit3,9GHz, chờ3,8GHz
+
+Job kết thúc16:41:02UTC+7;candidatefailoperational,dừng1/24. Workload hoàn tất,
+khôngtimeout/mấtgói;CPU2 counter2792ms/38,410s vượtbound,không slowdown%.
+60SHA/design/queue đúng,policy/resources/images/lock khớp. Proxy2,494cores,
+RAM/swap đủ.11PID và3containers dừng. Đã yêu cầu userroot retarget3800;
+khôngjobđo tiếp,official vẫnpaused/rawgiữ.
+[Bàn giao](handover.md).
+
+## 2026-11-06 — launch kiểm định3,9GHz
+
+Userretarget3900 thành công. Prelaunch16policy/resources/images/CPUlock đúng,
+60sourceSHA khớp4GHz,stack/processđo idle. Launchjob
+`rcd-exp1-robustness-cap3900-20261106`,supervisorPID276951,deliveryqueue,
+24planned,cùngprotocol/queue. Entrypointskill khôngexecutable nên gọi bằngbash,
+không thay permission hoặc experiment. Official vẫnpaused;raw giữ nguyên.
+[Bàn giao](handover.md).
+
+## 2026-11-06 — xác minh callback hủy baseline
+
+Thông báo hủy đến sau audit trước; state xác nhận SIGTERM theo user lúc
+15:59:39UTC+7. Đếm lại raw:30observations hoàn tất;block1/2 đủ14mỗi,
+block3 có2;1run dở thiếuoutcome/integrity. Không campaign_receipt cuối.
+Ba container dừng;không resume hoặc sửa raw. Tiếp tục chờ output user
+retarget3900 để kiểm định tài nguyên.
+[Receipt](baseline-fixed-cancel-verification-20261106.json).
+
+## 2026-11-06 — audit kiểm chịu ngoại tải4GHz
+
+Job kết thúc16:29:47; workflow succeeded nhưng candidate không đạt, dừng1/24.
+Workload đủreply, khôngtimeout/mấtgói;CPU2 counter5382ms/38,213s vượt bound.
+Không là slowdown%; chưa có backgroundpair.60SHA/policy đúng, proxy2,494cores/
+2064,625MiB.11PID và3containers đã dừng. Đã yêu cầu userroot retarget3900,
+chờ output; không job đo tiếp. Raw official giữpaused.
+[Findings](../findings.md), [bàn giao](handover.md).
+
+## 2026-11-06 — userpauseofficial,kiểmchịungoạitải
+
+Userchọnpause vàenvelopebrowser+IDE nhẹ/vừa. Canceljobbaseline230227 qua
+longjobs,SIGTERM15:59:39,stop3containers. Raw30finalized/2block28balanced/
+1pendingmeta giữ. Khôngreuse/reclassifyxóa vội. Thừa nhận4GHz chưa kiểmoutside
+nên launchofficialquásớm. Khóaprotocol3cap/24runmỗi/pairedCI±1%+operationalbounds.
+ProxyCPU25%mỗi10hostCPUs+RAM2GiB. Preflight1Eventsignaldeadlock,V2healthcheck
+shutdownrace;sửaRawValue/stopflag,V3pass2,486CPUcores/RSS2065MiB/exit0/cleanup
+0,264s.21targetedtestspass;không dữliệumeasurementbịtrộnpreflight.
+Launch`rcd-exp1-robustness-cap4000-20261106`,PID273450,deliveryqueue. Retarget
+3900/3800helperatomic+rollback đãtest,cầnuserroot khi đếnpha sau.
+[Bàn giao](handover.md).
+
+## 2026-11-06 — validation98 đạt14,launch freshofficialbaseline
+
+Validation98job15:10:51,rawaudit14/14complete,0exclusion,56SHA/fullpolicy/
+resources/CLI/lock đúng,PCAP/IDS/DAQdrop0,alert/route đúng. Baselineprobe sai
+4replyID/backendmissing2,seq/satmissing2 giữmethodoutcomes. Active thermal-
+state0,010s/14run khônglàcausalperformance-loss. Freeze cap4GHz/guard98 cùng
+mọiarm. Freshrootpaper_baseline_fixed_20261106,20block/280run,khôngimporttrial.
+Livepreflightsource/resources/policy/images/lockpass,systemdinhibitprobe pass.
+Launch`rcd-exp1-baseline-fixed-20261106`,PID230227,deliveryqueue;registry/official
+index cậpnhật. Wrappermarkerfullcompletehoặcpause,callbackphảiauditactualN.
+[Bàn giao](handover.md).
+
+## 2026-11-06 — guard95 controlledpause,launchguard98
+
+Job95 succeededworkflow14:48:07 nhưng0/14complete,3attemptchạm96>95.
+Audit56snapshotSHA/policy16CPUpre-post/startupallocation/CLI/CPUlock đúng;
+khôngtimeout,partial125/125/0rows,không đủDAQ/completedRTT. Khôngquy riêng
+chohostload (fullmonitorp9544,41/19,10/16,98%). Candidate95khôngvalidated.
+Đổi98 trongphạmviđãủyquyền,cap4GHz/cácphươngpháp/workload/metricsgiữ.
+Launch`rcd-exp1-cap4000-guard98-validation-20261106`,PID212264,deliveryqueue.
+User hỏi98giảmxungkhông:guard chỉabort,khôngngăn giảm xung;chưa finalprofile.
+[Bàn giao](handover.md).
+
+## 2026-11-06 — captrial6/6,audit và validation14 ứng viên95
+
+Capjob succeeded14:35:12; rawaudit6/6,54SHA/profile/resources/CLI/lock đúng,
+0reject. RTTp99cost0,657/0,612%,throughputcost0,280/0,203%;thermal-state giảm
+99,818/98,789%,không suy thành tăng hiệu năng. Outsidep9536,05% giữ nguyên.
+Snapshot52/54source guard/captrial trước đổi policy,rerunaudit pass.
+Chọn4GHz/guard95 ứng viên; thêm readonlyhostpolicyguard campaign/pre/post và
+continuation check,208testsPASS. Canonical95,officialN0/root90khôngresume.
+Launch`rcd-exp1-cap4000-guard95-validation-20261106`,PID207159,deliveryqueue;
+14run6case+controls+probe,nguồn freeze mới. Chờcallbackauditmọiexclusion/outcome.
+[Bàn giao](handover.md).
+
+## 2026-11-06 — applycap4GHz thành công,launchtrial6
+
+User sudoapplypassfullreadbackstable250ms. Agentkiểmactualsnapshotkhớpexpected,
+AC1/52commonSHA/actualCPU-RAM/images/CPUlock đúng,stackstoppedprelaunch.
+Receipt frequency_cap_4000_20261106/apply_verified.json. Launchjob
+`rcd-exp1-frequency-cap4000-20261106`,PID192473,deliveryqueue;6loadedauthorcontrols
+one/two×3,guardtrial98,cool80×10s,khôngretry. Canonical90/officialN0 giữ.
+Cap4GHzgiữsaujobtớiuserrestore/reboot;khôngđổi policyngoàilab.
+[Bàn giao](handover.md).
+
+## 2026-11-06 — rootprobe xác nhận delayedreadback, sửa boundedwait
+
+Receipt1793948821504672725:immediateCPU2/3max4,5GHz,sau250ms toàn bộsnapshot
+khớp4GHz;restore4,5GHz cũngkhớp,khôngworkload,stalesnapshotcleared. Copyreceipt
+vào guard_calibration_20261106/frequency_probe.json. Reproducepatternđỏ trước
+fix;thêm boundedwait2s/fullpolicystable250ms,failfastfieldngoài6labmaximums,
+rollbackchờlabmax.15testsPASS,replayfullreceipt thậtpass khôngfalse rollback.
+Chưarootapplypersistent saufix;sudocầnuser nên đã gửi lệnhapply. Chuẩn bị
+captrial6runner/README,khôngjobchạy,officialN0/canonical90 giữ.
+[Bàn giao](handover.md).
+
+## 2026-11-06 — user capapply lỗi, bổ sung probe root
+
+User sudoapply4GHz báoreadbackdiff; kiểmactualCPU2–7 đãvề4,5GHz,Performance/
+powersave giữ,stackdừng,root snapshot600 còn. Không có workload chạy. Nguyên
+nhânchưabiết vì helpercũ không ghi fielddiff. Thêm regressionmissingdiff đỏ→xanh,
+expected/actualvàrollbackreadback;probe rootthửghi/reread250ms/restore,lưu
+receiptreadable,clearstalesnapshot chỉ khi khớpbaseline.12testsPASS. Chưa chạy
+probe thật:sudo vẫn yêu cầu mật khẩu;user cần chạy`sudo python3 scripts/exp1_cpu_frequency.py probe`.
+Không gọi bổ sungdiagnostics làfixrootcause. [Bàn giao](handover.md).
+
+## 2026-11-06 — callback guard calibration, chuẩn bị cap4GHz
+
+Job succeeded13:52:25,actualrawaudit12attempt/7complete/5guardreject,52SHA và
+resources/profile khớp. Guard95complete1/6;98complete6/6,reply/capture/IDS/DAQ/
+load/alert/routechecks đúng. Thermalstateone/twomean9,159/14,148s trên~38s,
+không phải slowdown.135/135window2s cócountertăng;chưa tách causalheatpenalty.
+Một outsidep9520,55%,không loại hồi tố. OfficialN0/canonical90 giữ.
+Chuẩn bịhelpercap4,0GHzCPU2–7córootstate/restore/boundarychecks/rollback;
+8testsPASS vàread-onlyplan thật. Sudo yêu cầu user nhập mật khẩu;chưaapply,
+khôngjobchạy,stackdừng. Manual/nextprotocol tại[handover](handover.md).
+
+## 2026-11-06 — kiểm quạt và trial chọn guard
+
+User giới hạn calibration ở Exp1, cho cap CPUlab2–7 nhưng giữ CPU/RAM và
+CPUhost/governor/C-state. Kiểm quạt read-only: không RPM/PWM;fan_mode133 ngoài
+ABI, chưa xác minh chỉnh riêng tốc độ/restore. Không thay quạt/profile/firmware.
+Lưu fan_capability_20261106/audit.json vàREADME. Chuẩn bị trial12attempt guard
+95/98,one/two loadedcontrol×3/candidate, seed/frozenprofile/source52SHA,
+khôngretry,canonical90 giữ nguyên. Syntax/import/CPUlock preflight pass.
+Launch`rcd-exp1-guard-calibration-20261106`,PID147715,deliveryqueue;chờ callback.
+Không thêm nhiệt vào officialresults,Nofficial0.
+[Trạng thái](handover.md),[protocol](../../results/trial/exp1/guard_calibration_20261106/README.md).
+
+## 2026-11-06 — callback Performance check
+
+Jobcheck succeeded12:56:16;actualplatformPerformance ổnđịnh,52sourceSHA và
+actualresources/CLI/CPUlock khớp. Controlone/sat vẫnguardreject trướcrequest
+đầu;0completecase,two/satchưa chạytheoprotocol. KhôngOOM,stackdừng. Chưa
+địnhlượngcải thiệnRTT/throughput;Nofficial0. Giữguard/profile/budget,không
+lặpcũ;chờuserthayđổiđiềukiện vận hành.
+[Audit](../../results/trial/exp1/performance_check_20261106/audit.json),[handover](handover.md).
+
+## 2026-11-06 — user đổi Performance, kiểm điều kiện mới
+
+User tự đổi platformmode balanced→performance. Đã xácnhậnsysfsPerformance,
+governorpowersave/EPPbalance_performance;CPUlockbudgets giữ. Đãlaunchtrial`rcd-exp1-performance-check-20261106`,PID139927,queue;verifiedrunning1lần.
+2loadedauthorcontrols,N1/case,cùngguard/rule/load/workload/metrics;dừngnếu
+guardreject. Script/protocol ởresults/trial/exp1/performance_check_20261106.
+KhôngnhậpNofficial;khôngđưamonitoring vào kết quảchínhthức.
+
+## 2026-11-06 — callback freshbaseline controlledpause
+
+Job`rcd-exp1-baseline-locked-20261106`succeededworkflowcontract12:42:02,
+preflightlivepass;canonicalcampaign dừngtheoguardsau3excludedattemptblock1.
+Audit52snapshotSHA/currentCPU/RAM/CLI/images đúng,khôngOOM. Nofficial0/280,
+0/20block,nextrep1;excluded giữngoàirootphântích. Stackdừng,khôngjob chạy.
+Chờuser cải thiện điềukiện vận hành,không tự sửaprofile hoặcrelaunchunchanged.
+Không thêmoperationaldiagnostics vào kết quảchínhthức.
+[Audit](baseline-locked-20261106-audit.json),[handover](handover.md).
+
+## 2026-11-06 — user chốt guard vận hành
+
+User giao chọn nhiệt tối đa và yêu cầu chỉ theo dõi,không đề cập trong kết quả
+chính thức. Policy90°C,resume80°C×10s,900s wait,3attempt/block; hủyblock
+quá ngưỡng/quarantine ngoàiofficial/retry,khôngthêmmetric hay đổiCPU/RAM/power/
+workload. 182fulltestsPASS. Đãlaunch`rcd-exp1-baseline-locked-20261106`,PID132839,queue;verifiedrunning1lần. Driverlivepreflight trước canonicalfreshbaseline;controlledpause hoặccomplete phải auditNthật. Xemhandover.
+
+## 2026-11-06 — callback thermal diagnosis
+
+Job succeeded11:51:39UTC+7;3/3run/51sourceSHA/actualalloc/lock/startup/CLI/raw
+đúng,0harnessfailure. Coretemp xác nhận control có tải97/98°C,thermalstate
+17,704/18,132s trên≈38s khihousekeepingCPUmean2,87/3,35%;no-load0event.
+Không đổi powerpolicy/load; hỏi user chọn làm mát/pilot trầnxung/giữthermal
+outcomes trước official. Nofficial0. LưuCSV/readiness/PNG/PDF,stoplab,khôngjob
+còn chạy. [Handover](handover.md),
+[audit](../../results/trial/exp1/thermal_diagnosis_20261106/README.md).
+
+## 2026-11-06 — callback CPU lock validation
+
+Job14run succeeded11:39:20; audit52sourceSHA/actualalloc/CLI/CPUlock/raw đúng;
+0harnessfailure,DAQdrop,capturemissing;6/6route,alerts100/200mọi flow.
+Phát hiện thermalcounter tăng14/14 và nhiệtCPU bị gán nhầm Wi-Fi. Hai test đỏ
+tái hiện,sửa sensor theo label/type rồi170fulltestsPASS;35targetedPASS gồm testcoretemp; thêmfreq/thermalms
+trongHostMonitor200ms. Không đổi engine/load/powerpolicy. Đã launch trial3run
+`rcd-exp1-thermal-diagnosis-20261106`,PID123812,queue;verifiedrunning một lần. [Handover](handover.md),
+[audit](../../results/trial/exp1/locked_runtime_validation_20261106/review/readiness.json).
+
+## 2026-11-06 — reset baseline plaintext, khóa hostCPU
+
+User chỉ xóa baseline, giữ trial/bài học, vẫn dùng máy đồng thời. Đã kiểm hai bộ
+46snapshotSHA; giữ manifests/inventory/checkpoint/log điều phối rồi xóa hai raw
+campaign1,60GB. 168complete/12block cũ không resume/import; trial khác giữ nguyên.
+Tách image manifest khỏi raw để runner mã hóa tiếp tục dùng cùng images.
+Mọi plaintext arm/control thêm shared lock; guard trước/sau CPU/memory/IRQ/workqueue;
+monitor thêm tải ngoài/RAM/swap, metric cũ giữ.168tests/18Composeprofiles pass.
+Đã launch `rcd-exp1-locked-validation-20261106`,PID105195,queue; verify running một lần. Trial14run, chưa launch official mới.
+[Receipt](baseline-reset-20261106/README.md), [trạng thái](handover.md).
+
+## 2026-11-06 sáng — dựng lại exp1_spe: B1, F, chẩn đoán 524, D
+
+User chốt baseline B1, tài nguyên chung theo Exp1 và bài §4.1 (bài không nêu cấp phát từng thành phần), không thêm Pilot V, KS v2 tự chuẩn hóa. Bổ sung pin orchestration, guard startup, khóa CPU/IRQ/RAM dùng chung, danh mục tham khảo. Xóa theo user 3 đợt chạy thử chưa khóa.
+
+Block B1+F N=2 có khóa: F đạt 4/4; B1 H2 ΔTh −57%, −50%, retrans 1.0–1.4%. Xác nhận MSS 524 của socket restore. KS có thể bỏ sót lỗi này (D=0.012). Pilot D: đạt 5/5, sau handover 0 response thật.
+
+## 2026-11-06 05:07 — pause sau block12 theo user
+
+Cancelled supervisor sauverifyblock12đủ; stopcontroller/IDS/lab.168balancedrun,8block/112run còn; snapshotSHAkhớp. Giữpartial13 nếu có; resumechỉkhiuseryêucầu,rootmới/rep13, sameWARNINGprofile. Checkpoint vànextởhandover.
+
+
+## 2026-11-06 — userchốtWARNING, khóaofficialbaselinechạylạitừđầu
+
+AuditWARNINGvalidation14raw/47snapshots/CLI/resources/images/controlmapPASS,
+0timeout/exception/DAQdrop/capturemissing,6/6primaryrouteđúng/250reply.
+Echo245/250đúng,5mismatch/backendthiếu203/232,header/window/repeatedseqfaults
+giữsourcegốc. UserchốtWARNINGchoallbranches,cấuhìnhruntimechuẩnkhônghỏilại.
+Canonical6ComposeCLI30,protocol20/cell/280fresh. Thêmstartupguardtrướcworkload,
+testswrongcommand/stoppedservicengănpháttraffic;148testPASS.18Composeprofiles
+đúng;startthậtauthor/appPASS,3WARNcontrolvẫndạtloadcriterionCPUmedian≥80%.
+Chuẩnbịofficialrestartrootđãđăngký,khôngimporttrial/2INFOattemptcũ.
+Source/docsuncommitted; trạngthái/PID/nextởhandover.
+
+## 2026-11-06 — loggingaudit cóhiệuứng, validateWARNINGtrênredirect
+
+Jobloggersucceeded00:57:45; audit47snapshot/CLI/resources/images/raw4/4,
+0exception/timeout/DAQdrop/capturemissing. INFOelapsed382/114s,WARNING38.21/
+38.32s,CPU100→91.46%,p99mean2798→160ms,cùng2kPPS. Loggópphần,khôngclaim
+duynhấtrootcause/N2significance. GiữINFOcanonical; tiếptrialWARNING14run
+đủ6case/matchedcontrols/echo trướcchốtofficialruntime. Codechỉthêmstage,
+readonlyplatformcaptured_at,khôngsửaTCPcore/analyzer.145testpass.
+
+## 2026-11-06 — audit3diagnosis, phântáchlogging/capacity
+
+Jobdiagnosissucceeded00:35:58;3raw/46snapshots/image/resources/config/recompute
+PASS,0exception/DAQdrop/capturemissing,clockstepmax0.0132ms,actualPPS~2000.
+No-loadbaseline250reply/redirectOK39s, controlsone/twosat875/1145s,CPU~100%,
+alertthiếu. Khôngquyngaychoredirect/configsai,khôngmởofficial280. Chuẩnbị
+ABBAINFO/WARNING/WARNING/INFO,N2level, fixedprofile/authorengine/control250;
+ComposechỉkhácCLIloglevel. Đọcplatformendpointkhôngđổipowerpolicy.
+144testpass. Trạngthái/PID/nextởhandover; fullT*+H+L/3ablationgiữnguyên.
+
+## 2026-11-05 — chốtfull và gomtransport, chuẩn bịdiagnosis
+
+UserchốtT+H+L+Clock, yêu cầucùngmọimetricbaseline, rồiđềnghịgộpT+Clock:
+3ablationbỏT*/H/L. Canonicalstudy/configsđãbậtClocktrongfull/noH/noL,
+noTransporttắtmetadata+clock; testskiểmchỉđổinhómđó. Trialclockcomparison
+THL/THLWgiữphântíchtrongnhóm. Userhỏitimeoutdocấu hìnhhaymethod: chưakếtluận,
+chuẩnbị3runbaseline_diagnosis cùnghardware/rule/load/sourceauthor trước
+restartofficialdài.143testpass; khôngtựtắtlogging/hạload/chỉnhngưỡng.
+
+## 2026-11-05 — baseline timeout, driverfix, user yêu cầu chạy lại
+
+Jobofficialfailed23:34:50,1control250reply/1baselinepartial210reply0redirect,
+chưađủblock. Hosttimeout1200khôngdừnglabPython, mn-cxóanetworklàmcleanuphỏng;
+thiếumeta/reportgenerator. Bảo toànraw/snapshot, lấylogs/DAQ/allocation,
+SIGTERMđúngorphanPID39001. Testcallsiteđỏ→sửa deadlinecontainer/recordoutcome→xanh;
+Dockertimeouttest0.2sđãchạyfinally. User yêu cầuchạylạilượtlỗi, chạymớicảcặp
+đầu đểmatchedcontrolgầnthờigian, rootfresh280,2attemptcũgiữngoàibảngcânbằng.
+KhôngđổiTCPcore/load/rule/hardware/analyzer. Timeoutmớighiđủvẫntínhfailure.
+GiảithíchClock: nốigiátrịTSchưabùthờigiantrôi; bùv2mốcSYNACK, metricfitrate
+độclập. Tổhợpfullcuốichưachốt. Job/chạytiếp/checksởhandover.
+
+## 2026-11-05 — rà kỹ thuật cũ, giữ L và đặc tả metric chung
+
+User cho phépgiữL, yêu cầurà các cách đãthử và ghi côngthức metric/tínhngay
+trênbaseline trướcsofull/ablation. Ràdocs/findings/lessons vàREADMEtrialcụthể,
+khôngđọcarchive: proactiveICMP làtiềnthânLreactive; ACKclonewait thuộcExp2;
+Clockv2 đãpilot/screenExp1; handshake-at-alert thuộcbaseline; đổi bộphát là
+harnesschung. Tổhợpưu tiênTHL, Clock/full/ablationcuốichưachốt. Bổsung
+metricdoc theođúng analyzerfrozen vàgiới hạn phase/unknown/repeatedseq/proxy
+execution; snapshotbaselineSHAkhớp. Khôngsửaruntime/config, khôngmởbenchmark
+khác. Trạngtháibaseline tiếp tục nhưhandover, khôngpolljobđểtrảlờicâuhỏi.
+
+## 2026-11-05 — đủ8screening, chuyển baseline chính thức độc lập
+
+Audit208run/90snapshot/source/image/resource/recompute,qualitycoverageđúng;
+reportmeanSD/pairedCItheoboot vàfigure. T/H cóhiệuứngtrực tiếp, L chỉCPU chưa
+cógainmatchedlatency, clockgiảmresidualnhưngchưachốtgainattacker. ĐềxuấtTH,
+full/ablationchưachốt. Baselineunderloadcóroute/detectorfailures, giữnguyên.
+User hỏi baselineofficial; làmrõ chỉtrialđãchạy, chờchốtmodulelàkhôngcầnthiết.
+Chuẩn bịofficialbaseline120primary+120control+40probe=280fresh/20block14run,
+sourceauthornoimprovements,profileunchanged. Protocol/registry/rootofficialmới;
+rawcũkhôngpromote. Schedulerthêmstagebaseline_campaign,cặpseqcontrolđúngcase;
+continuationnhậndiệnstageblockcount. Tests/profilechecks ởhandover.
+
+
+## 2026-11-05 — resume, giảm screening8/cell, tiếp4block sau reboot
+
+User hỏi tăng tốc song song; giải thích benchmark chung CPU/RAM/container cần
+serialized. Docker được user bật. Profile45source/image/kernel/libs khớp, chỉ
+bootID đổi. User giảm pilot6–8, chọn8; giữ4block trước và tiếp4block r5–r8 ở
+root boot2. Chỉ giữ module có lợi ích đáng kể attacker-visible, không giữ CPU/
+hiệu ứng nhỏ cho đủ kỹ thuật. Official baseline vẫn chưa chạy;20/cellgiữ riêng.
+Thêm continuation guard/scheduler,3test mới;133pass.18Compose/104folders/control
+mapping pass. Parentraw/snapshots không đổi, partialblock5 giữthamkhảo.
+Trạng thái/PID/log và next ở handover.
+
+
+## 2026-11-05 — user yêu cầu tạm dừng để tắt máy
+
+Cancel screening effective16:30:10UTC+7, stop controller/IDS/lab, mncleanup.
+105run finalize,4block cân bằng104run;1run block5 hoàn tất,1run raw chưafinalize
+riêng. Giữ log/source/raw, tổng hợp mean±SD/N4, chưa chọn full/ablation. Pause
+receipt/progress và trạng thái/khởi động lại ở handover. Chỉ resume theo user,
+không tự restart vì notification cancel. Source/docs lưu local, chưa commit.
+
+
+## 2026-11-05 — TS pilot6 audit, chuẩn bị screening20/cell
+
+6run/44frozen sources/recompute/allocation/image đúng; mọi reply/route/capture
+đạt,DAQknown6/6/drop0, không exception. Clock candidate giảm residual nhất ở
+echo; chưa chọn full từN1. Khóa screening_protocol.json trước dữ liệu:520run,
+20block/26cell, metric/group/CI/giới hạn, mọi failure/hồi quy và output vẫntrial.
+Fix runner resume skip completed trước Dockerinspect/log copy để giữ raw cũ.
+130testspass,controlmapping520folders/18composepass,disk đủ. Chuẩn bị launch
+một job cùng hardware +inhibitor; trạng thái/PID/log chỉ ở handover.
+
+
+## 2026-11-05 — audit module pilot23 và thử TS clock
+
+Pilot v2 succeeded, audit đủ23run/39sourcehash/allocation/image/recompute,
+không exception, IDS protected coverage đủ. T có hiệu ứng fingerprint; H giảm
+replay execution/repeatedseq; L giảmCPU nhưng chưa cải thiệnRTT. Baseline echo
+lộ4reply sai ID. TS clock còn lệch vài ms dù metadata giữ; thêm metric rate-fit/
+phase residual và unit test, thử flag ts_wallclock sẵn có trước chọn full.
+DAQ unknown do image chứa startupscript cũ; mount instrumentation hiện hành
+mọi nhánh, cùng image. Pilot6 tiếp theo + screening lặp20 trước chốt, đều trial.
+Trạng thái job/root và next chỉ ở handover.
+
+
+## 2026-11-05 — nhận notification failure pilot đầu đã xử lý
+
+Audit state/log/error và artefact: failed trước workload,38 source snapshot
+hash khớp, không meta/PCAP. Receipt failure_verification.json lưu root đầu.
+Pilot v2 vẫn running PID207488, queue pending; không launch trùng hoặc sửa
+frozen source. Chờ completion để kiểm thực nghiệm module.
+
+
+## 2026-11-05 — cleanup/context và chuyển ưu tiên sang thực nghiệm module
+
+User phân loại toàn bộ raw cũ thành trial, giữ đường dẫn; registry mới ghi rõ,
+không lấy N cũ cho campaign mới. Tổ chức experiments/exp1 và exp1_spe, từng ứng
+viên có Compose/config, baseline source/manifest riêng. Archive launchers/config
+đã thay thế, giữ audit cần regression tests trong scripts/audits. AGENTS/CLAUDE
+thêm không đọc/tìm archive mặc định; context/docs index/runbook rút gọn.
+Loadcal đã audit/chọn2000PPS (control3/3), không còn job calibration chạy.
+T/H flags/echo probe/measurement bổ sung đã có,128 tests pass bước đầu.
+User xác nhận thực nghiệm module/cách kết hợp trước, chọn full sau, rồi mới
+chốt ablation; runner chặn campaign khi chưa chọn. Tiếp pilot23 ứng viên/control,
+không dùng N=1 làm bằng chứng chọn. Pilot đầu dừng trước workload do mountpoint nested readonly chưa tồn tại;
+đã sửa placeholder, container thực baseline/full mount PASS. Pilot v2 launch
+PID207488 và xác nhận running, delivery queue; giữ root lỗi. Trạng thái chỉ ở handover.
+
+
+## 2026-11-05 — audit baseline pilot và mở load calibration
+
+Ba ca author-derived xong, source/allocation/controller log kiểm đúng, không
+exception;250 reply/client, noRST, đúng số handover. Nối backend recv chunks
+vẫn thấy seq thiếu2 request dù PCAP client đủ; không sửa TCP source. Thêm
+integrity analyzer chung đo request coverage/reply/capture/header/window và
+aggregate đúng đơn vị run (legacy two đếm flow rows). Kiểm raw đo thật xác nhận
+missing IDs và N=1/case. Protocol nhóm T/H/L/probe/load selection ghi trước đo.
+Adapter thêm ordinary ICMP L2 forwarding + react:false control để dựng các ICMP
+connections của bài, không offload. Mở rcd-exp1-loadcal-20261105 PID132617,
+delivery queue; state/log/next ở handover. Chưa có official mới; T/H flags và
+echo-ID probe chưa triển khai, chưa chốt load.
+
+## 2026-11-05 — nhận completion rule calibration, dựng author-derived baseline
+
+Audit lại đủ40 run/20 mỗi rule: PCAP/summary tính lại, frozen source SHA và
+allocation/image khớp. Chọn separate theo lịch100/200 cả hai flow, giữ shared
+và cả calibration ởtrial theo yêu cầu user. [Số liệu](../../results/trial/exp1/paper_rule_selection_20261105/README.md).
+Thêm adapter import source tác giả nguyên hash, manifest/download helper và
+compose mount, không dùng rebuild TCP state. Scope theo flow/cổng attacker/
+policy repeat là thích nghi theo bài, không tính là đóng góp mới. Import,
+py_compile, compose config và diff-check PASS. Startup một ca đủ250 reply,
+noRST/no loss, có dấu vết transport giữ nguyên. Mở job pilot3 ca
+`rcd-exp1-author-pilot-20261105`; state/log/next ở handover. Chưa có official mới.
+
+## 2026-11-05 — làm rõ baseline Exp1 không mã hóa và hiệu chuẩn rule
+
+Đọc ngữ cảnh, audit/controller/harness và clone upstream, HEAD không đổi
+`e4e3eb16061c59fd780274b41919caefa17def61`. Kiểm toàn tree: không có harness
+6 kịch bản Exp1; topology một attacker, rule 5 gói, sleep 2 s, controller có
+redirect/đảo chiều nhưng dùng cờ migration chung. Chưa chạy để suy kết quả.
+User chốt baseline theo code, mọi ablation/full cùng workload và bộ metric;
+ngân sách CPU/RAM tại [decisions](../decisions.md). Docker được user bật lại.
+Đọc PDF trực tiếp, render tr.9–10: xác nhận Listing1 by_dst/100/60, 6 kịch bản,
+nhưng mâu thuẫn count chung với mỗi attacker100 và sleep2 source. User chốt
+bài ưu tiên code; pacing không sleep; thử cả hai rule. Viết hồ sơ
+[reconstruction](../analysis/exp1-baseline-reconstruction-20261105.md), runner
+detector-only react:false + override tài nguyên. Snort -T cả rule PASS,
+compose config PASS. Pilot đầu thiếu đuôi PCAP (247/250), sửa drain2s opt-in;
+pilot sửa PASS cả hai arm, separate đúng lịch100/200, shared lệch. Đã mở
+job `rcd-exp1-rules-20261105` chạy20 cặp, supervisor62141, delivery queue;
+state/log ở handover. Chưa có baseline redirection author-derived hay ablation.
+
 ## 2026-10-30 — Notion đợt 2 và backup Release thứ hai
 
 User yêu cầu cập nhật cải tiến/kết quả lên Notion và tạo backup Release thứ hai.

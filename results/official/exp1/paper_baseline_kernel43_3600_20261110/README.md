@@ -7,6 +7,8 @@ Mapping cụ thể: `control_map.json`. Không import trial/historical raw.
 
 Sau isolation24 và validation14 đã audit; `prelaunch.json` giữ provenance/SHA.
 Giữ mọi method/detector/appfailure. Dừng ngay operational/harness,khôngretry.
-Job `rcd-exp1-baseline280-k43-3600-20261110`,log `pipeline.log`.
+Job `rcd-exp1-baseline280-k43-3600-20261110`,PID90607,runningverify1lần,
+deliveryqueue;log `pipeline.log`. Checkpoint93c75bdpushtrướclaunch.
+Manifest57SHA/280plan/no-continuation/profilematchedvalidationverified.
 Chưa hoàn tất; N thật theo artifact/receipt,audit trước công bố.
 [Trạng thái](../../../../docs/operation/handover.md).

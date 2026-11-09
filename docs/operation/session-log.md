@@ -6,7 +6,9 @@ Jobvalidation14 exit0/markerđúng;raw14/flows/59SHA/guards/profile/CLI/DAQ/ICMP
 đúng,0operationalexclusion. Giữ methodoutcomes:12 requestdư,4 backendIDthiếu,
 4replyIDmismatch/1echofail. Currentboot/profile/infra khớp;containersđãdừng.
 Đăng ký freshroot `paper_baseline_kernel43_3600_20261110`280/20block;
-khôngimports,stop-on-operational-anomaly,khôngretry;push trước launch.
+khôngimports,stop-on-operational-anomaly,khôngretry. Push93c75bdremoteverified
+trướclaunch. Job `rcd-exp1-baseline280-k43-3600-20261110`,PID90607,queue,
+runningverify1lần;manifest57SHA/280plan/no-continuation/profilematchverified.
 
 
 ## 2026-11-10 01:12 UTC+7 — audit môi trườngPASS,chuẩn bị validation14

@@ -9,7 +9,9 @@ CPU2–7 max4,5GHz. 272tests PASS/4,02s, author source/Composeconfig PASS.
 User đãsetuproot;actual16policy/resources/images/CPU-RAM-IRQ/partition/budget
 PASS. ChốtbiênCImean/request/s±1%,p99±3%,báo±1%thamchiếu trước fresh24;
 protocol/report đãsửa,278tests PASS/3,64s. Không sửa/reclassifyrawcũ,khôngretry tới pass.
-Chuẩn bị checkpoint/push và launch freshisolation24/audit bằng codex-long-jobs.
+Push `3c78c3d` remoteverified trướclaunch. Job `rcd-exp1-env3600-p99-3pct-20261110`,
+PID13022,queue,runningverify1lần/logattempt1/24. Worker đo→report→gate24/6CI;
+completion auditraw trướcvalidation14/official280. Khôngmodelpoll.
 
 ## 2026-11-08T00:43:26+07:00 — audit cap3400 thất bại gate, giữ baseline dừng
 

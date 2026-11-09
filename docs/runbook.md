@@ -44,7 +44,8 @@ Image IDs dùng chung ở `experiments/exp1/image_manifest.json`.
 ## Exp1: trial trước fresh official
 
 Kernel đổi42→43 nên không continuation/import campaign đã xóa raw. Revalidate
-runtime trên kernel hiện tại ở **root mới**; evidence42 chỉ tham khảo. Không chạy
+runtime trên kernel hiện tại ở **root mới**; evidence42 chỉ tham khảo.
+User2026-11-10:cap3,6GHz,CI95%mean/request/s±1%,p99±3%;báo thêm±1%thamchiếu. Không chạy
 recipe lịch sử vào root cũ. [Protocol](../experiments/exp1/baseline_protocol.json),
 [isolation](../experiments/exp1/runtime_partition_pilot_protocol.json).
 

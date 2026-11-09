@@ -53,9 +53,41 @@ def test_partition_pilot_preserves_workload_and_timing_criteria():
     old=json.loads(Path('experiments/exp1/runtime_isolation_pilot_protocol.json').read_text())
     new=json.loads(Path('experiments/exp1/runtime_partition_pilot_protocol.json').read_text())
     assert {k for k in old if old[k]!=new[k]}=={
-        'status','ceiling_mhz_candidates','selection','scope','required_checks'}
+        'status','ceiling_mhz_candidates','selection','scope','required_checks','timing_analysis'}
     assert new['infrastructure']['lab_scheduler_partition']=='root'
     assert new['ceiling_mhz_candidates']==[3600,3400]
+    assert new['maximum_paired_timing_change_fraction']==.01
+    assert new['maximum_paired_timing_change_fraction_by_metric']=={'rtt_p99_worst_client':.03}
+
+
+@pytest.mark.parametrize('field,ratio,passed',[
+    ('rtt_p99_worst_client',1.02,True),('rtt_p99_worst_client',.98,True),
+    ('rtt_p99_worst_client',1.031,False),('rtt_p99_worst_client',.969,False),
+    ('rtt_mean_clients',1.02,False),('completed_requests_per_s',1.02,False)])
+def test_partition_report_relaxes_only_p99_and_retains_one_percent_reference(
+        tmp_path,monkeypatch,field,ratio,passed):
+    design=json.loads(Path('experiments/exp1/runtime_partition_pilot_protocol.json').read_text())
+    design['cases']=['two'];attempts=[]
+    for rep in range(1,7):
+        for condition in design['conditions']:
+            metrics={'rtt_mean_clients':150.,'rtt_p99_worst_client':155.}
+            operational={'completed_requests_per_s':13.}
+            if condition=='challenge':
+                group=operational if field in operational else metrics
+                group[field]*=ratio
+            attempts.append({'case':'two','rep':rep,'condition':condition,'completed':True,
+                'checks':{'replies':True,'lab_no_swap':True,'lab_no_oom':True},
+                'metrics':metrics,'operational':operational})
+    (tmp_path/'protocol.json').write_text(json.dumps({'design':design,'ceiling_mhz':3600,'source_hashes':{}}))
+    (tmp_path/'readiness.json').write_text(json.dumps({'status':'all_planned_attempts_recorded',
+        'planned':12,'attempts':attempts}))
+    monkeypatch.setattr(sys,'argv',['report','--root',str(tmp_path)])
+    report_main();result=json.loads((tmp_path/'sensitivity.json').read_text())
+    assert result['diagnostic_timing_within_tolerance']==passed
+    assert not result['qualified']
+    row=next(row for row in result['paired'] if row['metric']==field)
+    assert row['tolerance_pass']==passed and not row['reference_1pct_pass']
+    assert row['tolerance_fraction']==(.03 if field=='rtt_p99_worst_client' else .01)
 
 
 def test_partition_guard_rejects_unbudgeted_local_launcher(tmp_path,monkeypatch):

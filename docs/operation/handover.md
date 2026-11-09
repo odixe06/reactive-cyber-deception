@@ -1,7 +1,17 @@
-# Bàn giao — 2026-11-08T00:43:26+07:00
+# Bàn giao — 2026-11-10 00:26 UTC+7
 
-**Baseline dừng: kernel43 cap3400 đủ24 nhưng hai CI p99 không đạt. OfficialN0.**
-User cho chẩn đoán/thử một khóa khác; trial đã xong, không tự retry/đổi cap tiếp.
+**User chọn3,6GHz; kiểm lại môi trường trước baseline. OfficialN0.**
+User đã setup root3,6GHz; actualreadback PASS, chưa phát traffic.
+Chuẩn bị freshisolation24, biênCI95%mean/request/s±1%,p99±3%;±1%thamchiếu.
+
+## Kiểm phiên hiện tại
+
+- Kernel `7.0.0-43-generic`;3containers dừng trước launch.
+- User đãsetupDocker/CPUlock/cap3600/Kagglebudget/rootpartition.
+- Readback16policy/resources/images/CPU-RAM9noswap/IRQ/partition/budget PASS;
+  receipt `results/trial/exp1/isolation_kernel43_3600_p99_3pct_20261110/preflight.json`.
+- 278tests PASS/3,64s; author source và Composeconfig PASS.
+- Không xóa raw; thay đổi Git có sẵn ngoài phạm vi giữ nguyên.
 
 ## Trạng thái dừng
 
@@ -14,28 +24,27 @@ User cho chẩn đoán/thử một khóa khác; trial đã xong, không tự ret
 - 3container dừng, không còn measurement/challenge process; không job đo đang chạy.
   Cap3600 trước cũng đã dừng, [audit](../../results/trial/exp1/isolation_kernel43_20261107/README.md).
 
-## Profile hiện tại
+## Profile trước reboot (lịch sử)
 
-Actual capCPU2–7=3400MHz, canonical `host_policy.json` vẫn3600; chưa chọn
-profile baseline. User đã retargetsudo, snapshot root gốc giữ; không apply chồng
-hoặc tự restore. CPU/RAM9noswap/IRQ/partition/budget/images/host policy khác giữ.
+Trước reboot capCPU2–7=3400MHz, canonical `host_policy.json` vẫn3600.
+Snapshot `/run` cũ không còn; không dùng trạng thái này thay readback mới.
 Source thử3400 đã push `4bf7c56` trước đo;272tests PASS.
 [Thiết kế và kết luận chẩn đoán](../analysis/exp1-kernel43-cap3400-20261107.md).
 
 ## Việc tiếp / tiêu chí
 
-1. Báo blocker: cả hai cap chưa đạt gate kernel43. Cần chốt thiết kế chẩn đoán
-   tiếp với user; không tự hạ xung, lặp tới pass, loại outlier hoặc nới±1%.
+1. Checkpoint/push source+protocol trước đo; launch freshisolation24 root mới.
+2. Freshisolation24 ở root mới theo yêu cầu user, cùng workload/seed;CImean/request/s±1%,p99±3%,báo±1%thamchiếu.
+   Audit raw/6CI/infrastructure; fail thì dừng, không tự retry/đổi cap/loại mẫu.
    Controller gần100%CPU là dấu hiệu, chưa chứng minh nguyên nhân p99.
-2. Chỉ sau profile đạt isolation24: đồng nhất actual/canonical, freeze/push,
+3. Chỉ sau profile đạt isolation24: đồng nhất actual/canonical, freeze/push,
    validation14→audit→fresh official280. Không nhập trial/historical cohort.
    Baseline→full trước ablation; noH/noL+Clock còn chờ. Methodfailures giữ outcome;
    lỗi vận hành/harness dừng ngay, không retry theo yêu cầu user.
 
 ## Phạm vi / việc tay
 
-Hiện không cần lệnh tay; baseline chưa được mở. Sau reboot phải đọc actual và
-snapshot mới trước hướng dẫn apply. Không tự khôi phục3600 khi chưa chốt profile.
+User đã setup root3,6GHz thành công; hiện không cần lệnh tay. Baseline chưa mở.
 Raw baseline kernel42 đã xóa đúng phạm vi; [receipt](baseline-reset-20261107/README.md).
 Exp1SPE dừng sauF/D,A→P chờ: [state](../../experiments/exp1_spe/README.md).
 Exp2–4 không chạy mới. Không đọc archive; env/credentials/cache/rawbulk ngoài Git.

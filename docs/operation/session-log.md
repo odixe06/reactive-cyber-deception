@@ -1,5 +1,16 @@
 # Nhật ký phiên
 
+## 2026-11-10 00:26 UTC+7 — nạp context, chuẩn bị kiểm lại3,6GHz
+
+Đọc CONTEXT/handover/decisions/lessons/findings và docs thiết kế hiện hành;
+không mở archive/raw lịch sử. User yêu cầu baseline, sau đó chốt kiểm lại môi
+trường3,6GHz trước. Kernel43; Docker socket vắng, `/run/rcd-*` vắng,
+CPU2–7 max4,5GHz. 272tests PASS/4,02s, author source/Composeconfig PASS.
+User đãsetuproot;actual16policy/resources/images/CPU-RAM-IRQ/partition/budget
+PASS. ChốtbiênCImean/request/s±1%,p99±3%,báo±1%thamchiếu trước fresh24;
+protocol/report đãsửa,278tests PASS/3,64s. Không sửa/reclassifyrawcũ,khôngretry tới pass.
+Chuẩn bị checkpoint/push và launch freshisolation24/audit bằng codex-long-jobs.
+
 ## 2026-11-08T00:43:26+07:00 — audit cap3400 thất bại gate, giữ baseline dừng
 
 Job kết thúc00:39:34 exit1 tại assertion CI;24attempt đều exit0.

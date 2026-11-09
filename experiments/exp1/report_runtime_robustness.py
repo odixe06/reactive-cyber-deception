@@ -80,10 +80,13 @@ def main():
                                    for rep in range(1,design['repetitions_per_case_condition']+1)]
                         for condition in design['conditions']}
                 interval=paired_interval(values['challenge'],values['background'],design['bootstrap_repetitions'],design['seed'])
-                lower,upper=interval['ci95'];bound=design['maximum_paired_timing_change_fraction']
+                lower,upper=interval['ci95']
+                bound=design.get('maximum_paired_timing_change_fraction_by_metric',{}).get(
+                    field,design['maximum_paired_timing_change_fraction'])
                 passed=lower>=1-bound and upper<=1+bound;timing_pass &= passed
                 worst=max(worst,abs(lower-1),abs(upper-1))
-                result['paired'].append({'case':case,'metric':field,**interval,'tolerance_pass':bool(passed)})
+                result['paired'].append({'case':case,'metric':field,**interval,'tolerance_fraction':bound,
+                    'tolerance_pass':bool(passed),'reference_1pct_pass':bool(lower>=.99 and upper<=1.01)})
         result.update(qualified=bool(timing_pass) and not diagnostic,worst_ci_deviation_fraction=worst)
         if diagnostic:result['diagnostic_timing_within_tolerance']=bool(timing_pass)
     if diagnostic:result['diagnostic_only']=True

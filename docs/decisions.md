@@ -4,6 +4,7 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 
 | Chủ đề | Quyết định | Ngày |
 |---|---|---|
+| Kiểm lại môi trường sau reboot | User chọn lại3,6GHz; freshisolation24→audit. User chốt CI95% mean/request/s±1%,riêngp99±3%;báo thêm±1%thamchiếu,khóa trướcđo. Gate fail thì dừng; không loại mẫu/retry tới pass. Chưa mở baseline280 khi chưa đạt isolation và validation14 | 2026-11-10 |
 | Thử profile khác sau kernel43 CI fail | User yêu cầu chẩn đoán và thử cấu hình khác; agent chọn mộtứngviên3,4GHz chỉCPU2–7maximum. User đãretargetsudo;16policy/resourcesverified. Fresh24/cùngN6/seed/proxy/±1%/guard/workload/metric,khôngretrytớiđạt;canonicalbaseline3600giữtớikichọn. Nếuđạt audit→validation14→fresh280 | 2026-11-07 |
 | Reset kernel43 và checkpoint GitHub | User cho xóa raw campaign193finalized+1pending, giữprovenance/trial; freshN0 trênkernel43, khôngresume182kernel42. GọnCONTEXT/docs,commit/pushGitHub trước chạy lại baseline. Receipt20261107 có inventorySHA vàmetricreference; user đã yêu cầu kiểm nghiệm kernel mới: freshisolation24→audit→validation14→audit→baseline280,khôngretry/anomaly | 2026-11-07 |
 | Profile Exp1 hiện hành | CapCPU2–7=3,6GHz/rootexclusive; controllerCPU2/2GiB,CPU3reserved,lab4–7/6GiB,IDS4–7/1GiB; parentMemoryMin=Max9GiB/SwapMax0,DockerSwap=RAM. Host0–1,8–15,IRQ/workqueueff03; Performance/AC,powersave/EPPbalance_performance/min400MHz/turbo giữ,khôngđổiC-state/NTP. Isolation24+validation14 đãđạt trênkernel42;kernel43 phảiđạtgate riêng | 2026-11-07 |

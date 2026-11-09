@@ -1,0 +1,12 @@
+# Baseline Exp1 kernel43/3,6GHz — 2026-11-10
+
+Fresh official280:20block×14 =120primary+120matchedcontrols+40echo-ID.
+Baseline `baseline/`; controls ghép tại `controls/baseline/`;echo-ID ở
+`baseline/probes/echo_lines/` và `controls/baseline/probes/echo_lines/`.
+Mapping cụ thể: `control_map.json`. Không import trial/historical raw.
+
+Sau isolation24 và validation14 đã audit; `prelaunch.json` giữ provenance/SHA.
+Giữ mọi method/detector/appfailure. Dừng ngay operational/harness,khôngretry.
+Job `rcd-exp1-baseline280-k43-3600-20261110`,log `pipeline.log`.
+Chưa hoàn tất; N thật theo artifact/receipt,audit trước công bố.
+[Trạng thái](../../../../docs/operation/handover.md).

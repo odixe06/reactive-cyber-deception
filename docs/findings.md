@@ -1,5 +1,13 @@
 # Phát hiện đã kiểm chứng
 
+## Validation14 kernel43/3,6GHz runtimePASS — 2026-11-10 01:34
+
+Raw14/59SHA/flows tính lại khớp;0 operational exclusion;DAQknown/drop0,
+ICMPdelivery/profile/CLI/CPU-RAM/IRQ/partition/budget trước/sau đúng.
+Lỗi method giữoutcome:12 request nhận dư,4 backendID thiếu,4 replyID sai,
+1lượt echo-IDfail. Không đồng nhất runtimePASS với correctness/stealthPASS.
+[Audit/metric từng lượt](../results/trial/exp1/baseline_runtime_validation_kernel43_3600_20261110/audit.json).
+
 ## Kernel43/3,6GHz fresh24 đạt môi trường — 2026-11-10 01:12
 
 Audit raw24/metrics/checks/62SHA/6CI khớp;mọi blockingruntimecheck PASS.

@@ -1,8 +1,15 @@
-# Bàn giao — 2026-11-10T01:14:07+07:00
+# Bàn giao — 2026-11-10T01:34:47+07:00
 
-**Môi trường3,6GHz/kernel43 đạt audit24. Validation14 đang chạy;officialN0.**
+**Môi trường3,6GHz/kernel43 đạt audit24. Validation14 đã auditPASS;chuẩn bị official280,N0.**
 User yêu cầu chạy lạibaseline;đãchốt kiểm môi trường trước,3,6GHz và
 CI95%mean/request/s±1%,p99±3%,báo±1%thamchiếu. Khôngretryanomaly.
+
+## Validation đãkiểm
+
+- [Raw14/audit59SHA](../../results/trial/exp1/baseline_runtime_validation_kernel43_3600_20261110/README.md),
+ jobvalidation14 exit0/01:32:59;0operationalexclusions,DAQ/PPS/profile/CLIđúng.
+- Giữ outcomes12requestdư/4backendIDthiếu/4replyIDmismatch/1echofail;
+ runtimePASS khônggọi methodPASS. Currentboot/profile/infra khớp.
 
 ## Môi trường đãkiểm
 
@@ -17,28 +24,16 @@ CI95%mean/request/s±1%,p99±3%,báo±1%thamchiếu. Khôngretryanomaly.
 - Userđãsetuproot;khôngcầnlệnh tay. 278testsPASS;sourceprotocolpush3c78c3d.
   Containers/challengeđãdừngsau24,currentboot/policy/infra khớp.
 
-## Job đang chạy
-
-- `rcd-exp1-validation14-k43-3600-20261110`,supervisorPID69034,runningverify1lần.
-- [Root/log](../../results/trial/exp1/baseline_runtime_validation_kernel43_3600_20261110/README.md).
-- State `/home/odixe/.codex/long-jobs/jobs/rcd-exp1-validation14-k43-3600-20261110/state.json`.
-- Sourcecheckpoint `e0d0aa5` push/remoteverified trướclaunch;59frozenSHAverified,
- 14planned,stop-on-operational-anomalytrue. Khôngsửasource/buildimagekhichạy.
-- codex-long-jobsqueue/sleepinhibit/taskset8–15,khôngmodelpoll. Worker
- run→audit_stage14→receipt→cleanup;marker `EXP1_VALIDATION14_K43_3600_COMPLETE`.
-- Kiểm khi cần:
- `bash /home/odixe/.codex/skills/codex-long-jobs/scripts/codex-long-jobs status --name rcd-exp1-validation14-k43-3600-20261110`.
- Dừng chỉ khi useryêu cầu:thay `status` bằng `cancel`.
-
 ## Việc tiếp / tiêu chí
 
-1. Đợi completionqueue;xemstate/log/artifact,khôngrelaunch hoặc bỏguard.
-2. Completionauditraw14/source/profile/DAQ/ICMP/guards;đủ14artifact và không
-   operationalexclusion mới mởfreshbaseline280. Method/detector/appfailures
-   giữoutcome,khôngyêucầumethodpassđểchọnruntime.
-3. Freshofficial280 rootmới,20block×14,khôngimporthistorical/trial;
-   `--stop-on-operational-anomaly`,khôngretry. Auditreceipt280 trước báoxong.
-   Baseline→fulltrướcablation;noH/noL+Clock cònchờpilot.
+1. Push checkpoint audit14/prelaunch registry rồi launch official280 root
+ `results/official/exp1/paper_baseline_kernel43_3600_20261110`.
+ Job `rcd-exp1-baseline280-k43-3600-20261110`;codex-long-jobsqueue,
+ sleepinhibit/taskset8–15. Không modelpoll/sửa frozensource/buildimage.
+2. Completion kiểmstate/log/receipt280/raw/source/profile.280 gồm120primary,
+ 120matchedcontrols,40echo-ID;khôngimports. Method/detector/appfailures giữ.
+ Operational/harnessanomaly dừng,khôngretry;partial/excluded giữtrial/provenance.
+3. Sau baseline mới sofull;noH/noL+Clock còn chờpilot,khôngtựmởfull/ablation.
 
 ## Phạm vi
 

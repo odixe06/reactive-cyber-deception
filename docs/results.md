@@ -1,10 +1,10 @@
 # Kết quả — campaign mới
 
-**Chưa có baseline official hoàn tất cho chiến dịch mới.** Kernel43 sẽ bắt đầuN0
-sau validation14 và checkpointGitHub; isolation24kernel43/3,6GHz đãauditPASS
-ngày2026-11-10,mọi6CI đạt±1% kểcảp99(userchốtgatep99±3%).
-[Evidence](../results/trial/exp1/isolation_kernel43_3600_p99_3pct_20261110/README.md);tiến độ ở [bàn giao](operation/handover.md).
-Mục tiêu20block×14=280, không nhập rawtrial/cohortcũ.
+**Chưa có baseline official hoàn tất cho chiến dịch mới.**
+Fresh kernel43/3,6GHz đã đạt isolation24 và validation14 sauaudit;
+đăng ký [campaign280](../results/official/exp1/paper_baseline_kernel43_3600_20261110/README.md).
+20block×14=280;không nhập rawtrial/cohortcũ. N thật chỉ báo sau kiểmartifact.
+Tiến độ/job tại [bàn giao](operation/handover.md).
 
 ## Baseline trước reset
 

@@ -1,5 +1,13 @@
 # Phát hiện đã kiểm chứng
 
+## Kernel43/3,6GHz fresh24 đạt môi trường — 2026-11-10 01:12
+
+Audit raw24/metrics/checks/62SHA/6CI khớp;mọi blockingruntimecheck PASS.
+User đãchốt p99±3%,mean/request/s±1%;mọi6CI cũng đạt±1%,worst0,651%.
+Lab0swap/OOM;4lượtwhole-hostswap-out thuộcrecordonly,khôngloại mẫu.
+Giữ`qualified=false` vì diagnostictrial;khôngsuymiễnnhiễumọitải/causalkernel.
+[CI/raw/receipt](../results/trial/exp1/isolation_kernel43_3600_p99_3pct_20261110/README.md).
+
 ## Kernel43 cap3,4GHz đủ24, hai p99 CI không đạt — 2026-11-08 00:41
 
 24/24 complete, recompute raw/metrics/checks/6CI khớp;62SHA/profile/allocations/

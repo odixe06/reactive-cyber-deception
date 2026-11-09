@@ -1,6 +1,6 @@
-# Bàn giao — 2026-11-10 01:14 UTC+7
+# Bàn giao — 2026-11-10T01:14:07+07:00
 
-**Môi trường3,6GHz/kernel43 đạt audit24. Chuẩn bị validation14;officialN0.**
+**Môi trường3,6GHz/kernel43 đạt audit24. Validation14 đang chạy;officialN0.**
 User yêu cầu chạy lạibaseline;đãchốt kiểm môi trường trước,3,6GHz và
 CI95%mean/request/s±1%,p99±3%,báo±1%thamchiếu. Khôngretryanomaly.
 
@@ -17,12 +17,22 @@ CI95%mean/request/s±1%,p99±3%,báo±1%thamchiếu. Khôngretryanomaly.
 - Userđãsetuproot;khôngcầnlệnh tay. 278testsPASS;sourceprotocolpush3c78c3d.
   Containers/challengeđãdừngsau24,currentboot/policy/infra khớp.
 
+## Job đang chạy
+
+- `rcd-exp1-validation14-k43-3600-20261110`,supervisorPID69034,runningverify1lần.
+- [Root/log](../../results/trial/exp1/baseline_runtime_validation_kernel43_3600_20261110/README.md).
+- State `/home/odixe/.codex/long-jobs/jobs/rcd-exp1-validation14-k43-3600-20261110/state.json`.
+- Sourcecheckpoint `e0d0aa5` push/remoteverified trướclaunch;59frozenSHAverified,
+ 14planned,stop-on-operational-anomalytrue. Khôngsửasource/buildimagekhichạy.
+- codex-long-jobsqueue/sleepinhibit/taskset8–15,khôngmodelpoll. Worker
+ run→audit_stage14→receipt→cleanup;marker `EXP1_VALIDATION14_K43_3600_COMPLETE`.
+- Kiểm khi cần:
+ `bash /home/odixe/.codex/skills/codex-long-jobs/scripts/codex-long-jobs status --name rcd-exp1-validation14-k43-3600-20261110`.
+ Dừng chỉ khi useryêu cầu:thay `status` bằng `cancel`.
+
 ## Việc tiếp / tiêu chí
 
-1. Launchvalidation14 rootmới
-   `results/trial/exp1/baseline_runtime_validation_kernel43_3600_20261110`.
-   Jobdựkiến `rcd-exp1-validation14-k43-3600-20261110`;codex-long-jobsqueue,
-   sleepinhibit/taskset8–15,khôngmodelpoll. Worker run→audit_stage14→receipt.
+1. Đợi completionqueue;xemstate/log/artifact,khôngrelaunch hoặc bỏguard.
 2. Completionauditraw14/source/profile/DAQ/ICMP/guards;đủ14artifact và không
    operationalexclusion mới mởfreshbaseline280. Method/detector/appfailures
    giữoutcome,khôngyêucầumethodpassđểchọnruntime.

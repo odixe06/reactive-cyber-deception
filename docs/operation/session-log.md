@@ -1,5 +1,16 @@
 # Nhật ký phiên
 
+## 2026-11-10T07:32:47+07:00 — user tạm dừng để tắt máy
+
+Cancel jobbaseline280 bằngcodex-long-jobs;cancelled/cancel_effective07:31:48,
+escalatedSIGKILL.3containersstopped,khôngmeasurement/challengeprocess.
+Checkpoint `owner_pause_audit.json`:260finalized,18blockđủ=252balanced;
+block19có8finalized+1pending(`baseline/seq_sat_r19`),57SHAkhớp.
+Khôngdelete/move/retryraw. Registry/results/handoverđãđồngbộ;fullscientific
+auditcònchờ. Chỉ khiuserresume mới kiểmactualruntime/locks sauboot rồi chọn
+continuationrootmới từrep19 nếucompatible;khôngtựrestart hoặc resetcampaign.
+
+
 ## 2026-11-10 01:34 UTC+7 — audit validation14PASS,chuẩn bị official280
 
 Jobvalidation14 exit0/markerđúng;raw14/flows/59SHA/guards/profile/CLI/DAQ/ICMP

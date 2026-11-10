@@ -2,7 +2,9 @@
 
 **Chưa có baseline official hoàn tất cho chiến dịch mới.**
 Fresh kernel43/3,6GHz đã đạt isolation24 và validation14 sauaudit;
-đăng ký [campaign280](../results/official/exp1/paper_baseline_kernel43_3600_20261110/README.md).
+tạm dừng theo user để tắt máy:260finalized,18blockđủ=252balanced,
+block19có8finalized+1pending;fullscientificauditcònchờ.
+[Campaign280](../results/official/exp1/paper_baseline_kernel43_3600_20261110/README.md).
 20block×14=280;không nhập rawtrial/cohortcũ. N thật chỉ báo sau kiểmartifact.
 Tiến độ/job tại [bàn giao](operation/handover.md).
 

@@ -1,6 +1,13 @@
-# Bàn giao — 2026-11-10T07:32:47+07:00
+# Bàn giao — 2026-11-10 08:17 UTC+7
 
-**TẠM DỪNG THEO USER ĐỂ TẮT MÁY. Không tự restart.**
+**User đã yêu cầu tiếp tục baseline;chờ setup root sau reboot. Chưa phát traffic.**
+
+Kiểm08:17:kernel43/Python/packages/clocksource/57sourceSHA khớpmanifest.
+Policy sau khi áp cap3600 dự kiếnkhớp toàn bộ;continuationnextrep19.
+Docker socket vắng,không có `/run/rcd-*`,CPU2–7trần4,5GHz;
+`sudo -n true` cầnxácthực. Chờuserchạy5lệnh setup trongrunbook,
+rồi kiểmactualDockerresources/16policy/CPU-RAM-IRQ/partition/budget.
+Giữ18blockđủ=252;rootcontinuationmới cho28lượt(rep19–20),khôngnhậppartial19.
 
 ## Trạng thái dừng
 
@@ -26,7 +33,7 @@
  4replyIDmismatch/1echofailgiữ. RuntimePASS khônggọi methodPASS.
 - Sourcecheckpoint93c75bdđãpushtrướcofficial;278testsPASS,khôngsửasourcekhichạy.
 
-## Sau khi user yêu cầu tiếp tục
+## Việc tiếp sau khi user chạy setup
 
 1. Đọc actualboot/kernel/Docker/CPU-RAM-IRQ/partition/budget/16policy/images;
  không suy lockcòn sau reboot. Nếu cầnroot,chuẩn bịlệnh từactualsnapshot rồi
@@ -41,6 +48,7 @@
 
 ## Phạm vi / việc tay
 
-Hiện có thểtắt máy;khôngcầnlệnh tay khác. Locks `/run/rcd-*` mất sau reboot.
+Cầnuserchạysetuproot:startDocker→lock_cpus→apply3600→Kagglebudget→partition.
+Lỗi bước nào dừng bước đó;khôngapplychồng. Locks mất sau reboot.
 Exp1SPEdừngsauF/D,A→Pchờ;Exp2–4khôngchạymới. Khôngđọcarchive.
 Env/credentials/cache/rawbulkngoàiGit;thayđổiGitcósẵnngoàiphạmvigiữnguyên.

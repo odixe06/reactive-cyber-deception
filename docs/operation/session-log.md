@@ -1,5 +1,14 @@
 # Nhật ký phiên
 
+## 2026-11-10 08:17 UTC+7 — yêu cầu resume, kiểm compatibility trước setup
+
+User yêu cầu tiếp tục cácbaseline. Ưutiên Exp1dở;kernel43/Python/packages/
+clocksource/57sourceSHA khớpmanifest;nextrep19. Predictedpolicy saucap3600
+khớp;actualcap4,5GHz,Docker chưa chạy,`/run/rcd-*`vắng. sudo cầnxácthực;
+chờuser5lệnhsetup,agent sẽreadback→rootcontinuationmới28run.
+Chưalaunch/traffic;giữ18block252balanced,partial19 khôngnhậpN.
+
+
 ## 2026-11-10T07:32:47+07:00 — user tạm dừng để tắt máy
 
 Cancel jobbaseline280 bằngcodex-long-jobs;cancelled/cancel_effective07:31:48,

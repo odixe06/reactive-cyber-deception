@@ -1,5 +1,14 @@
 # Nhật ký phiên
 
+## 2026-11-10 08:21 UTC+7 — setupPASS,IRQlegacychặncontinuation
+
+Userrootsetupthànhcôngsaukhiđổivềrepođúng. ActualCPU/RAM/policy/images/
+budget/partitionvàruntimesourcekhớp. IRQnumbermapkhác;userchophépsemantic
+comparetheodevice,chỉnốikhiprovetươngđương. LegacykhônglưuIRQactions/chip/
+device;journalbootcũkhôngcófullmap,khôngđủchứngminh. Lưuold/newreceipt,
+khônglaunch/sửaguard/sửaoldmanifest. Chờchọnfresh280hoặcgiữ252dở.
+
+
 ## 2026-11-10 08:17 UTC+7 — yêu cầu resume, kiểm compatibility trước setup
 
 User yêu cầu tiếp tục cácbaseline. Ưutiên Exp1dở;kernel43/Python/packages/

@@ -1,5 +1,13 @@
 # Phát hiện đã kiểm chứng
 
+## IRQ renumber chặn legacy continuation — 2026-11-10 08:21
+
+Setup3,6GHzđúng;source/runtime/policy/images/resources/budgetđạt,riêngIRQmapkhác.
+Snapshotcũ chỉlưuIRQnumber/affinity,khôngchip/action/device;kerneljournalbootcũ
+khôngcófullmapping. Current142=GPIOtouchpad,159=NVMe;khôngsuyranhãnbootcũ.
+Usercho phépsemanticcompare nhưng thiếuoldidentitynênchưa chứngminhtươngđương.
+[Receiptold/new](../results/official/exp1/paper_baseline_kernel43_3600_20261110/resume_preflight_20261110_0818.json).
+
 ## Validation14 kernel43/3,6GHz runtimePASS — 2026-11-10 01:34
 
 Raw14/59SHA/flows tính lại khớp;0 operational exclusion;DAQknown/drop0,

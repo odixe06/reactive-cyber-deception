@@ -1,6 +1,15 @@
 # Bàn giao — 2026-11-10 08:17 UTC+7
 
-**User đã yêu cầu tiếp tục baseline;chờ setup root sau reboot. Chưa phát traffic.**
+**User đãsetuproot;continuationchặn vì thiếu IRQ identity bootcũ. Chưa phát traffic.**
+
+User cho phép soIRQtheothiếtbị/phạmviCPU,chỉnốikhiprovetươngđương.
+CPU/RAM/policy/images/budget/partition/source/packages/kernelđạt;
+IRQaffinity đổi số:158mất/144mới,142hiệnGPIOtouchpad,159NVMe.
+Snapshotbootcũ chỉcóIRQnumber→affinity,khôngchip/action/deviceidentity;
+journalkernelbootcũ khôngcófullmapping,khôngđủprovetươngđương.
+Receipt `results/official/exp1/paper_baseline_kernel43_3600_20261110/resume_preflight_20261110_0818.json`.
+Khôngsửasource/guard/manifestcũ,khônglaunch. Cầnuserchọnfresh280vớisnapshot
+identitymới hoặcgiữ252đangdở;khôngtựbỏcompatibilityguard.
 
 Kiểm08:17:kernel43/Python/packages/clocksource/57sourceSHA khớpmanifest.
 Policy sau khi áp cap3600 dự kiếnkhớp toàn bộ;continuationnextrep19.
@@ -48,7 +57,7 @@ Giữ18blockđủ=252;rootcontinuationmới cho28lượt(rep19–20),khôngnhậ
 
 ## Phạm vi / việc tay
 
-Cầnuserchạysetuproot:startDocker→lock_cpus→apply3600→Kagglebudget→partition.
+Userđãchạysetuprootthànhcông;khôngcầnlệnhrootkhác.
 Lỗi bước nào dừng bước đó;khôngapplychồng. Locks mất sau reboot.
 Exp1SPEdừngsauF/D,A→Pchờ;Exp2–4khôngchạymới. Khôngđọcarchive.
 Env/credentials/cache/rawbulkngoàiGit;thayđổiGitcósẵnngoàiphạmvigiữnguyên.

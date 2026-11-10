@@ -1,5 +1,12 @@
 # Phát hiện đã kiểm chứng
 
+## Diễn giải lỗi ID baseline — 2026-11-10
+
+Primary120:47backendIDthiếu ởseq;probe20:31thiếu,60replyIDmismatch/5000planned.
+15/20probefail khôngnghĩa75%requestfail. RTTanalyzerđếmrecvdelaykểcảreplysai;
+khôngđồngnhấtvớicorrecttransactionlatencyhoặcpacketlosswire. Causalorigin
+chưachốt;khôngquytấtcảp99tailhoặclỗilênauthorcode. [Diễngiải/report](../results/official/exp1/paper_baseline_kernel43_3600_resume_20261110/REPORT.md).
+
 ## Baseline plaintext280 audit xong — 2026-11-10
 
 Raw280/metricsrecompute khớp,57SHA/root/profile/CLI/DAQ/PPSđúng,0exclusion.

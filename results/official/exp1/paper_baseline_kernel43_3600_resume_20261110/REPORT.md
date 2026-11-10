@@ -42,3 +42,23 @@ RTTp99 là p99 trong từng lượt rồi lấy mean ±SD qua20lượt.
 - `campaign_aggregate.csv`:mean/sampleSD/n_valid mọi metric;null không đổi0.
 - `campaign_rates.csv`:success/known/unknown vàWilson95% theo ô/boot.
 - Raw nằm ở2root;khôngcopy/di chuyển raw và khôngsửa partial cũ.
+
+## Diễn giải correctness và giới hạn so paper
+
+Primary120 có47backendIDthiếu,đềuởseq(35nosat/12sat);probeecho có31thiếu.
+Tổng78 khôngphải78packetloss trênwire. Backendrequestnhậndư là proxy log,
+khôngphải bộđếm TCP retransmission hoặc chứngminh businesssideeffect lặp.
+Patternnhậndư:1/request/flow/handover phùhợpcơchếreplaylastrequest nhưng
+chưa cótracecausalđểquymọilỗicho mộtnguyênnhân.
+
+Primaryreplycốđịnh:coverage1 khôngchứngminh đúngrequest↔reply.
+Echo15/20lượt cómismatch,60mismatch/5000requestplanned(1,2%);khôngdiễngiải
+75%lượt fail thành75%request sai. Echo5/20làtiêuchítoànlượtnghiêmngặt.
+RTT hiện đo thờigian send→recv,kểcảreplysaiID;nênkhôngđồngnhấtvớilatency
+hoànthànhrequestđúng. Chưaxácđịnhbiaschiềunào/baonhiêuhoặcmọip99taildoID.
+CPU/RAM vàtimingquantrắcvẫnlàsốđocủaphươngpháp,cầnđọc cùngcorrectness.
+
+Paper§4.2đánhgiástealthbằngđịachỉ/size/loss/hop/latency;khôngnêuecho-IDtest.
+Kếtquảrebuildkhôngđủkhẳngđịnhstealth/apptransparenttrọnvẹn;tuyvậychưaquy
+đượclỗilênauthorimplementationhoặckếtluậnpapersai,vìbaselinecóadapter/
+workloadquyước vàprobe bổsung. Muốnquynguồn cầntracehandover/backend/client.

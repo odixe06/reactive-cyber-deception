@@ -1,5 +1,13 @@
 # Nhật ký phiên
 
+## 2026-11-10 — giải thích ảnh hưởng lỗi ID
+
+Đọc analyzer/metricprotocol/paper§4.2,đốichiếucell280. Primary47IDthiếu(seq),
+probe31thiếu/60mismatch;giảithíchrecvRTTkháccorrecttransactionlatency,
+khôngquybackendIDmissingthànhwirepacketloss/khôngkếtluậnpapersai.
+BổsungREPORT/findings;khôngsửametric/raw,khônglaunchtrial.
+
+
 ## 2026-11-10T09:08:46+07:00 — audit đủbaseline280
 
 Jobresume28succeeded09:05:33;recompute280rawflows/metrics,57SHA/root,

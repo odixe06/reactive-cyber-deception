@@ -92,3 +92,31 @@ def test_official_baseline_has_six_cases_and_same_case_controls():
         (case, env) for case in ('one', 'two', 'seq') for env in ('nosat', 'sat')}
     assert {task[0] for task in plan} == {'baseline', 'baseline_control'}
     assert all(('baseline_control', *task[1:]) in plan for task in plan if task[0] == 'baseline')
+
+
+@pytest.mark.parametrize('allow',[False,True])
+def test_irq_renumbering_requires_explicit_opt_in(tmp_path,allow):
+    current=previous_cohort(tmp_path)
+    previous=json.loads((tmp_path/'manifest.json').read_text())
+    previous['resource_profile']={'cpu_partition':'root','irq_affinity':{'1':'0-1,8-15','2':'0-15'}}
+    (tmp_path/'manifest.json').write_text(json.dumps(previous))
+    current['resource_profile']={'cpu_partition':'root','irq_affinity':{'3':'0-15','4':'0-1,8-15'}}
+    if allow:
+        assert continuation_first_rep(tmp_path,current,True)[0]==1
+    else:
+        with pytest.raises(RuntimeError,match='resource_profile'):
+            continuation_first_rep(tmp_path,current)
+
+
+@pytest.mark.parametrize('change',['affinity','count','partition'])
+def test_irq_opt_in_still_rejects_resource_changes(tmp_path,change):
+    current=previous_cohort(tmp_path)
+    previous=json.loads((tmp_path/'manifest.json').read_text())
+    previous['resource_profile']={'cpu_partition':'root','irq_affinity':{'1':'0-1,8-15'}}
+    (tmp_path/'manifest.json').write_text(json.dumps(previous))
+    current['resource_profile']={'cpu_partition':'root','irq_affinity':{'2':'0-1,8-15'}}
+    if change=='affinity':current['resource_profile']['irq_affinity']['2']='2-7'
+    if change=='count':current['resource_profile']['irq_affinity']['3']='0-1,8-15'
+    if change=='partition':current['resource_profile']['cpu_partition']='member'
+    with pytest.raises(RuntimeError,match='profile differs'):
+        continuation_first_rep(tmp_path,current,True)

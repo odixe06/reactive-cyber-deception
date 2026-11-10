@@ -5,6 +5,7 @@ Final method and ablations must be selected after empirical module screening.
 Method failures are outcomes. Missing harness artefacts stop execution for audit.
 """
 import argparse
+from collections import Counter
 import hashlib
 import importlib.metadata
 import json
@@ -79,14 +80,21 @@ def tasks(stage, rep):
     return [task for block in blocks for task in block]
 
 
-def continuation_first_rep(parent, current):
+def continuation_first_rep(parent, current, allow_irq_renumbering=False):
     """Keep complete matched blocks; preserve a partial block without importing it."""
     previous = json.loads((parent / "manifest.json").read_text())
     if previous.get("measurement_guard") != current.get("measurement_guard"):
         raise RuntimeError("Continuation profile differs: measurement_guard")
     if previous.get("host_policy") != current.get("host_policy"):
         raise RuntimeError("Continuation profile differs: host_policy")
-    if previous.get('resource_profile') != current.get('resource_profile'):
+    old_resources = dict(previous.get('resource_profile') or {})
+    new_resources = dict(current.get('resource_profile') or {})
+    if allow_irq_renumbering:
+        old_irq = old_resources.pop('irq_affinity', None)
+        new_irq = new_resources.pop('irq_affinity', None)
+        if not old_irq or not new_irq or Counter(old_irq.values()) != Counter(new_irq.values()):
+            raise RuntimeError('Continuation profile differs: IRQ affinity distribution')
+    if old_resources != new_resources:
         raise RuntimeError('Continuation profile differs: resource_profile')
     for field in ("stage", "seed", "count", "icmp", "images", "kernel", "clocksource", "host_python", "host_packages"):
         if previous[field] != current[field]:
@@ -190,9 +198,13 @@ def main():
     ap.add_argument("--stage", choices=["pilot", "timestamp_pilot", "screening", "baseline_diagnosis", "baseline_logging_diagnosis", "baseline_runtime_validation", "baseline_campaign", "campaign"], required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--continue-from", type=Path, help="new cohort after reboot; retain only complete previous blocks of the same stage")
+    ap.add_argument('--allow-irq-renumbering', action='store_true',
+                    help='Owner-approved continuation: compare IRQ affinity counts across boots; device identity may be unknown')
     ap.add_argument('--stop-on-operational-anomaly', action='store_true',
                     help='Pause on the first operational rejection without replacing its block')
     args = ap.parse_args()
+    if args.allow_irq_renumbering and not args.continue_from:
+        ap.error('--allow-irq-renumbering requires --continue-from')
     if args.stage == "campaign":
         raise RuntimeError("Final THL+Clock selected; validate baseline timeout/configuration and final grouped ablations before freezing official variants")
     if args.continue_from and (args.stage not in ("screening", "baseline_campaign") or args.continue_from.resolve() == args.out.resolve()):
@@ -270,11 +282,17 @@ def main():
     first_rep = 1
     if args.continue_from:
         parent = args.continue_from.resolve()
-        first_rep, previous = continuation_first_rep(parent, manifest)
+        first_rep, previous = continuation_first_rep(parent, manifest, args.allow_irq_renumbering)
         manifest["continuation"] = {"parent": str(parent.relative_to(ROOT)), "parent_boot_id": previous["boot_id"],
                                     "parent_manifest_sha256": hashlib.sha256((parent / "manifest.json").read_bytes()).hexdigest(),
                                     "inherited_complete_reps": list(range(1, first_rep)),
                                     "analysis": "Report each boot separately; compare methods paired within each complete block. Do not pool raw cohorts silently."}
+        if args.allow_irq_renumbering:
+            manifest['continuation']['irq_comparison'] = {
+                'policy': 'owner_approved_affinity_distribution_20261110',
+                'previous': previous['resource_profile']['irq_affinity'],
+                'current': manifest['resource_profile']['irq_affinity'],
+                'limitation': 'Matching affinity counts does not prove per-device equivalence; legacy device identities unavailable. Within-boot guards remain exact.'}
     if first_rep > last_rep:
         raise RuntimeError("Previous complete blocks already meet the screening target")
     plan = [(rep, task) for rep in range(first_rep, last_rep+1) for task in tasks(args.stage, rep)]

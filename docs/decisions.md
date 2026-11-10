@@ -4,6 +4,7 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 
 | Chủ đề | Quyết định | Ngày |
 |---|---|---|
+| IRQ continuation chốt lại | User yêu cầu cứchạy cùngcấuhình/điềukiện;chấp nhận IRQrenumber với phân bốaffinitygiữ,khôngđòihỏichứngminhdeviceidentitybootcũ. Opt-in chỉqua boot;mọinguardtrongbootgiữexact. Báogiới hạn,giữraw/snapshot,18block252+28mới | 2026-11-10 |
 | IRQ qua reboot | User cho phép kiểm compatibility theo thiết bị/phạmviCPU thay IRQnumber,chỉnối252khiprovetươngđương. Không tựbỏguard khi thiếuidentitybootcũ | 2026-11-10 |
 | Tạm dừng để tắt máy | User yêu cầu dừng phiên rồi yêu cầu tiếp tục08:17. Jobcũcancelled/rawgiữ;choresume sauactualsetup vàruntimecompatibility,rootmới từrep19,giữ18blockđủ;khôngrestarttừnotificationcancelled | 2026-11-10 |
 | Kiểm lại môi trường sau reboot | User chọn lại3,6GHz; freshisolation24→audit. User chốt CI95% mean/request/s±1%,riêngp99±3%;báo thêm±1%thamchiếu,khóa trướcđo. Gate fail thì dừng; không loại mẫu/retry tới pass. Chưa mở baseline280 khi chưa đạt isolation và validation14 | 2026-11-10 |

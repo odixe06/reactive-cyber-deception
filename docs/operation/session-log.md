@@ -1,5 +1,13 @@
 # Nhật ký phiên
 
+## 2026-11-10 — user chốt chạy tiếp, IRQ distributionopt-in
+
+Usercho tiếp tục cùngcấuhình/điềukiệnđo;acceptIRQrenumber/phânbốaffinity.
+Sửarun.pyopt-incontinuationonly;giữexactper-runguardsvàsourceengine/hash.
+283testsPASS;actualpreflightPASS,retain252/new28,savecurrentIRQidentity.
+Legacyidentitykhôngbiết,báogiớihạnkhôngclaimdeviceequivalence. Pushtrướclaunch.
+
+
 ## 2026-11-10 08:21 UTC+7 — setupPASS,IRQlegacychặncontinuation
 
 Userrootsetupthànhcôngsaukhiđổivềrepođúng. ActualCPU/RAM/policy/images/

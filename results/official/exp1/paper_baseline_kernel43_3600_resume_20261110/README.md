@@ -9,5 +9,6 @@ qua reboot. Snapshot thiếudeviceidentitybootcũ:khôngclaim per-deviceequivale
 Các trườngresource khác/sourceengine/images/policy/runtime khớp;chỉscheduler
 run.py sửaopt-in này. Per-run IRQ drift trong cùngboot vẫn soexact.
 `prelaunch.json` giữreceipt/currentIRQidentity. Job
-`rcd-exp1-baseline28-resume-20261110`,log `pipeline.log`.
+`rcd-exp1-baseline28-resume-20261110`,PID7122,runningverify1lần,
+deliveryqueue;log `pipeline.log`. Checkpoint7219042pushtrướclaunch.
 Không retryoperational/harness;giữmethodfailures. Fullscientificaudit280cònchờ.

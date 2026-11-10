@@ -5,7 +5,9 @@
 Usercho tiếp tục cùngcấuhình/điềukiệnđo;acceptIRQrenumber/phânbốaffinity.
 Sửarun.pyopt-incontinuationonly;giữexactper-runguardsvàsourceengine/hash.
 283testsPASS;actualpreflightPASS,retain252/new28,savecurrentIRQidentity.
-Legacyidentitykhôngbiết,báogiớihạnkhôngclaimdeviceequivalence. Pushtrướclaunch.
+Legacyidentitykhôngbiết,báogiớihạnkhôngclaimdeviceequivalence. Push7219042
+remoteverifiedtrướclaunch;jobbaseline28resumePID7122,queue,runningverify1lần.
+Manifest57SHA/28new/inherit18blockverified;completionaudit280cònchờ.
 
 
 ## 2026-11-10 08:21 UTC+7 — setupPASS,IRQlegacychặncontinuation

@@ -1,14 +1,18 @@
-# Exp1 baseline continuation — 2026-11-10
+# Exp1 baseline plaintext — hoàn tất280
 
-Giữ252 lượt/18block đủ từ `../paper_baseline_kernel43_3600_20261110`;
-đo mới28 lượt block19–20. Partial19 cũ giữraw,không nhập N.
-Baseline `baseline/`,controls `controls/baseline/`,echo-ID trong
-`probes/echo_lines/` của mỗi nhánh;mapping `control_map.json`.
-User cho tiếp tục cùng cấu hình/điều kiện;cho phép so phân bố IRQaffinity
-qua reboot. Snapshot thiếudeviceidentitybootcũ:khôngclaim per-deviceequivalence.
-Các trườngresource khác/sourceengine/images/policy/runtime khớp;chỉscheduler
-run.py sửaopt-in này. Per-run IRQ drift trong cùngboot vẫn soexact.
-`prelaunch.json` giữreceipt/currentIRQidentity. Job
-`rcd-exp1-baseline28-resume-20261110`,PID7122,runningverify1lần,
-deliveryqueue;log `pipeline.log`. Checkpoint7219042pushtrướclaunch.
-Không retryoperational/harness;giữmethodfailures. Fullscientificaudit280cònchờ.
+**Audit raw280 PASS:**252parent/block1–18+28new/block19–20;20/cell.
+120primary+120matchedcontrols+40echo-ID. Partial19 cũ không nhậpN.
+[Báo cáo đầy đủ](REPORT.md),`campaign_receipt.json`,`campaign_run_metrics.csv`,
+`campaign_aggregate.csv`,`campaign_rates.csv`;aggregate/ratescóby_boot18/2.
+
+Route/alertsbaseline140/140,RST0;echo-ID5/20(control20/20),78backendIDthiếu,
+240requestnhậndư,60replyIDmismatch. Giữmọioutcome,khônggọiđánh lừa100%.
+Source57SHA/root/CLI/images/CPU-RAM/policy/IRQwithinboot/budget/DAQ/PPSđúng,
+0operationalexclusion. IRQcrossbootdistributionowneraccepted;legacydevice
+identitykhôngbiết,khôngclaimper-deviceequivalence. Measurementenginegiữ.
+
+Rawparent `../paper_baseline_kernel43_3600_20261110` (chọnchỉrep1–18);
+rawnewởrootnày (chọnrep19–20). Baseline `baseline/`,control `controls/baseline/`,
+echo-IDtrong`probes/echo_lines/`mỗinhánh,`control_map.json`ghépcùngcase/rep.
+Job `rcd-exp1-baseline28-resume-20261110` succeeded/09:05:33;log`pipeline.log`.
+3containersđãdừng;khôngjobđomới. `audit_campaign.py`runtừreporootđểrecompute.

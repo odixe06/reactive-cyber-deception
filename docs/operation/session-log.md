@@ -1,5 +1,15 @@
 # Nhật ký phiên
 
+## 2026-11-10T09:08:46+07:00 — audit đủbaseline280
+
+Jobresume28succeeded09:05:33;recompute280rawflows/metrics,57SHA/root,
+CLI/images/resources/hostpolicy/IRQwithinboot/budget/DAQ/ICMPPPSđúng.
+252parent+28new,14cell×20,0exclusion;partial19cũkhôngvàoN.
+Xuấtreceipt/report/per-run/mean±sampleSD/N/Wilson95 vàby_boot18/2.
+Baselineecho-ID5/20,route/alert140/140,RST0;mọimethodfailuregiữ.
+Registry/results/findings/handoverđồngbộ. Containersdừng,khônglaunchmới.
+
+
 ## 2026-11-10 — user chốt chạy tiếp, IRQ distributionopt-in
 
 Usercho tiếp tục cùngcấuhình/điềukiệnđo;acceptIRQrenumber/phânbốaffinity.

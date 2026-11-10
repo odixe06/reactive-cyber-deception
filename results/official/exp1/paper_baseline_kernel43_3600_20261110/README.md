@@ -17,3 +17,8 @@ Manifest57SHA/280plan/no-continuation/profilematchedvalidationverified.
 Containers/measurement/challenge đãdừng. Chỉkhiuserresume mới kiểmruntime;
 compatible thì continuationrootmới từrep19,giữ18blockđủ,khôngimportpartial19.
 [Trạng thái](../../../../docs/operation/handover.md).
+
+## Đã hoàn tất qua continuation
+
+[Báo cáo280](../paper_baseline_kernel43_3600_resume_20261110/REPORT.md):chỉ252lượt
+block1–18 từrootnày vàoNcuối;partial19giữnguyênraw,khôngnhậpN.

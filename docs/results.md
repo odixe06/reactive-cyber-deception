@@ -1,12 +1,19 @@
 # Kết quả — campaign mới
 
-**Chưa có baseline official hoàn tất cho chiến dịch mới.**
-Fresh kernel43/3,6GHz đã đạt isolation24 và validation14 sauaudit;
-tạm dừng theo user để tắt máy:260finalized,18blockđủ=252balanced,
-block19có8finalized+1pending;fullscientificauditcònchờ.
-[Campaign280](../results/official/exp1/paper_baseline_kernel43_3600_20261110/README.md).
-20block×14=280;không nhập rawtrial/cohortcũ. N thật chỉ báo sau kiểmartifact.
-Tiến độ/job tại [bàn giao](operation/handover.md).
+**Baseline Exp1 plaintext hoàn tất280 sau audit — 2026-11-10.**
+20lượt/cell:120primary+120matchedcontrols+40echo-ID;252parent/boot1+28new/boot2.
+[Báo cáo mean±SD/N,giới hạn và raw](../results/official/exp1/paper_baseline_kernel43_3600_resume_20261110/REPORT.md).
+
+- Raw280/57SHA mỗi root/CLI/images/resources/hostpolicy/IRQwithinboot/budget
+  khớp;0operationalexclusion,DAQknown/drop0,ICMPPPSđạt. Mọioutcomeexit0.
+- Baseline gồmprimary+echo:route140/140,alert140/140,RST0. Echo-ID5/20
+  (25%,control20/20);78backendIDthiếu,240requestnhậndư,60replyIDmismatch.
+- RTTp99seq/nosat290,807±70,255ms;seq/sat202,306±72,334ms. Khônggiấu tail/lỗimethod.
+- IRQdistributioncrossboot đượcuserchấpnhận;legacydeviceidentitykhôngbiết.
+  Báo combinedvàby_bootN18/N2;mỗi lượt là đơnvịphântích,khônggộpflowthànhN.
+- Partial19cũ8finalized+1pendingkhôngvàoN280;khôngimporttrial/historicalcampaign.
+
+Tiến độ/job vàviệctiếp ở [bàn giao](operation/handover.md).
 
 ## Baseline trước reset
 

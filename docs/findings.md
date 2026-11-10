@@ -1,5 +1,12 @@
 # Phát hiện đã kiểm chứng
 
+## Baseline plaintext280 audit xong — 2026-11-10
+
+Raw280/metricsrecompute khớp,57SHA/root/profile/CLI/DAQ/PPSđúng,0exclusion.
+Route/alert140/140,RST0nhưngecho-ID5/20;78backendIDthiếu,240requestnhậndư,
+60replyIDmismatch. KhôngcoiTCProute/noRSTlàappcorrectness. Seq p99 tailcao;
+khôngretry/filterđểcứubaseline. [Kết quả](results.md),[report/raw](../results/official/exp1/paper_baseline_kernel43_3600_resume_20261110/REPORT.md).
+
 ## IRQ renumber chặn legacy continuation — 2026-11-10 08:21
 
 Setup3,6GHzđúng;source/runtime/policy/images/resources/budgetđạt,riêngIRQmapkhác.

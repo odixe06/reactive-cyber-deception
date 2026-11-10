@@ -1,26 +1,34 @@
-# Bàn giao — 2026-11-10 continuation
+# Bàn giao — 2026-11-10T09:08:46+07:00
 
-User yêu cầu tiếp tục baseline cùng cấu hình/điều kiện;đãchấp nhận so IRQaffinity
-phân bố qua boot. Không claim chứngminh per-deviceequivalence legacy.
+**Baseline Exp1 plaintext hoàn tất280, audit PASS. Không job đo đang chạy.**
 
-- Parent `results/official/exp1/paper_baseline_kernel43_3600_20261110`:
- 260finalized/252balanced18block;partial19giữraw,khôngnhậpNbalanced.
-- Newroot `results/official/exp1/paper_baseline_kernel43_3600_resume_20261110`:
- first19,last20,28newplanned;prelaunchPASS CPU/RAM/IRQdistribution/partition/
- budget/images/all16policy/kernel/Python/packages/sourceengine. Onlyrun.py
- orchestrationopt-inchanged;283testsPASS. CurrentIRQidentitysaved.
-- Strictwithin-bootIRQdriftcheckgiữ;no retryoperational/harness;methodfailuresgiữ.
-- Job `rcd-exp1-baseline28-resume-20261110` đang chạy,supervisorPID7122;
- checkpoint7219042push/remoteverifiedtrướclaunch.57SHA/28plan/inherit18verified.
+## Artifact / trạng thái
+
+- [Report/receipt/raw/index](../../results/official/exp1/paper_baseline_kernel43_3600_resume_20261110/REPORT.md):
+ 120primary+120controls+40echo-ID,20/cell;252parent(rep1–18)+28new(rep19–20).
+ Parentpartial19(8finalized+1pending)giữraw,khôngnhậpN280.
+- Recompute280rawflows/metrics/57SHA/root,CLI/images/resources/policy/
+ IRQwithinboot/budget/DAQ/PPSđúng;0operationalexclusion,mọioutcomecompleteexit0.
+- Job `rcd-exp1-baseline28-resume-20261110`:succeeded09:05:33,markerđúng.
  State `/home/odixe/.codex/long-jobs/jobs/rcd-exp1-baseline28-resume-20261110/state.json`.
- Log ởnewroot`pipeline.log`;worker28→receipt→cleanup,marker
- `EXP1_RESUME28_ARTIFACTS_COMPLETE`;chưađồngnghĩaaudit280.
- Dùngstatus/cancelcủacodex-long-jobs với tênjob khi cần. Dừng chỉkhiusercho.
- Chạybằng
- codex-long-jobsqueue/sleepinhibit/taskset8–15. Khôngmodelpoll/sửafrozensource.
+ 3containersđãdừng;khôngauto-relaunch. Baselinekhôngcầnchạylạivìmethodfail.
+- Metric/failureở [results](../results.md),khôngnhânđôicon sốtrongbàngiao.
+- Hai boot:reportcombined vàby_bootN18/N2. IRQdistributioncrossbootuseraccepted,
+ legacydeviceidentitykhôngbiết;khôngclaimper-deviceequivalence.
 
-Completionaudit28mới và252parent,nguồngốchai bootbáoriêng,cùngmetric.
-Không dùngaudit_stage20 trênrootmới(missingrep1–18),kiểmcontinuationreceipt.
-Sauđủ280 mới báo hoàn tất;full/noH/noL+Clockcònchờpilot,khôngtựmở.
-Không cầnlệnhtay;profile3,6GHz/rootexclusive/RAM9noswap/WARNING30giữ.
-Khôngđọcarchive,khôngxóaraw,khôngđụngthayđổiGitcósẵnngoàiphạmvi.
+## Cấu hình / bước tiếp
+
+3,6GHz/kernel43,CPU2–7/rootexclusive,RAM9min=max/noswap,WARNING30;
+controller2/2GiB,CPU3reserved,lab4–7/6GiB,IDS4–7/1GiB. Host0–1,8–15,
+IRQ/workqueueff03,Kagglelocalslice8–15/CPU200%/IO16MiB/s. Locks mất saureboot.
+Khôngcầnlệnhtayhiện tại. Khôngsửabỏlỗitrongbaselineengine.
+
+1. Dùngbaselineđãfreezeđểsofulltrướcablation;full=T*+H+L,T*=T+Clock.
+ NoH/noL+Clockvẫncầnpilottrướcfull/ablationofficial;khôngtựmởtừcompletionnày.
+2. Exp1SPEdừngsauF/D,A→Pchờ;chưachốtcampaignofficialchomãhóa.
+ Exp2–4khôngchạymớitrongphiênnày. Báophạmvibaselineplaintextđãxong.
+3. Khiđượcyêucầuchạytiếp:actualreadbacktrướctraffic,source/profile/workload/
+ metricchunggiữ;operational/harnessanomalydừng,methodfailuregiữoutcome.
+
+Khôngđọcarchive/khôngxóaraw;credentials/cache/rawbulkngoàiGit.
+ThayđổiGitcósẵnngoàiphạmvigiữnguyên. CONTEXTvẫnlàchỉmục.

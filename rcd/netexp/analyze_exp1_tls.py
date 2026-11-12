@@ -28,9 +28,8 @@ BULK_FROM_CLIENT = {"ssh": True, "h2": False, "mqtt": True}
 WIN = 500
 MEASURES = ["rtt_pre_ms", "rtt_post_ms", "d_rtt_ms", "th_pre_mbps", "th_post_mbps", "d_th_pct", "retrans_pct",
             "ks_p_min", "ks_p_median", "rst_seen_by_attacker", "session_after_redirect_s", "migrate_s"]
-# Table 2 acceptance (§4.2.3): dRTT <= 3 ms, |dTh| <= 2 %, retrans < 0.2 %, every KS p > 0.10, no reset,
-# and the session goes on after the redirection
-CRITERIA = ["d_rtt_le_3ms", "d_th_le_2pct", "retrans_lt_0_2pct", "ks_all_p_gt_0_10", "no_rst", "session_continues"]
+# Performance/function budgets; KS values remain descriptive (owner 2026-11-12).
+CRITERIA = ["d_rtt_le_3ms", "d_th_le_2pct", "retrans_lt_0_2pct", "no_rst", "session_continues"]
 
 
 def read_flow(pcap: Path, port: int):
@@ -174,7 +173,6 @@ def main() -> None:
     df["d_rtt_le_3ms"] = df.d_rtt_ms <= 3
     df["d_th_le_2pct"] = df.d_th_pct.abs() <= 2
     df["retrans_lt_0_2pct"] = df.retrans_pct < 0.2
-    df["ks_all_p_gt_0_10"] = df.ks_p_min > 0.10
     df["no_rst"] = df.rst_seen_by_attacker == 0
     write_aggregate(df, a.root, ["proto"], MEASURES, CRITERIA)
 

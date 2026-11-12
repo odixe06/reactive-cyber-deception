@@ -6,6 +6,7 @@ bulk the server's ACK behaviour: data packets per pure ACK and data-to-ACK delay
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_left
 import json
 from pathlib import Path
 
@@ -27,14 +28,26 @@ def modal_segments(df: pd.DataFrame, split_tick: int) -> dict:
 
 
 def retransmits(df: pd.DataFrame, c2s: bool, start_s: float, seconds: float = 20) -> dict:
-    """Bulk packets starting below the highest byte already seen, with sequence numbers unwrapped. Unlike an
-    exact-seq match this still counts data re-sent with different segment boundaries."""
+    """Count bulk packets overlapping previously observed bytes, allowing resegmentation and sequence wrap.
+    Previously unseen out-of-order bytes do not count as retransmissions."""
     data = df[(df.c2s == c2s) & (df.len > 0)].sort_values("t", kind="stable")
     raw = data.seq.to_numpy(np.int64)
     seq = raw[0] + np.r_[0, np.cumsum((np.diff(raw) + 2**31) % 2**32 - 2**31)]
-    seen = np.r_[seq[0], np.maximum.accumulate(seq + data.len.to_numpy())[:-1]]
     window = (data.t.to_numpy() >= start_s) & (data.t.to_numpy() < start_s + seconds)
-    hits = int((window & (seq < seen)).sum())
+    ranges, hits = [], 0
+    for lo, size, in_window in zip(seq, data.len, window):
+        lo, hi = int(lo), int(lo + size)
+        first = bisect_left(ranges, (lo, -1))
+        if first and ranges[first - 1][1] >= lo:
+            first -= 1
+        last, merged_lo, merged_hi, overlaps = first, lo, hi, False
+        while last < len(ranges) and ranges[last][0] <= hi:
+            left, right = ranges[last]
+            overlaps |= max(lo, left) < min(hi, right)
+            merged_lo, merged_hi = min(merged_lo, left), max(merged_hi, right)
+            last += 1
+        ranges[first:last] = [(merged_lo, merged_hi)]
+        hits += int(in_window and overlaps)
     return {"retrans": hits, "pct": round(100 * hits / max(int(window.sum()), 1), 3)}
 
 

@@ -46,6 +46,44 @@ def test_continuation_keeps_complete_blocks_and_does_not_import_partial_block(tm
     assert sum(len(tasks("screening", rep)) for rep in range(first, 9)) == 104
 
 
+def test_ablation_continuation_retains_four_blocks_and_schedules_only_672(tmp_path):
+    current = previous_cohort(tmp_path)
+    previous = json.loads((tmp_path / 'manifest.json').read_text())
+    previous['stage'] = current['stage'] = 'ablation_campaign'
+    (tmp_path / 'manifest.json').write_text(json.dumps(previous))
+    for rep in range(1, 5):
+        for task in tasks('ablation_campaign', rep):
+            finalize(run_folder(tmp_path, task, rep))
+    # A partially finished block must never become a retained complete block.
+    for task in tasks('ablation_campaign', 5)[:17]:
+        finalize(run_folder(tmp_path, task, 5))
+    first, _ = continuation_first_rep(tmp_path, current)
+    assert first == 5
+    assert sum(len(tasks('ablation_campaign', rep)) for rep in range(1, first)) == 168
+    assert sum(len(tasks('ablation_campaign', rep)) for rep in range(first, 21)) == 672
+
+
+def test_ablation_cli_allows_new_root_continuation_before_preparation(tmp_path, monkeypatch):
+    import sys
+    from experiments.exp1 import run as study
+    monkeypatch.setattr(sys, 'argv', ['study', '--stage', 'ablation_campaign', '--out',
+                                    str(tmp_path / 'new'), '--continue-from', str(tmp_path / 'old')])
+    def prepared():
+        raise RuntimeError('preparation reached')
+    monkeypatch.setattr(study, 'prepare', prepared)
+    with pytest.raises(RuntimeError, match='preparation reached'):
+        study.main()
+
+
+def test_ablation_cli_rejects_same_root_continuation(tmp_path, monkeypatch):
+    import sys
+    from experiments.exp1 import run as study
+    monkeypatch.setattr(sys, 'argv', ['study', '--stage', 'ablation_campaign', '--out',
+                                    str(tmp_path), '--continue-from', str(tmp_path)])
+    with pytest.raises(SystemExit):
+        study.main()
+
+
 def test_continuation_rejects_changed_measurement_code(tmp_path):
     current = previous_cohort(tmp_path)
     current["source_hashes"]["engine.py"] = "different engine"

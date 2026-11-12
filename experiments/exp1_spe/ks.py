@@ -18,7 +18,6 @@ from rcd.netexp.analyze_exp1_tls import BULK_FROM_CLIENT, SERVER_PORT, read_flow
 
 N_IPI = 500
 ALPHA = 0.10
-MARGIN = 0.05
 MIN_CONTROLS = 6
 
 
@@ -70,7 +69,7 @@ def detection_report(scores: list[float], nulls: list[np.ndarray]) -> dict:
     hits = sum(x <= ALPHA for x in p)
     ci = binomtest(hits, len(p)).proportion_ci(method="wilson")
     return {"n": len(p), "run_p": p, "detection_rate": hits / len(p), "ci95": [ci.low, ci.high],
-            "not_detected": hits / len(p) <= ALPHA + MARGIN,
+            "verdict": "descriptive_only",
             "excess_d": float(np.median(scores) - np.median(np.concatenate(nulls)))}
 
 

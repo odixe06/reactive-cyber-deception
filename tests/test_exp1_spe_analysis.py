@@ -119,6 +119,13 @@ def test_retransmits_count_resegmented_data_and_survive_seq_wrap():
     assert retransmits(df, True, 0, 3.5) == {"retrans": 0, "pct": 0.0}
 
 
+def test_retransmits_do_not_count_unseen_bytes_arriving_out_of_order():
+    df = pd.DataFrame({"t": [1.0, 2.0, 3.0, 4.0], "c2s": [False] * 4,
+                       "seq": [1000, 3000, 2000, 2500], "len": [1000, 1000, 1000, 1000]})
+    assert retransmits(df, False, 0, 3.5) == {"retrans": 0, "pct": 0.0}
+    assert retransmits(df, False, 0) == {"retrans": 1, "pct": 25.0}
+
+
 def test_classify_splits_content_at_handover_and_keeps_failures():
     rows = [{"t_request": "1", "status": "200", "sha256": "r"}, {"t_request": "5", "status": "200", "sha256": "h"},
             {"t_request": "6", "status": "200", "sha256": "mix"}, {"t_request": "7", "status": "200", "sha256": "r"},

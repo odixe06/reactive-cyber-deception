@@ -46,10 +46,11 @@ def tasks(stage, rep):
                 ("baseline_control", "two", "sat", False)]
     if stage == "baseline_logging_diagnosis":
         return [("baseline_control", "one", "sat", False)]
-    if stage in ("baseline_campaign", "baseline_runtime_validation"):
-        blocks = [[(a, c, e, False) for a in ("baseline", "baseline_control")]
+    if stage in ("baseline_campaign", "baseline_runtime_validation", "full_campaign", "full_runtime_validation"):
+        arms = ("full", "full_control") if stage.startswith("full_") else ("baseline", "baseline_control")
+        blocks = [[(a, c, e, False) for a in arms]
                   for c in ("one", "two", "seq") for e in ("nosat", "sat")]
-        blocks.append([(a, "seq", "nosat", True) for a in ("baseline", "baseline_control")])
+        blocks.append([(a, "seq", "nosat", True) for a in arms])
         for block in blocks:
             rng.shuffle(block)
         rng.shuffle(blocks)
@@ -66,6 +67,15 @@ def tasks(stage, rep):
         plan += [(a, "seq", "nosat", True) for a in ("baseline_control", "full_control")]
         rng.shuffle(plan)
         return plan
+    if stage == "ablation_campaign":
+        arms = ("full", "without_transport", "without_handover", "without_isolation", "full_control", "reactive_control")
+        blocks = [[(arm, case, env, False) for arm in arms]
+                  for case in ("one", "two", "seq") for env in ("nosat", "sat")]
+        blocks.append([(arm, "seq", "nosat", True) for arm in arms])
+        for block in blocks:
+            rng.shuffle(block)
+        rng.shuffle(blocks)
+        return [task for block in blocks for task in block]
     blocks = []
     for env in ("nosat", "sat"):
         for clients in ("one", "two"):
@@ -195,7 +205,7 @@ def pause_environment(root, rep, reason):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--stage", choices=["pilot", "timestamp_pilot", "screening", "baseline_diagnosis", "baseline_logging_diagnosis", "baseline_runtime_validation", "baseline_campaign", "campaign"], required=True)
+    ap.add_argument("--stage", choices=["pilot", "timestamp_pilot", "screening", "baseline_diagnosis", "baseline_logging_diagnosis", "baseline_runtime_validation", "baseline_campaign", "full_runtime_validation", "full_campaign", "ablation_campaign", "campaign"], required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--continue-from", type=Path, help="new cohort after reboot; retain only complete previous blocks of the same stage")
     ap.add_argument('--allow-irq-renumbering', action='store_true',
@@ -207,8 +217,8 @@ def main():
         ap.error('--allow-irq-renumbering requires --continue-from')
     if args.stage == "campaign":
         raise RuntimeError("Final THL+Clock selected; validate baseline timeout/configuration and final grouped ablations before freezing official variants")
-    if args.continue_from and (args.stage not in ("screening", "baseline_campaign") or args.continue_from.resolve() == args.out.resolve()):
-        ap.error("--continue-from requires screening/baseline_campaign and a different output root")
+    if args.continue_from and (args.stage not in ("screening", "baseline_campaign", "ablation_campaign") or args.continue_from.resolve() == args.out.resolve()):
+        ap.error("--continue-from requires screening/baseline_campaign/ablation_campaign and a different output root")
     prepare()
     cfg_paths = write_configs()
     root = args.out.resolve()
@@ -225,11 +235,14 @@ def main():
     protocol_name = {"baseline_diagnosis": "baseline/diagnostic_protocol.json",
                      "baseline_logging_diagnosis": "baseline/logging_diagnostic_protocol.json",
                      "baseline_runtime_validation": "baseline/runtime_validation_protocol.json",
-                     "baseline_campaign": "baseline_protocol.json"}.get(args.stage, "screening_protocol.json")
+                     "baseline_campaign": "baseline_protocol.json",
+                     "full_runtime_validation": "full_protocol.json",
+                     "full_campaign": "full_protocol.json",
+                     "ablation_campaign": "ablation_protocol.json"}.get(args.stage, "screening_protocol.json")
     protocol_path = ROOT / "experiments/exp1" / protocol_name
     protocol = json.loads(protocol_path.read_text())
     limits = json.loads((ROOT / "experiments/measurement_limits.json").read_text())
-    last_rep = 1 if args.stage in ("pilot", "timestamp_pilot", "baseline_diagnosis", "baseline_runtime_validation") else protocol["repetitions_per_cell"]
+    last_rep = 1 if args.stage in ("pilot", "timestamp_pilot", "baseline_diagnosis", "baseline_runtime_validation", "full_runtime_validation") else protocol["repetitions_per_cell"]
     if args.stage == "baseline_logging_diagnosis":
         last_rep = protocol["total_runs"]
     paths = [Path(__file__).resolve(), ROOT / "experiments/exp1/study.py", ROOT / "rcd/netexp/run_exp1.py",
@@ -259,6 +272,10 @@ def main():
         paths.append(ROOT / "experiments/exp1/baseline/trial_logging_warning.compose.yaml")
     if args.stage == "baseline_logging_diagnosis":
         paths.append(ROOT / "experiments/exp1/baseline/trial_logging_info.compose.yaml")
+    if args.stage in ("full_runtime_validation", "full_campaign"):
+        paths += [protocol_path, ROOT / "experiments/exp1/full_campaign.py"]
+    if args.stage == "ablation_campaign":
+        paths += [protocol_path, ROOT / "experiments/exp1/full_campaign.py", ROOT / "experiments/exp1/ablation_campaign.py"]
     hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     images = json.loads(subprocess.check_output(["docker", "image", "inspect", "rcd/controller:dev", "rcd/lab:dev", "rcd/ids:dev"], text=True))
     expected = dict(zip(("/rcd-controller", "/rcd-lab", "/rcd-ids"), (i["Id"] for i in images)))
@@ -266,6 +283,10 @@ def main():
     if expected != calibrated_images:
         raise RuntimeError("Image IDs differ from the fixed calibration profile")
     status = "official_baseline" if args.stage == "baseline_campaign" else "trial_baseline_diagnosis" if args.stage in ("baseline_diagnosis", "baseline_logging_diagnosis", "baseline_runtime_validation") else "trial_module_screening"
+    if args.stage in ("full_runtime_validation", "full_campaign"):
+        status = "official_full" if args.stage == "full_campaign" else "trial_full_runtime_validation"
+    if args.stage == "ablation_campaign":
+        status = "official_grouped_ablations_with_fresh_full_reference"
     manifest = {"stage": args.stage, "status": status, "seed": SEED, "count": 250,
                 "startup_preflight_required": True,
                 "cpu_lock_required": True,
@@ -316,8 +337,8 @@ def main():
     for rep, task in plan:
         if task[0] not in METHODS + CANDIDATES:
             continue
-        control_case = "seq" if task[3] or (args.stage in ("timestamp_pilot", "screening", "baseline_campaign", "baseline_runtime_validation") and task[1] == "seq") else "two" if task[1] == "two" else "one"
-        control_arm = ("baseline_control" if task[0] == "baseline" else "full_control") if task[3] else control_for(task[0])
+        control_case = "seq" if task[3] or (args.stage in ("timestamp_pilot", "screening", "baseline_campaign", "baseline_runtime_validation", "full_campaign", "full_runtime_validation", "ablation_campaign") and task[1] == "seq") else "two" if task[1] == "two" else "one"
+        control_arm = ("baseline_control" if task[0] == "baseline" else "full_control") if task[3] and args.stage != "ablation_campaign" else control_for(task[0])
         control = (control_arm, control_case, task[2], task[3])
         mapping[str(run_folder(root, task, rep).relative_to(root))] = str(run_folder(root, control, rep).relative_to(root))
     (root / "control_map.json").write_text(json.dumps(mapping, indent=2) + "\n")

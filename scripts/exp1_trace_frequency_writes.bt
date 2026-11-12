@@ -1,0 +1,16 @@
+// Read-only diagnostic. Run outside official measurements; Ctrl-C stops tracing.
+BEGIN
+{
+  printf("FREQUENCY_TRACE_READY: observing scaling_max_freq writes; no policy changes\n");
+}
+
+kprobe:vfs_write
+{
+  $f = (struct file *)arg0;
+  if (str($f->f_path.dentry->d_name.name) == "scaling_max_freq") {
+    $len = arg2 > 16 ? 16 : arg2;
+    printf("%s pid=%d comm=%s policy=%s value=%s\n",
+      strftime("%F %T", nsecs), pid, comm,
+      str($f->f_path.dentry->d_parent->d_name.name), str(uptr(arg1), $len));
+  }
+}

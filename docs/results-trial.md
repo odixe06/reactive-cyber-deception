@@ -1,5 +1,25 @@
 # Lượt chạy thử (không phải kết quả chính thức)
 
+## H2 B1 socket probe — 2026-11-12
+
+2/2rawaudit43PASS,76artifactSHA/72frozenSHA;actualMSS1448→524giữ451sample,
+Th25,138so49,733Mbit/s(−49,453%),session/RSTPASS;kernelretrans1.645.258byte
+trongkhitapoverlap0,queue drop3734so235. Khôngđồngnhất0tạitapvới0upstream.
+Netfilterruleschỉcònvictim/counter0. KS D0,212/pSciPy3,00e−10,empiricalpN/A/N1,
+khôngKSgate. [Report/PNG/PDF/raw](../results/trial/exp1_spe/baseline_diagnosis_20261112/REPORT.md).
+Khôngimportprobevàobaseline20/cell;observeroverheadkhôngđủcôlậpcausalđịnhlượng.
+
+## B1 baseline Exp1 mã hóa — 2026-11-12
+
+Fresh6/6run=N1baseline+control/SSH,H2,MQTT;CRIU/session3/3,RST0.
+SSH ΔTh+0,067%/ΔRTT−0,094ms;MQTT−0,0019%/+0,206ms.
+H2−2,104%/−0,226ms;retransoverlapđãsửa0/0control,
+chỉtrượt2%throughput. Sốhighwater0,931%/0,035%cũ làout-of-order,đãđínhchính. Segment524thoángqua0,1–0,5s sauhandover,
+modeposttoàncửa1448. KS D0,076/0,282/0,072;empiricalp/detection=N/A,
+N1khôngSD/CI. [Đínhchính/report/raw](../results/trial/exp1_spe/baseline_smoke_kernel43_3600_20261112/CORRECTION.md).
+UserđãchốtKSdescriptive,khônglàngưỡngđạt.
+Khôngimportpilotcũ/official;methodsource/config/metric giữnguyên.
+
 ## Pipeline tiếp theo 27/10 — cohort riêng, không gộp official
 
 - MQTT thread/single-loop đủ3rep:0/3→1/3primary, repeat cũngchỉ0/3→1/3;

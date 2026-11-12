@@ -1,6 +1,6 @@
 # Kết quả chiến dịch mới
 
-Baseline Exp1 plaintext mới đã hoàn tất280 sau audit. [Registry](../classification.json) quyết định
+Các campaign Exp1 plaintext và baseline B1 mã hóa đã hoàn tất audit. [Registry](../classification.json) quyết định
 phân loại; không import historicalcohort vào N mới.
 
 | Root | Nội dung |

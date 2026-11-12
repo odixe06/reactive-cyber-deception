@@ -8,6 +8,7 @@ chính thức của campaign mới.
 |---|---|
 | [decisions.md](decisions.md) | Yêu cầu/ràng buộc đã chốt |
 | [experiments](../experiments/README.md) | Source/config/Compose và entrypoint |
+| [Chẩn đoán B1 H2/KS](analysis/exp1-spe-baseline-diagnosis-20261112.md) | Chẩn đoán so control, lỗi retrans highwater, baselineB1/KSdescriptive và probeTCP |
 | [Chẩn đoán kernel43/cap3,4GHz](analysis/exp1-kernel43-cap3400-20261107.md) | Feedback loop,3giảthuyết,evidence vàtrialmới trước baseline |
 | [Phương án cô lập khác](analysis/exp1-isolation-alternatives-20261107.md) | Root partition/caps nhóm Kaggle, helper/protocol và giới hạn |
 | [MemGuard/PMU hybrid](analysis/exp1-memguard-pmu-compatibility-20261107.md) | Event P/E, init failure path, counting-only probe chưa thực thi |
@@ -28,6 +29,7 @@ chính thức của campaign mới.
 | [paper](paper/summary.md) / [measurement](paper/measurement-clarifications.md) | Nội dung bài và định nghĩa phép đo |
 | [tài liệu tham khảo](paper/references.md) | Danh mục trích dẫn, mức đã đọc từng nguồn |
 | [architecture.md](architecture.md), [setup.md](setup.md) | Kiến trúc/môi trường |
+| [demo.md](demo.md) | Quay video bằng runner hiện hành; demo không nhập N |
 | [operation/restart.md](operation/restart.md) | Kiểm/khởi động lại |
 | [operation/session-log.md](operation/session-log.md) | Lịch sử phiên, chỉ đọc khi cần |
 | [llm-hosting.md](llm-hosting.md), [operation/kaggle-runs.md](operation/kaggle-runs.md) | Exp3/Kaggle |
@@ -38,3 +40,5 @@ publication/backup ở `operation/`; không cần nạp toàn bộ vào context.
 
 - [Reset raw kernel42](operation/baseline-reset-20261107/README.md) — inventorySHA, metricsreference và kế hoạch freshkernel43.
 - [Reset baseline trước đó](operation/baseline-reset-20261106/README.md) — provenance và bài học.
+
+- [Rà context và GitHub sync2026-11-13](operation/github-sync-20261113/README.md) — scope Git, kiểm secrets/link/test và receipt push.

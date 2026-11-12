@@ -1,74 +1,77 @@
 # Demo bằng tay (để quay video)
 
-Mỗi demo chạy một lần duy nhất, từng bước gõ tay, với các cửa sổ terminal cho thấy điều đang xảy ra. Lệnh chạy từ thư mục repo; `PY=/home/odixe/miniforge3/envs/rcd/bin/python`. Kết quả demo ghi vào `results/demo/` (không commit). Cách chạy hàng loạt để lấy số liệu: [runbook.md](runbook.md).
+Lệnh từ repo root; `PY=/home/odixe/Tools/miniconda3/envs/rcd/bin/python`.
+Demo ghi vào `results/demo/` (không commit), không nhập N chính thức.
+Đây là hướng dẫn chạy khi user muốn quay; phiên rà tài liệu không chạy thêm traffic.
+Không hứa latency phẳng hoặc không mất gói trước khi đọc số đo.
 
-**Trước khi quay**
-- Dừng campaign nếu đang chạy: `touch results/campaign.stop`, chờ `pgrep -f rcd.netexp.campaign` không còn gì.
-- `docker ps` chạy được (nếu không: `sudo setfacl -m u:odixe:rw /var/run/docker.sock`).
-- Phóng to font terminal; chia màn hình 3 ô: **A** điều khiển, **B** event controller, **C** phía attacker / dịch vụ.
-- Mỗi demo bắt đầu bằng stack mới: `docker compose rm -sf controller ids`.
+Trước demo: chắc chắn không có campaign đang chạy. Nếu cần dừng job dài, dùng
+controller trong [runbook](runbook.md#long-jobs-và-dừng), không dùng marker stop cũ.
+Docker phải truy cập được; sau reboot làm setup và actualpreflight theo
+[runbook](runbook.md#khôi-phục-khóa-sau-reboot). Không đổi clocksource/NTP.
+Mỗi lần dùng output mới; các ví dụ `take1` chỉ chạy một lần.
 
-## Demo 1 — Chuyển hướng tàng hình TCP (Exp1, Fig. 4)
+## Demo 1 — TCP plaintext, full T*+H+L
 
-Attacker gửi 250 message tới victim 10.0.0.1. Snort báo động ở gói 100; controller chuyển phiên sang honey cùng IP/MAC mà attacker không thấy: không RST, không mất gói, latency không đổi.
-
-```bash
-# A: khởi động stack cho demo
-export RUN_DIR=./results/demo/one_nosat_r1 RCD_CONFIG=exp1.yaml
-mkdir -p $RUN_DIR/controller $RUN_DIR/pcap
-docker compose up -d --no-build lab controller ids
-# B: theo dõi quyết định của controller (alert -> prehandshake -> handover_start -> handover_done)
-tail -F results/demo/one_nosat_r1/controller/events.csv
-# C: RTT từng message của attacker (cột rtt_ms) và message tới honey
-tail -F results/demo/one_nosat_r1/rtt_a1.csv
-tail -F results/demo/one_nosat_r1/honey.csv            # ô khác: trống cho tới message ~100
-# A: chạy ca "1 Attacker" (thêm --saturators 30 để có môi trường bão hòa)
-docker exec rcd-lab python3 /work/lab/exp1.py --case one --count 250 --out /work/results/demo/one_nosat_r1
-docker compose stop controller ids
-```
-Điểm cần quay:
-- Ô B có `alert` với `c2s_pkts=100`, ngay sau đó là `handover_done`.
-- Ô C: RTT quanh 150 ms trước và sau gói 100. `honey.csv` bắt đầu nhận từ message 100.
-
-Kiểm tàng hình sau khi chạy:
-```bash
-$PY -m rcd.netexp.analyze_exp1 --root results/demo      # đọc results/demo/rounds.csv: no_rst, same_ip_mac, latency_dev_le_3ms
-```
-Ca khác:
-- `--case two` (2 attacker cùng bị chuyển).
-- `--case seq` với `RCD_CONFIG=exp1_seq.yaml`: chuyển ở gói 100, trả về victim ở gói 200.
-
-## Demo 2 — Phiên mã hóa đi tiếp trên honey (Exp1 mã hóa, Table 2, live migration VM)
-
-Dịch vụ (ssh bọc TLS, nginx h2, mosquitto) chạy trong VM victim. Khi có báo động, QEMU live-migrate cả VM sang QEMU đang chờ trên cổng honey, nên phiên ssh của attacker vẫn chạy tiếp, không đứt. Trước khi quay: đặt clocksource như [operation/restart.md](operation/restart.md).
+Runner validation hiện hành chạy14 lượt (6case primary +6control +2echo-ID).
+Quay case cần trình bày trong batch này; không gọi launcher official280 để quay.
+Full và baseline khác cơ chế; baseline dùng authorcore/adapter, xem [Exp1](../experiments/exp1/README.md).
 
 ```bash
-# A
-export RUN_DIR=./results/demo/ssh_r1 RCD_CONFIG=exp1_tls.yaml
-mkdir -p $RUN_DIR/controller $RUN_DIR/pcap
-docker compose up -d --no-build lab controller ids
-# B
-tail -F results/demo/ssh_r1/controller/events.csv     # handover_start reason=criu_migrate (tên cũ) -> handover_done wall_s/downtime_ms
-# C: bộ đếm gói cổng victim (1) và honey (2): sau handover_done chỉ cổng 2 tăng
-watch -n 0.5 "docker exec rcd-lab sh -c 'ovs-ofctl -O OpenFlow13 dump-ports s1 1; ovs-ofctl -O OpenFlow13 dump-ports s1 2' | grep -E 'port|rx pkts'"
-# A: ssh upload 60 s qua stunnel (proto: ssh | h2 | mqtt)
-docker exec rcd-lab python3 /work/lab/exp1_tls_vm.py --profile basic --proto ssh --seconds 60 --out /work/results/demo/ssh_r1
-docker compose stop controller ids
-cat results/demo/ssh_r1/migrate.json                 # ok, wall_s, downtime_ms, ram_mb
+# A: validation14 vào root demo mới, có guard/profile/source hiện hành
+$PY -B -u -m experiments.exp1.run --stage full_runtime_validation \
+  --out results/demo/exp1_full_take1 --stop-on-operational-anomaly
+# B: khi thư mục case xuất hiện
+tail -F results/demo/exp1_full_take1/full/one_nosat_r1/controller/events.csv
+# C: RTT và request nhận tại honey
+tail -F results/demo/exp1_full_take1/full/one_nosat_r1/rtt_a1.csv
+tail -F results/demo/exp1_full_take1/full/one_nosat_r1/honey.csv
 ```
-Điểm cần quay:
-- Ô C: `rx pkts` của cổng 1 đứng yên, cổng 2 bắt đầu tăng đúng lúc `handover_done`.
-- `client.log` không có lỗi kết nối.
-- `$PY -m rcd.netexp.analyze_exp1_tls --root results/demo --ctrl results/demo` → `session_continues=True` (bảng Table 2 cần thêm một lần đối chứng, xem [runbook.md](runbook.md) §4).
+
+Quay alert/handover, RTT thực tế và reply-ID/backend log. Case `two` có hai flow;
+case `seq` có redirect rồi restore. Không suy nội dung ứng dụng chỉ từ TCP sống.
+Kết quả official và tradeoff L ở [results](results.md); demo không thay thế cohort đó.
+
+## Demo 2 — B1 CRIU: phiên SSH-in-TLS tiếp tục
+
+Baseline mã hóa hiện hành chuyển cây dịch vụ bằng CRIU trong netns; VM migration
+chỉ còn trial lịch sử. Ví dụ chạy B1 và matched control cùng workload baseline.
+Worker demo không thay launcher admission/thermal/campaign audit chính thức.
+
+```bash
+# A: hai output mới; mỗi arm chạy60s, không đổi MSS/MTU/queue
+$PY -B -u -m experiments.exp1_spe.run --protos ssh --reps 1 --seconds 60 \
+  --out results/demo/b1_take1/redirect \
+  --config experiments/exp1_spe/baseline/controller.yaml \
+  --h2-streams 16 --duplex-rate --mqtt-criu-compat --h2-max-requests 100000
+$PY -B -u -m experiments.exp1_spe.run --protos ssh --reps 1 --seconds 60 \
+  --out results/demo/b1_take1/control \
+  --config experiments/exp1_spe/baseline/control.yaml \
+  --h2-streams 16 --duplex-rate --mqtt-criu-compat --h2-max-requests 100000
+# B: theo dõi trong lượt redirect
+tail -F results/demo/b1_take1/redirect/ssh_r1/controller/events.csv
+# C: sau chạy, xem migration và log client
+cat results/demo/b1_take1/redirect/ssh_r1/migrate.json
+$PY -B -m rcd.netexp.analyze_exp1_tls \
+  --root results/demo/b1_take1/redirect --ctrl results/demo/b1_take1/control
+```
+
+Thay `--protos ssh` bằng `h2` hoặc `mqtt` trong cả hai arm nếu cần.
+MQTT không mặc nhiên mã hóa. SSH client timeout124 có thể là kết thúc60s chủ động;
+xem riêng wrapper exit/migration/session/RST, không lọc outcome theo client exit.
+N1 không đủ SD/CI hoặc empiricalKS; KS là mô tả, không pass gate.
+`session_continues` theoPCAP không chứng minh honey trả nội dung đúng.
 
 ## Demo 3 — Chuyển hướng + nhân bản theo yêu cầu (Exp2, Fig. 5, KVM)
 
-Báo động kích hoạt clone KVM từ image vàng (copy-on-write). Flow được giữ tới khi clone sẵn sàng (KPI#2), rồi chuyển sang clone.
+Báo động kích hoạt clone KVM từ image vàng (copy-on-write). Flow được giữ tới khi
+clone sẵn sàng (KPI#2); config `blocking_ack` gửi ACK trong lúc chờ. Image hiện
+hành `victim-no-honeydata.qcow2` phải đã restore/kiểm trước demo;2GiB/1vCPU.
+Không dùng image cũ chưa mask dịch vụ để diễn giải kết quả cải tiến.
 
 ```bash
-# A (một lần: image vàng)
-docker exec rcd-lab bash /work/lab/vm/build_golden.sh
-export RUN_DIR=./results/demo/exp2 RCD_CONFIG=exp2_blocking.yaml
+# A: dùng image đã restore/kiểm theo asset manifest; không build lại chỉ để quay
+export RUN_DIR=./results/demo/exp2 RCD_CONFIG=exp2_blocking_ack.yaml
 mkdir -p $RUN_DIR/controller $RUN_DIR/pcap
 docker compose up -d --no-build lab controller ids
 # B
@@ -106,14 +109,18 @@ EOF
 - Tên, ID, địa chỉ… của bản gốc thành `[[NAME_1]]`… ở bản đã che, rồi thành giá trị giả ở bản honeydata.
 - Bố cục tài liệu giữ nguyên.
 
-Tự host Llama-3 / gpt-oss trên Kaggle: mở `https://www.kaggle.com/code/odixeuit/rcd-exp3-selfhosted` (log vLLM, 2 × T4).
+Tự host Llama-3/gpt-oss trên Kaggle: workflow ở [llm-hosting](llm-hosting.md),
+kernel/output dự án ở [ledger](operation/kaggle-runs.md). Không tự mở phiên GPU
+chỉ để quay; có thể dùng output đã sinh để minh họa.
 
-## Demo 5 — Raspberry Pi 4 giả lập (Exp4, Fig. 8)
+## Demo 5 — CPU quota trial, không thay thế Raspberry Pi4
 
-Controller chạy với 30 % một core và 4 GB, kiểu Pi 4.
+Ví dụ giới hạn controller30% một core/4GiB, chỉ minh họa cgroup. Chưa có calibration
+chứng minh tương đương Pi4 ở1,5/1,8GHz; không dùng làm official Fig8.
+Không ghép Compose profile Exp1 cố định vào demo quota này.
 
 ```bash
-export RUN_DIR=./results/demo/exp4 RCD_CONFIG=exp1.yaml CONTROLLER_CPU_PERIOD=10000 CONTROLLER_CPU_QUOTA=3000 CONTROLLER_MEM=4g
+export RUN_DIR=./results/demo/exp4 RCD_CONFIG=experiments/exp1/legacy/exp1.yaml CONTROLLER_CPU_PERIOD=10000 CONTROLLER_CPU_QUOTA=3000 CONTROLLER_MEM=4g
 mkdir -p $RUN_DIR/controller $RUN_DIR/pcap
 docker compose up -d --no-build lab controller ids
 docker stats rcd-controller                            # ô C: CPU % bị chặn ~30 %
@@ -127,4 +134,5 @@ docker compose stop controller ids
 docker compose stop controller ids
 unset RUN_DIR RCD_CONFIG CONTROLLER_CPU_PERIOD CONTROLLER_CPU_QUOTA CONTROLLER_MEM
 ```
-Muốn tiếp tục campaign: lệnh trong [operation/restart.md](operation/restart.md).
+Campaign đã hoàn tất không tự resume sau demo. Trạng thái và việc tiếp:
+[bàn giao](operation/handover.md), [restart](operation/restart.md).

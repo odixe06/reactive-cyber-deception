@@ -1,34 +1,40 @@
-# Bàn giao — 2026-11-10T09:08:46+07:00
+# Bàn giao — 2026-11-13T02:35:18+07:00
 
-**Baseline Exp1 plaintext hoàn tất280, audit PASS. Không job đo đang chạy.**
+## Task hiện tại: hoàn tất GitHub sync
 
-## Artifact / trạng thái
+User yêu cầu tổng hợp context, sửa tài liệu lỗi thời và push toàn bộ thay đổi active.
+Source commit`e154cdf`, evidence commit`51ad147` đã tạo; push đang được xác minh.
+Docs/index/setup/architecture/fidelity/demo đã rà;334testsPASS,491local-links/22docsPASS.
+Secret scan6,43GB/137292file không thấy token/credential khớp;52file MemGuard
+snapshot bổ sung đã kiểm SHA, không gitlink hoặc nested.git.
+[Phạm vi/checks/receipt](github-sync-20261113/README.md).
 
-- [Report/receipt/raw/index](../../results/official/exp1/paper_baseline_kernel43_3600_resume_20261110/REPORT.md):
- 120primary+120controls+40echo-ID,20/cell;252parent(rep1–18)+28new(rep19–20).
- Parentpartial19(8finalized+1pending)giữraw,khôngnhậpN280.
-- Recompute280rawflows/metrics/57SHA/root,CLI/images/resources/policy/
- IRQwithinboot/budget/DAQ/PPSđúng;0operationalexclusion,mọioutcomecompleteexit0.
-- Job `rcd-exp1-baseline28-resume-20261110`:succeeded09:05:33,markerđúng.
- State `/home/odixe/.codex/long-jobs/jobs/rcd-exp1-baseline28-resume-20261110/state.json`.
- 3containersđãdừng;khôngauto-relaunch. Baselinekhôngcầnchạylạivìmethodfail.
-- Metric/failureở [results](../results.md),khôngnhânđôicon sốtrongbàngiao.
-- Hai boot:reportcombined vàby_bootN18/N2. IRQdistributioncrossbootuseraccepted,
- legacydeviceidentitykhôngbiết;khôngclaimper-deviceequivalence.
+Tiếp: xác minh push source/evidence → commit/push docs → ghi receipt remoteSHA
+→ verify localHEAD=origin/main. Không chạy thêm experiment trong task này.
 
-## Cấu hình / bước tiếp
+## Trạng thái nghiên cứu
 
-3,6GHz/kernel43,CPU2–7/rootexclusive,RAM9min=max/noswap,WARNING30;
-controller2/2GiB,CPU3reserved,lab4–7/6GiB,IDS4–7/1GiB. Host0–1,8–15,
-IRQ/workqueueff03,Kagglelocalslice8–15/CPU200%/IO16MiB/s. Locks mất saureboot.
-Khôngcầnlệnhtayhiện tại. Khôngsửabỏlỗitrongbaselineengine.
+- Exp1 plaintext:baseline280/full280/ablation840 hoàn tất audit.
+- Exp1 mã hóa:B1/120 hoàn tất audit; full/ablation chưa mở. B1 CRIU là tái dựng,
+  không sourceTLSbenchmarktácgiả; KS chỉ mô tả. H2 chưa đạt budget hiệu năng.
+- Exp2–4:cohort trước reset vẫn trial/reference; không tự resume hoặc sinh lại.
+- Không còn measurement/audit job của task Exp1;3containersRCD dừng/noOOM khi
+  completionreview. Không dừng hoặc thay đổi job dự án khác.
 
-1. Dùngbaselineđãfreezeđểsofulltrướcablation;full=T*+H+L,T*=T+Clock.
- NoH/noL+Clockvẫncầnpilottrướcfull/ablationofficial;khôngtựmởtừcompletionnày.
-2. Exp1SPEdừngsauF/D,A→Pchờ;chưachốtcampaignofficialchomãhóa.
- Exp2–4khôngchạymớitrongphiênnày. Báophạmvibaselineplaintextđãxong.
-3. Khiđượcyêucầuchạytiếp:actualreadbacktrướctraffic,source/profile/workload/
- metricchunggiữ;operational/harnessanomalydừng,methodfailuregiữoutcome.
+Số liệu/N/failures/giới hạn chỉ đọc ở [results](../results.md) và
+[registry](../../results/classification.json). [Baseline mã hóa report](../../results/official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/AUDITED_REPORT.md),
+[finalverification](../../results/official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/final_verification.json).
+Giữ102prefix+18replacement;18continuationcũ ngoàiN theo user, raw tại chỗ;
+2H2block18quarantine vẫn trial. Không sửa snapshot để cập nhật trạng thái.
 
-Khôngđọcarchive/khôngxóaraw;credentials/cache/rawbulkngoàiGit.
-ThayđổiGitcósẵnngoàiphạmvigiữnguyên. CONTEXTvẫnlàchỉmục.
+## Môi trường / việc tiếp
+
+Boot607b8eb5-33d2-43b4-a733-651bf81632dc/kernel7.0.0-43;
+policycap3,6GHz/AC/Performance được kiểm đúng lúc completionreview.
+Sau reboot làm [runbook](../runbook.md), không replay /runbootcũ hoặc applychồng.
+Không đổi daemon/governor/C-state/NTP. Không tự mở full/ablation mã hóa.
+
+Không có việc tay. `archive/`, nestedGitmetadata và ignored PCAP/runtime/credentials
+không thuộc push; Release30/10 là backup lịch sử, không gồm campaign tháng11.
+Không suy gitpush là backup toàn bộ dữ liệu raw/runtime. Không cần restoreCPU chỉ
+để đọc context hoặc push Git.

@@ -11,13 +11,21 @@ docker ps
 cat /sys/devices/system/clocksource/clocksource0/current_clocksource
 ```
 
-Baseline kernel42 đã xóa raw theo user; không còn continuation. Kế hoạch freshN0
-trên kernel43 cần validation trước official và phải push snapshotGitHub trước đo.
-Không dùng launcher/root lịch sử hoặc bỏ kernel/source/profile guard.
+Baseline280/full280/ablation840 đã hoàn tất raw audit và báo cáo;
+stack dừng, không còn lượt Exp1 plaintext cần resume.
+Root/receipt/report ở [bàn giao](handover.md); không tựlaunch cohort mới.
+
+Sau reboot, khi stack dừng, chạy5lệnh trong
+[runbook](../runbook.md#khôi-phục-khóa-sau-reboot). Snapshot `/run/rcd-*` của boot
+cũ không được restore sang boot mới; setup tạo snapshot mới. Raw/source/manifest/
+checkpoint và longjobs state trên disk vẫn giữ. IRQ có thể đổi số: đối chiếu
+identity/phạm vi CPU và policy theo checkpoint, không mặc định tương đương.
 
 ## Phần khác
 
-- Exp1 mã hóa: [source/state](../../experiments/exp1_spe/README.md).
+- Exp1 mã hóa: baseline120 đã đo và audit; trạng thái cuối ở [bàn giao](handover.md),
+  [report](../../results/official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/AUDITED_REPORT.md).
+  Không tự resume/relaunch hoặc mở full/ablation.
 - Exp3: [Kaggle ledger](kaggle-runs.md); không sinh lại corpus đã đủ. Chỉ xem kernel dự án đã push.
 - Exp2–4: chỉ chạy khi có yêu cầu mới; historicalcohort là trial theo registry.
 - Backup/runtime: [restore](backup-20261030-v2/RESTORE.md).

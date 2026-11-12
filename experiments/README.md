@@ -14,9 +14,11 @@ Kiểm chịu ngoại tải Exp1 hiện tại: `exp1/runtime_robustness.py`,
 `report_runtime_robustness.py`;[phạm vi/cách tính](../docs/analysis/exp1-runtime-robustness-20261106.md).
 Chỉ chạy khi campaign chính thức đã dừng;mọi dữ liệu thuộc trial.
 
-Full Exp1 đã chốt T*+H+L. Baseline kernel43 cần kiểm nghiệm/validation trước freshN0;
-pilot noH/noL+Clock còn chờ. Trạng thái chỉ ở [bàn giao](../docs/operation/handover.md).
-Mọi raw lịch sử là trial; không nhập vào chiến dịch mới.
+Exp1 plaintext baseline280/full280/ablation840 và baseline B1 mã hóa120 đã audit xong.
+Full plaintext dùng T*+H+L (T*=T+Clock); full/ablation mã hóa chưa mở.
+Trạng thái/N/giới hạn ở [kết quả](../docs/results.md), job và việc tiếp ở
+[bàn giao](../docs/operation/handover.md). Cohort trước reset giữ trial; không nhập
+lại vào N của campaign mới.
 
 `archive/` chứa launchers/config/tài liệu đã thay thế; mặc định không đọc/tìm.
 Ledger đổi đường dẫn/checksum: [cleanup](../docs/operation/cleanup-20261105.json).

@@ -1,5 +1,409 @@
 # Nhật ký phiên
 
+## 2026-11-13T01:53:34+07:00 — baseline B1 mã hóa120 hoàn tất, audit cuốiPASS
+
+Job `rcd-exp1-spe-replace18-audit120-20261113` succeeded01:50:03/exit0/marker.
+18thay+102giữ=120/N20;raw2242checks/3100SHA/source73/sourcepipelinePASS.
+FrozenPCAPestimatorsreplay60metric/60wire/KS3khớp;completionturnrehash/lineage/
+24summary/15WilsonCI/byboot17+3verified,khôngreruntraffic/analyzertốnCPUlầnnữa.
+Guardcampaignstart/measurementend/campaignendgiữ;currentcap3,6PASS;
+3containersstopped/noOOM. 60session/migrationPASS,RST0;budgetSSH20/H20/MQTT20
+trên20mỗiô. H2ΔTh−47,3296±15,5386%,19/20vượt2%;KS3/15/1detectiontrên20,môtả.
+Registry/results/findings/README/handoverupdated;khôngmởfull/ablation.
+18continuationcũtrialgiữtạichỗ;khôngviệctay/khôngjobcầnresume.
+
+
+## 2026-11-13T00:17:48+07:00 — user resume, thay18/audit120
+
+Đọccontext/handover/decisions/lessons/findings; replayguard cuốiPASS→REJECT đúng.
+Userchốtconfiguredcapcriterion,conservative18replacement,giữ102,old18trialtạichỗ.
+Bootmớiactualpolicy/cpulock/resources/budgetPASS;IRQ158/159renumber,distributiongiữ.
+Thêmoptinrebootcontinuation/measurement_endguard,guardwithinbootexact/sourceđogiữ;
+10regressionRED→GREEN,fullsuite334PASS. Prefix102/source73/3100rawSHAverified.
+Launch `rcd-exp1-spe-replace18-audit120-20261113`,supervisor5890,queue/taskset/inhibit;
+pipeline18→analysis120→cleanup→auditraw/numeric/CI/report,noautoretry.
+Root `results/official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113`;registry/docs/trialdispositioncậpnhật,chưaclaimcompleted.
+Khôngcầnviệctay,khôngarchiveread/credential/externalmessage/otherjobstop.
+
+## 2026-11-12T22:14:23+07:00 — user pause/shutdown, audit cancelled; giữ120 raw
+
+User yêu cầu tạm dừng để tắt máy, lượt CPU vượt trần phải chạy lại.
+Cancel numeric audit effective22:11:50/SIGTERM, childgroup169457 empty;
+3 containers stopped/no OOM. Rehash3100 raw/73 source khớp, checkpoint+jobstate/
+partiallog+frequencyinventory+hashes lưu rootresume18. Numeric log40 pair PASS
+(SSH20/H220), KSssh PASS, chưa fullnumeric/report/CI; không restart trong pause.
+Raw120 giữ tại chỗ,2 H2block18 cũ trial giữ; campaign final policy BLOCKED.
+Scope rerun chưa xác định:240 endpoint policy khớp, final mismatch sau37phút;
+CPU2 measured readback max3600341kHz, chưa chọn dung sai hoặc suy writer.
+Docs/registry cập nhật; không tự resume từ notification hoặc replay /run cũ sau reboot.
+
+## 2026-11-12T21:52:35+07:00 — failed final policy, raw120 PASS; audit offline chạy
+
+Resume18 failed21:45:02/exit1/marker thiếu tại campaign_end;18 workload exit0.
+Last workload end21:07:15, after policy21:07:28 cap3,6GHz đúng; final21:44:52
+cap CPU2–7 lên4,5GHz, field khác giữ. Replay actual guard PASS/REJECT đúng;
+writer/exact change time chưa biết, không record liên tục để loại trừ transient.
+Re-audit120/2239 checks/240 endpoint policies PASS,3100 raw SHA/source73;
+containers3 stopped/no OOM;không block đo dở mới,không quarantine20/rerun.
+First audit helper overstrict client_exit0 rejectedSSH124; sửa giữ outcomes,
+initial code/hash/correction giữ. SSH40 timeout124,H2/MQTT0;wrapper120 exit0.
+Launch audit-only `rcd-exp1-spe-baseline120-offline-audit-20261112`,PID169455,
+running verified/queue/taskset/inhibit; frozen estimators replay60metrics/60wire/3KS,
+raw/source hash recheck,CI/report. Campaign vẫn BLOCKED_FINAL_POLICY.
+Docs/registry/report banner updated; không cần sudo restore cho offline audit.
+
+## 2026-11-12T20:39:18+07:00 — resume baseline B1:102 giữ +18 mới
+
+User xác nhận task nặng xong/yêu cầu tiếp; CPU cap vẫn4,5GHz nên cần sudo.
+User đã restore→apply3,6GHz; actual host policy/CPU lock/budget PASS.
+Prefix102 raw/checkpoint SHA và73 snapshot reverified; cùng boot/profile/protocol.
+Chỉ scheduler2 file thêm continuation/start-rep; exact worker diff và guard AST checked.
+324 tests PASS; manifest18 unique rep18–20, không phát lại1–17.
+Launch `rcd-exp1-spe-baseline-resume18-20261112`, supervisor140388, running verified,
+queue/inhibit/taskset8–15; root `results/official/exp1_spe/baseline_b1_resume18_kernel43_3600_20261112`.
+Combined symlink view102+18 sau chạy; raw audit cuối phải kiểm cả hai root.
+Hai H2r18 cũ trial giữ; KS descriptive/method outcomes không lọc.
+Docs/registry cập nhật; completion chờ raw audit/metrics/CI/report, không mở full/ablation.
+
+## 2026-11-12T20:16:19+07:00 — userheavyload/pause, guardpolicyfailed, giữ102/N17
+
+Userhỏikiểmtrasautasknặng:startPython130634/13063520:07:00/GPU99%69,92W,
+chồngH2B1r18đo20:06:50–20:07:49. Check20:09hostpolicy/profile/budgetđúng,
+CPU86–88,admissionchờ113s rồi59°C/10s;chưaguardfail. Userchọnpause.
+Cancelcontrollerđếnkhijobđãtựfailed20:11:31/exit1:aftercontrolH2r18
+CPU2–7max3600000→4500000;fieldkhácgiữ,workloadexit0. Khôngcancel-effective,
+3containersstopped/OOMfalse;writerchưađượctrace,chỉtrùngtaskGPU.
+Quarantinewholeblock18tựđộng:2H2rawgiữ/51fileSHA,khônglọctheoutcome.
+Auditprefix102/17block/N17PASS1537checks,73live+snapshotSHA/2635rawSHA,
+meta/CLI/images/allocation/policy/resources/budget/admission/PCAPreadable;
+chưachấmscientificmetric/CI. Checkpoint/incident/registry/docsđãlưu.
+Còn18rep18–20,chỉresume sauuser yêu cầu/tasknặngxong/restorecap3,6/preflight;
+chưacócontinuationlauncher,khôngtựfreshrelaunch hoặc đụngGPUjob.
+
+## 2026-11-12T17:06:41+07:00 — auditprobe2, xác nhận MSS/queue, launchfreshB1120
+
+ProbeH2 succeeded16:51:20/marker,post-completion43checksPASS/76artifactSHA/
+72snapshotSHA;metrics/KS/wire tínhlạikhớp. ssMSS1448→524giữ451samplehoney,
+Th25,138so49,733Mbit/s,−49,453%;cwnd×MSS/RTT≈25,327,netemdrop3734so235,
+kernelretrans1.645.258bytekhitapoverlap0. Netfilterrulesvictimcounter0,honeyempty.
+Report/PNG/PDF/CSVđãlưu;N1/observergiữgiớihạn. Firstauditparserfailvì522Kb,
+sửagiữrawunits/packetcount;khôngsửaraw. Sauprobe bỏKSkhỏilegacyCRITERIA,
+khôngđổinumericalKS/metric;320testsPASS.
+UserchọnNgiốngExp1→20/cell,120fresh. Protocol/launcherplan120unique/pairsadjacent/
+blockquarantinetestsPASS;actualpreflightAC/Performance/3,6GHz/profile/IRQ/budgetPASS.
+Launch `rcd-exp1-spe-baseline120-20261112`,supervisor21850,queue/inhibit/taskset,
+root `results/official/exp1_spe/baseline_b1_kernel43_3600_20261112`;khôngobserver/MSS/queuetuning/importtrial;
+methodoutcomesgiữ,KSdescriptive,guardstopfirst/noauto-retry. Registry/docsupdated,
+completionphảiauditraw/CI/tradeoff;khôngfull/ablationlaunch.
+
+## 2026-11-12T16:48:27+07:00 — diagnosisB1, sửa analyzer, launchH2socketprobe2
+
+Userhỏinguyênnhân/ngưỡng/baselinegốc;đãđọcPDF/sourceauthor/KSsampling/fresh/
+rootcause/lessons. GitHubtreechỉTCPmigrationkhôngTLS/KSbenchmark. Userxácnhận
+**giữB1CRIU táidựng;KSdescriptive khônggate**;protocol/ks.pythểhiệnlạiquyếtđịnh.
+FixtureRED2budget;intervalunionpháthiệnwirehighwaternhầm796/30out-of-order
+làretrans,overlapthật0/0. RegressionRED→GREEN/suite317PASS;rawfrozengiữ,
+reportbanner/preimage/hashescũ+CORRECTIONmới,findings/results-trialđínhchính.
+Th−2,104%tậptrung5sđầu;5–20scùng49,733Mbit/s. Tảicontrollerkhôngalways100%,
+chưacausalMSS/cwnd/queue. Probe2H2B1+controlcóss/queue/netfilter,baseworkload/
+controllergiữ,actualpreflightPASS. Job `rcd-exp1-spe-h2-diagnosis-20261112`,
+supervisor15401,runningverify1lần/queue/taskset/inhibit;khôngpoll/officiallaunch.
+Root `results/trial/exp1_spe/baseline_diagnosis_20261112`;completionphảiaudit/
+phântíchsocket vàchốtbaselinekhôngobserver. DocbulkeditfirsttrySyntaxError,
+khôngmutate;đãsửavàrerun. Nocredentials/externalmessages/archivereads.
+
+## 2026-11-12T16:33:41+07:00 — B1 baseline smoke6 hoàn tất, raw audit95PASS
+
+Job `rcd-exp1-spe-baseline-smoke-20261112` succeeded16:29:44/exit0/marker;
+notificationđãxửlý,khôngrelaunch. Audit95checksPASS/171artifactSHA/71sourceSHA/
+raw6/profile/resources/images/CLI/budget/CRIU;metrics/KS/wire tínhlạikhớp.
+CRIU/session3/3,RST0;H2Th−2,104%,byte-rangeretrans0,931%so0,035%control,
+segment524thoángqua0,1–0,5s rồi1448,khôngquycausalMSS. SSH/MQTTperformance
+đạtngưỡngtrongN1;KS empiricalp/detectionN/A. Report/source/audit/raw giữtrial;
+khôngsource/config/metricchange,khôngofficial/fullmới. Mininetwarning6/6giữgiớihạn.
+Docs/findings/results-trial/README/handoverđãcậpnhật;3containersstopped/OOMfalse;
+khôngjobđangchạy hoặcviệctay. Báocáoở
+`results/trial/exp1_spe/baseline_smoke_kernel43_3600_20261112/REPORT.md`.
+
+## 2026-11-12T16:18:55+07:00 — chuẩn bị và launch B1 baseline smoke6
+
+User yêu cầu thử baseline mã hóa sau plaintextablation hoàn tất. ĐọcCONTEXT/
+handover/decisions/lessons/findings/SPEsource/protocol; baselinechốtB1.
+BootmớiDockertắt,khôngsnapshot;sudo cầnmậtkhẩu. User đãsetup5lệnh;
+actualAC/Performance/3,6GHz/16policy/exclusiveCPU/RAMswap/IRQ/budget/imagesPASS.
+316testsPASS;khôngđổimethodsource/config/metric. Freshtrialroot
+`results/trial/exp1_spe/baseline_smoke_kernel43_3600_20261112` cóprotocol/
+wrapperfreeze/admission/thermalguard/audit/cleanup. N1baseline+control/giao thức,
+60s/H2stream16/duplex/requestcap100000/MQTTcompat,KS empiricalpN/A.
+Job `rcd-exp1-spe-baseline-smoke-20261112`,supervisor4960,queue/inhibit/taskset;
+khôngmodelpoll,completioncầnauditraw/report;khôngofficial/fulllaunch.
+
+## 2026-11-12T11:30:22+07:00 — completion168, re-audit840PASS, pairedablationreport
+
+Job `rcd-exp1-ablations-resume168-20261112` succeeded11:15:59/exit0/marker; artifact8406rootverified,
+3containersstopped/OOMfalse. Re-auditraw840/integrity/metrics/snapshot60/config/
+CLI/images/allocations/resources/policy/budget/DAQ/PPS/invocationPASS.
+Firstroot scheduler chỉthêmallowlistcontinuation,exactdiffverified; methodsourcegiữ.
+AuditCSVcheckvướngNone/NaN; sửa normalizemissing,khôngđổiN/A/metric,
+rerunauditPASS; failurelogs giữ. 105partialtrialngoàiN,khônglọcmethodfailures.
+Report20/cell/pairedStudentt95%/Wilson/discordance/bootN4/7/5/4 vàsegmentN4/5/2/3/2/4,
+PNG/PDF/CSV/hashreceiptđãlưu. NoT*headerđổi140so0;noHduplicate240so0;
+noLCPUsat≈62%so≈3%,nhưngfullp99caohơn3,60–4,19ms,khônggiấu hồiquy.
+Docs/registry/handovercậpnhật; khôngtraffic/jobmới,khôngcầnviệctay.
+
+## 2026-11-12T07:24:37+07:00 — reboot/setup/AC, actualpreflightPASS, launch168
+
+User yêu cầu đọc context/tiếp baseline; baseline280/full280 đã xong, tiếp phần
+ablation còn168 theo handover. Firstpreflight AC0 chặn trước traffic; user xácnhận
+cắm sạc, AC1/fullpreflightPASS. 60SHA/16policy/resources/partition/budget/kernel/
+Python/packages/images/clocksource và IRQidentity/normalizedactions/affinitymultiset
+khớp. Prefix672/5root/source/lineage/SHAauditreceipts verified;42testsPASS.
+Root6 `results/official/exp1/ablation_tstar_h_l_resume168_20261112`, first17/last20/168planverified. Job `rcd-exp1-ablations-resume168-20261112`,
+supervisor4107, running1lần,queue/taskset8–15/inhibit sleep; không modelpoll.
+Marker chỉ840artifacts6root; completion cầnrawreaudit840/pairedCI/Wilson/tradeoff/
+bootstrata. 105rawtrial cũ ngoàiN. Không sửa source method/metric/config.
+Docs/registry/README cập nhật. Hiệnkhôngcần việctay; giữnguồnAC.
+
+## 2026-11-12T06:09:56+07:00 — usershutdown, cancel252, audit84PASS, checkpoint672
+
+User yêu cầu tạm dừng/audit/lưu đểtắtmáy. Job252cancelled06:06:34 saurequest/
+effective06:06:24,controllercancel_signalSIGKILL saugrace10s.3containersstopped/
+OOMfalse,currentpolicy3,6GHz/resources/budgetkhớp. Khôngtrafficmới/khôngrelaunch.
+84đủblock15–16rawauditPASS(60SHA/integrity/metrics/CLI/config/images/allocation/
+resources/policy/budget/DAQ/PPS/invocation,outcomes84exit0),prefix588reverified;
+combined672/N16,bootN4/N7/N5,segmentN4/N5/N2/N3/N2,còn168rep17–20.
+Block17dở3raw(2finalized+1interrupted)quarantinewholeblock,37keySHAkhớp;
+105rawcampaignoutsideN. Checkpoint nhỏ state/manifest/preflight/launcher/controlmap/
+log/pause/quarantine/rawfileinventory/audit/lineage/actualreadbackSHA saved.
+3/runroot0600chưacopy vìsudoauth;freshsetup saureboot làđủ,khôngreplaybootcũ.
+Docs/registry/decisions/handoverupdated. Chờuseryêucầutiếp→setup5lệnh→compatibility→
+newroot6/first17/168/verifier6root. Khôngautoresume từnotificationcancelled.
+
+## 2026-11-12T04:08:10+07:00 — userrestore/apply3600, preflightPASS, launch252
+
+User báo sudo restore→apply3600 success. ActualpreflightPASS:16policy/CPU-RAM/
+IRQidentity/partition/budget/kernel/Python/packages/images/clocksource/source60;
+588artifact/source/lineage/auditreceipts verified. Không thêm thayđổi method/source.
+Launch `rcd-exp1-ablations-resume252-20261112`,supervisor260126,queue/taskset8–15/inhibit sleep;
+statusrunning1lần/manifestfirst15,last20,252planverified. Guardstopanomalyđầu,
+khôngauto retry,cleanup3containers. Completionmarker chỉ840artifacts5root;
+notification phải rawaudit840/pairedCI/Wilson/tradeoff/bootstrata.
+588/N14giữ,102rawtrialngoàiN;targetbootN4/N7/N9,segmentN4/N5/N2/N3/N6.
+Docs/registry/handovercậpnhật,khôngmodelpoll.
+
+## 2026-11-12T03:44:00+07:00 — userresume, chuẩn bị252; blockedsudo
+
+User yêu cầu tiếp tục ablation. Sameboot,stack3stopped,actualCPU2–7max4,5GHz;
+GPUcompute/tracerkhôngthấy. sudo-n yêu cầuinteractiveauthentication.
+Chuẩn bịroot5ablation_tstar_h_l_resume252_20261112:launcher/preflight/verifier5root,
+prefix588 artifacts/source/lineage/SHAauditreceipts4rootverified;60SHA/images/
+resources/IRQ/partition/budget/kernel/Python/packages/clocksourcekhớp;42testPASS.
+Offlinepreparation ghiBLOCKED_FREQUENCY,khônggiảPASS/chưatraffic/chưalaunch.
+Đãchuẩnbị2lệnhuserrestore→apply3600;saubáoxongactualpreflight→longjob252trong
+ủyquyền hiện tại. Khôngauto-retarget/nớiguard/bypassDocker/killjobkhác.
+Docs/registry/handover cập nhật;588/N14giữ,102rawtrialngoàiN,remaining252rep15–20.
+
+## 2026-11-12T02:52:42+07:00 — failure policy drift, userpause, audit126/checkpoint
+
+Notificationfailed02:49:00/exit1/markerthiếu. Actual log/raw:lastnewrun168
+noT*/two_nosat_r15exit0/02:48:50,beforepolicykhớp,afterCPU2–7max3600000→4500000.
+Replay actualguard beforePASS/afterexception.3containers stopped/OOMfalse;
+currentpolicy4,5GHz;daemonjournal02:45–02:50noentries,writerchưarõ.
+User báo mới chạy job nặng, yêu cầu pause/chờupdate; khôngauto restore/retry,
+khôngkilljobkhác. CurrentPythonstart02:49:21sauoutcome,khôngquynguồntừPIDđó.
+Quarantine nguyên42rawblock15(41finalized+1rawexit0/guardfailed),585keySHAkhớp;
+102rawcampaignoutsideN. Audit126block12–14raw/integrity/metrics/source60/CLI/
+config/resources/images/policy/budget/DAQ/PPS/invocationPASS. Prefix462lineage
+reverified;combined588/N14,bootN4/N7/N3,segmentN4/N5/N2/N3,remaining252rep15–20.
+Docs/registry/pausecheckpoint/rawaudits/lineage588 saved. Chờusercho tiếp rồi
+restore→apply3600/actualcompatibility/root5verifier; không tựresume từnotification.
+
+## 2026-11-11T23:00:00+07:00 — reboot/setup, audit84 PASS, tiếp378
+
+User yêu cầu tiếp ablation, đã chạy setup/mở Docker. Raw audit84 block10–11 PASS,
+tổng462/N11;60 partial cũ vẫn trial. Recompute integrity/metrics; kiểm60SHA,
+CLI/config/profile/images/budget/DAQ/PPS/invocation, không lọc method outcomes.
+Tests ablation+continuation20PASS. Actual16policy/CPU-RAM/IRQ/partition/budget/
+kernel/Python/packages/images/clocksource khớp. Device identity sysfs/normalized
+actions/affinity multiset khớp; raw action orderIRQ122/27 khác, receipt ghi rõ.
+Root4 mới `ablation_tstar_h_l_resume378_20261111`, preflight vàverifier4root; source method frozen giữ.
+Launch `rcd-exp1-ablations-resume378-20261111`, supervisor20133/statusrunning, queue/taskset8–15/
+inhibit;378rep12–20,target840. Stop anomaly đầu, khôngretry, cleanup3containers.
+Completion marker chỉ840artifacts; sau notification rawaudit840/pairedCI/Wilson/
+tradeoff/bootstrata, không nhập freshreference vào full280. Docs/registry đã cập nhật.
+
+## 2026-11-11T16:36:31+07:00 — admission pause, user shutdown, checkpoint lưu
+
+resume462 failed16:32:35 sau102 raw:84 đủblock10–11,18 partialblock12. Trước lượt103
+waitcool expired900s/90°C, runner pause đúng; verifier từ chối pause. Current2–7max
+4,5GHz, writer chưa rõ. User báo vừa mở job nặng, yêu cầu dừng thí nghiệm/loại ảnh hưởng/
+lưu cho lần sau. Proc tree start16:16 chồng cuối block12; không dừng job dự án khác.
+3containers stopped/OOMfalse, không relaunch. Quarantine nguyên18 partialblock12,
+keySHA khớp;84 mới artifact/policy checked, raw audit pending,378 đã audit giữ.
+Candidate462/N11, còn378 rep12–20 nếu audit84 PASS. Shutdown checkpoint11fileSHA
+bao gồm3/run snapshots đã lưu ổ đĩa; snapshot cũ không replay sau reboot.
+Docs/registry/handover cập nhật; user quay lại mới audit/resume root thứ tư.
+
+## 2026-11-11T13:59:11+07:00 — đối chiếu watcher completion, xác nhận lượt thay thế
+
+Observer v2 success/exit0/marker collector_stopped; actual artifact/trace/helper SHA/
+policy kiểm khớp,0write mới, nguyên nhân vẫn inconclusive. Notification đã xử lý,
+không launch thêm; ablation462 còn running, supervisor identity346210 khớp.
+User hỏi chạy lại42 lượt loại: inventory xác nhận block5 đã có42 lượt thay thế,
+manifest hiện tại có42 lượt block10 thay thế;42 raw bị loại=18+24 partial,
+không bổ sung42 mẫu ngoài20 matched blocks/840 mục tiêu.
+
+## 2026-11-11T13:58:03+07:00 — user dừng tracer/GPU, tiếp ablation462
+
+User nhớ có thể có tác vụ GPU/tải nền/đổi mode ở hai lần lỗi; yêu cầu loại lượt bị
+ảnh hưởng và tiếp tục.42 partial đã quarantine, giữ378 đã raw audit PASS; chưa có
+window mới chứng minh cần loại thêm. User xác nhận Ctrl-C tracer và dừng GPU nặng.
+Watcher v2 kết thúc collector_stopped sau1844,50s,0write/policy khớp; audit inconclusive.
+Preflight source60/current16policy/CPU-RAM/IRQ/partition/budget/kernel/Python/images
+khớp,378 artifact/source/lineage verified. Viết launcher/preflight/completion verifier
+riêng3root; không sửa core source. Launch `rcd-exp1-ablations-resume462-20261111`,
+PID346210/queue/taskset8–15/inhibit, reps10–20=462, guards giữ/dừng anomaly đầu.
+Docs/registry cập nhật; chờ completion rồi raw audit840/phân tích paired/chốt module.
+
+## 2026-11-11T13:23:40+07:00 — thông báo lỗi observer lần đầu đã xử lý
+
+Đọc state/log thực: attempt1 exit1 tại import vì Python hệ thống thiếu psutil,
+chưa bắt đầu observation. Đây là thông báo đến sau bản sửa; v2 dùng Python rcd
+vẫn running, supervisor340820/worker340821/inhibit340822 khớp identity;
+root tracer332918 còn chạy. Không launch thêm job, không resume official.
+[Receipt](../../results/trial/exp1/frequency_writer_20261111/watch1h/attempt1_notification_review.json).
+
+## 2026-11-11T13:22:12+07:00 — probe3 audit xong, quan sát thụ động
+
+Job probe3 succeeded13:10:05; actual raw3/3 và58 source SHA/profile/CLI/DAQ/PPS/
+metrics/policy audit PASS. Không write trong workload; trace chỉ12 helper writes
+trước probe. Nguyên nhân inconclusive, package max63–66°C so với90°C ở failure.
+NVIDIA doc đúng driver xác nhận nvidia-powerd có khả năng ghi scaling_max_freq,
+không chứng minh culprit; finding ghi nguồn/giới hạn. Không đổi daemon/profile.
+Launch `rcd-exp1-frequency-passive-watch1h-v2-20261111`, supervisor340820, queue,
+tối đa1giờ chỉ quan sát; tracer user332918 giữ. Official378/840 giữ,462 chưa resume.
+Observer attempt1 fail trước observation do Python hệ thống thiếu psutil; giữ log/state.
+Đã kiểm import/policy bằng Python rcd rồi launch v2; không thay script/workload.
+Handover/trial indices/state cập nhật; không sửa measurement source/method.
+
+## 2026-11-11T13:05:50+07:00 — selftestBPFpass,launchprobe3
+
+Userrestore/apply3600;rootBPFbắtpython3PID333626/333637ghi4500000/3600000đúng
+CPU2–7vào13:04:09,selftest6/6PASS. Actual16policy/locks/budget/images/source60
+khớp,tracerPID332918alive. Launch`rcd-exp1-frequency-writer-probe3-20261111`,
+PID333874,running/queue;3casebaseline_diagnosiscũvớiworkload/profile/guards
+giữ,traceroverheaddiagnosticonly. Khôngofficialresume/khôngstopdaemon/tracer.
+Rootprobe3lưureadback/selftesttracesnapshot/preflight/state;trapcleanup3containers
++copytracelog. Đợicompletion(successhoặcguardfail)→audit/window/traceattribution.
+Official378/840giữ,462cònlạichưa chạy.
+
+## 2026-11-11T13:00:20+07:00 — roottracerattached,probe3prepared
+
+UserrootbpftraceAttached2probes/READY;agentkiểmPID332918/logđúng,chưawriteevent.
+CPU2–7max4500vẫnkhác3,6GHz,mọi16policykháckhớp,3containersstopped;sudononinteractive
+vẫnbịđòixácthực. Chuẩnbịprobe3plan/README/run.sh(bash-nPASS),3casecũvớicùng
+workload/guard/chỉtrial. Chưatraffic/chưalongjob. Usercầnrestore/apply3600ởterminal
+khác;helperselfwriteslàBPFpositivecontrol. Sauactualreadback mớilaunchprobe3
+qua longjobs,giữtraceruserowned;khôngofficial/khôngstopthermald. Handoverđồngbộ.
+
+## 2026-11-11T07:54:31+07:00 — drift lần2,giữ378,tracerrootpending
+
+Resumefailed07:48:47,lượt234new/block10:CPU0–7configuredmax3697000after,
+currentCPU2–7max4500000;beforekhớp,replayguardđúng,rawexit0. 3containersstopped/
+OOMfalse. Reaudit210newblock5–9raw/source/profile/CLI/DAQ/PPSPASS,cộng168cũ=378,
+N9/bootN4+N5. Quarantine24rawblock10,giữ18partialcũngoàiN;no retry.
+Thermaldactive/binarycósetterlàcapability,chưaactor. Chuẩnbịread-onlywriter
+tracerbt;sudo-nbịđòixácthực,codegenbịtracingpermissiondeny,chưaattach/testruntime.
+Khôngsửamethod/config/guard/daemon. Diagnosis/partialaudit/checkpoint/registry/
+results/incidents/lessons/handoverđồngbộ. Cầnuserroottracerreadytrướcdiagnostic
+writer/correction;chưađưarestore/rerunmùlần3. Resumeđíchrep10–20=462saucổngkiểm.
+
+## 2026-11-11T02:17:41+07:00 — resumeablation672 sau setup
+
+Usergửisetup5lệnhPASS. Actualprofile3,6GHz/CPU-RAM-IRQ/rootpartition/budget/
+kernel43/Python/packages/images/clocksourcekhớp. BareIRQaffinitymapexact;19IRQ
+identityđổisốWiFi/Ethernet/GPU,semanticidentity+affinitymultisetkhớppreboot.
+KhôngbậtIRQrenumberflag. Chỉrun.pyallowlistablationcontinuation,316testsPASS;
+compatibilityfirstrep5,59measurementsourcesgiữ,parent60snapshotSHAđúng.
+Launch`rcd-exp1-ablations-resume672-20261111`,PID5697,running/queue;168retained+
+672newtarget840,18partialtrialngoàiN. Trapcleanup/verifierreceipt672frozenSHA;
+markerchỉartifactcomplete,rawauditpending. Handover/registry/index/runbookđồngbộ;
+đợicompletion→auditinventory840theorootbyrep→pairedCI/bybootN4/N16→chốtmodule.
+
+## 2026-11-11T02:12:21+07:00 — kiểm sau reboot
+
+User báo reboot xong. Bootmới6cb3090e/kernel43giữ;hash6filecheckpointkhớp,
+168retained+18quarantinecònnguyên. Dockerinactive/socketchưacó,rcd.slicemất,
+CPU2max4500000;chưaapply/chưalaunch. Lưupost_boot_check.json trongcheckpoint
+vàhandover. Usercầnsetup5lệnhsudo trướcactualreadback/compatibility/resume.
+
+## 2026-11-11T01:48:47+07:00 — checkpoint trước reboot
+
+User restore/apply3600 thành công rồi chuẩn bị reboot. Agent actualhostpolicy/
+CPU-RAM-IRQ/rootpartition/budgetPASS,60sourceSHAkhớp,3containersstopped.
+Lưu receipt/prebootpolicy/CPUlock/IRQidentity vàhashcheckpoint trên disk tại
+rootablation/reboot_checkpoint_20261111;168retained/18quarantine giữraw.
+KhôngcầnVM/RAMsnapshot,khôngcopyback/runstatequa boot. Handover/restart đồngbộ;
+sau reboot cần setup5lệnh vàcompatibility trước chuẩn bịresume newrootrep5–20.
+Khônglaunch/sửamethod/config/metric.
+
+## 2026-11-10T23:03:22+07:00 — ablation dừng policy drift
+
+Jobfailed22:59:04;after_workloadlượt186CPU2–7maximum3600000→4500000kHz,
+beforekhớp/aftervàcurrentlệch6field;replayguardtáihiệnđúng. AC/profile/governor
+ởsnapshotgiữ,actorchưarõ,journalkhôngđủquynguồn. 3containersstopped/OOMfalse.
+Auditprefix4block168raw/source/profile/CLI/DAQ/PPSPASS,completeexit0. Quarantine
+nguyênblock5dở18run(17finalized+1rawcomplete)theoruleoperational,khônglọcmethod
+failures;officialroot168meta/quarantine18meta. Diagnostic/exclusion/partialaudit/
+checkpoint/registry/results/incidents/lessons/handoverđồngbộ. Khôngsửacode,không
+restore/relaunch. Cầnrootrestore→apply3600+userrequestresume;saucompatibility
+chuẩnbịablationcontinuationnewrootrep5–20,giữ168,chưaallowlistresumeởrunner.
+
+## 2026-11-10T18:40:09+07:00 — full audit/report,launchablation
+
+Fulljobsucceeded18:31:03. Reaudit14+280raw/metric/59SHAroot/profile/CLI/DAQ/
+PPSkhớp,0exclusion;containersstopped. Xuấtreportbaseline–full/perrun/meanSD/N/
+Wilson/WelchCI/byboot/PNG/PDF,kiểmplot;full20/20echo,khôngthiếuID/replay,
+p99/owncontroltailvàCPUgiảm. Khôngquycausalchoriêngmodulehaicampaignkhácboot/
+thờiđiểm/engine. Registry/results/findings/indexđồngbộ.
+Thêmablationstage/protocol/launcher,testsharedcontrols/freshreference/flagdiff/
+cleanupgates;313testsPASS,actualpreflightPASS. 57sourcefullmeasurement/method
+giữ,chỉscheduler vàauditcountthay. Launch`rcd-exp1-ablations-840-20261110`,
+PID422643,running/queue:420ablation+140freshfullreference+280controls,20/cell.
+Fullreferencemớikhônggộpvàofull280cũ. Đợicompletion→audit→pairedCI→chốtmodule
+đónggóp;state/log/criteriaở[handover](handover.md).
+
+## 2026-11-10T11:33:26+07:00 — audit pilot, launch full pipeline
+
+Pilot23succeeded11:28:21;raw/metric recompute/57SHA/CLI/config/profile/DAQ/PPS
+PASS,0exclusion. Audit script ban đầu vướng None/nan khi soCSV; chuẩn hóa null
+trong verifier rồi khớp, không sửa raw/analyzer. Findings vàREADMEghiN1/giới hạn.
+Thêmfullstage/scheduler,fullprotocol vàlauncher validation14→rawaudit→fresh280;
+method/config/workload/metric/images giữ. 56sourcechungbaseline khôngđổi, chỉ
+run.py khác;baselineplan khớpmanifestđãđo. 308testsPASS,actualpreflightPASS.
+Launch`rcd-exp1-full-280-20261110`,PID36603,running/queue;registry/index/docs
+đồngbộ. Chưa có kết luận hiệu quảcuối; đợicompletion→audit→so baseline–full,
+rồiablation. State/log/nextsteps ở[handover](handover.md).
+
+## 2026-11-10T10:56:47+07:00 — bắt đầu pilot trước full
+
+User authorize chạy, chọn cuối theo đóng góp rõ vào pipeline/vấn đề/baseline;
+đã cập nhật decisions. Actual kernel43/3,6GHz/policy/CPU-RAM-IRQ/rootpartition/
+budget/images PASS; 283tests và authorSHA/allComposePASS. Không sửa code.
+Launch `rcd-exp1-full-combination-pilot-20261110`, PID6256, running/queue;
+stagepilot23 ở roottrial mới, kiểm noH/noL+Clock, stop-on-operational-anomaly,
+trapcleanup3containers. Đợi completion→audit→freeze/fullfresh; trạng thái và
+lệnh kiểm trong [handover](handover.md).
+
+## 2026-11-10T10:53:20+07:00 — đối chiếu baseline với full
+
+Đọc context/handover/lessons/report280 và module-selection/protocol/config/source
+liên quan. Full=T*+H+L đã chốt; H nhắm correctness/replay, T*/Clock nhắm
+dấu vết TCP, L giảm controllerCPU; không suy giảm p99 hay hết mismatch từ
+screening cũ. Nguồn bằng chứng: [screening](../analysis/exp1-module-selection-20261105.md),
+[baseline](../results.md). Kiểm job succeeded/3containers stopped. Chưa đo mới,
+chưa sửa code; campaign còn guard chặn, noH/noL+Clock cần pilot trước freeze.
+
 ## 2026-11-10 — giải thích ảnh hưởng lỗi ID
 
 Đọc analyzer/metricprotocol/paper§4.2,đốichiếucell280. Primary47IDthiếu(seq),

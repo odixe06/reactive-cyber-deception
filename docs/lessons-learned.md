@@ -1,5 +1,38 @@
 # Bài học rút ra
 
+## Phân biệt final campaign guard với guard từng lượt — 2026-11-12
+
+B1 đủ120 raw/per-run guard PASS nhưng policy cuối campaign lệch sau37 phút
+phân tích. Không gọi job succeeded hoặc suy lỗi ở một block cụ thể khi không có
+measurement block active. Giữ final rejection, timeline/readback và raw; audit offline
+trước chốt disposition. Restore hiện tại không chứng minh policy quá khứ.
+SSH workload chủ động timeout60s trả124; không dùng client_exit0 để lọc raw.
+Wrapper exit, client exit, migration/session/RST và campaign acceptance báo riêng.
+[Sự cố/evidence](operation/incidents.md).
+
+## TCP highwater không xác nhận retrans — 2026-11-12
+
+Packetbắtđầudướiseqcao nhấtcóthểlấplỗchưanhận;796H2/30controlhit trongsmoke
+khôngcóbyteoverlap. Phảiduytrìuniondảibyte,phânbiệtout-of-order với
+resegmentedduplicate;testcầnba trườnghợp:đảo thứtự/partialoverlap/seqwrap.
+Khônggọihighwater%làretrans hoặcđổilỗimethodtrướckiauditestimator.
+[Regression/replay/đínhchính](analysis/exp1-spe-baseline-diagnosis-20261112.md).
+
+## Drift lặp lại cần trace writer, không chỉ restore — 2026-11-11
+
+Sauprofileđúng/rebootvà5blockmớihợplệ,lượt234vẫnđổiCPU0–7maximum3697000,
+rồivề4500000ởCPU2–7. Daemonactive/binarycósetterchỉchứngminhkhảnăng,không
+xácnhậnactor. CầnPID/comm/pathwritecapture;khôngtắtthermaldhoặcnớiguardbằng
+suyđoánvìđổimôitrườngbaseline/full/ablation. [Evidence](operation/incidents.md).
+
+## Guard policy đúng dù workload exit0 — 2026-11-10
+
+Ablationlượt186exit0nhưngCPU2–7maximumđổi3,6→4,5GHz sauworkload;guarddừngđúng.
+Khôngdùngactualcurrentfrequencythấp/exit0đểbỏconfiguredpolicyguard. Phânbiệt
+CPUceilingdriftvớilỗithuậttoán;giữprefixđủblockvàquarantinenguyênpartialblock,
+khôngrglobmọimeta.jsonđểđếmN. Actorđổipolicychưarõ;khôngsuydoAC/daemon/user.
+[Evidence](operation/incidents.md).
+
 ## Không đồng nhất tiến trình còn tồn tại với công việc chưa xong — 2026-11-07
 
 Gateđợi cgroup.populated0 giữ baseline ở0 dù userđãxongKaggle. Cgroupnonempty

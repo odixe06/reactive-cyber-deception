@@ -1,9 +1,10 @@
-# Rà soát độ trung thành với bài báo (2026-10-21)
+# Rà soát độ trung thành với bài báo
 
 Thiết kế baseline Exp1 không mã hóa mới 2026-11-05 ưu tiên bài khi xung đột:
 [nguồn từng cấu hình và lớp bao source tác giả](analysis/exp1-baseline-reconstruction-20261105.md).
-Chọn rule separate sau20/arm; chưa có kết quả baseline redirection mới. Các
-bảng lịch sử bên dưới mô tả rebuild cũ, không mặc định là baseline mới này.
+Chọn rule separate sau20/arm. Baseline plaintext280, full280, ablation840 và
+baseline mã hóaB1/120 đã audit; số liệu và giới hạn ở [results](results.md).
+Bảng dưới cập nhật các điểm có bằng chứng hiện hành; ghi chú WSL vẫn là lịch sử.
 
 RuntimeExp1đãchốt2026-11-06: **⚙️RyuWARNING30** thaydefaultINFOcủarepo,
 theouserchọnsaucontrolledloggingtrial+14runđủ6ca/probe. Cùngbaseline/full/
@@ -16,7 +17,7 @@ Phạm vi: bảng gốc ghi baseline và các việc sửa tại thời điểm 
 và [bản đồ trial](results-trial.md) phân biệt baseline, cải tiến và official.
 Các nhãn “bỏ/dừng” lịch sử không cấm phương án được user cho phép sau đó.
 
-Nguyên tắc (user, 2026-10-21): **chỉ build theo bài báo**. Thứ tự ưu tiên khi quyết định: (1) chữ trong bài, (2) hình/bảng trong bài, (3) code của tác giả [12] khi bài không nói, (4) lựa chọn của rebuild chỉ khi cả ba im lặng hoặc không chạy được trong môi trường này — và phải ghi lý do. Những gì user yêu cầu thêm (100 lần/cấu hình, ghi số liệu từng lần, 2 lần sinh/model ở Exp3) giữ nguyên vì không đổi phương pháp của bài.
+Nguyên tắc (user, 2026-10-21): **chỉ build theo bài báo**. Thứ tự ưu tiên khi quyết định: (1) chữ trong bài, (2) hình/bảng trong bài, (3) code của tác giả [12] khi bài không nói, (4) lựa chọn của rebuild chỉ khi cả ba im lặng hoặc không chạy được trong môi trường này — và phải ghi lý do. Yêu cầu N hiện hành: Exp1 plaintext/mã hóa20lượt/ô; các yêu cầu lịch sử100lượt/ô đã được thay thế. Exp3 giữ2 lần sinh/model trong các cohort tương ứng.
 
 Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt buộc (bài/code không chạy được hoặc không có tài nguyên) · 🔧 lệch do lựa chọn → **sửa về bài** · ➖ ngoài bài → **bỏ khỏi đánh giá** · ❓ bài mơ hồ, cần user chốt.
 
@@ -32,7 +33,7 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 | Giữ TCP options, dịch TSval/SACK, window | bài khẳng định không RST, không lệch window (§4.2.3) | giữ options + dịch | ✅ theo kết quả bài (code tác giả bỏ options) |
 | Restore về victim khi IDS báo lại | §4.2.1, §5 | `exp1_seq.yaml` revert ở alert 2 | ✅ (code Mininet tác giả cũng revert) |
 | Honey cùng IP/MAC victim | Fig. 3 | 10.0.0.1 / :01 | ✅ |
-| Snort rule | Listing 1: `track by_dst, count 100, seconds 60`, `flags: PA` | `track by_src` | ⚙️ `by_dst` gộp 2 attacker → không thể "cả hai ở gói 100" như ca 2 Attackers mô tả; code tác giả dùng `by_src` |
+| Snort rule | Listing 1: `track by_dst, count 100, seconds 60`, `flags: PA` | Rule riêng attacker/SID, giữ `track by_dst, count 100, seconds 60`, `flags: PA` | ⚙️ chọn separate sau20/arm, đạt trigger100/200 cả hai flow; rule shared không đạt. [Nguồn](analysis/exp1-baseline-reconstruction-20261105.md) |
 | Topo | Fig. 3: s1-eth1 victim, eth2 honey, eth4 IDS, eth5 controller, attacker 10.0.0.XXX | như Fig. 3; attacker 10.0.0.3; controller qua mạng Docker | ✅ (khác IP attacker không ảnh hưởng) |
 | Trễ link attacker | không nói; code tác giả netem 150 ms | netem 150 ms | ✅ |
 
@@ -40,12 +41,12 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 
 | Mục | Bài | Rebuild | Trạng thái → hành động |
 |---|---|---|---|
-| Số gói mỗi lần | Fig. 4 trục x **0–250** | 300 | 🔧 **sửa → 250** |
+| Số gói mỗi lần | Fig. 4 trục x **0–250** | 250 | ✅ workload hiện hành |
 | 3 ca × 2 môi trường | §4.2.2 | one / two / seq × nosat / sat | ✅ |
-| Bão hòa | "nhiều kết nối ICMP song song" | 30 host `ping -f -l 25` vòng kín | ⚙️ bài không nêu cường độ; hiệu chỉnh theo dải latency 200–500 ms của bài |
+| Bão hòa | "nhiều kết nối ICMP song song" | 30 nguồn,2000ICMPrequest/s,56byte,absolute-deadline pacing | ⚙️ khóa theo controlqualification trước đọc redirectionoutcome; [quyết định](decisions.md) |
 | RAM/CPU "tại SDN controller" | chữ: 660–760 MB / 11.6–12.6 %; **hình**: ~1000–1500 MB / 15–25 % (bài tự mâu thuẫn) | ghi process Ryu + cgroup + toàn máy | ⚙️ phạm vi đo không rõ → báo cả ba |
 | Tiêu chí lệch latency ≤ 3 ms tại attack | §4.2.2 | chạy thử 4.75 ms (do thời điểm bắt tay); lượt 1 chính thức 1.1–2.8 ms | ✅ sau khi sửa bắt tay |
-| Số lần chạy | không nêu | 3 → **100/cấu hình** (user) | ✅ yêu cầu user |
+| Số lần chạy | không nêu | 20/cell, mỗi lượt là đơn vị phân tích | ⚙️ user2026-11-07; bài không nêu N |
 
 ## Exp1 — Giao thức mã hóa (§4.2.3, Table 2)
 
@@ -61,7 +62,7 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 | Mục | Bài | Rebuild | Trạng thái → hành động |
 |---|---|---|---|
 | KVM, "victim machine image", CoW | §3.3, §4.3.1 | qcow2 overlay + QEMU-KVM | ✅ (QEMU trực tiếp thay libvirt: ⚙️ libvirtd không ổn định trong container WSL2) |
-| Cấu hình VM | không nói; code tác giả **2048 MiB, 1 vCPU** | 512 MiB, 1 vCPU | 🔧 **sửa → 2048 MiB** |
+| Cấu hình VM | không nói; code tác giả **2048 MiB, 1 vCPU** | 2048 MiB, 1 vCPU (`lab/clone_manager.py`) | ✅ default hiện hành; cohort cũ giữ trial theo reset |
 | Sẵn sàng của clone | code tác giả `sleep(15)` cố định; bài đo KPI#2 | probe TCP → KPI#2 đo được | ✅ (bài định nghĩa KPI#2 là thời gian tới khi hoạt động) |
 | Boot chain guest | Không công bố image/systemd; Exp2 không LLM | Từ 2026-10-25 mask chờ ISO honeydata không dùng trong **image riêng Exp2**, giữ cold boot/CoW và hai probe | ⚙️ chi tiết ngoài bài được công khai; đã chọn sau 3 cặp native, [N19](deviations.md), [kết quả](results.md) |
 | Số gói | Fig. 5 trục x **~125** | 400 | 🔧 **sửa → 125** (đủ cho redirect ở gói 100) |

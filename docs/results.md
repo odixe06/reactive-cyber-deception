@@ -1,5 +1,85 @@
 # Kết quả — campaign mới
 
+## Baseline B1 mã hóa — hoàn tất audit 2026-11-13
+
+**120 lượt/N20 mỗi ô, 60 B1 +60 matched controls.** Giữ102/block1–17,
+thay18/block18–20;18 continuation cũ trial tại chỗ,2 H2block18 cũ ngoàiN.
+Job succeeded01:50:03/exit0/marker;2242 raw checks PASS,3100 raw SHA và73 source
+reverified sau completion. Replay60metricpairs/60wirepairs/KS3 khớp;24 metric
+summary/15outcomeCI kiểm lại. 240 policyreadback trước/sau120lượt/campaignstart/measurementend/
+campaignend đúng;3containers dừng/noOOM. Không lọc/retry method/performance/KS failures.
+
+| Giao thức | N cặp | ΔRTT ms mean ± sampleSD [CI95%] | ΔTh % mean ± sampleSD [CI95%] | Qua đồng thời5 budget /20 |
+|---|---:|---|---|---:|
+| SSH-in-TLS | 20 | +0,7201 ±0,4305 [0,5186;0,9215] | +0,0148 ±0,0833 [−0,0242;0,0537] | 20/20 |
+| H2 TLS | 20 | −36,6001 ±15,9947 [−44,0858;−29,1144] | −47,3296 ±15,5386 [−54,6019;−40,0574] | 0/20 |
+| MQTT QoS0 | 20 | −0,0993 ±0,4041 [−0,2884;0,0898] | +0,0013 ±0,0203 [−0,0082;0,0108] | 20/20 |
+
+Migration/session60/60, khôngRST. Đây là session sống theoPCAP, chưa chứng minh
+nội dung ứng dụng. SSHclient124 do timeout60s chủ động; không loại.
+H2 throughput19/20 lệch>2%,RTT1/20 tăng>3ms; baseline hoàn tất đo/audit,
+**không đạt yêu cầu hiệu năng/tàng hình H2**. Không diễn giải RTTgiảm nhưcải thiện
+khi throughputgiảm mạnh. Budget5:ΔRTT≤3ms,|ΔTh|≤2%,legacyexactseqretrans<0,2%,
+khôngRST,sessiontiếp tục. Không bao gồmKS.
+
+KSdescriptive:medianD SSH0,153/H20,165/MQTT0,060;
+detection@0,10=3/20,15/20,1/20;Wilson95%[0,0524;0,3604]/[0,5313;0,8881]/
+[0,0089;0,2361]. Sharedcontrols nên không giả định lượt độc lập tuyệt đối.
+Corrected byteoverlap tạiattacker tapmean SSH0,0051%/H20,0029%/MQTT0%;
+không suy0upstreamretrans, khác estimatorlegacy.
+
+B1CRIU tái dựng, không sourceTLSbenchmarktácgiả;MQTT không mặc nhiênmãhóa.
+Hai boot17+3pairedblocks,bybootgiữ;N3bootmới nhỏ. Endpointpolicy không loại trừ
+transient giữa readback; IRQdeviceidentitybootcũ thiếu, distributionđượcuserchấpnhận.
+KS/CI không được dùng chọn mẫu hoặc ép khớp bài.
+[Report/CI/giới hạn](../results/official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/AUDITED_REPORT.md),
+[verification](../results/official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/final_verification.json),
+[raw/source/lineage](../results/official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/README.md).
+
+## Ablation Exp1 plaintext — hoàn tất 2026-11-12
+
+**840 lượt/20 matched blocks, N20/cell raw re-audit PASS** qua6root:
+168+210+84+126+84+168. 420 ablation +140 fresh full reference +280 controls.
+60 snapshot/root verified;59 measurement source chung khớp, scheduler root1 chỉ khác
+allowlist continuation đã kiểm exact. CLI/config/images/allocation/resources/policy/
+budget/DAQ/PPS/invocation/integrity/metric lưu khớp;840 outcomes exit0;
+PCAP/IDS missing ID0,DAQ drop0. 105 raw partial trial ngoài N giữ nguyên.
+Boot N4/N7/N5/N4, segment N4/N5/N2/N3/N2/N4; paired cùng rep/case/env/probe.
+
+| Nhánh | Header đổi /140 | Backend nhận dư | Echo-ID /20 | CPU có tải %mộtcore |
+|---|---:|---:|---:|---:|
+| Full T*+H+L | 0 | 0 | 20 | 2,66–3,31 |
+| Bỏ T* | 140 | 0 | 20 | 2,59–3,23 |
+| Bỏ H | 0 | 240 | 20 | 2,53–3,27 |
+| Bỏ L | 0 | 0 | 20 | 61,95–62,59 |
+
+Mọi nhánh route/alert140/140, backend missing/reply-ID mismatch/RST0.
+Giữ T* giảm dấu vết metadata, H loại replay dư, L giảm CPU/≈4000 PacketIn/s.
+**Tradeoff L:** full p99 cao hơn noL3,60–4,19ms dưới tải;
+own-control-adjusted cao hơn0,15–0,52ms (CI exploratory khác0 ởone/seq).
+Không kết luận L cải thiện latency/deception; T* không cô lập Clock riêng.
+Duplicate là proxy log nhận, không chứng minh side effect nghiệp vụ.
+
+[Report mean±SD/N/pairedCI/Wilson/bootstrata](../results/official/exp1/ablation_tstar_h_l_resume168_20261112/REPORT.md),
+[raw audit](../results/official/exp1/ablation_tstar_h_l_resume168_20261112/completion_audit.json),
+[PNG](../results/official/exp1/ablation_tstar_h_l_resume168_20261112/ablation.png),[receipt](../results/official/exp1/ablation_tstar_h_l_resume168_20261112/campaign_receipt.json).
+Fresh full reference không nhập full280 cũ; baseline mã hóa ở mục trên.
+Job xong/stack dừng; [trạng thái](operation/handover.md).
+
+## Full Exp1 plaintext so baseline — 2026-11-10
+
+Full280 vàvalidation14 reauditraw/59SHA/profile/CLI/DAQ/PPS PASS,0exclusion.
+20/cell:route/alert140/140,RST0;echo-ID20/20 so baseline5/20;replyIDmismatch
+0so60,backendmissing0so78,requestnhậndư0so240,fingerprintchanged0/140so140/140.
+Seq/nosatp99=157,799±0,373ms so290,807±70,255;seq/sat155,925±0,289so202,306±72,334.
+CPUcótải2,85–3,61%so≈99%mộtcore. Δp99 vớiownmatchedcontrol giảm cả6case.
+Đây làsohaicampaign khác thờiđiểm/engine/boot,khôngquynhânquảcho1module;
+ClockbaselineN/A do mấtTS,khôngso như0. Đónggópnhóm đãkiểm bằngablation ởtrên.
+[Report/CI/Wilson/byboot/raw](../results/official/exp1/full_thl_clock_kernel43_3600_20261110/REPORT.md),
+[PNG](../results/official/exp1/full_thl_clock_kernel43_3600_20261110/baseline_full.png).
+
+## Baseline Exp1 plaintext
+
 **Baseline Exp1 plaintext hoàn tất280 sau audit — 2026-11-10.**
 20lượt/cell:120primary+120matchedcontrols+40echo-ID;252parent/boot1+28new/boot2.
 [Báo cáo mean±SD/N,giới hạn và raw](../results/official/exp1/paper_baseline_kernel43_3600_resume_20261110/REPORT.md).
@@ -31,7 +111,7 @@ cohortđượcdùng; registry quyết định phân loại.
 ## Bằng chứng chọn thiết kế
 
 - [Screening8/cell](analysis/exp1-module-selection-20261105.md) làtrial; fullđãchốt
-  T*+H+L, T*=T+Clock;3ablation bỏT*/H/L. NoH/noL+Clock cầnpilottrướcfreeze.
+  T*+H+L, T*=T+Clock;3ablation bỏT*/H/L. NoH/noL+Clock đãpilot23/auditPASS;fullfresh280 vàablation840 đãhoàntất,chi tiết ởtrên.
 - [Isolationkernel42](../results/trial/exp1/isolation_pilot_20261107/scheduler_budget_cap3600_restart_20261107/README.md):24run/12pairs,
   6CI95% trong±1%,worst0,559%. Runtimevalidation14 đủartifact; không thayvalidation43.
 - WARNING30làsettingruntimechung,khôngđónggópmethod. Tấtcảmethodfailures trong

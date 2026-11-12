@@ -1,5 +1,97 @@
 # Phát hiện đã kiểm chứng
 
+## B1 replacement18 kết thúc đúng guard; H2 vẫn mất throughput — 2026-11-13
+
+Giữ102/thay18 theo user;combined120/raw/numeric/hash/CI auditPASS,
+policymeasurement_end/campaign_end giữ3,6GHz,khôngcóguardrejectionmới.
+Session sống/RST không chứng minh giữ hiệu năng: H2 hụtthroughput ởcảhai boot,
+17cặp đầu ΔThmean−46,50%,3cặp thay−52,04%;khôngquyriêngcho reboot hoặcMSS
+vì khôngfactorial/socketobserver trong campaign. Không coi RTTgiảm là lợi ích
+khi throughputđổimạnh. KS chỉmôtả; khônglấyp cao/thấp làmcompletiongate.
+[Sốliệu/giới hạn](results.md), [rawverification](../results/official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/final_verification.json).
+
+
+## B1 đủ120 raw, policy cuối campaign đổi sau readback cuối — 2026-11-12
+
+Continuation18 đo xong21:07:15; readback sau lượt cuối21:07:28 còn3,6GHz.
+Sau phân tích, campaign_end21:44:52 thấy CPU2–7 max4,5GHz; job failed21:45:02.
+Replay captured policy qua guard thật: receipt cuối lượt PASS, cuối campaign REJECT.
+Raw120/20 mỗi ô audit2239 checks PASS,240 policy trước/sau đúng,3100 raw SHA;
+73 current+snapshot source verified; chỉ scheduler2 file khác parent đã kiểm.
+Container3 stopped/no OOM; không có block đo dở mới để quarantine.
+Chưa có record policy liên tục; không loại trừ transient giữa readback, chưa biết
+writer/thời điểm đổi. Giữ campaign acceptance BLOCKED_FINAL_POLICY; không restore
+hiện tại để viết lại receipt quá khứ, không tự chạy lại traffic. Numeric replay offline
+đã dừng theo user trước shutdown; [raw audit/evidence](../results/official/exp1_spe/baseline_b1_resume18_kernel43_3600_20261112/README.md).
+
+## B1 H2: out-of-order bị đếm nhầm retrans — 2026-11-12
+
+FreshN1kernel43/cap3,6GHz: CRIU/session3/3,RST0. H2modepost1448nhưng
+0,1–0,5scó2155packet524byte. Highwaterwirecũbáo0,931%so0,035%control;
+intervalunioncho0byteoverlapcảhai:đó làout-of-order,khôngphảiretransđãxácnhận.
+TestRED→GREEN/suite317PASS;raw/oldreportgiữ,analyzerđãsửa.
+H2Th−2,104%;toànbộthiệthại20,928Mbitở5sđầu,5–20scùng49,733Mbit/s.
+Probe2run đãxong:451honeysssample đềuMSS524/PMTU1500,cwnd×MSS/RTT≈25,327Mbit/s,
+ThB125,138so49,733control(−49,453%);queue1000packet/drop3734so235.
+Kernelhoneyghi1.645.258byteretrans trongkhitapoverlap0:0tạitapkhôngloạitrừ
+retrans upstream. RulesCRIUcòntạivictim/counter0,honeykhôngrule.
+[Report/socket/queue/giớihạnN1](../results/trial/exp1_spe/baseline_diagnosis_20261112/REPORT.md).
+[Replay/nguồn/giớihạn](analysis/exp1-spe-baseline-diagnosis-20261112.md).
+
+## Ablation20/cell: lợi ích từng nhóm và tradeoffL — 2026-11-12
+
+Raw840/6segment/4boot auditPASS. NoT* làm header đổi140/140 so full0;
+noH nhận request dư240 so0 nhưng vẫn20/20 echo-ID đúng;
+noL CPU sat61,95–62,59% so full2,66–3,31%, thêm≈4000 PacketIn/s.
+Full p99 sat cao hơn noL3,60–4,19ms; own-control-adjusted cao hơn0,15–0,52ms.
+L có lợi ích pipeline về CPU, không có lợi ích latency trong các case đo.
+Không suy Clock riêng từ T* hoặc side effect nghiệp vụ từ duplicate proxy.
+[CI/Wilson/mean±SD/N/byboot/raw vàgiớihạn](../results/official/exp1/ablation_tstar_h_l_resume168_20261112/REPORT.md).
+
+## Frequency probe3 chưa tái hiện drift — 2026-11-11
+
+Observer thụ động tiếp1844,50s không write mới, policy cuối khớp; dừng13:53:30
+khi user Ctrl-C tracer để tiếp tục official. Chưa xác định writer, chưa quan sát đủ1giờ.
+User báo có thể có tải GPU/nền hoặc đổi mode lúc hai lần lỗi; chưa có mốc chính xác
+để mở rộng phạm vi loại mẫu. [Observation audit](../results/trial/exp1/frequency_writer_20261111/watch1h/audit.json).
+
+3/3 raw/profile/CLI/source58/DAQ/PPS audit PASS; policy trước/sau khớp.
+BPF bắt đủ restore/apply helper (12 write,13:04:09), không có write trong workload.
+Package max63–66°C so với90°C ở lượt lỗi07:48; tải housekeeping cũng thấp hơn.
+Khác biệt điều kiện chưa xác nhận nguyên nhân, không đủ để resume official.
+[Audit và giới hạn](../results/trial/exp1/frequency_writer_20261111/probe3/README.md).
+
+`nvidia-powerd` PID1060 active; máy báo Dynamic Boost Supported, binary có
+`scaling_max_freq` path. [Tài liệu NVIDIA đúng driver595.99.02](https://download.nvidia.com/XFree86/Linux-x86_64/595.99.02/README/dynamicboost.html)
+xác nhận daemon có thể cập nhật CPU scaling_max_freq để phân bổ điện CPU/GPU.
+Đây là khả năng kỹ thuật, **chưa quy nguồn hai lần drift**. Thermald cũng còn
+trong diện nghi vấn. Không đổi daemon/profile; cần trace writer khớp policy/time.
+GPU snapshot sau probe13:13 không thay thế telemetry GPU trong lượt lỗi/probe.
+
+## Reboot ablation: IRQ identity khác số nhưng cùng affinity — 2026-11-11
+
+CPU3,6GHz/policy/resources/budgetvàkernel/Python/packages/images/clocksource
+khớp. Number→affinityIRQkhớpexactnhưngWiFi/Ethernet/GPUđổithứtựIRQ;đốichiếu
+action/chip/name/type/affinitymultisetvớicheckpointtrướcrebootkhớp. Khôngsuy
+number→affinitykhớplàdeviceidentitykhớpsố. Continuationkhôngnớiguard.
+[Preflight/identity](../results/official/exp1/ablation_tstar_h_l_resume_20261111/resume_preflight.json).
+
+## Full280 xử lý các vấn đề baseline đã đo — 2026-11-10
+
+Reaudit14+280raw/metric/source/profile/CLI/DAQ/PPSkhớp,khôngexception/operational
+exclusion. Fullhếtbackendmissing/requestnhậndư/echoIDmismatch trongcohort,
+fingerprintkhôngđổi,p99vàchênhowncontrol giảm. KhôngquychoH/T*/Lriêng:haicampaign
+khácengine/thờiđiểm/boot,ClockbaselineN/A. Cầnfullreference cùngblockablation.
+[Sốliệu/CI/giới hạn](../results/official/exp1/full_thl_clock_kernel43_3600_20261110/REPORT.md).
+
+## Pilot tổ hợp full sau baseline280 — 2026-11-10
+
+Audit23raw/metric/57SHA khớp tại thời điểm audit,profile/CLI/config/DAQ/PPS
+đúng,0operationalexclusion. noH/noL+Clock đã chạy được;full không thiếuID/
+replay trong3ca đã pilot. NoH vẫn nhận dư2request/lượt,noT* đổi fingerprint;
+N1 chỉ kiểm tổ hợp,không xác nhận hiệu quả cuối hay loại module từ một lượt.
+[Số liệu/giới hạn/audit](../results/trial/exp1/full_combination_pilot_kernel43_3600_20261110/README.md).
+
 ## Diễn giải lỗi ID baseline — 2026-11-10
 
 Primary120:47backendIDthiếu ởseq;probe20:31thiếu,60replyIDmismatch/5000planned.
@@ -465,7 +557,7 @@ Rất có thể là nguyên nhân H2 −17…−27% chưa rõ trước đây, ch
 
 F giữ 1448 tại Attacker dù backend private vẫn 524: relay che, không sửa.
 
-Socket restore còn phát lại dữ liệu đã cắt lại segment: B1 H2 retrans 1.38%, 0.98% (control 0.02–0.03%, F bằng control). `analyze_exp1_tls.retrans_rate` so trùng seq nên báo 0%; dùng `experiments/exp1_spe/wire.py` đếm theo dải byte.
+Sốhighwaterwirecũ B1H2 1,38%/0,98% so control0,02–0,03% từng được gọi retrans. **Đính chính2026-11-12:** highwater cũngđếmbyteschưanhận đếnmuộn; rawpilotcũchưađượcauditunionnênchưadùngnhữngsốnàynhưretransđãxácnhận. Freshsmoke796/30hitđềuout-of-order,0byteoverlap; xem [chẩnđoán](analysis/exp1-spe-baseline-diagnosis-20261112.md). Exact-seqvẫn bỏsótpartialresegmentationnếucó;wiređãsửatheouniondảibyte.
 
 KS trên IPI có thể không thấy các lỗi này: B1 H2 r1 D=0.012 dù Th −57%, vì packet rate gần như không đổi. Phải đọc KS cùng Th, segment và retrans.
 

@@ -6,7 +6,7 @@
 - `ks_protocol.json`, `ks.py`: công thức KS chung; `wire.py`: segment, ACK, retrans; `content.py`, `h2_content_client.py`: nội dung nhận được.
 
 Nhóm này gồm SSH-in-TLS, HTTP/2 và MQTT của Table2; MQTT không mặc nhiên mã hóa.
-Tên `exp1_spe` theo tổ chức user yêu cầu. Chưa mở campaign mới cho phần này;
+Tên `exp1_spe` theo tổ chức user yêu cầu. Baseline B1 đã hoàn tất120/audit;
 raw `exp1_tls*` cũ giữ nguyên vị trí và phân loại trial.
 
 Chạy từ repo root; không dùng output mặc định để sinh official:
@@ -20,7 +20,14 @@ Compose ghép trong `run.py`: root + `experiments/exp1/compose.common.yaml` + `e
 
 ## Trạng thái pilot và việc tiếp
 
-Đang dừng; chưa official. User chọn thứ tựF→D→A→P; không thêmV(VM).
+Baseline120/N20 auditPASS: [report](../../results/official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/AUDITED_REPORT.md),
+[raw/source/verification](../../results/official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/README.md). Kết quả H2 không đạt budget hiệu năng; giữ mọi failure.
+
+- [Baseline B1 smoke mới](../../results/trial/exp1_spe/baseline_smoke_kernel43_3600_20261112/REPORT.md):
+  6run/N1pair/giao thức,kiểm raw hoàn tất;chưa official. Trạng thái vận hành ở
+  [bàn giao](../../docs/operation/handover.md).
+
+Baseline hoàn tất; full/ablation chưa mở. User chọn thứ tựF→D→A→P; không thêmV(VM).
 F vàD làứngviên, chưađủchốtfull. Cùnghardware/workload/metric củaB1,full,ablation.
 
 - [F+C+O](../../results/trial/exp1_spe/f_pilot_20261106/README.md): đạt4/4 tiêu chí mọi rep;B1trượtH2.
@@ -34,5 +41,7 @@ F vàD làứngviên, chưađủchốtfull. Cùnghardware/workload/metric củaB
   MTUchỉlàdiagnostic,khôngtựđưavàofull. [Findings](../../docs/findings.md).
 
 KS khóa ở `ks_protocol.json`: D trên500IPI sauhandover; nullcontrol-vs-control
-cùngô/offset,p=(b+1)/(m+1); detection≤0,15 ởFPR0,10+Wilson95%;control<6/ô=N/A.
-Chốtfull/ablation/protocol trước20/cell; không tối ưu để bám sốTable2.
+cùngô/offset,p=(b+1)/(m+1),detectionrateởFPR0,10+Wilson95%;control<6/ô=N/A.
+User2026-11-12:KS chỉmô tảbaseline,**khônglàngưỡngđạt**,khôngéppkhớpTable2.
+[Chẩnđoán/đínhchínhwire](../../docs/analysis/exp1-spe-baseline-diagnosis-20261112.md).
+Baseline20/cell theo `baseline_protocol.json`; chốtfull/ablation trước campaign riêng; không tối ưu để bám sốTable2.

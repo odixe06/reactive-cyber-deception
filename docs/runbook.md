@@ -41,7 +41,11 @@ Runner verify images/actualDockerresources/CPU-RAM-IRQ-partition/backgroundbudge
 Không build image, chỉnh governor/C-state/NTP hay sửa frozen source khi job chạy.
 Image IDs dùng chung ở `experiments/exp1/image_manifest.json`.
 
-## Exp1: trial trước fresh official
+## Exp1: recipe tái lập sau khi campaign hiện tại đã hoàn tất
+
+Baseline280/full280/ablation840 và baseline mã hóa120 đã audit xong; không chạy lại
+các lệnh dưới chỉ để tiếp task cũ. Khi được yêu cầu campaign mới: giữ root mới,
+kiểm profile và evidence tương thích.
 
 Kernel đổi42→43 nên không continuation/import campaign đã xóa raw. Revalidate
 runtime trên kernel hiện tại ở **root mới**; evidence42 chỉ tham khảo.
@@ -64,7 +68,18 @@ $PY -B -u -m experiments.exp1.baseline_campaign --official-only --official-out r
 Hoặc `--validation-out <fresh-trial-root>` thay `--official-only` để chạy14 rồi280;
 chỉ dùng khi giai đoạn trước đã được kiểm đúng kernel/profile. Không importtrial.
 Mục tiêu20block×14=280:6case×20primary,120matchedcontrols,40echo-ID.
-Fullcampaign vẫn chặn tới validation/protocolfreeze; noH/noL+Clock còn cần pilot.
+Full chạy riêng sau pilot23/auditPASS, protocol frozen tại
+`experiments/exp1/full_protocol.json`. Launcher validation14→audit raw/profile/
+DAQ/PPS→freshfull280, không importtrial và không mở ablation trong phase này:
+
+```bash
+$PY -B -u -m experiments.exp1.full_campaign --validation-out results/trial/exp1/<fresh-full-validation-root> --official-out results/official/exp1/<fresh-full-root>
+```
+
+Dùng longjobs/inhibit/taskset như dưới; mọioperationalanomaly dừng,khôngretry.
+Markerfull `EXP1_FRESH_FULL_280_COMPLETE` chỉ sauaudit280 vàcleanup. Stagecũ
+`campaign` (gộp baseline/full/ablations) vẫn bị chặn. Chỉ thay scheduler/launcher;
+method/workload/metric/profile giữ như baseline.
 
 Guard chung98°C, admission≤80°C liên tục10s, wait≤900s. Phiên hiện tại dùng
 `--stop-on-operational-anomaly`: dừng lần rejection đầu, quarantine cả matchedblock
@@ -72,7 +87,72 @@ ra trial, **không retry**. Missingartifact/profile/source/CLI drift dừng harn
 Redirect/detector/appfailures là outcomes; không chạy lại tới pass. Nhiệt/throttling
 chỉ evidence vận hành, không nằm bảng/plot kết quả chính thức.
 
+## Ablation sau full
+
+Saufull280vàreportbaseline–full,launcher riêng;protocolfreeze ở
+`experiments/exp1/ablation_protocol.json`. 20block×42=840fresh:
+420ablation+140freshfullreference+280controls. Khônggộpfreshreferencevàofullcũ.
+
+```bash
+$PY -B -u -m experiments.exp1.ablation_campaign --out results/official/exp1/<fresh-ablation-root>
+```
+
+Chạy qua longjobs/inhibit/taskset8–15. Dừnganomalyđầutiên,khôngretry;
+methodfailures giữoutcome;marker`EXP1_GROUPED_ABLATIONS_840_COMPLETE`
+chỉsauaudit840vàcleanup3containers. PairedCIcùngrep/case/env/probe,
+noL dùngreactivecontrol kểcảecho,full/noT*/noH sharedfullcontrol.
+
+Ablationcontinuation sau reboot dùngrootmới,giữchỉprefixblockđủ:
+
+```bash
+$PY -B -u -m experiments.exp1.run --stage ablation_campaign --continue-from results/official/exp1/<parent-root> --out results/official/exp1/<new-root> --stop-on-operational-anomaly
+```
+
+Sauactualcompatibility/sourceauditmớilaunch. Khônggọilauncherfresh`ablation_campaign`
+đểresumevìsẽchạytừ1. Commandtrêncầnwrappercleanup+verifierartifacts;receipt
+markerresumechỉbáoartifactscomplete,notificationphảiauditcombinedraw/bootstrata.
+Rootthật/verifierscript/logở[handover](operation/handover.md).
+
 ## Long jobs và dừng
+
+Baseline Exp1 mã hóa, user2026-11-12 chốt20/cell=120fresh (3protocol×2arm).
+ChẩnđoánH2 hoàn tất;giữB1/MSS/queue vàworkloadnguyên,khôngobserver.
+KS chỉmôtả,khôngpassgate. Protocol `experiments/exp1_spe/baseline_protocol.json`:
+
+```bash
+$PY -B -u -m experiments.exp1_spe.baseline_campaign --out results/official/exp1_spe/<fresh-baseline-root>
+```
+
+Chạyqua longjobs/inhibit/taskset8–15 nhưmọicampaignmạng. Guard/harnessanomaly
+đầutiên thìdừng/quarantinecảblock6ra`results/trial/exp1_spe/runtime_exclusions/`,
+khôngretry;methodfailuresgiữtrongN. Rootđãmanifestkhôngresume. Marker
+`EXP1_SPE_BASELINE_120_COMPLETE` chỉsauartifact120/analysis/cleanup;
+completionnotificationphảikiểmrawđộclập. [Nguồn/cơchế/giớihạn](analysis/exp1-spe-baseline-diagnosis-20261112.md).
+
+Continuation đã audit prefix102/block1–17: root mới, chỉ rep18–20. Không gọi fresh
+launcher để nối. Worker `--start-rep` tránh sinh lại rep1–17; launcher kiểm hash raw,
+source/profile/protocol/boot; chỉ cho phép hai source scheduler khác snapshot cũ.
+
+```bash
+$PY -B -u -m experiments.exp1_spe.baseline_campaign --continue-from results/official/exp1_spe/baseline_b1_kernel43_3600_20261112 --out results/official/exp1_spe/<new-continuation-root>
+```
+
+Sau reboot thêm `--allow-reboot`: chỉ cho đổi bootID/IRQnumber khi kernel/Python/
+images/protocol/limits/source đo và profile còn giữ; phân bố IRQ affinity phải khớp.
+Trong cùngboot vẫn so exact toàn profile. User đã chấp nhận giới hạn thiếu device
+identity bootcũ. `measurement_end` kiểm trước analysis; `campaign_end` vẫn giữ.
+
+Vẫn qua longjobs/inhibit/taskset. `combined_run_map.json` trỏ102 cũ +18 mới;
+không sửa raw cũ. Marker `EXP1_SPE_BASELINE_RESUME18_COMBINED120_COMPLETE`.
+Completion phải audit cả hai root; hash root mới không duyệt nội dung symlink.
+CSV analyzer ở `combined/redirect/{rounds,aggregate}.csv`; report/metrics/KS/wire ở root mới.
+
+Exp1 mã hóa smoke B1: [protocol/runner](../results/trial/exp1_spe/baseline_smoke_kernel43_3600_20261112/README.md).
+6run=N1redirect+control/SSH,H2,MQTT,60s/H2stream16/duplex/MQTTcompat/requestcap100000.
+`pipeline.py` trong root trial chỉ chạy một lần; không relaunch root đã cómanifest.
+Reproduce phải tạo root mới cùng script trước khi launch. Source/config/metric giữ;
+wrapper bổ sung admission/thermalabort/hostpolicy/resourcebudget/snapshot/audit/cleanup.
+Chỉ có6run không đủ empiricalKS p; không tự mởofficial20/cell.
 
 Dùng `codex-long-jobs`, `--delivery auto --viewer none`, `systemd-inhibit --what=sleep`
 và `taskset -c 8-15`. Launcher skill cài hiện tại cần gọi bằng `bash`.
@@ -93,6 +173,6 @@ nhập vào balancedN. Khác kernel/profile/source phải root mới và kiểm 
 
 - [Exp1 reconstruction](analysis/exp1-baseline-reconstruction-20261105.md), [metric](analysis/exp1-metrics-20261105.md), [module protocol](analysis/exp1-ablation-protocol-20261105.md).
 - [Logging/timeout](analysis/exp1-timeout-diagnosis-20261106.md), [recovery](analysis/exp1-baseline-recovery-20261105.md), [findings](findings.md), [lessons](lessons-learned.md).
-- [Exp1 mã hóa](../experiments/exp1_spe/README.md): B1 và các pilot F/D/A/P; chưa official.
+- [Exp1 mã hóa](../experiments/exp1_spe/README.md): baselineB1 đã audit120; full/ablation chưa mở.
 - [Reset raw kernel42](operation/baseline-reset-20261107/README.md), [reset trước đó](operation/baseline-reset-20261106/README.md).
 - [Setup](setup.md), [restore backup](operation/backup-20261030-v2/RESTORE.md), [Kaggle ledger](operation/kaggle-runs.md).

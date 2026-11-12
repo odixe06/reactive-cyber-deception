@@ -21,15 +21,20 @@
 | Thành phần bài | Bản rebuild | Thư mục |
 |---|---|---|
 | OVS switch s1 | `openvswitch` kernel datapath trong container `lab` | `lab/` |
-| Mininet hosts (Exp1) | Mininet trong `lab`: attacker(s) 10.0.0.x (netem 150 ms), victim h1 + honey h2 cùng 10.0.0.1 / `00:00:00:00:00:01`, host bão hòa ICMP | `lab/topology.py` |
-| KVM victim / Honey Server (Exp2) | QEMU-KVM trong `lab` (`/dev/kvm`), image vàng qcow2 + overlay copy-on-write, tap gắn vào s1 | `lab/clone_manager/` |
+| Mininet hosts (Exp1) | Mininet trong `lab`: attacker(s) 10.0.0.x (netem 150 ms), victim h1 + honey h2 cùng 10.0.0.1 / `00:00:00:00:00:01`, host bão hòa ICMP | `lab/exp1.py` |
+| KVM victim / Honey Server (Exp2) | QEMU-KVM trong `lab` (`/dev/kvm`), image vàng qcow2 + overlay copy-on-write, tap gắn vào s1 | `lab/clone_manager.py` |
 | Traffic Analyzer (IDS) | Snort 2.9 container `ids`, dùng chung netns với `lab`, nghe port mirror `ids0` (s1 port 4), alert qua Unix socket | `ids/` |
 | SDN Controller (IRS) | Ryu 4.34 (Python 3.9) container `controller` | `controller/` |
 | Fake data (LLM) | Service `honeydata` + thư viện `rcd.honeydata` | `rcd/honeydata/` |
 | Database | Volume `assets`: image vàng, manifest asset, SQLite (alert, phiên, KPI) | `lab/images/`, `controller/` |
 | Đo đạc | Client đo RTT, sampler CPU/RAM (cgroup + process), phân tích PCAP (RTT, throughput, retrans, KS) | `rcd/netexp/` |
 
-## Luồng xử lý (Algorithm 1)
+## Luồng xử lý (Algorithm 1, engine rebuild)
+
+Baseline plaintext hiện hành import TCPcore tác giả qua adapter riêng; không mặc
+định dùng engine dưới đây cho mọi nhánh. Full T*+H+L thêm transportmetadata/Clock,
+handoverintegrity và ICMPflowcache; B1 mã hóa dùng CRIU, không bắt tay TCP mới.
+[Source/config](../experiments/README.md), [độ sát bài](fidelity-audit.md).
 
 1. Table-miss → controller (chế độ `reactive`, trung thành code tác giả): mọi gói packet-in; controller forward bằng packet-out và gửi bản sao gói TCP tới port IDS (mirror).
 2. Controller theo dõi từng flow TCP (4-tuple): ISN, `c_nxt` (byte tiếp theo của client), `s_nxt` (byte tiếp theo của server), ack mới nhất, TSval, window scale, byte request chưa được trả lời.
@@ -52,7 +57,7 @@ ARP: controller làm proxy ARP để honey không lộ ARP và hai cổng chung 
 
 | Mode | Mô tả | Dùng cho |
 |---|---|---|
-| `reactive` (mặc định) | Mọi gói qua controller, như code tác giả | Tái lập Exp1/2/4 |
-| `proactive` (cải tiến, làm sau) | Flow OVS cho traffic benign/ICMP; chỉ flow được giám sát mới đi qua controller | Đề xuất cải tiến |
+| `reactive` | TCP qua controller; full có `icmp_flow_cache` để ICMP đi bằng flow OVS | Cấu hình engine rebuild; đọc config từng nhánh |
+| `icmp_flow_cache` (L) | Cache flow ICMP trong OVS, giảm PacketIn và CPU controller | Đã đánh giá qua full/ablation plaintext; tradeoff latency ở [results](results.md) |
 
 Pure logic của handover/dịch seq nằm trong `controller/rcd_controller/tcpstate.py` (không import Ryu) → test được trong env `rcd`.

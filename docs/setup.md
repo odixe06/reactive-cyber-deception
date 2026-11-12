@@ -1,14 +1,14 @@
 # Cài đặt môi trường
 
-## Host hiện tại — 25/10/2026
+## Host native — kiểm lại 2026-11-13
 
-Ubuntu 26.04.1 LTS native, kernel 7.0.0-38-generic; i5-12500H, 16 luồng, RAM 15,34 GiB,
+Ubuntu 26.04.1 LTS native, kernel 7.0.0-43-generic; i5-12500H, 16 luồng, RAM 15,34 GiB,
 swap 512 MiB; RTX 3050 Laptop 4 GiB, driver 595.99.02. GPU local dùng cho task ngắn phù hợp;
 LLM 7–8B và task dài dùng Kaggle. Chi tiết đo máy dùng chung ở `/home/odixe/project/mobihet/knowledge/local-env.md`.
 Không coi máy hiện tại tương đương số đo môi trường cũ của bài thực nghiệm.
 
 Docker Engine 29.1.3, Compose 2.40.3 đã cài và daemon trả lời. User `odixe` thuộc nhóm `docker`;
-phiên shell cũ dùng `sg docker -c '<docker command>'` hoặc đăng nhập lại để nhận nhóm mới.
+nếu shell chưa nhận nhóm mới, đăng nhập lại.
 `/dev/kvm` tồn tại và user truy cập được. Clocksource hiện tại `tsc`; không tự đổi clocksource/NTP
 hoặc resume campaign khi chỉ thiết lập máy.
 
@@ -34,7 +34,12 @@ CRIU 4.3, Ryu 4.34, Snort 2.9.15.1 và honeydata imports đều PASS.
 [Bằng chứng lúc setup](operation/host-setup-2026-10-25.json). Sau đó user đã thêm `.env`,
 VM/data cần thiết được restore và các trial native đã chạy. Trạng thái cuối và số
 test mới nhất xem [handover](operation/handover.md); cách restore máy mới tại
-[restore](operation/backup-20261024/RESTORE.md). Không dùng snapshot setup làm trạng thái vận hành hiện tại.
+[restore](operation/backup-20261030-v2/RESTORE.md). Không dùng snapshot setup hoặc Release30/10 làm trạng thái campaign tháng11.
+
+Profile đo hiện hành và5lệnh setup sau reboot: [runbook](runbook.md). CPU2–7
+rootexclusive/cap3,6GHz, controller2GiB/lab6GiB/IDS1GiB, RAMparent9GiB/noswap;
+không chạy recipe rootCompose đơn lẻ để thu official. Chỉ build khi không có campaign
+đang đo; imagepin phải được kiểm trước khi chạy.
 
 ## Image Docker
 | Image | Base | Nội dung chính |

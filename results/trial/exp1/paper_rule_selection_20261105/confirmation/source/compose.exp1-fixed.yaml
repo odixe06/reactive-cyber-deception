@@ -1,0 +1,14 @@
+# Same allocation for all new plaintext Exp1 runs, including calibration.
+services:
+  lab:
+    cpuset: "4-7"
+    mem_limit: 6g
+  controller:
+    cpuset: "2"
+    cpu_quota: 0
+    mem_limit: 2g
+  ids:
+    cpuset: "4-7"
+    mem_limit: 1g
+    volumes:
+      - ./ids/rules:/paper-rules:ro

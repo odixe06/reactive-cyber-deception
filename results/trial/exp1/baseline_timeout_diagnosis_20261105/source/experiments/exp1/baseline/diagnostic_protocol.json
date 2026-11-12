@@ -1,0 +1,17 @@
+{
+  "status": "trial_configuration_diagnosis_before_official_restart",
+  "repetitions_per_cell": 1,
+  "total_runs": 3,
+  "runs": ["baseline/one/nosat", "baseline_control/one/sat", "baseline_control/two/sat"],
+  "purpose": "Check original TCP core without load, then compare one/two attacker no-redirect controls under identical locked ICMP load; retain all timeouts.",
+  "count": 250,
+  "workload": "Same original payload and immediate next request after reply as the official baseline",
+  "profile": "Same source-verified author engine, separate by_dst100/60 rule, CPU/RAM/images, 30 sources, 2000 request PPS, 56-byte payload; no governor/C-state/NTP changes",
+  "deadline_seconds": 1200,
+  "hypotheses": [
+    "Incorrect profile: resource/image/config/source audit differs from the frozen baseline or prior screening",
+    "Load or runtime state: both one/two controls are slow or fail despite no redirection",
+    "Topology/workload interaction: one/two controls differ consistently; N1 is scouting, not a causal estimate"
+  ],
+  "report": "Actual allocation, engine/config, first100 duration, full client duration, correctness, alert schedule, CPU/PacketIn, actual sender rate, DAQ/capture and clock; no trial samples enter official N"
+}

@@ -1,0 +1,86 @@
+{
+  "status": "exploratory_module_selection_before_final_method_and_ablations",
+  "repetitions_per_cell": 20,
+  "seed": 20261105,
+  "runs_per_block": 26,
+  "total_runs": 520,
+  "method_arms": [
+    "baseline",
+    "full",
+    "without_transport",
+    "without_handover",
+    "without_isolation",
+    "timestamp_clock"
+  ],
+  "workloads": [
+    "seq/nosat/paper",
+    "two/sat/paper",
+    "seq/nosat/echo_lines"
+  ],
+  "requests_per_attacker": 250,
+  "icmp": {
+    "sources": 30,
+    "request_pps": 2000,
+    "payload_bytes": 56
+  },
+  "unit_of_analysis": "one run; two attackers do not double N",
+  "contrasts": [
+    {
+      "group": "T",
+      "reference": "full",
+      "candidate": "without_transport",
+      "primary": "header_changed_any",
+      "supporting": [
+        "post_missing_timestamp_fraction",
+        "window_post_pre_ratio_max"
+      ]
+    },
+    {
+      "group": "H",
+      "reference": "full",
+      "candidate": "without_handover",
+      "primary": "backend_duplicate_executions",
+      "supporting": [
+        "server_repeated_start_seq",
+        "backend_request_coverage_min",
+        "verified_echo_success_all"
+      ]
+    },
+    {
+      "group": "L",
+      "reference": "full",
+      "candidate": "without_isolation",
+      "primary": "ctrl_cpu_mean",
+      "supporting": [
+        "packet_in_per_s",
+        "rtt_p99_worst_client",
+        "rtt_nominal_attack_deviation_worst"
+      ],
+      "limitation": "Resource savings alone do not prove better deception; report neutral or worse attacker-visible timing."
+    },
+    {
+      "group": "timestamp_clock",
+      "reference": "full",
+      "candidate": "timestamp_clock",
+      "primary": "timestamp_clock_residual_abs_max_ms",
+      "supporting": [
+        "header_changed_any",
+        "rtt_p99_worst_client",
+        "server_repeated_start_seq"
+      ]
+    }
+  ],
+  "reporting": {
+    "all_arms": "mean, sample SD, N valid, N planned, failure counts",
+    "contrasts": "Paired by repetition/case/environment/probe; candidate minus reference. Continuous/count endpoints: 95% Student-t CI on run differences, flag zero-variance/degenerate intervals. Boolean endpoints: observed rate with Wilson 95% CI per arm and paired discordant counts; do not label marginal rate intervals as a paired effect CI.",
+    "timing_controls": "control_map.json; report raw timing and matched no-redirect timing separately",
+    "uncertainty": "Exploratory comparisons; CI does not establish equivalence or absence of rare regressions. No uncorrected confirmatory significance claims across multiple endpoints."
+  },
+  "selection_policy": [
+    "Keep every failure and regression. No outcome-based run exclusion or offered-load changes.",
+    "Check reply correctness, backend coverage, redirect route, detector schedule, capture coverage and clock stability alongside primary endpoints.",
+    "Timestamp absence is unknown clock error, not zero error.",
+    "Select final combination only after all repeat data are audited; define final ablations afterwards.",
+    "Fresh official campaigns use independent runs; never reuse pilots or screening as official N."
+  ]
+}

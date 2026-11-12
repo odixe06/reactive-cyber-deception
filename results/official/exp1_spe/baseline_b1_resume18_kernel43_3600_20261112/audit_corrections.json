@@ -1,0 +1,34 @@
+{
+  "stage": "raw audit helper, not measurement",
+  "initial_error": "Raw audit rejected redirect/ssh_r1 meta because client_exit=124",
+  "cause": "Overstrict helper required client_exit0; SSH deliberately uses timeout60, records124; measurement wrapper exit0 and raw outcomes retained",
+  "fix": "Validate client_exit field type and preserve it; never reject method outcomes",
+  "initial_script": "audit_completion.initial.py",
+  "initial_sha256": "41e335d27c8da6445db9535a00917a8fbd92fba82d1f7a1d3ba2ec2f9ef23240",
+  "current_script": "audit_completion.py",
+  "current_sha256": "76abe04bd01feb4752c0bedbad2832cdd43c188b6042167e6aa67a2d3e37dcad",
+  "evidence_hash_alias": {
+    "audit_completion.py": "audit_completion.initial.py"
+  },
+  "client_exit_counts": {
+    "redirect/ssh": {
+      "124": 20
+    },
+    "control/ssh": {
+      "124": 20
+    },
+    "redirect/h2": {
+      "0": 20
+    },
+    "control/h2": {
+      "0": 20
+    },
+    "redirect/mqtt": {
+      "0": 20
+    },
+    "control/mqtt": {
+      "0": 20
+    }
+  },
+  "raw_modified": false
+}

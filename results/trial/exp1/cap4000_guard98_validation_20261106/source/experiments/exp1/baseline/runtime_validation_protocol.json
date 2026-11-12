@@ -1,0 +1,27 @@
+{
+  "status": "trial_baseline_locked_runtime_validation_not_official_samples",
+  "repetitions_per_cell": 1,
+  "total_runs": 14,
+  "primary_cases": [
+    "one/nosat",
+    "one/sat",
+    "two/nosat",
+    "two/sat",
+    "seq/nosat",
+    "seq/sat"
+  ],
+  "matched_no_redirect_controls": 6,
+  "supplementary": "seq/nosat echo-ID baseline and matched control",
+  "default_log_level": 30,
+  "purpose": "Validate selected 4GHz lab ceiling and98C candidate operational guard after95C controlled-pause rejection, with read-only full host-policy checks, existing WARNING runtime and shared CPU isolation on all six baseline scenarios plus supplementary probe before fresh official baseline",
+  "host_policy": "experiments/exp1/host_policy.json; compare all16 configured CPU policies, platform profile, turbo and AC at campaign start, before workload and after workload; never change host settings automatically",
+  "operational_readiness": "All14 planned runs and raw audited; any operational exclusion prevents declaring this candidate validated even if bounded retries finish. Preserve method/detector/application failures as outcomes; do not require successful deception for runtime selection.",
+  "unchanged": "Author TCP core/adapter, 250 requests per attacker, original payload and immediate next request, IDS separate by_dst100/60, fixed CPU/RAM/images, 30 ICMP sources/2000 request PPS/56-byte payload, governor/C-state/NTP, common metric formulas/analyzer/windows",
+  "readiness": "Audit all14 outcomes, actual resources/source/CLI, delivered workload accounting, sender/DAQ/capture/clock. Preserve method/detector/application failures; do not require perfect deception to select a measurement runtime or retry until success.",
+  "limitations": "N1 per scenario, trial only. WARNING already owner-approved for all arms. Isolation limits and environmental observations must be audited before new official campaign; no trial sample import.",
+  "resource_lock": {
+    "profile": "experiments/exp1/baseline_protocol.json#resource_lock",
+    "all_arms_and_controls": true,
+    "no_outcome_based_retry_or_load_tuning": true
+  }
+}

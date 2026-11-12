@@ -1,0 +1,22 @@
+--- frozen/experiments/exp1_spe/run.py
++++ current/experiments/exp1_spe/run.py
+@@ -62,6 +62,7 @@
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     ap.add_argument("--protos", nargs="+", default=["ssh", "h2", "mqtt"])
+     ap.add_argument("--reps", type=int, default=1)
++    ap.add_argument("--start-rep", type=int, default=1, help="first repetition to run; earlier reps are not generated")
+     ap.add_argument("--seconds", type=int, default=60)
+     ap.add_argument("--out", type=Path, default=ROOT / "results/trial/exp1_spe/manual")
+     ap.add_argument("--config", default="experiments/exp1_spe/baseline/controller.yaml", help="controller config relative to /etc/rcd/")
+@@ -73,8 +74,10 @@
+     ap.add_argument("--h2-max-requests", type=int, default=0, help="nginx http2_max_requests; 0 keeps nginx default")
+     ap.add_argument("--honey-blob", action="store_true", help="pilot D: honey serves its own blob.bin (exp1_spe_content.py)")
+     a = ap.parse_args()
++    if not 1 <= a.start_rep <= a.reps:
++        ap.error("require 1 <= --start-rep <= --reps")
+     pin_orchestration()
+-    for rep in range(1, a.reps + 1):
++    for rep in range(a.start_rep, a.reps + 1):
+         for proto in a.protos:
+             run_one(proto, rep, a.seconds, a.out, a.config, a.script, a.h2_streams, a.duplex_rate,
+                     a.mqtt_criu_compat, a.fq_pacing, a.h2_max_requests, a.honey_blob)

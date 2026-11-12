@@ -1,0 +1,150 @@
+"""Common plaintext Exp1 checks beyond reply count; same metrics for every arm.
+
+Backend CSV chunks are joined per client/endpoint before parsing request IDs,
+so a normal split/coalesced recv is not counted as a missing application request.
+Header/window phases exclude one second around the first/last handover.
+"""
+import argparse
+from collections import Counter, defaultdict
+import csv
+import json
+from pathlib import Path
+import re
+from statistics import median
+
+import dpkt
+import numpy as np
+import pandas as pd
+
+REQUEST = re.compile(r"sent=(\d+) Hello, server1 test")
+
+
+def audit_run(run):
+    meta = json.loads((run / "meta.json").read_text())
+    count = meta["count"]
+    events = list(csv.DictReader((run / "controller/events.csv").open()))
+    output = []
+    for path in sorted(run.glob("rtt_*.csv")):
+        attacker = path.stem.removeprefix("rtt_")
+        ip = {"a1": "10.0.0.3", "a2": "10.0.0.4"}[attacker]
+        rows = [r for r in csv.DictReader(path.open()) if int(r["i"]) > 0]
+        good = [r for r in rows if r["reply"] == f"Hello, {ip}! This is server1"]
+        rtts = [float(r["rtt_ms"]) for r in good]
+        expected = set(range(1, count + 1))
+        executions, endpoint_ids, unparsed = Counter(), {}, 0
+        for endpoint in ("victim", "honey"):
+            streams = defaultdict(str)
+            for row in csv.reader((run / f"{endpoint}.csv").open()):
+                if row[1].split(":")[0] == ip:
+                    streams[row[1]] += row[2]
+            ids = []
+            for stream in streams.values():
+                ids.extend(map(int, REQUEST.findall(stream)))
+                unparsed += len(REQUEST.sub("", stream).encode())
+            endpoint_ids[endpoint] = ids
+            executions.update(ids)
+        flow_events = [e for e in events if f"'{ip}'" in e["flow"]]
+        starts = [float(e["t"]) for e in flow_events if e["event"] == "handover_start"]
+        dones = [float(e["t"]) for e in flow_events if e["event"] == "handover_done"]
+        nominal = [float(r["t_send"]) for r in rows if int(r["i"]) in ([100, 200] if meta["case"] == "seq" else [100])]
+        pre_end = min(starts or nominal or [float("inf")]) - 1
+        post_start = max(dones or nominal or [float("inf")]) + 1
+        phases = {"pre": [], "post": []}
+        captured_ids, windowscale, repeated_seq, seen_seq, rst = set(), 0, 0, set(), 0
+        with (run / f"{attacker}.pcap").open("rb") as fh:
+            for timestamp, frame in dpkt.pcap.Reader(fh):
+                packet = dpkt.ethernet.Ethernet(frame).data
+                if not isinstance(packet, dpkt.ip.IP) or not isinstance(packet.data, dpkt.tcp.TCP):
+                    continue
+                tcp = packet.data
+                rst += bool(tcp.flags & dpkt.tcp.TH_RST)
+                if tcp.dport == 11111 and tcp.data:
+                    captured_ids.update(map(int, REQUEST.findall(tcp.data.decode(errors="replace"))))
+                if tcp.sport != 11111:
+                    continue
+                opts = dpkt.tcp.parse_opts(tcp.opts)
+                if tcp.flags & dpkt.tcp.TH_SYN:
+                    windowscale = next((v[0] for k, v in opts if k == 3), 0)
+                if not tcp.data:
+                    continue
+                repeated_seq += tcp.seq in seen_seq
+                seen_seq.add(tcp.seq)
+                phase = "pre" if timestamp < pre_end else "post" if timestamp > post_start else None
+                if phase:
+                    phases[phase].append({"header": [packet.hl * 4 + tcp.off * 4, [k for k, _ in opts]],
+                                          "timestamps": any(k == 8 for k, _ in opts),
+                                          "window": tcp.win << windowscale})
+        signatures = {k: sorted({json.dumps(p["header"]) for p in packets}) for k, packets in phases.items()}
+        win = {k: median([p["window"] for p in packets]) if packets else None for k, packets in phases.items()}
+        output.append({"attacker": attacker, "expected": count, "correct_reply_count": len(good),
+                       "rtt_mean": float(np.mean(rtts)) if rtts else None,
+                       "rtt_p99": float(np.quantile(rtts, .99)) if rtts else None,
+                       "reply_shape_errors": sum(r["reply"] not in ("", "TIMEOUT", f"Hello, {ip}! This is server1") for r in rows),
+                       "backend_missing_ids": sorted(expected - executions.keys()),
+                       "backend_request_coverage": len(expected & executions.keys()) / count,
+                       "backend_duplicate_executions": sum(max(0, v-1) for v in executions.values()),
+                       "backend_unparsed_bytes": unparsed, "endpoint_request_ids": endpoint_ids,
+                       "pcap_missing_sent_ids": sorted({int(r["i"]) for r in rows} - captured_ids),
+                       "rst_seen": rst, "server_repeated_start_seq": repeated_seq,
+                       "handovers": len(dones), "handover_ports": [json.loads(e["detail"])["port"] for e in flow_events if e["event"] == "handover_done"],
+                       "header_signatures": signatures,
+                       "header_fingerprint_changed": signatures["pre"] != signatures["post"] if all(phases.values()) else None,
+                       "post_missing_timestamp_fraction": sum(not p["timestamps"] for p in phases["post"]) / len(phases["post"]) if phases["post"] else None,
+                       "window_post_pre_ratio": win["post"] / win["pre"] if win["pre"] and win["post"] is not None else None})
+    return output
+
+
+def run_metrics(run, root, flows):
+    match = re.fullmatch(r"(one|two|seq)_(nosat|sat)_r(\d+)", run.name)
+    if match is None:
+        raise ValueError(f"Unexpected run folder: {run}")
+    def valid(field):
+        return [f[field] for f in flows if f[field] is not None]
+    return {"arm": str(run.parent.relative_to(root)), "case": match[1], "env": match[2],
+            "rep": int(match[3]), "run": str(run.relative_to(root)),
+            "rtt_mean_clients": float(np.mean(valid("rtt_mean"))) if valid("rtt_mean") else None,
+            "rtt_p99_worst_client": max(valid("rtt_p99"), default=None),
+            "reply_coverage_min": min(f["correct_reply_count"] / f["expected"] for f in flows),
+            "backend_request_coverage_min": min(f["backend_request_coverage"] for f in flows),
+            "backend_missing_total": sum(len(f["backend_missing_ids"]) for f in flows),
+            "backend_duplicate_executions": sum(f["backend_duplicate_executions"] for f in flows),
+            "reply_shape_errors": sum(f["reply_shape_errors"] for f in flows),
+            "backend_unparsed_bytes": sum(f["backend_unparsed_bytes"] for f in flows),
+            "capture_missing_ids": sum(len(f["pcap_missing_sent_ids"]) for f in flows),
+            "rst_seen": sum(f["rst_seen"] for f in flows),
+            "server_repeated_start_seq": sum(f["server_repeated_start_seq"] for f in flows),
+            "header_changed_any": any(valid("header_fingerprint_changed")) if len(valid("header_fingerprint_changed")) == len(flows) else None,
+            "post_missing_timestamp_fraction": float(np.mean(valid("post_missing_timestamp_fraction"))) if valid("post_missing_timestamp_fraction") else None,
+            "window_post_pre_ratio_max": max(valid("window_post_pre_ratio"), default=None)}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--root", type=Path, required=True)
+    args = ap.parse_args()
+    report, rows = {}, []
+    for path in sorted(args.root.rglob("meta.json")):
+        run = path.parent
+        if not (run / "controller/events.csv").exists():
+            continue
+        flows = audit_run(run)
+        report[str(run.relative_to(args.root))] = flows
+        rows.append(run_metrics(run, args.root, flows))
+    (args.root / "integrity.json").write_text(json.dumps(report, indent=2) + "\n")
+    if rows:
+        data = pd.DataFrame(rows)
+        data.to_csv(args.root / "run_metrics.csv", index=False)
+        aggregate = []
+        metrics = [k for k in rows[0] if k not in ("arm", "case", "env", "rep", "run")]
+        for key, group in data.groupby(["arm", "case", "env"], sort=True):
+            row = dict(zip(("arm", "case", "env"), key), N_runs=len(group))
+            for field in metrics:
+                values = pd.to_numeric(group[field], errors="coerce")
+                row.update({f"{field}_mean": values.mean(), f"{field}_sd": values.std(ddof=1), f"{field}_n_valid": values.count()})
+            aggregate.append(row)
+        pd.DataFrame(aggregate).to_csv(args.root / "aggregate_by_run.csv", index=False)
+    print(f"INTEGRITY_AUDIT_RUNS={len(report)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,21 @@
+{
+  "purpose": "Diagnose remaining H2 throughput delta and CRIU TCP state; not tune KS",
+  "runs": 2,
+  "rep": 1,
+  "arms": [
+    "B1 redirect",
+    "matched no redirect control"
+  ],
+  "seconds": 60,
+  "h2_streams": 16,
+  "duplex_rate": true,
+  "http2_max_requests": 100000,
+  "method_source_unchanged": [
+    "lab/exp1_tls.py",
+    "controller/rcd_controller/app.py",
+    "controller/rcd_controller/tcpstate.py"
+  ],
+  "instrumentation": "lab/exp1_spe_tcp_diagnostic.py: ss at >=100ms intervals in victim/honey, tc qdisc every10samples, route/sysctl/iptables pre/post; observer overhead same in both arms",
+  "gates": "Operational guard unchanged; no retry. Method outcomes preserved. KS descriptive only. No requirement that baseline pass paper performance budgets.",
+  "followup": "After completion audit raw/socket diagnostics, explain mechanism and plan baseline rerun; do not auto-launch official cohort."
+}

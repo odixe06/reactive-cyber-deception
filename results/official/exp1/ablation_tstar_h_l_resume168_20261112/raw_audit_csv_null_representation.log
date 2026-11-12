@@ -1,0 +1,45 @@
+EXP1_ABLATION_RESUME168_ARTIFACTS_COMPLETE
+RAW_AUDIT segment=1 rep=1 total=42
+RAW_AUDIT segment=1 rep=2 total=84
+RAW_AUDIT segment=1 rep=3 total=126
+RAW_AUDIT segment=1 rep=4 total=168
+RAW_AUDIT segment=2 rep=5 total=210
+RAW_AUDIT segment=2 rep=6 total=252
+RAW_AUDIT segment=2 rep=7 total=294
+RAW_AUDIT segment=2 rep=8 total=336
+RAW_AUDIT segment=2 rep=9 total=378
+RAW_AUDIT segment=3 rep=10 total=420
+RAW_AUDIT segment=3 rep=11 total=462
+RAW_AUDIT segment=4 rep=12 total=504
+RAW_AUDIT segment=4 rep=13 total=546
+RAW_AUDIT segment=4 rep=14 total=588
+RAW_AUDIT segment=5 rep=15 total=630
+RAW_AUDIT segment=5 rep=16 total=672
+RAW_AUDIT segment=6 rep=17 total=714
+RAW_AUDIT segment=6 rep=18 total=756
+RAW_AUDIT segment=6 rep=19 total=798
+RAW_AUDIT segment=6 rep=20 total=840
+Traceback (most recent call last):
+  File "/home/odixe/project/reactive-cyber-deception/results/official/exp1/ablation_tstar_h_l_resume168_20261112/audit_completion.py", line 62, in <module>
+    pd.testing.assert_frame_equal(recomputed.loc[:,fields].sort_index(),saved.loc[recomputed.index,fields].sort_index(),check_dtype=False,rtol=1e-12,atol=1e-12)
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/site-packages/pandas/util/_decorators.py", line 220, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/site-packages/pandas/_testing/asserters.py", line 1347, in assert_frame_equal
+    assert_series_equal(
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/site-packages/pandas/util/_decorators.py", line 193, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/site-packages/pandas/_testing/asserters.py", line 1121, in assert_series_equal
+    _testing.assert_almost_equal(
+  File "pandas/_libs/testing.pyx", line 53, in pandas._libs.testing.assert_almost_equal
+  File "pandas/_libs/testing.pyx", line 171, in pandas._libs.testing.assert_almost_equal
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/site-packages/pandas/_testing/asserters.py", line 619, in raise_assert_detail
+    raise AssertionError(msg)
+AssertionError: DataFrame.iloc[:, 15] (column name="verified_echo_success_all") are different
+
+DataFrame.iloc[:, 15] (column name="verified_echo_success_all") values are different (85.71429 %)
+[index]: [ablation_no_handover/one_nosat_r17, ablation_no_handover/one_nosat_r18, ablation_no_handover/one_nosat_r19, ablation_no_handover/one_nosat_r20, ablation_no_handover/one_sat_r17, ablation_no_handover/one_sat_r18, ablation_no_handover/one_sat_r19, ablation_no_handover/one_sat_r20, ablation_no_handover/probes/echo_lines/seq_nosat_r17, ablation_no_handover/probes/echo_lines/seq_nosat_r18, ablation_no_handover/probes/echo_lines/seq_nosat_r19, ablation_no_handover/probes/echo_lines/seq_nosat_r20, ablation_no_handover/seq_nosat_r17, ablation_no_handover/seq_nosat_r18, ablation_no_handover/seq_nosat_r19, ablation_no_handover/seq_nosat_r20, ablation_no_handover/seq_sat_r17, ablation_no_handover/seq_sat_r18, ablation_no_handover/seq_sat_r19, ablation_no_handover/seq_sat_r20, ablation_no_handover/two_nosat_r17, ablation_no_handover/two_nosat_r18, ablation_no_handover/two_nosat_r19, ablation_no_handover/two_nosat_r20, ablation_no_handover/two_sat_r17, ablation_no_handover/two_sat_r18, ablation_no_handover/two_sat_r19, ablation_no_handover/two_sat_r20, ablation_no_isolation/one_nosat_r17, ablation_no_isolation/one_nosat_r18, ablation_no_isolation/one_nosat_r19, ablation_no_isolation/one_nosat_r20, ablation_no_isolation/one_sat_r17, ablation_no_isolation/one_sat_r18, ablation_no_isolation/one_sat_r19, ablation_no_isolation/one_sat_r20, ablation_no_isolation/probes/echo_lines/seq_nosat_r17, ablation_no_isolation/probes/echo_lines/seq_nosat_r18, ablation_no_isolation/probes/echo_lines/seq_nosat_r19, ablation_no_isolation/probes/echo_lines/seq_nosat_r20, ablation_no_isolation/seq_nosat_r17, ablation_no_isolation/seq_nosat_r18, ablation_no_isolation/seq_nosat_r19, ablation_no_isolation/seq_nosat_r20, ablation_no_isolation/seq_sat_r17, ablation_no_isolation/seq_sat_r18, ablation_no_isolation/seq_sat_r19, ablation_no_isolation/seq_sat_r20, ablation_no_isolation/two_nosat_r17, ablation_no_isolation/two_nosat_r18, ablation_no_isolation/two_nosat_r19, ablation_no_isolation/two_nosat_r20, ablation_no_isolation/two_sat_r17, ablation_no_isolation/two_sat_r18, ablation_no_isolation/two_sat_r19, ablation_no_isolation/two_sat_r20, ablation_no_transport/one_nosat_r17, ablation_no_transport/one_nosat_r18, ablation_no_transport/one_nosat_r19, ablation_no_transport/one_nosat_r20, ablation_no_transport/one_sat_r17, ablation_no_transport/one_sat_r18, ablation_no_transport/one_sat_r19, ablation_no_transport/one_sat_r20, ablation_no_transport/probes/echo_lines/seq_nosat_r17, ablation_no_transport/probes/echo_lines/seq_nosat_r18, ablation_no_transport/probes/echo_lines/seq_nosat_r19, ablation_no_transport/probes/echo_lines/seq_nosat_r20, ablation_no_transport/seq_nosat_r17, ablation_no_transport/seq_nosat_r18, ablation_no_transport/seq_nosat_r19, ablation_no_transport/seq_nosat_r20, ablation_no_transport/seq_sat_r17, ablation_no_transport/seq_sat_r18, ablation_no_transport/seq_sat_r19, ablation_no_transport/seq_sat_r20, ablation_no_transport/two_nosat_r17, ablation_no_transport/two_nosat_r18, ablation_no_transport/two_nosat_r19, ablation_no_transport/two_nosat_r20, ablation_no_transport/two_sat_r17, ablation_no_transport/two_sat_r18, ablation_no_transport/two_sat_r19, ablation_no_transport/two_sat_r20, controls/full/one_nosat_r17, controls/full/one_nosat_r18, controls/full/one_nosat_r19, controls/full/one_nosat_r20, controls/full/one_sat_r17, controls/full/one_sat_r18, controls/full/one_sat_r19, controls/full/one_sat_r20, controls/full/probes/echo_lines/seq_nosat_r17, controls/full/probes/echo_lines/seq_nosat_r18, controls/full/probes/echo_lines/seq_nosat_r19, controls/full/probes/echo_lines/seq_nosat_r20, controls/full/seq_nosat_r17, controls/full/seq_nosat_r18, controls/full/seq_nosat_r19, controls/full/seq_nosat_r20, ...]
+[left]:  [None, None, None, None, None, None, None, None, True, True, True, True, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, True, True, True, True, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, True, True, True, True, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, True, True, True, True, None, None, None, None, ...]
+[right]: [nan, nan, nan, nan, nan, nan, nan, nan, True, True, True, True, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, True, True, True, True, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, True, True, True, True, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, True, True, True, True, nan, nan, nan, nan, ...]
+At positional index 0, first diff: None != nan

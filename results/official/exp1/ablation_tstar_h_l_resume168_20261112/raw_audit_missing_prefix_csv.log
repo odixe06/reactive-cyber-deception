@@ -1,0 +1,25 @@
+EXP1_ABLATION_RESUME168_ARTIFACTS_COMPLETE
+RAW_AUDIT segment=1 rep=1 total=42
+RAW_AUDIT segment=1 rep=2 total=84
+RAW_AUDIT segment=1 rep=3 total=126
+RAW_AUDIT segment=1 rep=4 total=168
+Traceback (most recent call last):
+  File "/home/odixe/project/reactive-cyber-deception/results/official/exp1/ablation_tstar_h_l_resume168_20261112/audit_completion.py", line 59, in <module>
+    saved=pd.read_csv(r/'run_metrics.csv').set_index('run')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 872, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 300, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1643, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1907, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/home/odixe/Tools/miniconda3/envs/rcd/lib/python3.11/site-packages/pandas/io/common.py", line 930, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/odixe/project/reactive-cyber-deception/results/official/exp1/ablation_tstar_h_l_kernel43_3600_20261110/run_metrics.csv'

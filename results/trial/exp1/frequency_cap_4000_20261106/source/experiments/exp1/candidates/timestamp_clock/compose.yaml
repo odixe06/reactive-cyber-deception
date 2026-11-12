@@ -1,0 +1,7 @@
+# New study only: run amended full/ablation logic in the SAME pinned image.
+services:
+  controller:
+    command: [ryu-manager, --default-log-level, "30", --ofp-tcp-listen-port, "6653", rcd_controller.app]
+    volumes:
+      - ./controller/rcd_controller/app.py:/app/rcd_controller/app.py:ro
+      - ./controller/rcd_controller/tcpstate.py:/app/rcd_controller/tcpstate.py:ro

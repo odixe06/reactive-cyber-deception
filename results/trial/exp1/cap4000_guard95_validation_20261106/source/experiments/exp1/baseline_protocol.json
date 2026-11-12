@@ -1,0 +1,62 @@
+{
+  "status": "official_paper_reconstructed_baseline_owner_selected_warning_runtime",
+  "default_log_level": 30,
+  "logging_policy": "Owner selected WARNING on 2026-11-06 after INFO/WARNING diagnosis and14-run baseline validation. Apply identically to baseline/full/three grouped ablations/controls. Runtime setting, not a method contribution; author TCP code unchanged.",
+  "repetitions_per_cell": 20,
+  "primary_cases": [
+    "one/nosat",
+    "one/sat",
+    "two/nosat",
+    "two/sat",
+    "seq/nosat",
+    "seq/sat"
+  ],
+  "primary_runs": 120,
+  "matched_no_redirect_controls": 120,
+  "supplementary_echo_runs": 40,
+  "total_runs": 280,
+  "runs_per_block": 14,
+  "engine": "Hash-verified original author TCP core plus documented paper reconstruction adapter; no T/H/L/clock improvements",
+  "rule": "Separate SID per attacker, track by_dst, count100, seconds60; selected by prior rule calibration",
+  "workload": "250 original-payload requests per attacker; next request immediately after reply; echo-ID supplementary only",
+  "icmp": {
+    "sources": 30,
+    "request_pps": 2000,
+    "payload_bytes": 56
+  },
+  "resources": {
+    "controller": [
+      "2",
+      "2GiB"
+    ],
+    "lab": [
+      "4-7",
+      "6GiB"
+    ],
+    "ids": [
+      "4-7",
+      "1GiB"
+    ]
+  },
+  "order": "Seeded matched baseline/control pairs per case/environment/probe, shuffled within each repetition block",
+  "metrics": "Common integrity and run-metric analyzer: app correctness, route, detector schedule, fingerprints/options/window/clock, repeated seq, RTT, CPU/RAM, capture/IDS/DAQ coverage and clock stability",
+  "outcome_policy": "All admitted fresh runs belong to the official cohort, including method/detector/application failures. Only owner-authorized operational guard violations invalidate the entire matched block before bounded replacement; preserve rejected attempts in trial, never substitute historical trial samples. Missing redirect is not stealth success.",
+  "analysis_unit": "one run, not packets or number of attackers; mean and sample SD, actual N and failure rates",
+  "provenance": "Do not import any pilot/screening raw. Freeze source/config/images/boot before launch; inspect CPU/RAM/image after each run. No governor/C-state/NTP changes.",
+  "resource_lock": {
+    "host_policy": "experiments/exp1/host_policy.json; fixed configured governor/EPP/minimum/maximum/driver/CPU layout for all16 CPUs, Performance profile, turbo and AC; verified at campaign start and before/after workload, never adjusted by runner",
+    "required": true,
+    "setup": "sudo bash scripts/lock_cpus.sh (stack stopped; reapply after reboot)",
+    "compose_overlay": "experiments/compose.locked.yaml",
+    "reserved_cpus": "2-7",
+    "housekeeping_cpus": "0-1,8-15",
+    "slice": "rcd.slice",
+    "memory_min_bytes": 9663676416,
+    "memory_min_meaning": "Cgroup reclaim protection; not preallocated RAM or memory-bandwidth isolation",
+    "guard": "Before and after each run: host/slice CPUs, memory.min, container parents, workqueue/default IRQ masks; record individual IRQ affinities and reject changes during workload",
+    "monitoring": "Existing CPU/RAM/clocks retained; append housekeeping CPU, available RAM, swap-out, labelled CPU package temperature, CPU2 frequency and thermal event counts/cumulative milliseconds every 0.2s; save sensor paths. No governor/C-state/NTP changes.",
+    "limitations": "Concurrent host use allowed by owner. Shared cache/RAM bandwidth/power/thermal effects and fixed IRQs remain; this is not absolute isolation.",
+    "reset": "Owner deleted both prior baseline cohorts on 2026-11-06; fresh N starts at zero, no continuation/import."
+  },
+  "operational_guard": "experiments/measurement_limits.json: frozen common admission/abort/exclusion/retry policy; operational evidence only, excluded attempts outside official analysis tree; no additional method metric or temperature/throttling in official tables/plots."
+}

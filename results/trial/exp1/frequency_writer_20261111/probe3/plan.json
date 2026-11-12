@@ -1,0 +1,41 @@
+{
+  "status": "prepared_waiting_root_policy_restore",
+  "prepared_at": "2026-11-11T13:02:19.713890+07:00",
+  "tracer_pid": 332918,
+  "tracer_attached": true,
+  "known_writer_selftest_pending": true,
+  "expected_common_host_policy": "experiments/exp1/host_policy.json",
+  "trials": [
+    {
+      "arm": "baseline",
+      "case": "one",
+      "env": "nosat"
+    },
+    {
+      "arm": "baseline_control",
+      "case": "one",
+      "env": "sat"
+    },
+    {
+      "arm": "baseline_control",
+      "case": "two",
+      "env": "sat"
+    }
+  ],
+  "requests_per_attacker": 250,
+  "icmp_sources": 30,
+  "icmp_request_pps": 2000,
+  "icmp_payload_bytes": 56,
+  "runtime": "samekernel43/3.6GHz/cpuRAM/IRQ/budget/WARNING30/DAQ and operational guards",
+  "purpose": "Observe PID/comm/policy/value writers during existing workloads; diagnostic only, no official resume and no outcome selection",
+  "hypotheses": [
+    "thermald writes caps during cooling and restores boot maxima",
+    "other userspace power manager/manual writer",
+    "kernel/firmware constraint without observed vfs_write"
+  ],
+  "red_signal": "captured configured policy drift accompanied by frequency_writes.log writer; no-write trial is inconclusive",
+  "max_new_runs": 3,
+  "retry": false,
+  "service_or_policy_tuning_by_agent": false,
+  "trace_program_sha256": "5205582f3f4a4821f09cb02d3423f21724bb2dc782ab94247ce5f9a87d837c5f"
+}

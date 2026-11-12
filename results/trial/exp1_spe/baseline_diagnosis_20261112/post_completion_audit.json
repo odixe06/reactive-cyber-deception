@@ -1,0 +1,723 @@
+{
+  "status": "PASS",
+  "checked_at": 1794477388.464466,
+  "checks": [
+    {
+      "check": "76 artifact SHA",
+      "pass": true
+    },
+    {
+      "check": "72 frozen source SHA",
+      "pass": true
+    },
+    {
+      "check": "only post-job KS reporting change",
+      "pass": true
+    },
+    {
+      "check": "KS reporting diff exact; numerical metrics unchanged",
+      "pass": true
+    },
+    {
+      "check": "control workload",
+      "pass": true
+    },
+    {
+      "check": "control/allocation_before_workload.json",
+      "pass": true
+    },
+    {
+      "check": "control/allocation.json",
+      "pass": true
+    },
+    {
+      "check": "control startup",
+      "pass": true
+    },
+    {
+      "check": "control resource profile",
+      "pass": true
+    },
+    {
+      "check": "control policy before",
+      "pass": true
+    },
+    {
+      "check": "control budget before",
+      "pass": true
+    },
+    {
+      "check": "control policy after",
+      "pass": true
+    },
+    {
+      "check": "control budget after",
+      "pass": true
+    },
+    {
+      "check": "control admission",
+      "pass": true
+    },
+    {
+      "check": "control no runtime rejection",
+      "pass": true
+    },
+    {
+      "check": "control runner",
+      "pass": true
+    },
+    {
+      "check": "control temperature guard",
+      "pass": true
+    },
+    {
+      "check": "control observer coverage",
+      "pass": true
+    },
+    {
+      "check": "control observer commands",
+      "pass": true
+    },
+    {
+      "check": "control handover count",
+      "pass": true
+    },
+    {
+      "check": "control snapshots",
+      "pass": true
+    },
+    {
+      "check": "redirect workload",
+      "pass": true
+    },
+    {
+      "check": "redirect/allocation_before_workload.json",
+      "pass": true
+    },
+    {
+      "check": "redirect/allocation.json",
+      "pass": true
+    },
+    {
+      "check": "redirect startup",
+      "pass": true
+    },
+    {
+      "check": "redirect resource profile",
+      "pass": true
+    },
+    {
+      "check": "redirect policy before",
+      "pass": true
+    },
+    {
+      "check": "redirect budget before",
+      "pass": true
+    },
+    {
+      "check": "redirect policy after",
+      "pass": true
+    },
+    {
+      "check": "redirect budget after",
+      "pass": true
+    },
+    {
+      "check": "redirect admission",
+      "pass": true
+    },
+    {
+      "check": "redirect no runtime rejection",
+      "pass": true
+    },
+    {
+      "check": "redirect runner",
+      "pass": true
+    },
+    {
+      "check": "redirect temperature guard",
+      "pass": true
+    },
+    {
+      "check": "redirect observer coverage",
+      "pass": true
+    },
+    {
+      "check": "redirect observer commands",
+      "pass": true
+    },
+    {
+      "check": "redirect handover count",
+      "pass": true
+    },
+    {
+      "check": "redirect snapshots",
+      "pass": true
+    },
+    {
+      "check": "CRIU success",
+      "pass": true
+    },
+    {
+      "check": "raw metrics recompute",
+      "pass": true
+    },
+    {
+      "check": "raw wire recompute",
+      "pass": true
+    },
+    {
+      "check": "raw KS recompute",
+      "pass": true
+    },
+    {
+      "check": "containers stopped and no OOM",
+      "pass": true
+    }
+  ],
+  "raw_runs": [
+    {
+      "arm": "control",
+      "observer_rows": 510,
+      "meta": {
+        "proto": "h2",
+        "seconds": 60,
+        "delay": "150ms",
+        "rate": "52mbit",
+        "h2_streams": 16,
+        "duplex_rate": true,
+        "t_start": 1794476800.7387853,
+        "t_end": 1794476859.7890973,
+        "client_exit": 0
+      },
+      "snapshots": {
+        "before": {
+          "t": 1794476800.7389526,
+          "phase": "before_workload",
+          "nodes": {
+            "h1": {
+              "route": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "143",
+                  "-n",
+                  "ip",
+                  "-details",
+                  "route",
+                  "get",
+                  "10.0.0.3"
+                ],
+                "exit_code": 0,
+                "stdout": "unicast 10.0.0.3 dev h1-eth0 table main src 10.0.0.1 uid 0 \n    cache \n",
+                "stderr": ""
+              },
+              "netfilter": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "143",
+                  "-n",
+                  "iptables-save",
+                  "-c"
+                ],
+                "exit_code": 0,
+                "stdout": "",
+                "stderr": ""
+              },
+              "tcp_sysctl": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "143",
+                  "-n",
+                  "sysctl",
+                  "net.ipv4.tcp_mtu_probing",
+                  "net.ipv4.tcp_congestion_control",
+                  "net.ipv4.tcp_base_mss"
+                ],
+                "exit_code": 0,
+                "stdout": "net.ipv4.tcp_mtu_probing = 0\nnet.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_base_mss = 1024\n",
+                "stderr": ""
+              }
+            },
+            "h2": {
+              "route": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "145",
+                  "-n",
+                  "ip",
+                  "-details",
+                  "route",
+                  "get",
+                  "10.0.0.3"
+                ],
+                "exit_code": 0,
+                "stdout": "unicast 10.0.0.3 dev h2-eth0 table main src 10.0.0.1 uid 0 \n    cache \n",
+                "stderr": ""
+              },
+              "netfilter": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "145",
+                  "-n",
+                  "iptables-save",
+                  "-c"
+                ],
+                "exit_code": 0,
+                "stdout": "",
+                "stderr": ""
+              },
+              "tcp_sysctl": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "145",
+                  "-n",
+                  "sysctl",
+                  "net.ipv4.tcp_mtu_probing",
+                  "net.ipv4.tcp_congestion_control",
+                  "net.ipv4.tcp_base_mss"
+                ],
+                "exit_code": 0,
+                "stdout": "net.ipv4.tcp_mtu_probing = 0\nnet.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_base_mss = 1024\n",
+                "stderr": ""
+              }
+            }
+          },
+          "qdisc": {
+            "argv": [
+              "tc",
+              "-s",
+              "qdisc",
+              "show",
+              "dev",
+              "s1-eth3"
+            ],
+            "exit_code": 0,
+            "stdout": "qdisc tbf 1: root refcnt 17 rate 52Mbit burst 64Kb lat 400ms \n Sent 496 bytes 6 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 10: parent 1:1 limit 1000 delay 150ms\n Sent 496 bytes 6 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+            "stderr": ""
+          }
+        },
+        "after": {
+          "t": 1794476858.7736182,
+          "phase": "after_workload",
+          "nodes": {
+            "h1": {
+              "route": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "143",
+                  "-n",
+                  "ip",
+                  "-details",
+                  "route",
+                  "get",
+                  "10.0.0.3"
+                ],
+                "exit_code": 0,
+                "stdout": "unicast 10.0.0.3 dev h1-eth0 table main src 10.0.0.1 uid 0 \n    cache \n",
+                "stderr": ""
+              },
+              "netfilter": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "143",
+                  "-n",
+                  "iptables-save",
+                  "-c"
+                ],
+                "exit_code": 0,
+                "stdout": "",
+                "stderr": ""
+              },
+              "tcp_sysctl": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "143",
+                  "-n",
+                  "sysctl",
+                  "net.ipv4.tcp_mtu_probing",
+                  "net.ipv4.tcp_congestion_control",
+                  "net.ipv4.tcp_base_mss"
+                ],
+                "exit_code": 0,
+                "stdout": "net.ipv4.tcp_mtu_probing = 0\nnet.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_base_mss = 1024\n",
+                "stderr": ""
+              }
+            },
+            "h2": {
+              "route": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "145",
+                  "-n",
+                  "ip",
+                  "-details",
+                  "route",
+                  "get",
+                  "10.0.0.3"
+                ],
+                "exit_code": 0,
+                "stdout": "unicast 10.0.0.3 dev h2-eth0 table main src 10.0.0.1 uid 0 \n    cache \n",
+                "stderr": ""
+              },
+              "netfilter": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "145",
+                  "-n",
+                  "iptables-save",
+                  "-c"
+                ],
+                "exit_code": 0,
+                "stdout": "",
+                "stderr": ""
+              },
+              "tcp_sysctl": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "145",
+                  "-n",
+                  "sysctl",
+                  "net.ipv4.tcp_mtu_probing",
+                  "net.ipv4.tcp_congestion_control",
+                  "net.ipv4.tcp_base_mss"
+                ],
+                "exit_code": 0,
+                "stdout": "net.ipv4.tcp_mtu_probing = 0\nnet.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_base_mss = 1024\n",
+                "stderr": ""
+              }
+            }
+          },
+          "qdisc": {
+            "argv": [
+              "tc",
+              "-s",
+              "qdisc",
+              "show",
+              "dev",
+              "s1-eth3"
+            ],
+            "exit_code": 0,
+            "stdout": "qdisc tbf 1: root refcnt 17 rate 52Mbit burst 64Kb lat 400ms \n Sent 366169943 bytes 241914 pkt (dropped 235, overlimits 700274 requeues 0) \n backlog 1253592b 828p requeues 0\nqdisc netem 10: parent 1:1 limit 1000 delay 150ms\n Sent 366171457 bytes 241915 pkt (dropped 235, overlimits 0 requeues 0) \n backlog 1253592b 828p requeues 0\n",
+            "stderr": ""
+          }
+        }
+      }
+    },
+    {
+      "arm": "redirect",
+      "observer_rows": 510,
+      "meta": {
+        "proto": "h2",
+        "seconds": 60,
+        "delay": "150ms",
+        "rate": "52mbit",
+        "h2_streams": 16,
+        "duplex_rate": true,
+        "t_start": 1794476897.6803265,
+        "t_end": 1794476956.7179863,
+        "client_exit": 0
+      },
+      "snapshots": {
+        "before": {
+          "t": 1794476897.6803923,
+          "phase": "before_workload",
+          "nodes": {
+            "h1": {
+              "route": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "1433",
+                  "-n",
+                  "ip",
+                  "-details",
+                  "route",
+                  "get",
+                  "10.0.0.3"
+                ],
+                "exit_code": 0,
+                "stdout": "unicast 10.0.0.3 dev h1-eth0 table main src 10.0.0.1 uid 0 \n    cache \n",
+                "stderr": ""
+              },
+              "netfilter": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "1433",
+                  "-n",
+                  "iptables-save",
+                  "-c"
+                ],
+                "exit_code": 0,
+                "stdout": "",
+                "stderr": ""
+              },
+              "tcp_sysctl": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "1433",
+                  "-n",
+                  "sysctl",
+                  "net.ipv4.tcp_mtu_probing",
+                  "net.ipv4.tcp_congestion_control",
+                  "net.ipv4.tcp_base_mss"
+                ],
+                "exit_code": 0,
+                "stdout": "net.ipv4.tcp_mtu_probing = 0\nnet.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_base_mss = 1024\n",
+                "stderr": ""
+              }
+            },
+            "h2": {
+              "route": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "1435",
+                  "-n",
+                  "ip",
+                  "-details",
+                  "route",
+                  "get",
+                  "10.0.0.3"
+                ],
+                "exit_code": 0,
+                "stdout": "unicast 10.0.0.3 dev h2-eth0 table main src 10.0.0.1 uid 0 \n    cache \n",
+                "stderr": ""
+              },
+              "netfilter": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "1435",
+                  "-n",
+                  "iptables-save",
+                  "-c"
+                ],
+                "exit_code": 0,
+                "stdout": "",
+                "stderr": ""
+              },
+              "tcp_sysctl": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "1435",
+                  "-n",
+                  "sysctl",
+                  "net.ipv4.tcp_mtu_probing",
+                  "net.ipv4.tcp_congestion_control",
+                  "net.ipv4.tcp_base_mss"
+                ],
+                "exit_code": 0,
+                "stdout": "net.ipv4.tcp_mtu_probing = 0\nnet.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_base_mss = 1024\n",
+                "stderr": ""
+              }
+            }
+          },
+          "qdisc": {
+            "argv": [
+              "tc",
+              "-s",
+              "qdisc",
+              "show",
+              "dev",
+              "s1-eth3"
+            ],
+            "exit_code": 0,
+            "stdout": "qdisc tbf 1: root refcnt 17 rate 52Mbit burst 64Kb lat 400ms \n Sent 406 bytes 5 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 10: parent 1:1 limit 1000 delay 150ms\n Sent 406 bytes 5 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+            "stderr": ""
+          }
+        },
+        "after": {
+          "t": 1794476955.702242,
+          "phase": "after_workload",
+          "nodes": {
+            "h1": {
+              "route": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "1433",
+                  "-n",
+                  "ip",
+                  "-details",
+                  "route",
+                  "get",
+                  "10.0.0.3"
+                ],
+                "exit_code": 0,
+                "stdout": "unicast 10.0.0.3 dev h1-eth0 table main src 10.0.0.1 uid 0 \n    cache \n",
+                "stderr": ""
+              },
+              "netfilter": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "1433",
+                  "-n",
+                  "iptables-save",
+                  "-c"
+                ],
+                "exit_code": 0,
+                "stdout": "# Generated by iptables-save v1.8.7 on Thu Nov 12 09:49:15 2026\n*filter\n:INPUT ACCEPT [0:0]\n:FORWARD ACCEPT [0:0]\n:OUTPUT ACCEPT [0:0]\n[0:0] -A INPUT -s 10.0.0.3/32 -d 10.0.0.1/32 -p tcp -m mark ! --mark 0xc114 -m tcp --sport 42922 --dport 8443 -j DROP\n[0:0] -A OUTPUT -s 10.0.0.1/32 -d 10.0.0.3/32 -p tcp -m mark ! --mark 0xc114 -m tcp --sport 8443 --dport 42922 -j DROP\nCOMMIT\n# Completed on Thu Nov 12 09:49:15 2026\n",
+                "stderr": ""
+              },
+              "tcp_sysctl": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "1433",
+                  "-n",
+                  "sysctl",
+                  "net.ipv4.tcp_mtu_probing",
+                  "net.ipv4.tcp_congestion_control",
+                  "net.ipv4.tcp_base_mss"
+                ],
+                "exit_code": 0,
+                "stdout": "net.ipv4.tcp_mtu_probing = 0\nnet.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_base_mss = 1024\n",
+                "stderr": ""
+              }
+            },
+            "h2": {
+              "route": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "1435",
+                  "-n",
+                  "ip",
+                  "-details",
+                  "route",
+                  "get",
+                  "10.0.0.3"
+                ],
+                "exit_code": 0,
+                "stdout": "unicast 10.0.0.3 dev h2-eth0 table main src 10.0.0.1 uid 0 \n    cache \n",
+                "stderr": ""
+              },
+              "netfilter": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "1435",
+                  "-n",
+                  "iptables-save",
+                  "-c"
+                ],
+                "exit_code": 0,
+                "stdout": "",
+                "stderr": ""
+              },
+              "tcp_sysctl": {
+                "argv": [
+                  "nsenter",
+                  "-t",
+                  "1435",
+                  "-n",
+                  "sysctl",
+                  "net.ipv4.tcp_mtu_probing",
+                  "net.ipv4.tcp_congestion_control",
+                  "net.ipv4.tcp_base_mss"
+                ],
+                "exit_code": 0,
+                "stdout": "net.ipv4.tcp_mtu_probing = 0\nnet.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_base_mss = 1024\n",
+                "stderr": ""
+              }
+            }
+          },
+          "qdisc": {
+            "argv": [
+              "tc",
+              "-s",
+              "qdisc",
+              "show",
+              "dev",
+              "s1-eth3"
+            ],
+            "exit_code": 0,
+            "stdout": "qdisc tbf 1: root refcnt 17 rate 52Mbit burst 64Kb lat 400ms \n Sent 202562257 bytes 310380 pkt (dropped 3734, overlimits 60353 requeues 0) \n backlog 371176b 630p requeues 0\nqdisc netem 10: parent 1:1 limit 1000 delay 150ms\n Sent 202562257 bytes 310380 pkt (dropped 3734, overlimits 0 requeues 0) \n backlog 371176b 630p requeues 0\n",
+            "stderr": ""
+          }
+        }
+      }
+    }
+  ],
+  "throughput_windows": [
+    {
+      "arm": "control",
+      "from_s": 0,
+      "to_s": 1,
+      "mbps": 49.741696
+    },
+    {
+      "arm": "control",
+      "from_s": 1,
+      "to_s": 5,
+      "mbps": 49.733008
+    },
+    {
+      "arm": "control",
+      "from_s": 5,
+      "to_s": 20,
+      "mbps": 49.73320106666667
+    },
+    {
+      "arm": "control",
+      "from_s": 0,
+      "to_s": 20,
+      "mbps": 49.7335872
+    },
+    {
+      "arm": "control",
+      "from_s": 20,
+      "to_s": 40,
+      "mbps": 49.733008
+    },
+    {
+      "arm": "redirect",
+      "from_s": 0,
+      "to_s": 1,
+      "mbps": 26.417312
+    },
+    {
+      "arm": "redirect",
+      "from_s": 1,
+      "to_s": 5,
+      "mbps": 24.71018
+    },
+    {
+      "arm": "redirect",
+      "from_s": 5,
+      "to_s": 20,
+      "mbps": 25.167370666666667
+    },
+    {
+      "arm": "redirect",
+      "from_s": 0,
+      "to_s": 20,
+      "mbps": 25.138429600000002
+    },
+    {
+      "arm": "redirect",
+      "from_s": 20,
+      "to_s": 40,
+      "mbps": 22.8262428
+    }
+  ],
+  "post_job_source_change": [
+    "rcd/netexp/analyze_exp1_tls.py"
+  ]
+}

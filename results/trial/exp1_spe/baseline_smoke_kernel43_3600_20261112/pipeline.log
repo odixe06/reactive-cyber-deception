@@ -1,0 +1,26 @@
+START redirect/h2_r1
+h2_r1: exit=0
+
+START control/h2_r1
+h2_r1: exit=0
+
+START control/mqtt_r1
+mqtt_r1: exit=0
+
+START redirect/mqtt_r1
+mqtt_r1: exit=0
+
+START control/ssh_r1
+ssh_r1: exit=0
+
+START redirect/ssh_r1
+ssh_r1: exit=0
+
+proto  rounds  rtt_pre_ms_mean  rtt_post_ms_mean  d_rtt_ms_mean  th_pre_mbps_mean  th_post_mbps_mean  d_th_pct_mean  retrans_pct_mean  ks_p_min_mean  ks_p_median_mean  rst_seen_by_attacker_mean  session_after_redirect_s_mean  migrate_s_mean  pass_d_rtt_le_3ms  pass_d_th_le_2pct  pass_retrans_lt_0_2pct  pass_ks_all_p_gt_0_10  pass_no_rst  pass_session_continues
+   h2       1          200.771           200.545         -0.226            49.733             48.687         -2.104               0.0          0.000             0.960                        0.0                          51.75           0.117                1.0                0.0                     1.0                    0.0          1.0                     1.0
+ mqtt       1          160.285           160.491          0.206             1.232              1.232         -0.002               0.0          0.111             0.329                        0.0                          44.64           0.078                1.0                1.0                     1.0                    1.0          1.0                     1.0
+  ssh       1          152.188           152.094         -0.094             9.563              9.570          0.067               0.0          0.000             0.016                        0.0                          57.47           0.100                1.0                1.0                     1.0                    0.0          1.0                     1.0
+rcd-controller
+rcd-ids
+rcd-lab
+EXP1_SPE_BASELINE_SMOKE_6_COMPLETE

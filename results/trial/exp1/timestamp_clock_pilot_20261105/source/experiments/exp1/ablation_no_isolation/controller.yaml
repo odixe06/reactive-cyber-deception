@@ -1,0 +1,24 @@
+mode: reactive
+protected:
+- ip: 10.0.0.1
+  mac: 00:00:00:00:00:01
+  port: 1
+  asset: victim1
+honey_ports:
+- 2
+ids_port: 4
+clone:
+  enabled: false
+on_repeat_alert: ignore
+react: true
+cia_map:
+  MIGRATE: C
+default_pillar: C
+metrics_dir: /data/metrics
+sample_period_s: 0.2
+handshake_at_alert: true
+handover_wait_quiescent_s: 2.0
+preserve_transport_metadata: true
+handover_integrity: true
+ts_wallclock: false
+icmp_flow_cache: false

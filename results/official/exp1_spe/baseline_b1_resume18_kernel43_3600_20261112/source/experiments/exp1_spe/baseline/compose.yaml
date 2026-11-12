@@ -1,0 +1,8 @@
+# Apply after compose.yaml and experiments/exp1/compose.common.yaml (same CPU/RAM as Exp1). RCD_CONFIG comes from the
+# runner, so one Compose serves redirect and control. Same pinned image; repo engine mounted as in Exp1 branches.
+services:
+  controller:
+    command: [ryu-manager, --default-log-level, "30", --ofp-tcp-listen-port, "6653", rcd_controller.app]
+    volumes:
+      - ./controller/rcd_controller/app.py:/app/rcd_controller/app.py:ro
+      - ./controller/rcd_controller/tcpstate.py:/app/rcd_controller/tcpstate.py:ro

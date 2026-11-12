@@ -1,0 +1,41 @@
+diff --git a/memguard.c b/memguard.c
+index 939d416..c344ff3 100644
+--- a/memguard.c
++++ b/memguard.c
+@@ -242,7 +242,7 @@ static inline void print_current_context(void)
+ {
+ 	trace_printk("in_interrupt(%ld)(hard(%ld),softirq(%d)"
+ 		     ",in_nmi(%d)),irqs_disabled(%d)\n",
+-		     in_interrupt(), in_irq(), (int)in_softirq(),
++		     in_interrupt(), in_hardirq(), (int)in_softirq(),
+ 		     (int)in_nmi(), (int)irqs_disabled());
+ }
+ 
+@@ -442,7 +442,7 @@ static void memguard_read_process_overflow(struct irq_work *entry)
+ 
+ 	start = ktime_get();
+ 
+-	BUG_ON(in_nmi() || !in_irq());
++	BUG_ON(in_nmi() || !in_hardirq());
+ 
+ 	read_budget_used = memguard_read_event_used(cinfo);
+ 
+@@ -552,7 +552,7 @@ static void memguard_write_process_overflow(struct irq_work *entry)
+ 
+ 	start = ktime_get();
+ 
+-	BUG_ON(in_nmi() || !in_irq());
++	BUG_ON(in_nmi() || !in_hardirq());
+     
+ 	write_budget_used = memguard_write_event_used(cinfo);
+     
+@@ -804,8 +804,7 @@ static void __start_counter(void *info)
+ 
+ 
+ 	/* initialize hr timer */
+-        hrtimer_init(&cinfo->hr_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL_PINNED);
+-        cinfo->hr_timer.function = &period_timer_callback_master;
++        hrtimer_setup(&cinfo->hr_timer, &period_timer_callback_master, CLOCK_MONOTONIC, HRTIMER_MODE_REL_PINNED);
+ 
+ 	/* start timer */
+         hrtimer_start(&cinfo->hr_timer, global->period_in_ktime,

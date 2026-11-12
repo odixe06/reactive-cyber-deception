@@ -1,0 +1,21 @@
+{
+  "status": "frozen_before_fresh_full_20261110",
+  "method": "T+Clock+H+L; candidate combination, final retention requires measured contribution",
+  "baseline_reference": "results/official/exp1/paper_baseline_kernel43_3600_resume_20261110/campaign_receipt.json",
+  "pilot_audit": "results/trial/exp1/full_combination_pilot_kernel43_3600_20261110/audit.json",
+  "repetitions_per_cell": 20,
+  "runs_per_block": 14,
+  "total_runs": 280,
+  "validation_runs": 14,
+  "primary_cases": ["one/nosat", "one/sat", "two/nosat", "two/sat", "seq/nosat", "seq/sat"],
+  "primary_runs": 120,
+  "matched_no_redirect_controls": 120,
+  "supplementary_echo_runs": 40,
+  "arms": ["full", "full_control"],
+  "order": "Same seeded matched case/environment/probe pairs as baseline; shuffled pairs and within-pair order",
+  "common_protocol": "experiments/exp1/baseline_protocol.json: same250 requests, immediate replies, separate SID100/60,30 ICMP sources/2000 PPS/56B, images/resources/host policy/WARNING30/operational guards and metric formulas/windows",
+  "validation": "One independent14-run block before official; raw/source/profile/CLI/DAQ/PPS audit required; operational exclusion stops without retry. Method/detector/application failures retained, never select readiness on deception success.",
+  "analysis": "Each run is one replicate; mean/sampleSD/N/failure rates. Baseline versus full first; report raw and own matched-control timing. Separate campaigns are not randomized baseline/full pairs; report boot/time/engine differences and avoid assigning whole difference to one module.",
+  "selection": "Evaluate correctness/coverage/replay, TCP fingerprint/window/clock, RTT tail and controller CPU/RAM using unchanged common analyzer; report tradeoffs and regressions. Module contributions require subsequent grouped ablations, not only baseline/full difference. No outcome-based exclusions or metric/load tuning.",
+  "provenance": "No pilot, screening or validation imports; frozen source/config/images/boot/profile; full does not rerun or modify official baseline. Pilot N1 validates combinations only."
+}

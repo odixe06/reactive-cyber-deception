@@ -1,0 +1,37 @@
+{
+  "arm": "baseline",
+  "config": {
+    "mode": "reactive",
+    "protected": [
+      {
+        "ip": "10.0.0.1",
+        "mac": "00:00:00:00:00:01",
+        "port": 1,
+        "asset": "victim1"
+      }
+    ],
+    "honey_ports": [
+      2
+    ],
+    "ids_port": 4,
+    "clone": {
+      "enabled": false
+    },
+    "on_repeat_alert": "ignore",
+    "react": true,
+    "cia_map": {
+      "MIGRATE": "C"
+    },
+    "default_pillar": "C",
+    "metrics_dir": "/data/metrics",
+    "sample_period_s": 0.2
+  },
+  "command": [
+    "ryu-manager",
+    "--default-log-level",
+    "30",
+    "--ofp-tcp-listen-port",
+    "6653",
+    "rcd_controller.author_baseline"
+  ]
+}

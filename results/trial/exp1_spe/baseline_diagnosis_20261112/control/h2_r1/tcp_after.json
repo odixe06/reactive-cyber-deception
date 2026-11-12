@@ -1,0 +1,111 @@
+{
+  "t": 1794476858.7736182,
+  "phase": "after_workload",
+  "nodes": {
+    "h1": {
+      "route": {
+        "argv": [
+          "nsenter",
+          "-t",
+          "143",
+          "-n",
+          "ip",
+          "-details",
+          "route",
+          "get",
+          "10.0.0.3"
+        ],
+        "exit_code": 0,
+        "stdout": "unicast 10.0.0.3 dev h1-eth0 table main src 10.0.0.1 uid 0 \n    cache \n",
+        "stderr": ""
+      },
+      "netfilter": {
+        "argv": [
+          "nsenter",
+          "-t",
+          "143",
+          "-n",
+          "iptables-save",
+          "-c"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "tcp_sysctl": {
+        "argv": [
+          "nsenter",
+          "-t",
+          "143",
+          "-n",
+          "sysctl",
+          "net.ipv4.tcp_mtu_probing",
+          "net.ipv4.tcp_congestion_control",
+          "net.ipv4.tcp_base_mss"
+        ],
+        "exit_code": 0,
+        "stdout": "net.ipv4.tcp_mtu_probing = 0\nnet.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_base_mss = 1024\n",
+        "stderr": ""
+      }
+    },
+    "h2": {
+      "route": {
+        "argv": [
+          "nsenter",
+          "-t",
+          "145",
+          "-n",
+          "ip",
+          "-details",
+          "route",
+          "get",
+          "10.0.0.3"
+        ],
+        "exit_code": 0,
+        "stdout": "unicast 10.0.0.3 dev h2-eth0 table main src 10.0.0.1 uid 0 \n    cache \n",
+        "stderr": ""
+      },
+      "netfilter": {
+        "argv": [
+          "nsenter",
+          "-t",
+          "145",
+          "-n",
+          "iptables-save",
+          "-c"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "tcp_sysctl": {
+        "argv": [
+          "nsenter",
+          "-t",
+          "145",
+          "-n",
+          "sysctl",
+          "net.ipv4.tcp_mtu_probing",
+          "net.ipv4.tcp_congestion_control",
+          "net.ipv4.tcp_base_mss"
+        ],
+        "exit_code": 0,
+        "stdout": "net.ipv4.tcp_mtu_probing = 0\nnet.ipv4.tcp_congestion_control = cubic\nnet.ipv4.tcp_base_mss = 1024\n",
+        "stderr": ""
+      }
+    }
+  },
+  "qdisc": {
+    "argv": [
+      "tc",
+      "-s",
+      "qdisc",
+      "show",
+      "dev",
+      "s1-eth3"
+    ],
+    "exit_code": 0,
+    "stdout": "qdisc tbf 1: root refcnt 17 rate 52Mbit burst 64Kb lat 400ms \n Sent 366169943 bytes 241914 pkt (dropped 235, overlimits 700274 requeues 0) \n backlog 1253592b 828p requeues 0\nqdisc netem 10: parent 1:1 limit 1000 delay 150ms\n Sent 366171457 bytes 241915 pkt (dropped 235, overlimits 0 requeues 0) \n backlog 1253592b 828p requeues 0\n",
+    "stderr": ""
+  }
+}

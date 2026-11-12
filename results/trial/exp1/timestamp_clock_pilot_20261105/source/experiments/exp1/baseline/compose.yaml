@@ -1,0 +1,8 @@
+# Apply after compose.yaml and experiments/exp1/compose.common.yaml. No controller image rebuild.
+services:
+  controller:
+    command: [ryu-manager, --ofp-tcp-listen-port, "6653", rcd_controller.author_baseline]
+    volumes:
+      - ./experiments/exp1/baseline/author_baseline.py:/app/rcd_controller/author_baseline.py:ro
+      - ./experiments/exp1/baseline/author_source_manifest.json:/app/rcd_controller/author_source_manifest.json:ro
+      - ./data/cache/exp1-author/e4e3eb16061c59fd780274b41919caefa17def61:/author:ro

@@ -1,0 +1,146 @@
+"""One frozen runner for baseline, grouped ablations, full and matched controls.
+
+Pilot screens candidate module combinations on seq/nosat, two/sat and echo-ID.
+Final method and ablations must be selected after empirical module screening.
+Method failures are outcomes. Missing harness artefacts stop execution for audit.
+"""
+import argparse
+import hashlib
+import importlib.metadata
+import json
+import os
+from pathlib import Path
+import random
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from experiments.exp1.baseline.prepare_source import prepare
+from experiments.exp1.resources import verify_allocation
+from rcd.netexp.run_exp1 import run_one
+from rcd.netexp.analyze_exp1_integrity import audit_run
+from experiments.exp1.study import (METHODS, CONTROLS, REQUEST_PPS, SATURATORS,
+                                   SAT_PAYLOAD, SEED, folder, config, write_configs, environment, control_for)
+
+
+def run_folder(root, task, rep):
+    arm, case, env, probe = task
+    base = root / folder(arm)
+    if probe:
+        base /= "probes/echo_lines"
+    return base / f"{case}_{env}_r{rep}"
+
+
+def tasks(stage, rep):
+    rng = random.Random(SEED + rep)
+    if stage == "pilot":
+        plan = [(a, c, e, p) for a in METHODS for c,e,p in [("seq", "nosat", False), ("two", "sat", False), ("seq", "nosat", True)]]
+        plan += [(a, "two", "sat", False) for a in CONTROLS]
+        plan += [(a, "one", "nosat", False) for a in CONTROLS]
+        plan += [(a, "seq", "nosat", True) for a in ("baseline_control", "full_control")]
+        rng.shuffle(plan)
+        return plan
+    blocks = []
+    for env in ("nosat", "sat"):
+        for clients in ("one", "two"):
+            block = [(a, c, env, False) for a in METHODS for c in (("one", "seq") if clients == "one" else ("two",))]
+            block += [(a, clients, env, False) for a in CONTROLS]
+            rng.shuffle(block)
+            blocks.append(block)
+    echo = [(a, "seq", "nosat", True) for a in METHODS + ("baseline_control", "full_control")]
+    rng.shuffle(echo)
+    blocks.append(echo)
+    rng.shuffle(blocks)
+    return [task for block in blocks for task in block]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--stage", choices=["pilot", "campaign"], required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args()
+    if args.stage == "campaign":
+        raise RuntimeError("Select final module combination and ablations after the module pilot; campaign not frozen yet")
+    prepare()
+    cfg_paths = write_configs()
+    root = args.out.resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    load = json.loads((ROOT / "results/trial/exp1/icmp_capacity_20261105/selection.json").read_text())
+    if load["selected_request_pps"] != REQUEST_PPS or load["confirmation_controls_qualified"] != 3:
+        raise RuntimeError("No confirmed frozen load profile")
+    reps = 1 if args.stage == "pilot" else 20
+    plan = [(rep, task) for rep in range(1, reps+1) for task in tasks(args.stage, rep)]
+    paths = [Path(__file__).resolve(), ROOT / "experiments/exp1/study.py", ROOT / "rcd/netexp/run_exp1.py",
+             ROOT / "rcd/netexp/analyze_exp1_integrity.py", ROOT / "rcd/netexp/echo_server.py",
+             ROOT / "rcd/netexp/latency_client.py", ROOT / "rcd/netexp/icmp_paced.py", ROOT / "lab/exp1.py",
+             ROOT / "controller/rcd_controller/app.py", ROOT / "controller/rcd_controller/tcpstate.py",
+             ROOT / "experiments/exp1/baseline/author_baseline.py", ROOT / "experiments/exp1/baseline/author_source_manifest.json",
+             ROOT / "compose.yaml", ROOT / "experiments/exp1/compose.common.yaml", ROOT / "experiments/exp1/baseline/compose.yaml",
+             ROOT / "experiments/exp1/full/compose.yaml", ROOT / "experiments/exp1/baseline/snort.rules",
+             ROOT / "experiments/exp1/baseline/prepare_source.py", ROOT / "experiments/exp1/resources.py"]
+    paths += [ROOT / "experiments/exp1" / folder(arm) / "compose.yaml" for arm in METHODS if arm not in ("baseline", "full")]
+    paths += cfg_paths
+    hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    images = json.loads(subprocess.check_output(["docker", "image", "inspect", "rcd/controller:dev", "rcd/lab:dev", "rcd/ids:dev"], text=True))
+    expected = dict(zip(("/rcd-controller", "/rcd-lab", "/rcd-ids"), (i["Id"] for i in images)))
+    calibrated_images = json.loads((ROOT / "results/trial/exp1/icmp_capacity_20261105/manifest.json").read_text())["images"]
+    if expected != calibrated_images:
+        raise RuntimeError("Image IDs differ from the fixed calibration profile")
+    manifest = {"stage": args.stage, "status": "trial_module_screening", "seed": SEED, "reps": reps, "count": 250,
+                "icmp": {"request_pps": REQUEST_PPS, "sources": SATURATORS, "payload": SAT_PAYLOAD},
+                "boot_id": Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
+                "kernel": os.uname().release, "images": expected, "source_hashes": hashes,
+                "host_python": sys.version,
+                "host_packages": {name: importlib.metadata.version(name) for name in ("numpy", "pandas", "dpkt", "psutil", "PyYAML")},
+                "clocksource": Path("/sys/devices/system/clocksource/clocksource0/current_clocksource").read_text().strip(),
+                "plan": [{"rep": rep, "arm": t[0], "case": t[1], "env": t[2], "echo_probe": t[3]} for rep,t in plan]}
+    if (root / "manifest.json").exists() and json.loads((root / "manifest.json").read_text()) != manifest:
+        raise RuntimeError("Campaign source/profile/boot changed; use a new root, preserve previous cohort")
+    (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    for path in paths:
+        frozen = root / "source" / path.relative_to(ROOT)
+        frozen.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, frozen)
+    mapping = {}
+    for rep, task in plan:
+        if task[0] not in METHODS:
+            continue
+        control_case = "seq" if task[3] else "two" if task[1] == "two" else "one"
+        control_arm = ("baseline_control" if task[0] == "baseline" else "full_control") if task[3] else control_for(task[0])
+        control = (control_arm, control_case, task[2], task[3])
+        mapping[str(run_folder(root, task, rep).relative_to(root))] = str(run_folder(root, control, rep).relative_to(root))
+    (root / "control_map.json").write_text(json.dumps(mapping, indent=2) + "\n")
+    for index, (rep, task) in enumerate(plan, 1):
+        if any(hashlib.sha256(p.read_bytes()).hexdigest() != hashes[str(p.relative_to(ROOT))] for p in paths):
+            raise RuntimeError("Frozen source changed while study was running")
+        arm, case, env, probe = task
+        target = run_folder(root, task, rep)
+        if target.exists() and not (target / "meta.json").exists():
+            raise RuntimeError(f"Incomplete run already exists; preserve and audit before retry: {target}")
+        print(f"STUDY_RUN {index}/{len(plan)} {target.relative_to(root)}", flush=True)
+        run = run_one(case, env, rep, 250, SATURATORS, SATURATORS / REQUEST_PPS, target.parent,
+                      extra_env=environment(arm, case), sat_mode="paced", sat_payload=SAT_PAYLOAD,
+                      capture_drain_s=2.0, capture_snaplen=0, echo_lines=probe)
+        if not (run / "meta.json").exists():
+            raise RuntimeError(f"No run metadata; inspect preserved evidence: {run}")
+        verify_allocation(run, expected)
+        cmd = json.loads(subprocess.check_output(["docker", "inspect", "--format", "{{json .Config.Cmd}}", "rcd-controller"], text=True))
+        wanted = "rcd_controller.author_baseline" if arm in ("baseline", "baseline_control") else "rcd_controller.app"
+        if cmd[-1] != wanted:
+            raise RuntimeError(f"Wrong controller engine: {cmd}")
+        (run / "study.json").write_text(json.dumps({"arm": arm, "config": config(arm, case), "command": cmd}, indent=2) + "\n")
+        for service in ("controller", "ids"):
+            logs = subprocess.check_output(["docker", "logs", f"rcd-{service}"], stderr=subprocess.STDOUT, text=True)
+            (run / f"{service}_stdout.txt").write_text(logs)
+        integrity = audit_run(run)
+        (run / "integrity_run.json").write_text(json.dumps(integrity, indent=2) + "\n")
+        print(json.dumps({"run": str(run.relative_to(root)), "flows": [{k:f[k] for k in
+              ("attacker", "correct_reply_count", "backend_missing_ids", "reply_id_mismatches", "header_fingerprint_changed", "handover_ports", "pcap_missing_sent_ids")} for f in integrity]}), flush=True)
+    subprocess.run([sys.executable, "-m", "rcd.netexp.analyze_exp1_integrity", "--root", str(root)], cwd=ROOT, check=True)
+    print("EXP1_STUDY_COMPLETE", flush=True)
+
+
+if __name__ == "__main__":
+    main()

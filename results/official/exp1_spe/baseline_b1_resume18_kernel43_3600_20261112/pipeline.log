@@ -1,0 +1,74 @@
+START redirect/h2_r18
+h2_r18: exit=0
+
+START control/h2_r18
+h2_r18: exit=0
+
+START redirect/mqtt_r18
+mqtt_r18: exit=0
+
+START control/mqtt_r18
+mqtt_r18: exit=0
+
+START redirect/ssh_r18
+ssh_r18: exit=0
+
+START control/ssh_r18
+ssh_r18: exit=0
+
+START redirect/ssh_r19
+ssh_r19: exit=0
+
+START control/ssh_r19
+ssh_r19: exit=0
+
+START redirect/h2_r19
+h2_r19: exit=0
+
+START control/h2_r19
+h2_r19: exit=0
+
+START control/mqtt_r19
+mqtt_r19: exit=0
+
+START redirect/mqtt_r19
+mqtt_r19: exit=0
+
+START redirect/h2_r20
+h2_r20: exit=0
+
+START control/h2_r20
+h2_r20: exit=0
+
+START control/ssh_r20
+ssh_r20: exit=0
+
+START redirect/ssh_r20
+ssh_r20: exit=0
+
+START control/mqtt_r20
+mqtt_r20: exit=0
+
+START redirect/mqtt_r20
+mqtt_r20: exit=0
+
+proto  rounds  rtt_pre_ms_mean  rtt_post_ms_mean  d_rtt_ms_mean  th_pre_mbps_mean  th_post_mbps_mean  d_th_pct_mean  retrans_pct_mean  ks_p_min_mean  ks_p_median_mean  rst_seen_by_attacker_mean  session_after_redirect_s_mean  migrate_s_mean  pass_d_rtt_le_3ms  pass_d_th_le_2pct  pass_retrans_lt_0_2pct  pass_no_rst  pass_session_continues
+   h2      20          200.439           162.168        -38.272            49.649             25.970        -47.695             0.003           0.00             0.075                        0.0                         51.320           0.078               0.95               0.05                     1.0          1.0                     1.0
+ mqtt      20          160.337           160.252         -0.085             1.231              1.231          0.001             0.000           0.09             0.319                        0.0                         44.432           0.080               1.00               1.00                     1.0          1.0                     1.0
+  ssh      20          151.727           152.423          0.696             9.568              9.570          0.014             0.000           0.00             0.000                        0.0                         57.460           0.107               1.00               1.00                     1.0          1.0                     1.0
+rcd-controller
+rcd-ids
+rcd-lab
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/odixe/project/reactive-cyber-deception/experiments/exp1_spe/baseline_campaign.py", line 308, in <module>
+    main(args.out, args.continue_from)
+  File "/home/odixe/project/reactive-cyber-deception/experiments/exp1_spe/baseline_campaign.py", line 287, in main
+    verify_runtime(OUT, profile, 'campaign_end')
+  File "/home/odixe/project/reactive-cyber-deception/experiments/exp1_spe/baseline_campaign.py", line 53, in verify_runtime
+    verify_host_policy(folder, phase)
+  File "/home/odixe/project/reactive-cyber-deception/experiments/exp1/host_policy.py", line 27, in verify_host_policy
+    raise RuntimeError(f'Host power/frequency policy differs at {phase}; preserve attempt and inspect readback')
+RuntimeError: Host power/frequency policy differs at campaign_end; preserve attempt and inspect readback
+taskset failed with exit status 1.

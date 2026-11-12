@@ -1,5 +1,31 @@
 # Lượt chạy thử: không phải kết quả chính thức
 
+- [B1 continuation18 cũ](../official/exp1_spe/baseline_b1_resume18_kernel43_3600_20261112/README.md):user2026-11-13 chọn thay bảo thủ toàn18 vì final policy rejection;raw giữ tại chỗ,ngoàiN;không chứng minh cả18 đo dưới policy sai. [Disposition](../official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/rerun_disposition.json).
+
+- [B1block18quarantine](exp1_spe/runtime_exclusions/baseline_b1_kernel43_3600_20261112/block18/exclusion.json):2H2raw giữnguyên,CPU2–7max3,6→4,5GHzsauworkload,taskGPUchồngrun;51fileSHA,ngoàiN,khônglọcTh/KS/methodoutcomes.
+
+- [B1 H2 diagnosis](exp1_spe/baseline_diagnosis_20261112/README.md): sửa lỗi analyzerretrans bằngreplay/testRED→GREEN;2runH2auditPASS/MSS524kéo dài/Th−49,453%/kernelretrans/queuedrop,giữmethod/workload/profile;KS khônggate. [Report](exp1_spe/baseline_diagnosis_20261112/REPORT.md).
+
+- [B1 baseline smoke](exp1_spe/baseline_smoke_kernel43_3600_20261112/REPORT.md): fresh1pair/giao thứcSSH/H2/MQTT,6/6rawauditPASS/profilekernel43/cap3,6GHz;CRIU/session3/3,RST0;H2chỉtrượtTh;retransđínhchính0/0,oldhighwaterđếmnhầmout-of-order;KS empiricalp=N/A,N1/descriptive;không official.
+
+- [Block17 shutdown quarantine](exp1/runtime_exclusions/ablation_tstar_h_l_resume252_20261112/block17_attempt01/exclusion.json):3raw(2finalized+1interrupted), userpause/tắtmáy;nguyênblockngoàiN,37keySHAkhớp,khônglọcmethodoutcomes.
+
+- [Block15 quarantine](exp1/runtime_exclusions/ablation_tstar_h_l_resume378_20261111/block15_attempt01/exclusion.json):42 raw(41finalized+1exit0/afterpolicyfailed), CPU2–7max3,6→4,5GHz; nguyên block ngoài N,585 keySHA khớp, không lọc theo outcome.
+
+- [Block12 quarantine](exp1/runtime_exclusions/ablation_tstar_h_l_resume462_20261111/block12_attempt01/exclusion.json):18 lượt dở, chồng job nặng16:16; admission chờ nguội900s hết hạn, nguyên block ngoài N, raw giữ.
+
+- [Frequency passive watch1h](exp1/frequency_writer_20261111/watch1h/README.md): kết thúc khi user dừng tracer sau1844,50s; policy khớp,0write mới, nguyên nhân chưa xác định.
+
+- [Frequency writer probe3](exp1/frequency_writer_20261111/probe3/README.md): 3/3 runtime audit PASS; không write trong workload, nguyên nhân chưa xác định; không nhập N official.
+
+- [Ablationblock10quarantine](exp1/runtime_exclusions/ablation_tstar_h_l_resume_20261111/block10_attempt01/exclusion.json):24lượtgiữraw,CPU0–7configuredmax3697000kHzafterworkload;operationaldriftlần2,khônglọcmethodfailure.
+
+- [Ablationblock5quarantine](exp1/runtime_exclusions/ablation_tstar_h_l_kernel43_3600_20261110/block05_attempt01/exclusion.json):18lượtgiữraw,CPU2–7trầnđổi3,6→4,5GHz ởlượt186;toànblockngoàiN,khôngphảiloạimethodfailure.
+
+- [Full runtime validation14](exp1/full_runtime_validation_kernel43_3600_20261110/README.md): đủ6case+echo trướcfull280,rawauditchặn trướcofficial.
+
+- [Pilot tổ hợp full kernel43/3,6GHz](exp1/full_combination_pilot_kernel43_3600_20261110/README.md): 23/23auditPASS, kiểm noH/noL+Clock trước full fresh; không nhập N official.
+
 - [Validation14 kernel43/3,6GHz](exp1/baseline_runtime_validation_kernel43_3600_20261110/README.md): sauauditfresh24PASS,trướcofficial280;methodfailuresgiữoutcome.
 
 - [Kernel43/3,6GHz/p99±3%](exp1/isolation_kernel43_3600_p99_3pct_20261110/README.md): 24/24auditPASS,6/6CIđạt cả±1%;mean/request/s±1%,p99±3%đãkhóa;khôngimport/reclassifyrawcũ.

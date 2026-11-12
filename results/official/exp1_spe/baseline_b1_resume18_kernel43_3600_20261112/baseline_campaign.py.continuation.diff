@@ -1,0 +1,197 @@
+--- frozen/experiments/exp1_spe/baseline_campaign.py
++++ current/experiments/exp1_spe/baseline_campaign.py
+@@ -1,5 +1,6 @@
+ """Fresh B1 baseline: 20 matched pairs per protocol, KS descriptive, no retry."""
+ import argparse
++import ast
+ import hashlib
+ import json
+ import os
+@@ -56,7 +57,7 @@
+         raise RuntimeError(f'Operational guard rejected {folder}')
+ 
+ 
+-def make_plan():
++def make_plan(first_rep=1):
+     rng = random.Random(PROTOCOL['seed'])
+     plan = []
+     for rep in range(1, PROTOCOL['repetitions_per_cell'] + 1):
+@@ -66,7 +67,52 @@
+             arms = list(PROTOCOL['arms'])
+             rng.shuffle(arms)
+             plan.extend((rep, proto, arm) for arm in arms)
+-    return plan
++    return [task for task in plan if task[0] >= first_rep]
++
++
++def verify_parent_sources(parent, current):
++    previous = json.loads((parent / 'manifest.json').read_text())['source_hashes']
++    if previous.keys() != current.keys():
++        raise RuntimeError('Continuation source inventory differs')
++    scheduler = {'experiments/exp1_spe/baseline_campaign.py', 'experiments/exp1_spe/run.py'}
++    for name, expected in previous.items():
++        if digest(parent / 'source' / name) != expected:
++            raise RuntimeError(f'Parent source snapshot changed: {name}')
++        if name not in scheduler and current[name] != expected:
++            raise RuntimeError(f'Measurement source changed: {name}')
++    worker = 'experiments/exp1_spe/run.py'
++    old = (parent / 'source' / worker).read_text()
++    expected = old.replace('    ap.add_argument("--reps", type=int, default=1)\n',
++        '    ap.add_argument("--reps", type=int, default=1)\n'
++        '    ap.add_argument("--start-rep", type=int, default=1, help="first repetition to run; earlier reps are not generated")\n')
++    expected = expected.replace('    a = ap.parse_args()\n',
++        '    a = ap.parse_args()\n    if not 1 <= a.start_rep <= a.reps:\n'
++        '        ap.error("require 1 <= --start-rep <= --reps")\n')
++    expected = expected.replace('range(1, a.reps + 1)', 'range(a.start_rep, a.reps + 1)')
++    if (ROOT / worker).read_text() != expected:
++        raise RuntimeError('Worker differs beyond repetition scheduling')
++    campaign = 'experiments/exp1_spe/baseline_campaign.py'
++    trees = [ast.parse(path.read_text()) for path in (parent / 'source' / campaign, ROOT / campaign)]
++    for name in ('digest', 'verify_runtime', 'quarantine_block'):
++        definitions = [next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name) for tree in trees]
++        if ast.dump(definitions[0]) != ast.dump(definitions[1]):
++            raise RuntimeError(f'Continuation changed guard/helper: {name}')
++
++
++def verify_parent_raw(parent):
++    checkpoint = json.loads((parent / 'pause_checkpoint.json').read_text())
++    audit = json.loads((parent / checkpoint['raw_audit']).read_text())
++    if audit['status'] != 'PASS' or checkpoint['retained_runs'] != 102 or checkpoint['next_rep'] != 18:
++        raise RuntimeError('Expected audited 17-block / 102-run prefix')
++    for filename in ('pause_checkpoint_hashes.json', checkpoint['raw_hashes']):
++        for name, expected in json.loads((parent / filename).read_text()).items():
++            if digest(parent / name) != expected:
++                raise RuntimeError(f'Parent checkpoint/raw changed: {name}')
++    for rep, proto, arm in make_plan():
++        if rep < checkpoint['next_rep']:
++            if not (parent / arm / f'{proto}_r{rep}' / 'meta.json').is_file():
++                raise RuntimeError('Parent prefix missing planned run')
++    return checkpoint
+ 
+ 
+ def quarantine_block(out, rep):
+@@ -87,7 +133,7 @@
+           'included_in_official_N': False, 'auto_retry': False})
+ 
+ 
+-def main(out):
++def main(out, parent=None):
+     global OUT, CURRENT_REP
+     OUT = out.resolve()
+     OUT.mkdir(parents=True, exist_ok=True)
+@@ -121,11 +167,28 @@
+         target = OUT / 'source' / name
+         target.parent.mkdir(parents=True, exist_ok=True)
+         shutil.copy2(ROOT / name, target)
+-    plan = make_plan()
+-    if len(plan) != 120 or len(set(plan)) != 120:
+-        raise RuntimeError('Frozen plan must contain 120 unique runs')
++    first_rep, retained = 1, 0
++    if parent is not None:
++        parent = parent.resolve()
++        previous = json.loads((parent / 'manifest.json').read_text())
++        verify_parent_sources(parent, hashes)
++        checkpoint = verify_parent_raw(parent)
++        for field, actual in {'protocol': PROTOCOL, 'resource_profile': profile, 'images': IMAGES,
++                'kernel': os.uname().release, 'python': sys.version,
++                'boot_id': Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
++                'measurement_limits': LIMITS}.items():
++            if previous[field] != actual:
++                raise RuntimeError(f'Continuation incompatible: {field}')
++        if previous['plan'] != [list(task) for task in make_plan()]:
++            raise RuntimeError('Continuation changes the frozen task order')
++        first_rep, retained = checkpoint['next_rep'], checkpoint['retained_runs']
++    plan = make_plan(first_rep)
++    if len(plan) != 120 - retained or len(set(plan)) != len(plan):
++        raise RuntimeError('Frozen plan/retained prefix count differs')
+     write(OUT / 'manifest.json', {'classification': 'official_baseline_b1', 'reps_per_cell': 20,
+-          'planned_runs': 120, 'protocol': PROTOCOL, 'seed': 20261112, 'plan': plan, 'seconds': 60,
++          'planned_runs': len(plan), 'target_combined_runs': 120, 'retained_official_runs': retained,
++          'first_rep': first_rep, 'last_rep': 20, 'parent': str(parent) if parent else None,
++          'protocol': PROTOCOL, 'seed': 20261112, 'plan': plan, 'seconds': 60,
+           'h2_streams': 16, 'duplex_rate': True, 'mqtt_criu_compat': True,
+           'h2_max_requests': 100000, 'method': 'B1 direct redirect + CRIU in netns',
+           'ks': 'Descriptive only; never an acceptance gate; sampling/calibration in ks_protocol.json',
+@@ -146,7 +209,7 @@
+         monitor.start()
+         config = f"experiments/exp1_spe/baseline/{'controller' if arm == 'redirect' else 'control'}.yaml"
+         command = [sys.executable, '-B', '-u', '-m', 'experiments.exp1_spe.run',
+-                   '--protos', proto, '--reps', str(rep), '--seconds', '60', '--out', str(OUT / arm),
++                   '--protos', proto, '--start-rep', str(rep), '--reps', str(rep), '--seconds', '60', '--out', str(OUT / arm),
+                    '--config', config, '--h2-streams', '16', '--duplex-rate',
+                    '--mqtt-criu-compat', '--h2-max-requests', '100000']
+         print(f'START {arm}/{proto}_r{rep}', flush=True)
+@@ -169,10 +232,22 @@
+         verify_sources(hashes)
+     rows, ks, wire = [], {}, {}
+     CURRENT_REP = None
++    view = OUT
++    if parent is not None:
++        verify_parent_raw(parent)
++        view = OUT / 'combined'
++        mapping = {}
++        for rep, proto, arm in make_plan():
++            source = (parent if rep < first_rep else OUT) / arm / f'{proto}_r{rep}'
++            link = view / arm / source.name
++            link.parent.mkdir(parents=True, exist_ok=True)
++            link.symlink_to(source, target_is_directory=True)
++            mapping[str(link.relative_to(OUT))] = str(source)
++        write(OUT / 'combined_run_map.json', mapping)
+     for proto in PROTOCOL['protocols']:
+         primary_complete = True
+         for rep in range(1, 21):
+-            red, control = OUT / 'redirect' / f'{proto}_r{rep}', OUT / 'control' / f'{proto}_r{rep}'
++            red, control = view / 'redirect' / f'{proto}_r{rep}', view / 'control' / f'{proto}_r{rep}'
+             row = analyse(red, control)
+             migrate = red / 'migrate.json'
+             row['migration_ok'] = json.loads(migrate.read_text().splitlines()[0]).get('ok', False) if migrate.exists() else False
+@@ -182,13 +257,13 @@
+                 wire[f'{proto}_r{rep}'] = {'verdict': 'N/A', 'reason': 'no handover_done; outcome retained'}
+             else:
+                 wire[f'{proto}_r{rep}'] = wire_pair(red, control, proto)
+-        ks[proto] = cell_report(OUT / 'redirect', OUT / 'control', proto) if primary_complete else {
++        ks[proto] = cell_report(view / 'redirect', view / 'control', proto) if primary_complete else {
+             'verdict': 'N/A', 'reason': 'at least one missing handover_done; no silent removal of failed runs'}
+     write(OUT / 'metrics.json', rows)
+     write(OUT / 'ks.json', ks)
+     write(OUT / 'wire.json', wire)
+     subprocess.run([sys.executable, '-B', '-m', 'rcd.netexp.analyze_exp1_tls',
+-                    '--root', str(OUT / 'redirect'), '--ctrl', str(OUT / 'control')], check=True)
++                    '--root', str(view / 'redirect'), '--ctrl', str(view / 'control')], check=True)
+     lines = ['# B1 baseline — fresh20/cell', '',
+              '60 baseline + 60 matched controls; B1 CRIU reconstruction. KS descriptive only.', '',
+              '| Proto | N | Migration/session/RST failures | Mean ± sample SD ΔRTT ms | Mean ± sample SD ΔTh % |',
+@@ -206,26 +281,31 @@
+               'No trial imports, no performance/KS based rejection, no MSS/MTU/shaper changes. Completion requires independent raw audit.']
+     (OUT / 'REPORT.md').write_text('\n'.join(lines) + '\n')
+     verify_sources(hashes)
++    if parent is not None:
++        verify_parent_sources(parent, hashes)
++        verify_parent_raw(parent)
+     verify_runtime(OUT, profile, 'campaign_end')
+     subprocess.run(['docker', 'stop', 'rcd-controller', 'rcd-ids', 'rcd-lab'], check=True)
+     states = json.loads(subprocess.check_output(['docker', 'inspect', 'rcd-controller', 'rcd-ids', 'rcd-lab'], text=True))
+     if any(s['State']['Running'] or s['State']['OOMKilled'] for s in states):
+         raise RuntimeError('Cleanup or OOM audit failed')
+     write(OUT / 'completion_audit.json', {'status': 'PASS', 'official_runs': 120, 'primary_runs': 60, 'controls': 60,
++          'new_runs': len(plan), 'retained_runs': retained, 'analysis_view': str(view),
+           'method_outcomes_retained': True, 'source_files': len(hashes),
+           'containers_stopped': True, 'oom': False, 'finished_at': time.time()})
+     write(OUT / 'artifact_hashes.json', {str(p.relative_to(OUT)): digest(p)
+           for p in sorted(OUT.rglob('*')) if p.is_file() and 'source' not in p.relative_to(OUT).parts
+           and p.name not in ('pipeline.log', 'artifact_hashes.json', 'README.md')})
+-    print('EXP1_SPE_BASELINE_120_COMPLETE', flush=True)
++    print('EXP1_SPE_BASELINE_RESUME18_COMBINED120_COMPLETE' if parent else 'EXP1_SPE_BASELINE_120_COMPLETE', flush=True)
+ 
+ 
+ if __name__ == '__main__':
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--out', type=Path, required=True)
++    parser.add_argument('--continue-from', type=Path, help='new root after the audited 17-block prefix')
+     args = parser.parse_args()
+     try:
+-        main(args.out)
++        main(args.out, args.continue_from)
+     except BaseException as exc:
+         if OUT is not None:
+             write(OUT / 'failure.json', {'error': repr(exc), 'recorded_at': time.time(), 'auto_retry': False})

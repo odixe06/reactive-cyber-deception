@@ -1,0 +1,13 @@
+# Detector calibration only: existing rebuild observes alerts, never redirects.
+# Not an author-code baseline or a measurement of redirection performance.
+mode: reactive
+protected:
+  - {ip: 10.0.0.1, mac: "00:00:00:00:00:01", port: 1, asset: victim1}
+honey_ports: [2]
+ids_port: 4
+react: false
+clone: {enabled: false}
+cia_map: {MIGRATE: C}
+default_pillar: C
+metrics_dir: /data/metrics
+sample_period_s: 0.2

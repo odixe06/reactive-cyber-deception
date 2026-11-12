@@ -39,3 +39,9 @@ giữ patch Linux7 cục bộ; không đưa nested `.git` vào repo. Git có th�
 thư mục embedded repo là untracked dù nội dung snapshot đã có trong index.
 
 Các commit source và evidence tách riêng; receipt ghi SHA remote đã kiểm.
+
+## Kết thúc
+
+Source`e154cdf`, evidence`51ad147`, docs`7db4359` đã push và đối chiếu
+HEAD=remote main. [Receipt](receipt.json) ghi SHA đầy đủ và phạm vi; commit cuối
+chỉ lưu receipt/handover/session-log, không thay source hay raw. Không cần việc tay.

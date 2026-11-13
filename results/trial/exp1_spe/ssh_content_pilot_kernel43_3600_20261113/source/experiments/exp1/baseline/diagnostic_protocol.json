@@ -1,0 +1,22 @@
+{
+  "status": "trial_configuration_diagnosis_before_official_restart",
+  "repetitions_per_cell": 1,
+  "total_runs": 3,
+  "runs": [
+    "baseline/one/nosat",
+    "baseline_control/one/sat",
+    "baseline_control/two/sat"
+  ],
+  "purpose": "After locked-runtime validation, distinguish actual CPU thermal behavior from a mislabelled Wi-Fi temperature; same no-load baseline and loaded no-redirect author controls, no power-policy changes.",
+  "count": 250,
+  "workload": "Same original payload and immediate next request after reply as the official baseline",
+  "profile": "Same source-verified author engine, separate by_dst100/60 rule, CPU/RAM/images, 30 sources, 2000 request PPS, 56-byte payload; no governor/C-state/NTP changes",
+  "deadline_seconds": 1200,
+  "hypotheses": [
+    "Hardcoded thermal_zone10 selected Wi-Fi: reproduced by two red regression tests; labelled coretemp package must replace it, absent CPU sensor remains unknown.",
+    "Workload-induced thermal events: CPU package temperature/count/total-throttled-ms rise during active requests, particularly saturated controls, even with low housekeeping CPU.",
+    "Host-induced thermal events: thermal rise follows housekeeping load rather than measured lab requests.",
+    "Counter interpretation or brief spikes: compare count growth with cumulative throttled milliseconds, CPU frequency and sampled actual package temperature; 0.2s temperature samples can miss short events."
+  ],
+  "report": "Same original run metrics, plus read-only labelled package temperature/CPU2 frequency/thermal counters and cumulative time every0.2s, sensor provenance, outside CPU/RAM/swap; separate setup/active requests/drain. No trial sample import or outcome-driven retry."
+}

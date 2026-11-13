@@ -1,5 +1,19 @@
 # Lượt chạy thử: không phải kết quả chính thức
 
+- [A source-IP preflight4](exp1_spe/a_isolation_preflight_kernel43_3600_20261113/AUDITED_REPORT.md):2026-11-13,4freshtrial/A-noA×redirect-control/N1/SSH-in-TLS/bốnrole; audit1497checks/276artifactSHA/150sourceSHA/2048attempts=terminalPASS. Endpoint/state đúng nhưng globalrelaygate/performanceFAIL, candidate0/1A; khôngofficial/import/retry. [Protocol](../../experiments/exp1_spe/a_isolation_protocol.json).
+
+- [MQTT witness pilot8](exp1_spe/mqtt_witness_pilot_kernel43_3600_20261113/AUDITED_REPORT.md):2026-11-13,8freshtrial/B1-F/N2×redirect-control; audit1486checksPASS/69600attempts=received/candidate4/4. Không import/official/TLS/honey-response hoặc deliverygain riêng F. [Protocol](../../experiments/exp1_spe/mqtt_witness_protocol.json).
+
+- [MQTT witness preflight2](exp1_spe/mqtt_witness_preflight_kernel43_3600_20261113/AUDITED_REPORT.md):2026-11-13,2freshtrial/F×redirect-control/N1; audit602checksPASS/17400attempts=received/candidate1/1, không import/official/TLS/honey-response claim. [Protocol](../../experiments/exp1_spe/mqtt_witness_protocol.json).
+
+- [SSH content pilot12](exp1_spe/ssh_content_pilot_kernel43_3600_20261113/AUDITED_REPORT.md):2026-11-13,12freshtrial/N2/B1-F-F+D×redirect/control; audit1802checksPASS/3067attempts=terminal/functional6/6, Dcandidate0/2 vìabsoluteRTT. Giữfailure,khôngofficial/import/retry. [Protocol](../../experiments/exp1_spe/ssh_content_protocol.json).
+
+- [SSH content preflight](exp1_spe/ssh_content_preflight_kernel43_3600_20261113/AUDITED_REPORT.md):2026-11-13,2freshtrial/F+D+owncontrol,N1; audit546checksPASS/510attempts=terminal/functionalPASS, primaryRTT+64.080ms/Th−2.644938%FAIL. KhôngimportB1/120hoặcpilot12;giữfailure. [Protocol](../../experiments/exp1_spe/ssh_content_protocol.json).
+
+- [D-H2 app suite](exp1_spe/d_h2_kernel43_3600_20261113/AUDITED_REPORT.md):2026-11-13,12freshtrialplanned/N2cell,B1/F/F+D+owncontrols,cùngclientđọc/hash/attemptledger;audit1559checksPASS/Dgate2/2/ledger15752đủ,khôngB1/120/official. [Protocol](../../experiments/exp1_spe/pilot_d_h2_protocol.json).
+
+- [Pilot F+O hiện hành](exp1_spe/f_pilot_kernel43_3600_20261113/AUDITED_REPORT.md):2026-11-13,24freshtrialplanned/N2cell,kèmB1/owncontrols,cùngkernel43/cap3,6GHz;audit1832checksPASS/Fscreening6/6,B1H2vẫnhụt≈51%,khôngofficial hoặc promote trialcũ. [Protocol](../../experiments/exp1_spe/pilot_f_protocol.json).
+
 - [B1 continuation18 cũ](../official/exp1_spe/baseline_b1_resume18_kernel43_3600_20261112/README.md):user2026-11-13 chọn thay bảo thủ toàn18 vì final policy rejection;raw giữ tại chỗ,ngoàiN;không chứng minh cả18 đo dưới policy sai. [Disposition](../official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/rerun_disposition.json).
 
 - [B1block18quarantine](exp1_spe/runtime_exclusions/baseline_b1_kernel43_3600_20261112/block18/exclusion.json):2H2raw giữnguyên,CPU2–7max3,6→4,5GHzsauworkload,taskGPUchồngrun;51fileSHA,ngoàiN,khônglọcTh/KS/methodoutcomes.

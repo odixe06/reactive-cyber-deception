@@ -1,0 +1,786 @@
+{
+  "f_a/redirect/ssh_r1": {
+    "cut": 1794573360.5723574,
+    "start": 1794573340.847132,
+    "trigger": {
+      "t": 1794573360.29343,
+      "ordinal": 100
+    },
+    "roles": {
+      "attacker_old": {
+        "attempts": 218,
+        "terminal": 218,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 142,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "h2",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.3",
+              43001,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573341.047008,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "h1": 0,
+          "h2": 37625652
+        },
+        "legit_diverted": 0
+      },
+      "legit_old": {
+        "attempts": 223,
+        "terminal": 223,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 142,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "vlegit",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.5",
+              43002,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573341.046996,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "vlegit": 37342826,
+          "hlegit": 0
+        },
+        "legit_diverted": 0
+      },
+      "attacker_new": {
+        "attempts": 35,
+        "terminal": 35,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 35,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "h2",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.3",
+              43003,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573360.605332,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "h1": 0,
+          "h2": 9218077
+        },
+        "legit_diverted": 0
+      },
+      "legit_new": {
+        "attempts": 34,
+        "terminal": 34,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 34,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "vlegit",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.5",
+              43004,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573360.605328,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "vlegit": 8956339,
+          "hlegit": 0
+        },
+        "legit_diverted": 0
+      }
+    },
+    "checks": {
+      "attacker_old": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "receipt_before_release": true,
+        "receipt_before_alert": true,
+        "successful_receipt_before_cut": true,
+        "same_server_process": true,
+        "victim_before_cut": true
+      },
+      "legit_old": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "receipt_before_release": true,
+        "receipt_before_alert": true,
+        "successful_receipt_before_cut": true,
+        "same_server_process": true,
+        "victim_before_cut": true
+      },
+      "attacker_new": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "new_syn_after_gate_and_cut": true
+      },
+      "legit_new": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "new_syn_after_gate_and_cut": true
+      }
+    },
+    "global_checks": {
+      "cut_or_control_offset": true,
+      "old_receipts_released": true,
+      "actual_alert_packet100": true,
+      "migration_success_or_control": true,
+      "new_clients_released": true,
+      "relay_no_errors": false
+    },
+    "expected_branch_behavior": false,
+    "isolation_pass": false,
+    "branch": "f_a",
+    "is_control": false
+  },
+  "f_a/control/ssh_r1": {
+    "cut": 1794573466.9953284,
+    "start": 1794573447.270103,
+    "trigger": {
+      "t": 1794573457.453307,
+      "ordinal": 100
+    },
+    "roles": {
+      "attacker_old": {
+        "attempts": 224,
+        "terminal": 224,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 143,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "h1",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.3",
+              43001,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573447.457994,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "h1": 37606236,
+          "h2": 0
+        },
+        "legit_diverted": 0
+      },
+      "legit_old": {
+        "attempts": 220,
+        "terminal": 220,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 142,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "vlegit",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.5",
+              43002,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573447.457983,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "vlegit": 37344604,
+          "hlegit": 0
+        },
+        "legit_diverted": 0
+      },
+      "attacker_new": {
+        "attempts": 34,
+        "terminal": 34,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 34,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "h1",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.3",
+              43003,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573467.05454,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "h1": 8955273,
+          "h2": 0
+        },
+        "legit_diverted": 0
+      },
+      "legit_new": {
+        "attempts": 35,
+        "terminal": 35,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 35,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "vlegit",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.5",
+              43004,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573467.054743,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "vlegit": 9394385,
+          "hlegit": 0
+        },
+        "legit_diverted": 0
+      }
+    },
+    "checks": {
+      "attacker_old": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "receipt_before_release": true,
+        "receipt_before_alert": true,
+        "successful_receipt_before_cut": true,
+        "same_server_process": true,
+        "victim_before_cut": true
+      },
+      "legit_old": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "receipt_before_release": true,
+        "receipt_before_alert": true,
+        "successful_receipt_before_cut": true,
+        "same_server_process": true,
+        "victim_before_cut": true
+      },
+      "attacker_new": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "new_syn_after_gate_and_cut": true
+      },
+      "legit_new": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "new_syn_after_gate_and_cut": true
+      }
+    },
+    "global_checks": {
+      "cut_or_control_offset": true,
+      "old_receipts_released": true,
+      "actual_alert_packet100": true,
+      "migration_success_or_control": true,
+      "new_clients_released": true,
+      "relay_no_errors": false
+    },
+    "expected_branch_behavior": false,
+    "isolation_pass": false,
+    "branch": "f_a",
+    "is_control": true
+  },
+  "f_noa/redirect/ssh_r1": {
+    "cut": 1794573595.388986,
+    "start": 1794573580.7899246,
+    "trigger": {
+      "t": 1794573595.139772,
+      "ordinal": 100
+    },
+    "roles": {
+      "attacker_old": {
+        "attempts": 214,
+        "terminal": 214,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 158,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "h2",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.3",
+              43001,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573580.976071,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "h1": 0,
+          "h2": 41813492
+        },
+        "legit_diverted": 0
+      },
+      "legit_old": {
+        "attempts": 215,
+        "terminal": 215,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 159,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "hlegit",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.5",
+              43002,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573580.976065,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "vlegit": 0,
+          "hlegit": 42076652
+        },
+        "legit_diverted": 159
+      },
+      "attacker_new": {
+        "attempts": 40,
+        "terminal": 40,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 40,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "h2",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.3",
+              43003,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573595.437662,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "h1": 0,
+          "h2": 10713689
+        },
+        "legit_diverted": 0
+      },
+      "legit_new": {
+        "attempts": 41,
+        "terminal": 41,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 41,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "hlegit",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.5",
+              43004,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573595.437659,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "vlegit": 0,
+          "hlegit": 10793555
+        },
+        "legit_diverted": 41
+      }
+    },
+    "checks": {
+      "attacker_old": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "receipt_before_release": true,
+        "receipt_before_alert": true,
+        "successful_receipt_before_cut": true,
+        "same_server_process": true,
+        "victim_before_cut": true
+      },
+      "legit_old": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "receipt_before_release": true,
+        "receipt_before_alert": true,
+        "successful_receipt_before_cut": true,
+        "same_server_process": true,
+        "victim_before_cut": true
+      },
+      "attacker_new": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "new_syn_after_gate_and_cut": true
+      },
+      "legit_new": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "new_syn_after_gate_and_cut": true
+      }
+    },
+    "global_checks": {
+      "cut_or_control_offset": true,
+      "old_receipts_released": true,
+      "actual_alert_packet100": true,
+      "migration_success_or_control": true,
+      "new_clients_released": true,
+      "relay_no_errors": false
+    },
+    "expected_branch_behavior": false,
+    "isolation_pass": false,
+    "branch": "f_noa",
+    "is_control": false
+  },
+  "f_noa/control/ssh_r1": {
+    "cut": 1794573705.0184472,
+    "start": 1794573690.4193857,
+    "trigger": {
+      "t": 1794573702.679952,
+      "ordinal": 100
+    },
+    "roles": {
+      "attacker_old": {
+        "attempts": 211,
+        "terminal": 211,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 154,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "h1",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.3",
+              43001,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573690.607938,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "h1": 40499412,
+          "h2": 0
+        },
+        "legit_diverted": 0
+      },
+      "legit_old": {
+        "attempts": 216,
+        "terminal": 216,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 159,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "vlegit",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.5",
+              43002,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573690.607946,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "vlegit": 41813796,
+          "hlegit": 0
+        },
+        "legit_diverted": 0
+      },
+      "attacker_new": {
+        "attempts": 45,
+        "terminal": 45,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 45,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "h1",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.3",
+              43003,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573705.074168,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "h1": 11848643,
+          "h2": 0
+        },
+        "legit_diverted": 0
+      },
+      "legit_new": {
+        "attempts": 43,
+        "terminal": 43,
+        "missing": 0,
+        "unexpected": 0,
+        "invalid": 0,
+        "after": 43,
+        "wrong_endpoint_after": 0,
+        "expected_endpoint": "vlegit",
+        "wire": {
+          "identity": [
+            [
+              "10.0.0.5",
+              43004,
+              "10.0.0.1",
+              4433
+            ]
+          ],
+          "distinct_client_syns": 1,
+          "first_syn": 1794573705.074167,
+          "rst": 0
+        },
+        "backend_payload_after": {
+          "vlegit": 11324181,
+          "hlegit": 0
+        },
+        "legit_diverted": 0
+      }
+    },
+    "checks": {
+      "attacker_old": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "receipt_before_release": true,
+        "receipt_before_alert": true,
+        "successful_receipt_before_cut": true,
+        "same_server_process": true,
+        "victim_before_cut": true
+      },
+      "legit_old": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "receipt_before_release": true,
+        "receipt_before_alert": true,
+        "successful_receipt_before_cut": true,
+        "same_server_process": true,
+        "victim_before_cut": true
+      },
+      "attacker_new": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "new_syn_after_gate_and_cut": true
+      },
+      "legit_new": {
+        "all_attempts_complete": true,
+        "no_duplicate_ids": true,
+        "body_nonce_counter_valid": true,
+        "one_nonce": true,
+        "client_exit_zero": true,
+        "one_public_syn_no_rst": true,
+        "one_relay_identity": true,
+        "postcut_endpoint_correct": true,
+        "backend_payload_at_expected_endpoint": true,
+        "no_payload_at_other_backend": true,
+        "new_syn_after_gate_and_cut": true
+      }
+    },
+    "global_checks": {
+      "cut_or_control_offset": true,
+      "old_receipts_released": true,
+      "actual_alert_packet100": true,
+      "migration_success_or_control": true,
+      "new_clients_released": true,
+      "relay_no_errors": false
+    },
+    "expected_branch_behavior": false,
+    "isolation_pass": false,
+    "branch": "f_noa",
+    "is_control": true
+  }
+}

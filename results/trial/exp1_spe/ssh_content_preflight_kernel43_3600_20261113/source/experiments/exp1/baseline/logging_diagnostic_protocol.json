@@ -1,0 +1,18 @@
+{
+  "status": "trial_logger_cost_diagnosis_not_official_baseline_selection",
+  "repetitions_per_cell": 2,
+  "total_runs": 4,
+  "default_log_levels": [20, 30, 30, 20],
+  "order": "INFO/WARNING then WARNING/INFO; two matched temporal pairs, no overlapping runs",
+  "workload": "baseline_control one/sat; 250 original requests, immediate next request after reply",
+  "only_intervention": "Ryu CLI --default-log-level30 for WARNING; INFO retains original invocation and default20. Keep ERROR/WARNING and all CSV/event/PCAP measurements.",
+  "unchanged": "Author TCP source/adapter, IDS rule, resource cpusets/RAM/images, topology, source30/2000 request PPS/56-byte ICMP, pacing, capture and common analyzer; no governor/C-state/NTP changes",
+  "primary": "Per-run p99 RTT and elapsed workload duration; paired difference WARNING minus INFO",
+  "supporting": "First100 duration, alert request IDs, CPU/PacketIn, log byte rate, sender actual PPS, DAQ/capture, metadata/outcome, read-only platform before/after endpoints",
+  "hypotheses": [
+    "INFO output overhead contributes: WARNING lowers CPU cost/backlog/RTT at the same actual offered load",
+    "Runtime/power/thermal/order effects: slow outcome persists with WARNING or varies by order/platform counters",
+    "Sustained saturation exceeds processing capacity: both levels show backlog growth despite correct resources and sender rate"
+  ],
+  "interpretation": "N2 per level is diagnostic; do not promote the favorable configuration or claim author-code defects from RTT alone. Keep all failures and require audit before selecting the official runtime setting. Endpoint CPU frequency/temperature is not a continuous trajectory."
+}

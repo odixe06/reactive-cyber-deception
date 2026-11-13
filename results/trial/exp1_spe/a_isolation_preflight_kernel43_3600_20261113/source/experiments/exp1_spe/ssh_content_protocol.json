@@ -1,0 +1,22 @@
+{
+  "locked_at": "2026-11-13",
+  "classification": "trial_application_suite",
+  "workload": "one authenticated SSH exec channel tunneled in TLS; pipeline depth4; read/reopen262144-byte file per request; ID+nonce and process counter echoed with each body",
+  "bulk": "server_to_client; suite analyzer separate from frozen SSH upload baseline; same definition across B1/F/F+D",
+  "seconds": 60,
+  "preflight": {"runs": 2, "reps": 1, "branches": ["f_d"], "seed": 2026111303, "purpose": "F+D functional/trigger/window and collector validation, no automatic next campaign or import"},
+  "pilot": {"runs": 12, "reps": 2, "branches": ["b1", "f", "f_d"], "seed": 2026111304, "purpose": "fresh common-client B1/F/F+D with own no-redirect controls; only after preflight review"},
+  "arms": ["redirect", "control"],
+  "order": "shuffle branch and adjacent arm pairs per repetition with phase-specific seed",
+  "resources": "unchanged Exp1 common/locked/3.6GHz/WARNING30/images/IDS threshold100/60s; no MSS/MTU/queue interventions",
+  "functional": "migration ok, no RST, exactly one public TLS connection and initial SYN identity per arm, real-before/honey-after on redirect, zero real/other/failed for postcut requests; all attempted IDs/times/nonces/counters reconcile; client exit0; 262144-byte successful bodies; control all real",
+  "scale": "actual alert_seq must identify PSH/ACK100; full20s of downstream bulk after handover in both redirect and matched-offset control; insufficient scale is not stealth success",
+  "performance": "report fixed20s downstream wire-throughput, TCP timestamp median RTT, exact-seq and corrected interval-overlap separately; candidate budgets same numeric levels as F (signed/abs RTT3ms, abs throughput2%, retrans/overlap0.2%, no RST/session continuation)",
+  "pilot_D": "all functional and performance checks; B1/F-noD must return real after cut with complete ledgers; D agent wall<=median F-noD agent wall+10ms; segment mode diagnostic, no SSH modal-segment gate",
+  "KS": "first500 downstream payload IPI at matched offset; D and reference p descriptive; empirical p N/A below6controls/cell; no KS gate",
+  "request_time": "client timestamp immediately before queuing request to SSH stdin, not server receive time",
+  "inflight": "request queued before cut and completed after cut reported separately; partial/failed/pending kept",
+  "state_scope": "single authenticated SSH connection, request nonce and monotonically increasing server counter; file reopened per request, no claim about existing FD/cache or broader business state",
+  "failure_policy": "stop first operational/harness anomaly; preserve raw; no auto retry. Keep all method/app/performance failures as outcomes; no pilot imports into official or baseline120",
+  "limits": "random-byte honey fixture, shared lab identities/keys; N1 preflight/N2 screening only; packet throughput not application goodput; A/legitimate clients and MQTT are not tested"
+}

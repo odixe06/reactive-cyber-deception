@@ -1,0 +1,17 @@
+# Exp1 §4.2.3 (encrypted protocols): the alert moves the victim's service process with its TCP sockets to
+# the honey host (CRIU, agent in lab/exp1_tls.py) so the application session continues there.
+mode: reactive
+protected:
+  - {ip: 10.0.0.1, mac: "00:00:00:00:00:01", port: 1, asset: victim1}
+honey_ports: [2]
+ids_port: 4
+on_repeat_alert: ignore        # a single attack at packet 100
+cia_map: {MIGRATE: C}
+default_pillar: C
+clone: {enabled: false}
+migrate:
+  enabled: true
+  url: http://lab:8082/migrate
+  timeout_s: 60
+metrics_dir: /data/metrics
+sample_period_s: 0.2

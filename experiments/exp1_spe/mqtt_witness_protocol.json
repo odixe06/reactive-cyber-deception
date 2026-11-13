@@ -1,0 +1,21 @@
+{
+  "locked_at": "2026-11-13",
+  "classification": "trial_application_suite",
+  "seconds": 60,
+  "preflight": {"reps": 1, "branches": ["f"], "runs": 2, "seed": 2026111305},
+  "pilot": {"reps": 2, "branches": ["b1", "f"], "runs": 8, "seed": 2026111306},
+  "arms": ["redirect", "control"],
+  "workload": "150 publishes/s x 58s, 1000-byte payload including nonce/index/body checksum; MQTT3.1.1 QoS0 nonretained; subscribe same topic on same connection before publish",
+  "transport": "plain TCP1883 as current MQTT baseline; not MQTT-over-TLS evidence",
+  "role": "same client publisher + receiver witness; exactly one public flow/SYN; PCAP client port must equal client socket ledger; no reconnect or resubscribe",
+  "resources": "unchanged common Exp1 profile/images/3.6GHz/WARNING30/IRQ/root partition/duplex rate/MQTT CRIU compatibility; no NODELAY/timer/queue/MSS changes",
+  "trigger": "actual PSH/ACK100; subscription adds setup packets, absolute trigger time may differ from publish-only baseline; no second witness flow",
+  "ledgers": "flush attempts before publish, queue result after publish; receiver callback records all messages including malformed/unexpected; queue success is not delivery",
+  "drain": "up to5s after last publish; no retransmission/resend to fill missing receiver IDs",
+  "functional": "8700 planned unique IDs, complete queue returns rc0, every expected message received exactly once/in order with correct nonce/size/full payload SHA/topic/QoS/retain; one CONNACK/SUBACK/socket, no unexpected disconnect; clientexit0, migrationok/noRST/sessioncontinues, actualPSH100/full20s",
+  "performance": "same primary upload MQTT TS-echo median RTT/fixed20s/matched owncontrol; signed and absolute RTT3ms, absolute wireTh2%, exactseq and correctedoverlap0.2%; wireTh not appgoodput; app roundtrip latency/completeness reported separately",
+  "D_scope": "no honeydata substitution for publish-only input; subscription persistence and receiver delivery only; no F+D branch claimed",
+  "KS": "first500 publisher-direction payload IPI after handover/matched offset; descriptive D/p_ref, empirical p N/A below6controls; no KS gate",
+  "failure_policy": "stop first operational/harness anomaly; keep method/app/performance failures, no retry to pass; no automatic pilot/official/import after functional preflight",
+  "limits": "single self-subscription is receiving application witness, not durable broker storage or external downstream consumer; anonymous lab identity; not A legitimate-client isolation"
+}

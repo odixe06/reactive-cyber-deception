@@ -1,0 +1,32 @@
+{
+  "locked_at": "2026-11-13",
+  "classification": "trial_application_suite",
+  "scope": "First D stage: H2 only. SSH file reads and MQTT receiver witness remain subsequent authorized stages",
+  "repetitions_per_cell": 2,
+  "branches": ["b1", "f", "f_d"],
+  "arms": ["redirect", "control"],
+  "total_runs": 12,
+  "seed": 2026111302,
+  "order": "shuffle branch order per repetition, keep independently shuffled redirect/control pairs adjacent",
+  "workload": "same content-reading H2 client in all six cells, one TLS/H2 connection, 16 concurrent streams, 262144-byte body, 60-second lab run",
+  "baseline_120": "unchanged; no imports; do not compare this workload directly with historical h2load throughput",
+  "b1": "B1 direct CRIU without D; content-aware client only",
+  "f": "F+OVS without D, same client; positive control for real data after handover",
+  "f_d": "F+OVS with same-size honey file pre-mounted only in honey namespace; no extra handover step",
+  "controls": "each branch has own no-redirect control; D overlay unused by control's live victim service",
+  "resources": "same Exp1 common/locked profile, images, 3.6GHz cap, WARNING30, IDS rule, duplex rate, request cap100000; no MSS/queue tuning",
+  "sampling": "baseline primary 20s window and ks_protocol.json retained; N2 empirical KS p/detection N/A, descriptive only",
+  "D_checks": [
+    "migration/session successful, no RST; five frozen baseline budgets plus abs(delta RTT)<=3ms, corrected interval-overlap<0.2%, H2 modal server segment matches own control",
+    "every attempted stream has exactly one terminal row, same request timestamp; no unexpected/duplicate/missing IDs; request IDs increase on single connection",
+    "no application failures; every successful response is 262144 bytes",
+    "at least one real response before cut and at least one honey response for a request queued after handover_done",
+    "zero real/other/failed responses for requests queued after handover_done",
+    "F without D and B1 both produce real responses after cut; all no-redirect controls return real data, with complete ledgers",
+    "D agent wall time <= median F-without-D agent wall time + 10ms; same estimator/scope"
+  ],
+  "inflight": "requests queued before cut but completed after cut counted separately; mixed body reported, not silently removed",
+  "request_time": "client epoch timestamp when H2 HEADERS are queued, before socket send; postcut queued request must therefore be sent after cut, not an exact server receive timestamp",
+  "failure_policy": "stop first operational/harness anomaly, preserve raw, no retry; keep all admitted application/performance failures and missing metrics as outcomes",
+  "limits": "random-byte honey fixture tests delivery, not semantic credibility; TLS certificate validation disabled as existing lab; same connection/stream IDs do not prove authenticated business-state equivalence"
+}

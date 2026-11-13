@@ -1,4 +1,4 @@
-# Bàn giao — 2026-11-13T19:44:42+07:00
+# Bàn giao — 2026-11-13T19:53:17+07:00
 
 ## Phiên đã khóa theo yêu cầu user
 
@@ -83,9 +83,10 @@ nguyên; không rebuild images. [Session-close policyPASS](exp1-spe-a-20261113/s
 kiểm actualpolicy/CPU-RAM-IRQ/partition/budget/images trước traffic mới. Không
 restore snapshot boot cũ; không dùng Docker vượt quyềnroot. Policy cần sudo
 thì báo user, không nới guard. User đã yêu cầu push GitHub sau khóa phiên;
-scope source/evidence/docs active, bỏ archive/nestedGit/credentials/ignoredraw.
-Receipt sync tại [GitHub checkpoint](github-sync-20261113-evening/README.md),
-không dùng chat làm nguồn duy nhất.
+source`c9a7d9301`/evidence`3cc6b532b`/docs`7021b8636` đã push, payloadHEAD=remote main verified.
+[GitHub checkpoint/receipt](github-sync-20261113-evening/README.md) ghi scope;
+chỉ archive và hai nestedMemGuardcheckout còn untracked có chủ đích, credentials/
+ignoredraw không thêmGit. Checkpoint cuối chỉ version receipt/docs, không source đo/raw.
 
 ## Các stage trước — không chạy lại
 

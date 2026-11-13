@@ -27,16 +27,45 @@ Baseline120/N20 auditPASS: [report](../../results/official/exp1_spe/baseline_b1_
   6run/N1pair/giao thức,kiểm raw hoàn tất;chưa official. Trạng thái vận hành ở
   [bàn giao](../../docs/operation/handover.md).
 
-Baseline hoàn tất; full/ablation chưa mở. User chọn thứ tựF→D→A→P; không thêmV(VM).
+Baseline hoàn tất; user2026-11-13 mở giai đoạn pilotF→D→A→P rồi chọnfull;
+full/ablationofficial chưa chạy. Không thêmV(VM).
 F vàD làứngviên, chưađủchốtfull. Cùnghardware/workload/metric củaB1,full,ablation.
 
-- [F+C+O](../../results/trial/exp1_spe/f_pilot_20261106/README.md): đạt4/4 tiêu chí mọi rep;B1trượtH2.
-- [D](../../results/trial/exp1_spe/d_pilot_20261106/README.md): H2N2 đạt5/5;
-  sauhandover0response thật/885–891honey. KS-D cao hơnnhánhkhôngD,cầnN lớn;
-  SSHchưalàm,MQTTN/A.
-- A kếtiếp: kết nối mới attacker→honey,clienthợp lệ→victim; kèmTLS ticketkey
-  chung. Fhiệntạiđổi privatepath cho cảrelay nênchưatáchclienthợp lệ.
-- P sauA: soCRIUpre-dumpvớiF về khoảngdừngattacker; hiệnpause≈0,07–0,13s.
+[Rà module/metric](../../docs/analysis/exp1-spe-full-review-20261113.md): giữB1/120,
+thêm suiteứngdụng riêng cùngcase choB1/full/ablation. PilotFhiệnhành:
+`pilot_f_campaign.py`/`pilot_f_protocol.json`,24freshtrial kèmB1/controlcùngđợt;
+không dùngpilotcũlàmN hoặc dùnghighwaterretranscũchưareplay.
+
+[PilotF đãaudit](../../results/trial/exp1_spe/f_pilot_kernel43_3600_20261113/AUDITED_REPORT.md):
+Fscreening6/6,N2chưaofficial. Kếtiếp `pilot_d_h2_campaign.py`/
+`pilot_d_h2_protocol.json`:12freshH2suite B1/F/F+D+owncontrols, cùngclientđọc/hash,
+attemptledger/pendingcoverage; [suite/giớihạn/bướcSSH-MQTT](../../docs/analysis/exp1-spe-application-suite-20261113.md).
+
+[D-H2 đãaudit](../../results/trial/exp1_spe/d_h2_kernel43_3600_20261113/AUDITED_REPORT.md):
+gate2/2/ledger15752đủ, giữứngviênH2/N2. SSHsuite:
+`ssh_content_campaign.py`/`ssh_content_protocol.json`, preflight2rồi pilot12
+riêng,downstreambulk/ID-nonce-counter; [cơchế/giớihạn](../../docs/analysis/exp1-spe-ssh-suite-20261113.md).
+
+[SSH pilot12 đã audit](../../results/trial/exp1_spe/ssh_content_pilot_kernel43_3600_20261113/AUDITED_REPORT.md):
+functional6/6, D nội dung đúng2/2 nhưng candidate0/2 do absolute RTT; chưa chọn
+D-SSH vào full. MQTT kế tiếp: `mqtt_witness_campaign.py`/`mqtt_witness_protocol.json`,
+preflight2 trước pilot8/B1-F; [same-connection receiver witness/giới hạn](../../docs/analysis/exp1-spe-mqtt-witness-20261113.md).
+
+[MQTT pilot8 đã audit](../../results/trial/exp1_spe/mqtt_witness_pilot_kernel43_3600_20261113/AUDITED_REPORT.md):
+candidate4/4, đủ69600message ở B1/F; giữ witness cho suite, không claim F tăng
+delivery hoặc MQTT-TLS. A đã chốt IP nguồn lab cố định;
+[suite/protocol](../../docs/analysis/exp1-spe-a-isolation-20261113.md):
+`a_isolation_campaign.py`/`a_isolation_protocol.json`, preflight4 trước pilot8,
+bốn nhóm SSH-in-TLS và noA positive control, cùng profile baseline/Exp1.
+
+- A preflight4 đã audit1497checksPASS/2048attempts=terminal; endpoint/state
+  từngrole đúng và noA divertedlegit nhạy, nhưng globalrelaygate/performance
+  fail. [Report/giới hạn](../../results/trial/exp1_spe/a_isolation_preflight_kernel43_3600_20261113/AUDITED_REPORT.md).
+  Phiên đã khóa, chưa mở pilot8/full; chưa chứng minh TLS resumption.
+- Trial06/11 F/D chỉ làm tiền lệ, không nhập N hoặc dùng gate cũ thay hiện hành;
+  xem [bài học cũ](../../docs/analysis/exp1-spe-prior-runs-review-20261113.md).
+- P sauA: so CRIU pre-dump với F về app gap/phase cùng scope; chưa có pilot P,
+  không đồng nhất agent wall/dump+restore/completion gap với downtime thuần.
 - M(épMSSsaurestore) chưađượcuserchốt. Segment524 doMSSsocketrestore;
   MTUchỉlàdiagnostic,khôngtựđưavàofull. [Findings](../../docs/findings.md).
 

@@ -8,6 +8,13 @@ chính thức của campaign mới.
 |---|---|
 | [decisions.md](decisions.md) | Yêu cầu/ràng buộc đã chốt |
 | [experiments](../experiments/README.md) | Source/config/Compose và entrypoint |
+| [Rà full Exp1 mã hóa](analysis/exp1-spe-full-review-20261113.md) | Sau B1/120: tính phù hợp F/O/D/A/P, metric mới, suite ứng dụng riêng và protocol pilot F |
+| [Suite ứng dụng Exp1 mã hóa](analysis/exp1-spe-application-suite-20261113.md) | Ledger request/completion, pilot D-H2/common B1/F/F+D, bước SSH/MQTT và phạm vi A |
+| [A theo IP nguồn](analysis/exp1-spe-a-isolation-20261113.md) | Bốn nhóm SSH-in-TLS, ownership attacker/legit, endpoint/state proof, noA và locked profile |
+| [Suite SSH đọc file](analysis/exp1-spe-ssh-suite-20261113.md) | ID/nonce/counter qua cùng SSH-in-TLS, downstream metrics, preflight2 trước pilot12 |
+| [SSH performance preflight](analysis/exp1-spe-ssh-performance-20261113.md) | Functional PASS/performance FAIL, replay đỏ, echo mixture/transient và phép so có noD |
+| [MQTT receiver witness](analysis/exp1-spe-mqtt-witness-20261113.md) | Same-connection subscribe/publish, ID/hash/full delivery, preflight2 trước B1/F pilot8 |
+| [Rà lượt cũ cho full mã hóa](analysis/exp1-spe-prior-runs-review-20261113.md) | Tiền lệ F/D, MQTT byte mapping, hướng bulk SSH, flow identity và giới hạn bằng chứng cũ |
 | [Chẩn đoán B1 H2/KS](analysis/exp1-spe-baseline-diagnosis-20261112.md) | Chẩn đoán so control, lỗi retrans highwater, baselineB1/KSdescriptive và probeTCP |
 | [Chẩn đoán kernel43/cap3,4GHz](analysis/exp1-kernel43-cap3400-20261107.md) | Feedback loop,3giảthuyết,evidence vàtrialmới trước baseline |
 | [Phương án cô lập khác](analysis/exp1-isolation-alternatives-20261107.md) | Root partition/caps nhóm Kaggle, helper/protocol và giới hạn |
@@ -42,3 +49,4 @@ publication/backup ở `operation/`; không cần nạp toàn bộ vào context.
 - [Reset baseline trước đó](operation/baseline-reset-20261106/README.md) — provenance và bài học.
 
 - [Rà context và GitHub sync2026-11-13](operation/github-sync-20261113/README.md) — scope Git, kiểm secrets/link/test và receipt push.
+- [Sync sau A preflight2026-11-13](operation/github-sync-20261113-evening/README.md) — checkpoint phiên khóa, source/evidence/docs mới và verification GitHub.

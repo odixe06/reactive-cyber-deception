@@ -36,6 +36,11 @@ Baseline plaintext hiện hành import TCPcore tác giả qua adapter riêng; kh
 handoverintegrity và ICMPflowcache; B1 mã hóa dùng CRIU, không bắt tay TCP mới.
 [Source/config](../experiments/README.md), [độ sát bài](fidelity-audit.md).
 
+Suite A theo IP nguồn là trial riêng: hai private service IP/tree thuộc attacker/
+legit trước alert, frontend opaque chọn theo IP; A chỉ chuyển attacker, noA
+chuyển cả hai. Cùng ngân sách Exp1, chưa chọn vào full vì gate còn đỏ.
+[Endpoint/state proof và giới hạn](analysis/exp1-spe-a-isolation-20261113.md).
+
 1. Table-miss → controller (chế độ `reactive`, trung thành code tác giả): mọi gói packet-in; controller forward bằng packet-out và gửi bản sao gói TCP tới port IDS (mirror).
 2. Controller theo dõi từng flow TCP (4-tuple): ISN, `c_nxt` (byte tiếp theo của client), `s_nxt` (byte tiếp theo của server), ack mới nhất, TSval, window scale, byte request chưa được trả lời.
 3. Snort alert → Analyzer phân loại CIA theo `sid` → Decision: clone (+ honeydata nếu C/I), redirect.

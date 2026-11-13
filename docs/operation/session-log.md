@@ -1,5 +1,141 @@
 # Nhật ký phiên
 
+## 2026-11-13T19:44:42+07:00 — A preflight audit, khóa phiên và chuẩn bị GitHubsync
+
+JobApreflight4 succeeded19:43:32/exit0/marker; audit1497checks/276artifactSHA/
+150sourceSHA/16roleledgers/2networkpairsPASS. 2048attempts=terminal; A endpoint/
+state đúng, noA legitdiversion nhạy; globalrelaygate fail cả4lượt vì4error104/
+log, chưa đủsocket/phaseattribution. A legitold/new performancefail, candidate0/1;
+không nới gate/window hoặc retry/pilot8. Auditor tuple/listnormalize sửahelper
+duy nhất, frozenraw/source/verdict giữ; replayPASS. Stackstopped/noOOM và
+sessionclosepolicyPASS. User yêu cầu khóa phiên/ghi nextsteps rồi yêu cầu
+pushGitHub, giữ info giátrị/sửa stalecontext. Full390testsPASS/6,09s; rà
+currententrypoints, phân biệt oldtrialreview với currentfindings, checkpoint
+handover rõ diagnosis104/performance→review→A8→P→chốtfull. [State](handover.md),
+[A report](../../results/trial/exp1_spe/a_isolation_preflight_kernel43_3600_20261113/AUDITED_REPORT.md).
+
+## 2026-11-13T19:35:20+07:00 — chốt IP A, restore profile, mở preflight4
+
+User chốt IP nguồn lab cố định; nhắc giữ hoàn toàn cấu hình baseline/Exp1.
+Reboot bootb4af6dce/kernel43: Dockerinactive/cap4,5GHz, không traffic; user
+chạy setup5lệnh rồi actualprofile/images/stackstoppedPASS. Giữ allocation,
+images/WARNING30/IDS/guard, không tăng budget hoặc tuning. Ghi quyết định,
+protocol A SSH-in-TLS bốnrole/noncecounter/endpointnamespacePID và two-ownedtrees;
+A chuyển attacker/noA chuyển cảhai để kiểm sensitivity. Sourceport cốđịnh,
+oldreceiptbarrier/newcutgate, exactpublic-privateflow và ledger đầyđủ.
+Full390testsPASS/6.67s, targetA12PASS sau kiểm trigger/migration bổ sung,
+gitdiffcheckPASS. Job `rcd-exp1-spe-a-isolation-preflight4-20261113`
+supervisor16759 running/queuedelivery/systemd-inhibit; không polling, không
+autoofficial. Skill wrapper thiếuexecute, gọi bằngbash trước launch; exit126
+không tạo lượt đo. Sourcefreeze, auditor chuẩn bị cho completion; chưa runtime
+A/Pproof hoặc candidateacceptance. [State/next](handover.md),
+[suite](../analysis/exp1-spe-a-isolation-20261113.md).
+
+## 2026-11-13T12:55:34+07:00 — MQTT8 audit PASS, chờ identity A
+
+MQTT pilot8 succeeded12:51:11/exit0/marker. Audit1486checks/264artifactSHA/
+143sourceSHA/8ledgers/4network-wire-KSpairsPASS;69600attempts=queue=received,
+functional/candidate4/4. B1/F đều đủ/đúng, chưa chứng minh deliverygain riêng F;
+N2/TCP1883/self-subscription, không TLS/durablestorage/externalconsumer proof.
+[Report](../../results/trial/exp1_spe/mqtt_witness_pilot_kernel43_3600_20261113/AUDITED_REPORT.md).
+Auditor đầu đòi optional mqtt_criu_compat ở B1meta; sửa helper kiểm exactargv+
+metadata nếu có, không sửa raw/source đo/retry traffic. Stack3stopped/noOOM
+xác nhận12:55:34; không còn job đo. Cập nhật module matrix và ca A bốn nhóm/
+endpoint/state/positive control trong review; identity A (IP lab/tài khoản)
+đã hỏi async nhưng chưa có đáp án. Chưa implement A/P hoặc mở full/ablation;
+không có việc tay máy mới. [State/next](handover.md).
+
+## 2026-11-13T12:38:00+07:00 — MQTT preflight audit PASS, mở pilot8
+
+Preflight2 succeeded12:35:22/exit0/marker; audit602checksPASS/79artifactSHA/
+143sourceSHA/2ledgers/1network-wire-KSpair. 17400attempts=received, mỗiarm8700
+đủ/đúng/order, oneTCP/subscription giữ qua CRIU, candidate1/1. RTT+0.130177ms/
+Th−0.008058%, KS chỉ mô tả; không MQTT-TLS/durable storage/externalconsumer proof.
+Auditor đầu vấp serialize numpy.bool; sửa helper theo writer, replay PASS,
+không sửa raw/collector/primary hoặc retry traffic. [Report](../../results/trial/exp1_spe/mqtt_witness_preflight_kernel43_3600_20261113/AUDITED_REPORT.md).
+Preflight profilePASS12:37:09, mở fresh8/B1-F/N2+owncontrols cùng source/workload/
+budget. Job `rcd-exp1-spe-mqtt-witness-pilot8-20261113` PID211135/queue delivery.
+Không import preflight, không auto official/full; identity A vẫn chờ user,
+chưa thao tác tay. [State/next/manual](handover.md).
+
+## 2026-11-13T12:32:00+07:00 — SSH12 audit, mở MQTT witness preflight2
+
+SSH job succeeded12:22:28; audit1802checks/410artifactSHA/137sourceSHA,
+12ledgers/6pairs/Dextra-candidate replay PASS. 3067attempts=terminal,
+function6/6, D đúng nội dung2/2 nhưng candidate0/2 vì absolute RTT; không đổi
+gate/retry, chưa chọn D-SSH vào full. [Report](../../results/trial/exp1_spe/ssh_content_pilot_kernel43_3600_20261113/AUDITED_REPORT.md).
+Thêm MQTT same-connection subscribe/publish witness/ID-hash/attempt-queue-receive
+ledgers, analyzer fullsocketidentity/no ambiguous-flow fallback, protocol preflight2
+trước pilot8/B1-F. MQTT TCP1883 giữ, không TLS/honey-response claim.
+Local paho1.6.1 trùng image; full376testsPASS + target12PASS sau2test bổ sung;
+MQTT preflight profilePASS12:30:43. Job `rcd-exp1-spe-mqtt-witness-preflight2-20261113`
+PID207539/queue delivery; source đo freeze, không analysis nặng song song.
+Hỏi async identity A theo IP lab hay tài khoản ứng dụng, đang chờ; chưa việc tay.
+[State/next/manual](handover.md), [scope](../analysis/exp1-spe-mqtt-witness-20261113.md).
+
+## 2026-11-13T12:01:18+07:00 — SSH preflight audit, diagnostic, pilot12
+
+User bấm nhầm ngắt, yêu cầu tiếp tục. Preflight2 succeeded11:51:31,
+audit546 checks/81 artifact SHA/137 source SHA/510 attempts=terminal PASS;
+function đạt, primary RTT+64.080ms/Th−2.644938% FAIL. Replay đỏ hai lần;
+offline windows/echo mixture/app tails cho thấy deficit đầu5s và pooled RTT
+nhạy echo mix; chưa quy D. [Bằng chứng/giới hạn](../analysis/exp1-spe-ssh-performance-20261113.md).
+Không sửa measured source/workload/threshold; giữ failure và raw. Review xong,
+mở fresh pilot12 theo protocol đã chốt để có B1/F-noD/F+D+own controls,
+không import hoặc retry preflight. Environment preflight PASS12:00:09.
+Job `rcd-exp1-spe-ssh-content-pilot12-20261113` PID187141 running/queue delivery;
+không model polling, không job nặng song song. [State/next/manual](handover.md).
+
+## 2026-11-13T11:49:09+07:00 — D-H2 audit PASS, SSH content preflight2
+
+DH2jobcomplete11:32:03,audit1559checks/389artifactSHA/130sourceSHA,
+12ledger/6metric-wire-KSpairsPASS;15752attempts=terminal,Dgate2/2,
+postcutreal/other/failed0,honey890/889. N2H2only,giữứngviênchưaofficial.
+ThêmSSHservice/clientID-nonce-counter/reopenfile,wrapperB1/F,
+analyzerdownstream+allpublicSYNidentity,ledgerstatusok/independentnoncecounter.
+Khôngsửaanalyzerbaselineupload hoặcraw/sourceH2. 366testsPASS/222linksPASS/
+preflightprofilePASS,readpermissionsPASS. ProtocolSSHkhóapreflight2trướcpilot12,
+khôngautonextphase/import. Job`rcd-exp1-spe-ssh-content-preflight2-20261113`
+PID181533running/deliveryqueue. [Job/next/manual](handover.md),
+[suite](../analysis/exp1-spe-ssh-suite-20261113.md).
+
+## 2026-11-13T11:18:19+07:00 — rà lượt cũ theo user, giữ D-H2 đang đo
+
+RàreportF/D/MSS06-11,proxy/comparison25-26-10,MQTTordinal-byteoffset/
+NODELAY,H2requestcap/headroom,KS/P6bonline vàP4VMrestore;khôngreplayraw,
+khôngarchive hoặcchạyanalysisnặng. [Tổnghợpnguồn/cáchdùng/giớihạn](../analysis/exp1-spe-prior-runs-review-20261113.md).
+CótiềnlệD-H2vàbackendproof,khôngđủchứngminhpendingcompleteness/appwitness.
+Suy luậnmới:SSHreadfileđảochiềubulk,thêmMQTTwitness/Akhôngthểchọnlongestflow
+mặcđịnh;phảiđịnhdanhrole/kiểmtriggerPSH100. Chưatìmthấypilotactivechứngminh
+Aoldlegit/Ppre-dump;P4Exp2khácPExp1. KhôngđưaoldKSgate/p95retry/highwater
+retranschưareplayvàocampaignmới. Djobrunningkhiđọcstate/recovery11:15:49;
+khôngrelaunch/sửasource/config/protocol. Cậpnhậtdocs/handover/index;khôngviệctaymới.
+
+## 2026-11-13T11:07:43+07:00 — audit F PASS, mở suite D-H2
+
+Fjobcompleted10:51:18;raw1832checks/682artifactSHA/126sourceSHA và12metric/
+wire/KSpairsreplayPASS;Fscreening6/6,B1H2vẫnhụt≈51%. Giữtrial/N2,
+khôngclaimOcausal/IDSfullcoverage/appintegrity. Audithelperđầutiênđòimeta
+mqtt_compatởB1khôngcófield;đãsửaauditor dùnginvocationflags,khôngđổiraw.
+UserchốtD:H2+SSHfile/MQTTreceiverwitness,Aold/newattacker+legit.
+SửaH2collectorghiattempt/pending/terminalcoverage,thêmB1contentwrapper/
+applicationreport/protocolD-H2. 354testsPASS/132linksPASS/preflightPASS;
+h2==4.1.0 thêmcondađểtest,khôngrebuildimage.
+Job`rcd-exp1-spe-d-h2-pilot12-20261113` PID161982 running/deliveryqueue,
+12freshtrial/N2/B1-F-F+D+owncontrols. SSH/MQTT/A/P/officialfullchưađo.
+[Job/nextsteps/manual](handover.md),[suite](../analysis/exp1-spe-application-suite-20261113.md).
+
+## 2026-11-13T10:08:46+07:00 — rà full Exp1 mã hóa, mở pilot F mới
+
+User chốt Exp1mãhóa/pilotF→D→A→P/chọnfulltheobằngchứng;giữB1/120,
+thêmsuiteứngdụngB1/full/ablation riêng. Ràsource thấy D chỉH2/A-Pchưacó,
+appwitness/pendingcoveragecònthiếu; [review](../analysis/exp1-spe-full-review-20261113.md).
+Capdrifttrướctraffic đãuserphụchồi;preflightPASS. Thêm protocol/launcherF24trial,
+pairedowncontrols+B1cùngđợt,nguồncũ khôngđổi. 341testsPASS/91linksPASS/diffPASS.
+Job`rcd-exp1-spe-f-pilot24-20261113` PID128049 running/deliveryqueue;
+root`results/trial/exp1_spe/f_pilot_kernel43_3600_20261113`. Chưa có kếtquảpilot,
+chưaofficialfull/ablation. [State/nextsteps/manual](handover.md).
+
 ## 2026-11-13T02:37:33+07:00 — rà context và push GitHub theo user
 
 Sửa trạng thái lỗi thời trong README/CONTEXT/experimentindex/setup/runbook/

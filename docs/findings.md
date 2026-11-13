@@ -1,5 +1,83 @@
 # Phát hiện đã kiểm chứng
 
+## A theo IP: endpoint/state đúng nhưng gate còn đỏ — 2026-11-13
+
+Preflight4/N1/SSH-in-TLS/A-noA×redirect-control workflow succeeded19:43:32.
+2048attempts=terminal, từngrole ledger/nonce/counter/PID/endpoint checks đạt,
+publicRST0. A old/newattacker→honey, old/newlegit→victim; noA legitold159/
+legitnew41 postcutreceipt ởhoney, positivecontrol nhạy. Globalrelaygate vẫn
+FAIL cả4lượt: mỗi log4connection+4ConnectionResetError104, errorrow thiếu
+identity/direction/phase; chưa quy harmless hoặc migration. A performance
+trượt legitoldΔRTT+4,3819ms, legitnewΔRTT−25,4260ms/ΔTh−16,8175%.
+Giữ failure/gate/window/profile; chưa chọn A/full, không mở pilot8 từ exit0.
+Auditor đầu tuple/list sau JSON; normalize ở helper làm replay4/4 khớp,
+không đổi raw/source đo/verdict. [Audit/số liệu/giới hạn](../results/trial/exp1_spe/a_isolation_preflight_kernel43_3600_20261113/AUDITED_REPORT.md),
+[bước tiếp](operation/handover.md).
+
+## MQTT pilot B1/F nhận đủ, không chứng minh delivery gain riêng F — 2026-11-13
+
+8freshtrial/N2 audit1486checksPASS/264artifactSHA/143sourceSHA,
+69600attempts=queue_returns=received; missing/duplicate/corrupt/unknown/ordererror0.
+Functional/candidate4/4, B1 và F đều đạt; witness phù hợp suite nhưng chưa có
+delivery gain riêng F. TCP1883/self-subscription/N2, không TLS/durablestorage/
+externalconsumer/A proof. [Report/giới hạn](../results/trial/exp1_spe/mqtt_witness_pilot_kernel43_3600_20261113/AUDITED_REPORT.md).
+
+## MQTT receiver witness qua preflight thật — 2026-11-13
+
+F redirect/control/N1 audit602checksPASS/79artifactSHA/143sourceSHA,
+17400attempts=received; mỗiarm8700message đủ/đúng/hash/order, no reconnect/RST,
+subscription giữ qua CRIU, actualPSH100/full20s. Candidate1/1:
+ΔRTT+0.130177ms/ΔTh−0.008058%. N1/self-subscription/TCP1883, không TLS/
+durable storage/externalconsumer/A proof. [Report/giới hạn](../results/trial/exp1_spe/mqtt_witness_preflight_kernel43_3600_20261113/AUDITED_REPORT.md).
+
+## SSH pilot: D đúng nội dung nhưng chưa qua gate full — 2026-11-13
+
+Fresh12 trial audit1802 checks PASS/410 artifact SHA/137 source SHA,
+3067 attempts=terminal; functional6/6. D postcut223 honey/rep, real-other-failed0,
+noD/control real, nonce/counter/size đúng, wall overhead≤10ms cảhai.
+D candidate0/2 vì absolute RTT; cả B1/F cũng trượt absolute RTT.
+Không đổi gate/retry, chưa chọn D-SSH vào full.
+[Số liệu/giới hạn](../results/trial/exp1_spe/ssh_content_pilot_kernel43_3600_20261113/AUDITED_REPORT.md).
+
+## SSH read: functional đạt, performance preflight trượt — 2026-11-13
+
+Audit546 checks/81 artifact SHA/137 source SHA PASS, 510 attempts=terminal,
+nonce/counter/body đúng, postcut221 honey/real-other-failed0, một phiên TLS.
+Fixed20s ΔRTT+64.080ms/ΔTh−2.644938% trượt; không bỏ failure.
+Deficit tập trung5s đầu; pooled RTT nhạy mixture pure ACK/data echo,
+app p99 cũng tăng. Chưa quy riêng D vì thiếu noD cùng workload.
+[Bằng chứng/giả thuyết/giới hạn](analysis/exp1-spe-ssh-performance-20261113.md).
+
+## D-H2 qua screening và ledger đủ — 2026-11-13
+
+Fresh12trial/commonclientB1/F/F+D/owncontrols:1559checksPASS,
+389artifactSHA/130sourceSHA/12ledger/6metric-wire-KSpairsreplaykhớp.
+15752attempts=terminal,Dpostcutreal/other/failed0,honey890/889;gateD2/2.
+GiữDứngviênH2,khôngsuySSH/MQTT/A/P hoặcđộthậtcủarandombytes;
+B1workloadmới2/2trượtbudgetvẫngiữ. [Sốliệu/giớihạn](../results/trial/exp1_spe/d_h2_kernel43_3600_20261113/AUDITED_REPORT.md).
+
+## Chuyển bài học cũ sang suite ứng dụng — 2026-11-13
+
+RàREADME/report đãcó,khôngreplayraw: cótiềnlệD-H2/backendproof vàMQTT
+byte-offset,nhưng khôngtươngđươngSSHread/MQTTreceiver/Aoldlegit/Ppre-dump.
+SourcehiệnSSHbulkclient→server/flowdài nhất không phùhợp mặcđịnh cho suite
+readfile/nhiềurole; đây làsuy luậnthiếtkế,chưađo suiteSSH/MQTT.
+[Nguồn/giớihạn/việcápdụng](analysis/exp1-spe-prior-runs-review-20261113.md).
+
+## F+O hiện hành qua screening; B1 H2 vẫn giảm throughput — 2026-11-13
+
+Fresh24trial/N2cell audit1832checksPASS,12metric/wire/KSpairsreplaykhớp.
+Fqua6/6candidatechecks; H2Thgầnowncontrol, B1H2cùngđợtvẫngiảm≈51%.
+GiữF+Olàmứngviên, chưaofficial/causalO;appintegrity vàIDScoverageđầyđủchưachứngminh.
+[Sốliệu/raw/giớihạn](../results/trial/exp1_spe/f_pilot_kernel43_3600_20261113/AUDITED_REPORT.md).
+
+## Rà source full mã hóa sau B1 — 2026-11-13
+
+F/O có source; D mới là H2pilot đổi client; privatepath hiện chuyển toànbackend,
+CRIU chuyển cảservice tree, chưa có A/phân tuyếnlegit hoặc P/pre-dump.
+SessionPCAP không chứng minh nội dung ứng dụng; H2collector cần ghi pending
+requests để kiểm completeness. [Audit/module/metric đềxuất](analysis/exp1-spe-full-review-20261113.md).
+
 ## B1 replacement18 kết thúc đúng guard; H2 vẫn mất throughput — 2026-11-13
 
 Giữ102/thay18 theo user;combined120/raw/numeric/hash/CI auditPASS,

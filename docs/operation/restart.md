@@ -25,7 +25,8 @@ identity/phạm vi CPU và policy theo checkpoint, không mặc định tương 
 
 - Exp1 mã hóa: baseline120 đã đo và audit; trạng thái cuối ở [bàn giao](handover.md),
   [report](../../results/official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/AUDITED_REPORT.md).
-  Không tự resume/relaunch hoặc mở full/ablation.
+  User2026-11-13 mở pilotF→D→A→P để chọnfull; job/trạngthái hiện hành ở bàn giao.
+  Không tựresume/relaunch khi chưa reviewfailure hoặc từnotificationcũ; officialfull/ablation chưa mở.
 - Exp3: [Kaggle ledger](kaggle-runs.md); không sinh lại corpus đã đủ. Chỉ xem kernel dự án đã push.
 - Exp2–4: chỉ chạy khi có yêu cầu mới; historicalcohort là trial theo registry.
 - Backup/runtime: [restore](backup-20261030-v2/RESTORE.md).

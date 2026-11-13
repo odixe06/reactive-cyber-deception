@@ -43,6 +43,22 @@ Image IDs dùng chung ở `experiments/exp1/image_manifest.json`.
 
 ## Exp1: recipe tái lập sau khi campaign hiện tại đã hoàn tất
 
+A theo IP nguồn: [scope/protocol](analysis/exp1-spe-a-isolation-20261113.md),
+preflight4 rồi reviewraw, pilot8 riêng; giữ common/lockedprofile như baseline.
+Không chạy lệnh này khi job đo khác đang hoạt động:
+
+```bash
+/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -m experiments.exp1_spe.a_isolation_campaign --phase preflight --out results/trial/exp1_spe/<fresh-A-root> --plan-only
+/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -u -m experiments.exp1_spe.a_isolation_campaign --phase preflight --out results/trial/exp1_spe/<fresh-A-root>
+/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -m scripts.audits.audit_exp1_spe_a_isolation --phase preflight --root results/trial/exp1_spe/<fresh-A-root>
+```
+
+Tools: OpenSSL TLS client/sourceport cốđịnh + OpenSSH authenticatedchannel,
+Python ledger/endpointfixture/opaquerelay, CRIU, OVS, Snort, tcpdump; pytest
+kiểm collector/EOF/barrier/endpointnegativecontrol và exactflow; auditor replay
+SHA/guards/resourceallocation/application/network/KS. Không gọi SSHpilot là
+H2/MQTTproof; không thay B1/120 hoặc tựmở full từ workflowexit0.
+
 Baseline280/full280/ablation840 và baseline mã hóa120 đã audit xong; không chạy lại
 các lệnh dưới chỉ để tiếp task cũ. Khi được yêu cầu campaign mới: giữ root mới,
 kiểm profile và evidence tương thích.
@@ -115,6 +131,58 @@ Rootthật/verifierscript/logở[handover](operation/handover.md).
 
 ## Long jobs và dừng
 
+PilotF sauB1, user2026-11-13 chọnF→D→A→P rồi chọnfull theo bằngchứng:
+[reviewmetric](analysis/exp1-spe-full-review-20261113.md),
+[protocol](../experiments/exp1_spe/pilot_f_protocol.json). Fresh24trial/N2cell,
+B1/F+O×redirect/control×SSH/H2/MQTT. `--plan-only` không đổi stack/pháttraffic:
+
+```bash
+/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -m experiments.exp1_spe.pilot_f_campaign --out results/trial/exp1_spe/<fresh-pilot-root> --plan-only
+/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -u -m experiments.exp1_spe.pilot_f_campaign --out results/trial/exp1_spe/<fresh-pilot-root>
+```
+
+Qua longjobs/inhibit/taskset8–15, marker`EXP1_SPE_F_PILOT_24_COMPLETE`.
+Anomaly đầu dừng, raw tại chỗ; currentrep không admitted, khôngretry/importofficial.
+Completion chỉ workflow, cần review outcome/raw trước điD; không mặc định F đạt.
+
+SuiteD-H2 sauFauditPASS: [metric/collector](analysis/exp1-spe-application-suite-20261113.md),
+[protocol](../experiments/exp1_spe/pilot_d_h2_protocol.json). Fresh12trial/N2cell,
+B1/F/F+D×redirect/control, cùngclientđọc/hash. Không nhập vàoB1/120.
+
+```bash
+/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -m experiments.exp1_spe.pilot_d_h2_campaign --out results/trial/exp1_spe/<fresh-D-H2-root> --plan-only
+/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -u -m experiments.exp1_spe.pilot_d_h2_campaign --out results/trial/exp1_spe/<fresh-D-H2-root>
+```
+
+Qua longjobs/inhibit/taskset8–15, marker`EXP1_SPE_D_H2_PILOT_12_COMPLETE`.
+Control/Appfailuresgiữoutcome; emptyclientlogđượctínhkhicófile, attemptledger
+quyếtđịnhcompleteness. SSH/MQTT chưa đo trongstageH2; khôngtựmởA/P trướcđó.
+
+SSHreadsuite sauD-H2audit: [protocol](../experiments/exp1_spe/ssh_content_protocol.json),
+[metric/collector](analysis/exp1-spe-ssh-suite-20261113.md). KhácSSHuploadbaseline;
+preflight2/control+F+Dredirect, reviewxongmớiphasepilot12fresh,khôngimport.
+
+```bash
+/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -m experiments.exp1_spe.ssh_content_campaign --phase preflight --out results/trial/exp1_spe/<fresh-SSH-preflight-root> --plan-only
+/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -u -m experiments.exp1_spe.ssh_content_campaign --phase preflight --out results/trial/exp1_spe/<fresh-SSH-preflight-root>
+```
+
+Qua longjobs/inhibit/taskset8–15;marker`EXP1_SPE_SSH_CONTENT_PREFLIGHT_COMPLETE`.
+Pilotdùng`--phase pilot`ởfreshrootriêng,marker`EXP1_SPE_SSH_CONTENT_PILOT_COMPLETE`.
+Khôngtựmởpilotkhipreflightmethod/harnessfail;giữraw/outcomes,khôngretryđếnpass.
+
+MQTT receiver witness: [scope/metric](analysis/exp1-spe-mqtt-witness-20261113.md),
+[protocol](../experiments/exp1_spe/mqtt_witness_protocol.json). Cùng client B1/F;
+preflight2 review rồi mới pilot8, không F+D/honey-content claim.
+
+```bash
+/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -m experiments.exp1_spe.mqtt_witness_campaign --phase preflight --out results/trial/exp1_spe/<fresh-MQTT-witness-root> --plan-only
+/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -u -m experiments.exp1_spe.mqtt_witness_campaign --phase preflight --out results/trial/exp1_spe/<fresh-MQTT-witness-root>
+```
+
+Qua longjobs/inhibit/taskset8–15; marker `EXP1_SPE_MQTT_WITNESS_PREFLIGHT_COMPLETE`.
+Pilot riêng dùng `--phase pilot`, marker `EXP1_SPE_MQTT_WITNESS_PILOT_COMPLETE`.
+TCP1883 như baseline; không gọi receiver witness là MQTT-over-TLS/durable storage.
 Baseline Exp1 mã hóa, user2026-11-12 chốt20/cell=120fresh (3protocol×2arm).
 ChẩnđoánH2 hoàn tất;giữB1/MSS/queue vàworkloadnguyên,khôngobserver.
 KS chỉmôtả,khôngpassgate. Protocol `experiments/exp1_spe/baseline_protocol.json`:

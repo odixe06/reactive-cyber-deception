@@ -35,6 +35,13 @@ modulephươngpháp/khôngnhậncônglogfixchoT*/H/L. [Bằngchứng](analysis/e
 | N22 | Rule forwarding cụ thể và cấu hình host không công bố | **Trial riêng:** OVS public flow + IDS mirror trên frontend cố định; thêm nhánh 16 stream, fq pacing hoặc CPU affinity; MQTT dùng binary copy cùng phiên bản dưới profile container tương thích CRIU | Tách bottleneck packet-in, BDP, burst, scheduler và AppArmor. Mỗi nhánh giữ matched/repeat control; không đổi ngưỡng/KS. [Tổng hợp và giới hạn](../results/trial/exp1_tls/comparison_20261026/README.md); chưa promote TLS |
 | N23 | §4.2.3 mô tả seq offset L3/L4, không mô tả chuyển trạng thái ứng dụng/khóa | **B1 (`exp1_spe`):** Snort MIGRATE gói 100 → controller giữ gói → CRIU dump/restore cây dịch vụ trong netns qua đường `migrate` của engine rebuild; không dùng author TCP core, thay VM N17 | Redirect literal làm gãy tầng ứng dụng nên không đo được hậu handover; user chốt B1 2026-11-06. Chung tài nguyên `experiments/exp1/compose.common.yaml`, WARNING30 |
 
+A2026-11-13, **N24**: bài không công bố selective migration cho attacker/legit
+cùng dịch vụ. Trial tách hai tree/private service IP trước alert; relay opaque
+chọn theo IP, A chuyển attacker/noA chuyển cả hai. Bốn SSH-in-TLS clients dùng
+OpenSSL source-port cố định và endpoint namespace/PID trong response để đo.
+Giữ ngân sách baseline/Exp1, báo overhead; chưa chứng minh H2/MQTT/account
+identity. [Protocol/phạm vi](analysis/exp1-spe-a-isolation-20261113.md).
+
 Các trial tiếp26/10: [KS definition/precision audit](../results/trial/exp1_tls/ks_definition_audit_20261026/README.md),
 [netem serialization](../results/trial/exp1_tls/netem_serialization_20261026/README.md),
 [FQ một bottleneck](../results/trial/exp1_tls/fq_source_only_20261026/README.md),

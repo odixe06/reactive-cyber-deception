@@ -1,5 +1,15 @@
 # Sự cố vận hành
 
+## 2026-11-13 09:55 — cap drift trước pilot F, phục hồi trước traffic
+
+Read-only thấy CPU2–7maximum4500000 thay3600000kHz; toàn fieldhostpolicy
+khác giữ, AC1/Performance, CPU/RAMrootpartition đúng, stackdừng.
+Cùngboot607b8eb5/kernel43; không có lượt đo mới, không quywriter/thờiđiểm
+hoặc thaydispositionbaseline đãaudit. Sudo cầninteractiveauthentication;
+user được yêu cầu `restore && apply --max-mhz 3600`, sau phản hồi readback
+toànbộhostpolicy khớp. Preflight10:05:56 CPU/RAM/IRQ/partition/backgroundbudgetPASS.
+[Receipt](exp1-spe-full-20261113/preflight.json). Không nới guard hoặc tắt daemon.
+
 ## 2026-11-12 21:45 — B1 continuation đủ18 nhưng final policy guard fail
 
 Job `rcd-exp1-spe-baseline-resume18-20261112` failed21:45:02/exit1/marker thiếu.

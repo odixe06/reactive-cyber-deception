@@ -176,3 +176,98 @@ def test_application_rejects_incomplete_or_corrupt_state(tmp_path, monkeypatch, 
         writer = csv.DictWriter(fh, fieldnames=fields)
         writer.writeheader(); writer.writerows(records)
     assert not application(tmp_path)['isolation_pass']
+
+
+def test_relay_records_backend_reset_after_client_eof_with_identity():
+    """stunnel-like backend: on client TCP EOF without TLS close_notify, reset (SO_LINGER 0)."""
+    import struct
+    from experiments.exp1_spe.a_isolation_relay import relay
+    listener = socket.create_server(('127.0.0.1', 0))
+    rows = []
+    client_side = socket.create_connection(listener.getsockname())
+    public, _ = listener.accept()
+    backend_listener = socket.create_server(('127.0.0.1', 0))
+    backend = socket.create_connection(backend_listener.getsockname())
+    server, _ = backend_listener.accept()
+
+    def stunnel_like():
+        assert server.recv(10) == b'ping'
+        server.sendall(b'pong')
+        assert server.recv(10) == b''
+        server.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack('ii', 1, 0))
+        server.close()
+    worker = threading.Thread(target=stunnel_like)
+    worker.start()
+    thread = threading.Thread(target=relay, args=(public, backend, rows.append))
+    thread.start()
+    client_side.sendall(b'ping')
+    assert client_side.recv(10) == b'pong'
+    client_side.shutdown(socket.SHUT_WR)
+    thread.join(timeout=3)
+    worker.join(timeout=3)
+    client_side.close(); listener.close(); backend_listener.close()
+    errors = [row for row in rows if 'error' in row]
+    assert not thread.is_alive() and len(errors) == 1
+    error = errors[0]
+    assert error['socket'] == 'backend' and error['op'] == 'recv' and 'ConnectionResetError' in error['error']
+    assert error['public_peer'] is not None
+    assert error['client_eof_t'] is not None and error['t'] >= error['client_eof_t']
+
+
+@pytest.mark.parametrize('case,passes', [('teardown', True), ('before_done', False), ('no_identity', False),
+                                         ('no_client_eof', False)])
+def test_relay_gate_allows_only_identified_teardown_errors(tmp_path, monkeypatch, case, passes):
+    fixture_application(tmp_path, monkeypatch)
+    relay = [json.loads(line) for line in (tmp_path / 'relay.jsonl').read_text().splitlines()]
+    error = {'t': 13, 'error': 'ConnectionResetError(104)', 'public_peer': ['10.0.0.5', 43002], 'socket': 'backend',
+             'op': 'recv', 'client_eof_t': 12.5, 'backend_eof_t': None}
+    if case == 'before_done':
+        error.update(t=11, client_eof_t=11)
+    elif case == 'no_identity':
+        error = {'t': 13, 'error': 'ConnectionResetError(104)'}
+    elif case == 'no_client_eof':
+        error['client_eof_t'] = None
+    relay += [{'t': 12.5, 'public_peer': ['10.0.0.5', 43002], 'eof': 'client'}, error]
+    (tmp_path / 'relay.jsonl').write_text('\n'.join(json.dumps(value) for value in relay))
+    result = application(tmp_path)
+    assert result['isolation_pass'] is passes
+    assert result['roles']['legit_old']['relay_teardown_errors'] == (1 if passes else 0)
+
+
+@pytest.mark.parametrize('honey_bytes_at_honey,passes', [(True, True), (False, False)])
+def test_d_requires_honey_body_from_honey_endpoint_and_real_from_victim(tmp_path, monkeypatch, honey_bytes_at_honey, passes):
+    fixture_application(tmp_path, monkeypatch)
+    meta = json.loads((tmp_path / 'meta.json').read_text())
+    meta['honey_sha256'] = 'honey-hash'
+    (tmp_path / 'meta.json').write_text(json.dumps(meta))
+    for role in PROTOCOL['roles']:
+        path = tmp_path / f'{role}.csv'
+        with path.open() as fh:
+            reader = csv.DictReader(fh)
+            fields, records = reader.fieldnames, list(reader)
+        for record in records:
+            if record['endpoint'] in ('h2', 'hlegit') and honey_bytes_at_honey:
+                record['sha256'] = 'honey-hash'
+        with path.open('w') as fh:
+            writer = csv.DictWriter(fh, fieldnames=fields)
+            writer.writeheader(); writer.writerows(records)
+    result = application(tmp_path)
+    assert result['isolation_pass'] is passes
+    assert result['roles']['attacker_old']['honey_body_after'] == (1 if passes else 0)
+    assert result['roles']['legit_old']['honey_body_after'] == 0
+
+
+def test_teardown_rst_after_client_fin_is_separate_from_session_rst(tmp_path):
+    path = tmp_path / 'teardown.pcap'
+    with path.open('wb') as fh:
+        writer = dpkt.pcap.Writer(fh)
+        writer.writepkt(packet('10.0.0.5', 43002, '10.0.0.1', 4433, 1, dpkt.tcp.TH_SYN), ts=1)
+        writer.writepkt(packet('10.0.0.5', 43002, '10.0.0.1', 4433, 2, dpkt.tcp.TH_FIN | dpkt.tcp.TH_ACK), ts=5)
+        writer.writepkt(packet('10.0.0.5', 43002, '10.0.0.1', 4433, 3, dpkt.tcp.TH_RST), ts=6)
+    witness = public_flow(path, '10.0.0.5', 43002)[1]
+    assert witness['rst'] == 1 and witness['rst_before_client_fin'] == 0 and witness['client_fin'] == 5
+    with path.open('wb') as fh:
+        writer = dpkt.pcap.Writer(fh)
+        writer.writepkt(packet('10.0.0.5', 43002, '10.0.0.1', 4433, 1, dpkt.tcp.TH_SYN), ts=1)
+        writer.writepkt(packet('10.0.0.1', 4433, '10.0.0.5', 43002, 9, dpkt.tcp.TH_RST), ts=3)
+    assert public_flow(path, '10.0.0.5', 43002)[1]['rst_before_client_fin'] == 1

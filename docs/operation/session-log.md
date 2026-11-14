@@ -1,5 +1,12 @@
 # Nhật ký phiên
 
+## 2026-11-14 — full/ablation Exp1 mã hóa: preflight, bỏ pilot, campaign dừng vì đĩa đầy
+
+Source full F+O+D+A (`RCD_A_MODE`, relay Python, D overlay, `exp1_spe_full.py`), protocol/driver/analyzer full,
+403 test PASS. Preflight 56/56 đạt (28/28 redirect functional sau revision analyzer). User: đủ căn cứ → bỏ pilot;
+campaign 640 lượt launch 03:10, dừng 09:22 ENOSPC sau 222 lượt (block 1–3 hoàn tất). Xóa local `results/trial/exp1_tls`
+(48 GB, SHA khớp backup). [Incident](incidents.md), [state](handover.md).
+
 ## GitHub sync bổ sung — 2026-11-13
 
 Source`c9a7d9301`/evidence`3cc6b532b`/docs`7021b8636` đã push

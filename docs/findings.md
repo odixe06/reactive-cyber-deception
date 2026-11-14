@@ -1,5 +1,33 @@
 # Phát hiện đã kiểm chứng
 
+## Preflight full/ablation: relay lỗi sau tap end là teardown — 2026-11-14
+
+Mọi 16 lượt primary H2/SSH (redirect+control, 4 nhánh) có đúng 1 lỗi relay EPIPE/ECONNRESET trên socket client,
+0,01–0,3 s sau gói cuối tap a1: capture dừng trước teardown client nên không có FIN để làm mốc. Sửa analyzer
+(mốc = FIN/RST attacker, không có → gói cuối tap). Control a_suite noD/noO fail `actual_alert_packet100`
+(Snort ordinal97, như A8) — báo riêng, functional = redirect như launch gate. Raw không đổi; ghi
+`analysis_revision_20261114` trước campaign. [Report](../results/trial/exp1_spe/full_preflight_kernel43_3600_20261114/analysis/REPORT.md).
+
+## Lỗi104 relay A là reset teardown chung workload — 2026-11-13
+
+Client SSH-in-TLS thoát không gửi TLS close_notify; stunnel ghi `unexpected eof`
+rồi `Connection reset` sau khi relay chuyển FIN client sang backend → relay recv
+backend nhận ECONNRESET. PCAP post_collector: mỗi lỗi ~1ms sau FIN của chính
+client đó và sau lần hoàn tất cuối của role đó (vd.43002 FIN400.2139→lỗi400.2149).
+stunnel B1 6/6 log và F pilot 8/8 log có cùng reset; relay socat cũ không ghi.
+Không do A. Gate prospective cho pilot8 ở [suite A](analysis/exp1-spe-a-isolation-20261113.md);
+raw/verdict preflight giữ nguyên.
+
+## Khựng tại cut: B1 lộ, F che — 2026-11-13
+
+Max gap server→attacker trong [alert−0,2s; done+1s] so control cùng offset (offline
+PCAP, N2 F pilot + B1). B1: H2 55–73ms vs control0,3ms; MQTT114–127ms vs22ms.
+F: redirect=control mọi giao thức (0,3/20,5/149ms; SSH control vốn có gap150ms).
+Relay F giữ public TCP và buffer nên dump/restore (~80–120ms) không hiện ở tap.
+TTL/IP-ID/TSval liên tục qua cut ở cả B1 và F (CRIU TCP repair). Hệ quả: P (pre-dump)
+không còn khựng attacker-visible để giảm khi có F; alert→done113–175ms là khoảng
+attacker còn ở victim, pre-dump lúc alert sẽ kéo dài thêm.
+
 ## A theo IP: endpoint/state đúng nhưng gate còn đỏ — 2026-11-13
 
 Preflight4/N1/SSH-in-TLS/A-noA×redirect-control workflow succeeded19:43:32.

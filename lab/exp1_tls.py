@@ -16,6 +16,7 @@ rcd.netexp.analyze_exp1_tls.
 """
 import argparse
 import ctypes
+import filecmp
 import json
 import os
 import shutil
@@ -56,6 +57,7 @@ def prepare_keys():
 
 SVC = "/dev/shm/rcd-svc"        # service configs, pid and log files (tmpfs: the same path after the move)
 IMG = "/dev/shm/rcd-criu"       # CRIU images
+PER_TREE_MQTT = False           # trial A: broker config/log inside SVC, so two trees never share an open log file
 
 
 def start_services(h, proto, service_ip="10.0.0.1"):
@@ -81,17 +83,20 @@ def start_services(h, proto, service_ip="10.0.0.1"):
         cmds = [f"nginx -c {SVC}/nginx.conf -g 'daemon off;'"]
     else:
         # Native Ubuntu's mosquitto AppArmor profile permits these standard paths.
-        with open("/etc/mosquitto/conf.d/rcd.conf", "w") as fh:
+        conf, log = (f"{SVC}/mosquitto.conf", f"{SVC}/mosquitto.log") if PER_TREE_MQTT else \
+            ("/etc/mosquitto/conf.d/rcd.conf", "/var/log/mosquitto/mosquitto.log")
+        with open(conf, "w") as fh:
             fh.write(f"user root\nlistener 1883 {service_ip}\nallow_anonymous true\n"
-                     "log_dest file /var/log/mosquitto/mosquitto.log\nmax_keepalive 600\n")
+                     f"log_dest file {log}\nmax_keepalive 600\n")
         broker = "/usr/sbin/mosquitto"
         if os.environ.get("RCD_MQTT_CRIU_COMPAT") == "1":
             # Trial: dedicated lab executable inherits the container's unconfined profile.
             # The host's path-attached mosquitto profile blocks CRIU's transport socket.
             broker = "/usr/local/libexec/rcd-mosquitto"
             os.makedirs(os.path.dirname(broker), exist_ok=True)
-            shutil.copy2("/usr/sbin/mosquitto", broker)
-        cmds = [f"{broker} -c /etc/mosquitto/conf.d/rcd.conf"]
+            if not (os.path.exists(broker) and filecmp.cmp("/usr/sbin/mosquitto", broker, shallow=False)):
+                shutil.copy2("/usr/sbin/mosquitto", broker)  # a running second tree's broker cannot be overwritten
+        cmds = [f"{broker} -c {conf}"]
     with open(f"{SVC}/supervisor.sh", "w") as fh:
         fh.write("".join(f"{c} &\n" for c in cmds) + "wait\n")
     # no shared stdout file: bash reports the killed jobs after the dump, and CRIU refuses to restore a
@@ -160,7 +165,7 @@ def stop_services(root, out, proto=None):
     """The tree keeps its process group across the move (CRIU restores pgid/sid)."""
     subprocess.run(f"kill -TERM -{root} 2>/dev/null; sleep 1; kill -KILL -{root} 2>/dev/null; "
                    f"cp {SVC}/*.log {out}/ 2>/dev/null", shell=True)
-    if proto == "mqtt":
+    if proto == "mqtt" and not PER_TREE_MQTT:
         subprocess.run(f"cp /var/log/mosquitto/mosquitto.log {out}/mosquitto.log 2>/dev/null", shell=True)
 
 

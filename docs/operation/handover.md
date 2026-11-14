@@ -1,98 +1,41 @@
-# Bàn giao — 2026-11-13T19:53:17+07:00
+# Bàn giao — 2026-11-14 09:50 (full/ablation Exp1 mã hóa, dừng phiên tắt máy)
 
-## Phiên đã khóa theo yêu cầu user
+## Task hiện hành
 
-Không mở pilot/full mới. A preflight4 đã kết thúc; chỉ hoàn tất audit offline
-và tài liệu trước đóng phiên. Không có job đo đang chạy; controller/IDS/lab
-đã kiểm stopped/noOOM. Không tự resume từ notification cũ.
+User 2026-11-13/14: kiểm cải tiến/tiêu chí rồi full+ablation Exp1 mã hóa trả lời
+"chuyển attacker victim→honey mà attacker không phát hiện?". Quyết định: [decisions](../decisions.md)
+(hàng "Dọn đĩa…", "Full/ablation Exp1 mã hóa", "Tiếp Exp1 mã hóa sau A preflight").
+Nhánh full/noO/noD/noA; primary 20/cell, suite 5/cell; bỏ P; **bỏ pilot** (preflight đủ căn cứ).
+[Protocol](../../experiments/exp1_spe/full_protocol.json) (gồm `analysis_revision_20261114`, `launch_gate_revision_20261114`),
+[driver](../../experiments/exp1_spe/full_campaign.py), analyzer `experiments/exp1_spe/full_analysis.py`.
 
-Task gốc: Full Exp1 mã hóa sau B1, pilot F→D→A→P rồi chọn module bằng chứng.
-User đã chốt A theo **IP nguồn lab cố định**, kiểm cả old/new attacker/legit;
-nhắc giữ cấu hình hoàn toàn như baseline/Exp1. [Quyết định](../decisions.md),
-[suite A/protocol](../analysis/exp1-spe-a-isolation-20261113.md),
-[rà full/module](../analysis/exp1-spe-full-review-20261113.md).
-B1/120 giữ nguyên; suite ứng dụng riêng, không nhập trial vào N official.
+## Trạng thái lúc dừng
 
-## A preflight4 — workflow xong, gate chưa đạt
+- Không job nào chạy; container rcd-* đã stop.
+- Preflight 56/56 đạt — [findings](../findings.md) (mục "Preflight full/ablation"),
+  [report](../../results/trial/exp1_spe/full_preflight_kernel43_3600_20261114/analysis/REPORT.md).
+- Campaign `results/official/exp1_spe/full_ablation_kernel43_3600_20261114/` **dừng 09:22 ENOSPC**:
+  block 1–3 hoàn tất (222 lượt, `checkpoint.json`), block 4 dở → loại nguyên block. [Incident](incidents.md).
+- Đĩa root: trống 48 GB sau khi xóa `results/trial/exp1_tls` (SHA khớp backup 30/10).
+  Nối tiếp cần ~88 GB (472 lượt b4–20, ~0,19 GB/lượt) + biên → **cần ≥95 GB trống**.
+- Source hiện hành = source đã hash trong campaign (`<root>/source/`); **không sửa** `lab/`, `experiments/exp1*`,
+  `rcd/netexp`, `controller/` trước khi nối tiếp (continuation phải cùng source).
+- Thay đổi chưa commit (user chưa yêu cầu).
 
-Job `rcd-exp1-spe-a-isolation-preflight4-20261113` succeeded19:43:32/exit0/marker.
-State `/home/odixe/.codex/long-jobs/jobs/rcd-exp1-spe-a-isolation-preflight4-20261113/state.json`.
-[Raw/report/audit](../../results/trial/exp1_spe/a_isolation_preflight_kernel43_3600_20261113/AUDITED_REPORT.md),
-[log](../../results/trial/exp1_spe/a_isolation_preflight_kernel43_3600_20261113/pipeline.log).
+## Việc tiếp — thứ tự
 
-4freshtrial/N1, A/noA×redirect/control, SSH-in-TLS bốnrole. 2048attempts=
-terminal, missing/duplicate/corrupt/state/endpoint mismatch0 theo replay;
-publicRST0/oneSYN mỗi role. A old/new attacker→honey, old/new legit→victim;
-noA chuyển legit sang honey (old159/new41 postcut receipts). Từng role check
-đạt nhưng global `relay_no_errors` FAIL ở cả4lượt: mỗi relay log có4connection
-và4ConnectionResetError104. Chưa quy lỗi cho socket/direction/phase vì errorrow
-không có identity; không mặc định harmless hoặc bỏ gate sau kết quả.
+1. Giải phóng thêm ≥47 GB (xong khi `df -h /` báo Avail ≥95G). Cách: backup raw trial chưa backup
+   (vd `results/trial/exp1_spe/*` ~33 GB, `results/trial/exp1/*`) lên Release private rồi xóa local sau khi kiểm SHA,
+   hoặc user chuyển dữ liệu ngoài dự án. Không xóa raw chưa có bản sao kiểm SHA.
+2. Sau reboot: 5 lệnh setup tại [runbook](../runbook.md) rồi agent kiểm readback.
+3. Nối tiếp: root mới, cùng protocol/source:
+   `OUT=results/official/exp1_spe/full_ablation_resume4_kernel43_3600_<ngày>; mkdir -p $OUT && systemd-inhibit --what=sleep:idle --why="RCD Exp1 SPE full campaign" python -B -u -m experiments.exp1_spe.full_campaign --phase campaign --start-block 4 --out $OUT > $OUT/pipeline.log 2>&1`
+   (~22 giờ; xong khi log có `EXP1_SPE_FULL_CAMPAIGN_COMPLETE`).
+4. Phân tích: `python -m experiments.exp1_spe.full_analysis --roots <root_b1-3> <root_resume4> --out <root_resume4>/analysis`.
+5. Audit/report: full vs ablation paired theo block; full vs B1/120 mô tả. Ghi results.md, registry, findings.
 
-Performance A: attackerold/new qua budgets; legitold ΔRTT+4,3819ms vượt3;
-legitnew ΔRTT−25,4260ms/ΔTh−16,8175%, trượt absoluteRTT/throughput. noA cũng
-có failures; giữ đủ, không tune/window/budget/retry tới pass. A chưa chọn full.
-N1/source-IP/SSHfixture không chứng minh accountidentity/H2/MQTT/fullbusinessstate.
+## Việc tay
 
-Audit đầu vướng tuple/list ở JSONwireidentity; sửa **auditor** normalize JSON,
-replay storedapplications4/4 khớp. Không sửa raw/source đo hoặc verdictfrozen.
-Audit cuối1497checks/276artifactSHA/150sourceSHA/16roleledgers/2networkpairsPASS.
-Chi tiết checksum/guard/numeric audit ở report; auditPASS chỉ xác nhận
-bằng chứng/estimator, không biến functional/candidate failures thành PASS.
-
-## Việc tiếp — thứ tự và completion criteria
-
-1. Khi user yêu cầu tiếp, đọc report A/reviewaudit, decisions và suite A. Không
-   mở pilot8 chỉ vì job succeeded; hiện preflight còn functional/performancefail.
-2. Feedback loop offline trên frozen relaylog + PCAP + rolecompletion: xác nhận
-   lỗi104 nằm socket nào, chiều nào, trước/sau completion/close. Có3 giả thuyết
-   cần kiểm: clientTLS close; backendTLS close; relay half-close handling. Raw
-   errorrow thiếuidentity có thể không đủ attribution; ghi giới hạn, không suy.
-   Nếu cần sửa/instrument relay, giữ snapshot cũ; test peer thật tái hiện rồi
-   protocol/root mới theo thay đổi prospective, không overwrite/retrytoPASS.
-3. Performance: replay giữ fixed20s theo role/owncontrol; kiểm packetallocation,
-   shared-link old/newfairness, TS-echo mixture và app completiontail. A/noA đều
-   failures nên chưa quy riêng A; không đổi estimator/window/budget hồi tố.
-4. Chỉ sau review quyết định thiết kế/gate hiện hành: fresh pilot A8/N2 bằng
-   protocol đã khóa hoặc protocol mới nêu rõ thay đổi. Đủ positivecontrol noA,
-   endpoint/backendproof, oldreceipt-before-alert/newSYN-after-cut, nonces/
-   counters/PID/ledger, fullresourceguards. Không import preflight thành pilot.
-5. P sau A: chưa implement CRIUpre-dump. Khóa cùng appgap/phase/overhead scope;
-   không đồng nhất agentwall/dump+restore/completiongap với downtime thuần,
-   không dùng P4VMExp2 làm bằng chứng PExp1.
-6. Chọn module theo bằng chứng, khóa full/ablation N/cases/owncontrols rồi mới
-   launch. F+O primary/H2 và D-H2 là ứng viên; D-SSH chưa qua absoluteRTT;
-   MQTTwitness là metric, không deliverygain/honey substitution riêng F.
-   Full so B1 khác campaign, không pairedcausalCI; ablation cần freshfullreference.
-
-## Môi trường / validation / việc tay
-
-Boot `b4af6dce-717d-4114-aefa-f69ec9af6a14`, kernel7.0.0-43-generic.
-Đầu phiên Dockerinactive/cap4,5GHz/không còn runtime locks; user chạy setup5lệnh.
-[Preparation](exp1-spe-a-20261113/preparation/receipt.json),
-[launch readback/imagesPASS](exp1-spe-a-20261113/launch_preflight/receipt.json).
-A giữ CPU2–7cap3,6GHz/rootexclusive/controllerCPU2-2GiB/lab4–7-6GiB/
-IDS4–7-1GiB/parent9GiB-swap0/IRQ/backgroundbudget/AC-Performance/images/
-WARNING30/rule100-60s. Không đổi governor/C-state/NTP/daemon hoặc job khác.
-Host orchestration8–15; job qua systemd-inhibit. Không tăng resources cho A.
-
-Full390testsPASS/6,09s sau yêu cầu GitHubsync; targetA12PASS trước đo;
-gitdiffcheckPASS, rawreplayPASS sau helpernormalize. Frozen source đo giữ
-nguyên; không rebuild images. [Session-close policyPASS](exp1-spe-a-20261113/session_close/receipt.json).
-
-**Không còn việc tay ngay.** Sau reboot chạy setup5lệnh tại [runbook](../runbook.md),
-kiểm actualpolicy/CPU-RAM-IRQ/partition/budget/images trước traffic mới. Không
-restore snapshot boot cũ; không dùng Docker vượt quyềnroot. Policy cần sudo
-thì báo user, không nới guard. User đã yêu cầu push GitHub sau khóa phiên;
-source`c9a7d9301`/evidence`3cc6b532b`/docs`7021b8636` đã push, payloadHEAD=remote main verified.
-[GitHub checkpoint/receipt](github-sync-20261113-evening/README.md) ghi scope;
-chỉ archive và hai nestedMemGuardcheckout còn untracked có chủ đích, credentials/
-ignoredraw không thêmGit. Checkpoint cuối chỉ version receipt/docs, không source đo/raw.
-
-## Các stage trước — không chạy lại
-
-Plaintext baseline280/full280/ablation840 và B1 mã hóa120 đã audit;
-[kết quả](../results.md)/[registry](../../results/classification.json) là nguồn N.
-F+O24 screening6/6; D-H2gate2/2; SSH12 functional6/6 nhưng Dcandidate0/2;
-MQTT8 nhận đủ69600message/candidate4/4, B1/F đều đủ. Chi tiết ở
-[findings](../findings.md), [suite chung](../analysis/exp1-spe-application-suite-20261113.md).
-Tất cả pilottrial/N1–2, không official; Exp2–4 cũ không tự resume.
+- Quyết định nguồn giải phóng ~47 GB (bước 1): cho agent backup+xóa trial nào, hoặc tự chuyển dữ liệu ngoài dự án.
+- Sau khi bật máy: chạy 5 lệnh setup [runbook](../runbook.md), báo agent.
+- Lúc đo: cắm sạc, không chạy GPU/tải nặng.

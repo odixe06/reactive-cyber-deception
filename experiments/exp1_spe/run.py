@@ -31,7 +31,8 @@ def pin_orchestration() -> None:
 
 def run_one(proto: str, rep: int, seconds: int, out_root: Path, config: str = "experiments/exp1_spe/baseline/controller.yaml",
             script: str = "exp1_tls.py", h2_streams: int = 1, duplex_rate: bool = False,
-            mqtt_compat: bool = False, fq_pacing: bool = False, h2_max_requests: int = 0, honey_blob: bool = False) -> Path:
+            mqtt_compat: bool = False, fq_pacing: bool = False, h2_max_requests: int = 0, honey_blob: bool = False,
+            a_mode: str = "") -> Path:
     run = out_root.resolve() / f"{proto}_r{rep}"
     if not fresh_run_dir(run):
         return run
@@ -45,7 +46,7 @@ def run_one(proto: str, rep: int, seconds: int, out_root: Path, config: str = "e
     mon.start()
     r = sh(f"docker exec -e RCD_H2_STREAMS={h2_streams} -e RCD_DUPLEX_RATE={int(duplex_rate)} "
            f"-e RCD_MQTT_CRIU_COMPAT={int(mqtt_compat)} "
-           f"-e RCD_FRONT_FQ={int(fq_pacing)} -e RCD_H2_MAX_REQUESTS={h2_max_requests or ''} -e RCD_HONEY_BLOB={int(honey_blob)} "
+           f"-e RCD_FRONT_FQ={int(fq_pacing)} -e RCD_H2_MAX_REQUESTS={h2_max_requests or ''} -e RCD_HONEY_BLOB={int(honey_blob)} -e RCD_A_MODE={a_mode} "
            f"rcd-lab python3 /work/lab/{script} --proto {proto} --seconds {seconds} "
            f"--out /work/{run.relative_to(ROOT)}", env, check=False, timeout=1200)
     mon.stop.set()
@@ -73,6 +74,7 @@ def main() -> None:
     ap.add_argument("--fq-pacing", action="store_true", help="trial: fq maxrate on stable frontend public egress")
     ap.add_argument("--h2-max-requests", type=int, default=0, help="nginx http2_max_requests; 0 keeps nginx default")
     ap.add_argument("--honey-blob", action="store_true", help="pilot D: honey serves its own blob.bin (exp1_spe_content.py)")
+    ap.add_argument("--a-mode", choices=["", "a", "noa"], default="", help="trial A: source-IP trees; a moves attacker only, noa both")
     a = ap.parse_args()
     if not 1 <= a.start_rep <= a.reps:
         ap.error("require 1 <= --start-rep <= --reps")
@@ -80,7 +82,7 @@ def main() -> None:
     for rep in range(a.start_rep, a.reps + 1):
         for proto in a.protos:
             run_one(proto, rep, a.seconds, a.out, a.config, a.script, a.h2_streams, a.duplex_rate,
-                    a.mqtt_criu_compat, a.fq_pacing, a.h2_max_requests, a.honey_blob)
+                    a.mqtt_criu_compat, a.fq_pacing, a.h2_max_requests, a.honey_blob, a.a_mode)
 
 
 if __name__ == "__main__":

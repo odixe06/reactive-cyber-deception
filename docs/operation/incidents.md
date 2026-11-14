@@ -1,5 +1,22 @@
 # Sự cố vận hành
 
+## 2026-11-14 09:22 — campaign full/ablation dừng vì đĩa root đầy (ENOSPC)
+
+Campaign `results/official/exp1_spe/full_ablation_kernel43_3600_20261114` (start 03:10) dừng tại lượt 223
+(b4 content_h2/noO/redirect): `OSError 28` khi ghi runner.log; `failure.json` rỗng (không ghi được). Block 1–3
+hoàn tất (222 lượt, checkpoint); block 4 dở → loại nguyên block. Driver không có guard dung lượng; ~0,19 GB/lượt
+(41,5 GB/222) và không ước tính đĩa trước launch (lỗi agent). Container còn chạy sau crash → agent `docker stop`.
+User chốt xóa local thứ không cần: `results/trial/exp1_tls` (48 GB, trial 26–30/10) đã đối chiếu SHA256 6.699/6.699 file
+với manifest backup `backup-2026-10-30-v2` (VERIFIED) rồi xóa local. Nối tiếp cần ~88 GB (472 lượt b4–20) + biên → chưa đủ.
+
+## 2026-11-13 23:40 — agent chạy phân tích PCAP trong lúc A pilot8 đo
+
+Khi A pilot8 đang ở lượt1 (f_a/redirect/ssh_r1), agent chạy phân tích tcpdump offline
+~1 phút trên PCAP cũ (`nice19`, taskset CPU8–15, trong host partition). Vi phạm quyết định
+"campaign đo mạng chạy một mình". Guards runtime/policy của campaign vẫn kiểm trước/sau
+lượt; không có bằng chứng ảnh hưởng nhưng không loại trừ. Ghi trong report A8; lượt1
+đánh dấu có tải phân tích đồng thời, không lọc theo outcome. Từ đó không chạy phân tích khi đo.
+
 ## 2026-11-13 09:55 — cap drift trước pilot F, phục hồi trước traffic
 
 Read-only thấy CPU2–7maximum4500000 thay3600000kHz; toàn fieldhostpolicy

@@ -2,9 +2,11 @@
 """A source-IP pilot: independent service trees within unchanged Exp1 container allocation."""
 import argparse
 import ctypes
+import hashlib
 import json
 import os
 from pathlib import Path
+import random
 import signal
 import socket
 import subprocess
@@ -98,6 +100,13 @@ def main():
             raise RuntimeError('Switch not connected')
         endpoints = {name: {'netns': os.readlink(f'/proc/{host.pid}/ns/net'), 'host_pid': host.pid}
                      for name, host in backends.items()}
+        real_blob, honey_sha = Path(f'{direct.KEYS}/blob.bin'), None
+        if os.environ.get('RCD_HONEY_BLOB') == '1':  # D: honey mount namespaces read a same-size honey blob by the same path
+            honey_blob = Path('/dev/shm/rcd-a-honey-blob.bin')
+            honey_blob.write_bytes(random.Random(20261106).randbytes(real_blob.stat().st_size))
+            honey_sha = hashlib.sha256(honey_blob.read_bytes()).hexdigest()
+            for name in ('h2', 'hlegit'):
+                subprocess.run(['nsenter', '-t', str(backends[name].pid), '-m', 'mount', '--bind', str(honey_blob), str(real_blob)], check=True)
         for role, name, ip in [('attacker', 'h1', '172.16.0.1'), ('legit', 'vlegit', '172.16.0.2')]:
             direct.SVC = f'{original_svc}-a-{role}'
             roots[role] = direct.start_services(backends[name], 'ssh', ip)
@@ -176,7 +185,7 @@ def main():
         (out / 'meta.json').write_text(json.dumps({'proto': 'ssh', 'seconds': args.seconds, 'branch': branch,
             't_start': cut['start'], 't_end': time.time(), 'client_exit': {role: child.returncode for role, child in clients.items()},
             'method': 'source_ip_owned_stable_frontend_criu', 'control_offset': control_offset,
-            'real_sha256': __import__('hashlib').sha256(Path(f'{direct.KEYS}/blob.bin').read_bytes()).hexdigest()}, indent=2))
+            'real_sha256': hashlib.sha256(real_blob.read_bytes()).hexdigest(), 'honey_sha256': honey_sha}, indent=2))
     finally:
         direct.SVC = original_svc
         for child in clients.values():

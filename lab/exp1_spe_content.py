@@ -15,6 +15,7 @@ from exp1_tls import KEYS, start_services
 HONEY_BLOB = "/dev/shm/rcd-honey-blob.bin"
 REAL_BLOB = f"{KEYS}/blob.bin"
 OVERLAY = os.environ.get("RCD_HONEY_BLOB") == "1"
+HONEY_OF = {"h1": "h2", "vlegit": "hlegit"}  # victim host -> honey host receiving that tree (vlegit: trial A)
 
 
 def sha256(path):
@@ -26,7 +27,7 @@ def start_with_overlay(h, proto, service_ip="10.0.0.1"):
     if OVERLAY:
         with open(HONEY_BLOB, "wb") as fh:
             fh.write(random.Random(20261106).randbytes(os.path.getsize(REAL_BLOB)))
-        honey = subprocess.check_output(["pgrep", "-f", "mininet:h2"], text=True).split()[0]
+        honey = subprocess.check_output(["pgrep", "-f", f"mininet:{HONEY_OF[h.name]}$"], text=True).split()[0]
         subprocess.run(["nsenter", "-t", honey, "-m", "mount", "--bind", HONEY_BLOB, REAL_BLOB], check=True)
     return start_services(h, proto, service_ip)
 

@@ -24,3 +24,7 @@ phân loại; không import historicalcohort vào N mới.
 Baseline kernel43 hoàn tất;chi tiết280 trongreportcontinuation; [trạng thái](../../docs/operation/handover.md),
 [kết quả](../../docs/results.md), [resetreceipt](../../docs/operation/baseline-reset-20261107/README.md).
 Rawtrial khác và những cohortcũ dưới prefixofficial giữnguyên,khôngpromote.
+
+- `exp1_spe/full_ablation_kernel43_3600_20261114/`: full/noO/noD/noA ([protocol](../../experiments/exp1_spe/full_protocol.json)),
+  **dừng giữa chừng 2026-11-14 09:22 (ENOSPC)**; block 1–3 hoàn tất (222 lượt), block 4 dở loại nguyên. Nối tiếp = root mới
+  `--start-block 4`. Chưa audit, chưa có kết quả.

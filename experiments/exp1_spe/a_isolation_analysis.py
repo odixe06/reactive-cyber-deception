@@ -48,9 +48,12 @@ def public_flow(path, ip_text, source_port):
                             int(tcp.flags), tsval, tsecr, round(timestamp * resolution)))
     frame = pd.DataFrame(packets, columns=['t', 'c2s', 'cport', 'seq', 'len', 'flags', 'tsval', 'tsecr', 't_ticks'])
     frame.attrs['timestamp_resolution'] = resolution
+    client_fin = next((p[0] for p in packets if p[1] and p[5] & dpkt.tcp.TH_FIN), None)
+    rst = [p[0] for p in packets if p[5] & 4]
     return frame, {'identity': sorted(identities), 'distinct_client_syns': len(syns),
                    'first_syn': next((p[0] for p in packets if p[1] and p[5] & 2 and not p[5] & 16), None),
-                   'rst': sum(bool(p[5] & 4) for p in packets)}
+                   'rst': len(rst), 'client_fin': client_fin,
+                   'rst_before_client_fin': sum(client_fin is None or t < client_fin for t in rst)}
 
 
 def private_payload(path, connection, after):
@@ -80,6 +83,33 @@ def trigger(run):
     return {'t': float(event['t']), 'ordinal': hits[0] if hits else None}
 
 
+def expected_body(row, meta, endpoints):
+    """D on (honey_sha256 set): a response produced in a honey namespace must carry honey bytes, a victim one real bytes."""
+    honey = {endpoints[name]['netns'] for name in ('h2', 'hlegit')}
+    return meta['honey_sha256'] if meta.get('honey_sha256') and row['endpoint'] in honey else meta['real_sha256']
+
+
+def relay_gate(relay, roles):
+    """Prospective gate (2026-11-13): relay errors allowed only as teardown, after that role's client EOF and last reply."""
+    connections = [value for value in relay if 'private_peer' in value]
+    by_peer = {tuple(value['public_peer']): role for role, port in PROTOCOL['roles'].items()
+               for value in connections if value['public_peer'][1] == port}
+    errors = [value for value in relay if 'error' in value]
+    known = [value for value in errors if value.get('public_peer') and tuple(value['public_peer']) in by_peer
+             and value.get('socket') in ('client', 'backend') and value.get('op') in ('recv', 'send', 'shutdown')]
+
+    def teardown(value):
+        role = by_peer[tuple(value['public_peer'])]
+        eof, done = value.get('client_eof_t'), roles[role]['last_done']
+        return eof is not None and done is not None and value['t'] >= eof >= done
+    for role in roles:
+        roles[role]['relay_teardown_errors'] = sum(by_peer.get(tuple(value['public_peer'])) == role for value in known if teardown(value))
+    return {'relay_four_connections': len(connections) == 4 and len(by_peer) == 4 and len(relay) == len(connections) + len(errors)
+                + sum('eof' in value for value in relay),
+            'relay_errors_identified': len(known) == len(errors),
+            'relay_no_error_before_teardown': all(teardown(value) for value in known)}
+
+
 def application(run):
     meta = json.loads((run / 'meta.json').read_text())
     endpoints = json.loads((run / 'endpoints.json').read_text())
@@ -99,7 +129,7 @@ def application(run):
         missing, unexpected = sum((counts - returned).values()), sum((returned - counts).values())
         requested = {row['stream']: row for row in request}
         valid = [row for row in terminal if row['status'] == 'ok' and int(row['size']) == PROTOCOL['body_size']
-                 and row['sha256'] == meta['real_sha256'] and row['stream'] in requested
+                 and row['sha256'] == expected_body(row, meta, endpoints) and row['stream'] in requested
                  and row['nonce'] == requested[row['stream']]['nonce'] and row['server_counter'] == row['stream']
                  and row['t_request'] == requested[row['stream']]['t_request']]
         victim = 'h1' if role.startswith('attacker') else 'vlegit'
@@ -117,7 +147,7 @@ def application(run):
                        'body_nonce_counter_valid': bool(terminal) and len(valid) == len(terminal),
                        'one_nonce': len({row['nonce'] for row in request}) == 1,
                        'client_exit_zero': meta['client_exit'].get(role) == 0,
-                       'one_public_syn_no_rst': wire['distinct_client_syns'] == 1 and wire['rst'] == 0,
+                       'one_public_syn_no_rst': wire['distinct_client_syns'] == 1 and wire.get('rst_before_client_fin', wire['rst']) == 0,
                        'one_relay_identity': len(matches) == 1,
                        'postcut_endpoint_correct': bool(after) and endpoint_wrong == 0,
                        'backend_payload_at_expected_endpoint': backend.get(expected) is not None and backend[expected] > 0,
@@ -133,16 +163,18 @@ def application(run):
         else:
             role_checks['new_syn_after_gate_and_cut'] = cut is not None and gate is not None and wire['first_syn'] is not None and wire['first_syn'] >= gate >= cut
         checks[role] = role_checks
-        roles[role] = {'attempts': len(request), 'terminal': len(terminal), 'missing': missing, 'unexpected': unexpected,
+        roles[role] = {'last_done': max((float(row['t_done']) for row in terminal), default=None),
+                       'attempts': len(request), 'terminal': len(terminal), 'missing': missing, 'unexpected': unexpected,
                        'invalid': len(terminal) - len(valid), 'after': len(after), 'wrong_endpoint_after': endpoint_wrong,
                        'expected_endpoint': expected, 'wire': wire, 'backend_payload_after': backend,
+                       'honey_body_after': sum(bool(meta.get('honey_sha256')) and row['sha256'] == meta['honey_sha256'] for row in after),
                        'legit_diverted': sum(row['endpoint'] == endpoints[honey]['netns'] for row in after) if role.startswith('legit') else 0}
     migrations = [json.loads(line) for line in (run / 'migrate.json').read_text().splitlines()] if (run / 'migrate.json').is_file() else []
     global_checks = {'cut_or_control_offset': cut is not None, 'old_receipts_released': release is not None,
                      'actual_alert_packet100': alert['ordinal'] == 100,
                      'migration_success_or_control': not migrations if is_control else bool(migrations) and all(value['ok'] for value in migrations),
                      'new_clients_released': gate is not None,
-                     'relay_no_errors': len(relay) == 4 and all('private_peer' in value for value in relay)}
+                     **relay_gate(relay, roles)}
     isolation_pass = (all(all(value.values()) for value in checks.values()) and all(global_checks.values()) and
                       all(roles[role]['legit_diverted'] == 0 for role in roles if role.startswith('legit')))
     return {'cut': cut, 'start': start, 'trigger': alert, 'roles': roles, 'checks': checks, 'global_checks': global_checks,

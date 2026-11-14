@@ -18,6 +18,7 @@ import threading
 import time
 
 sys.path.insert(0, os.path.dirname(__file__))
+import exp1_tls
 from exp1 import OFFLOADS, add_ids_port, no_offload, wait_connected
 from exp1_tls import RATE, migrate, prepare_keys, serve_agent, shape_return_link, start_services, stop_services, workload
 from mininet.link import Link, TCIntf
@@ -31,6 +32,15 @@ PORT = {"ssh": 4433, "h2": 8443, "mqtt": 1883}
 def private_path(port):
     # Atomic bundle replacement: exactly one private backend receives frontend packets.
     flows = f"in_port=3,actions=output:{port}\nin_port={port},actions=output:3\n"
+    subprocess.run(["ovs-ofctl", "-O", "OpenFlow13", "--bundle", "replace-flows", "s2", "-"],
+                   input=flows, text=True, check=True)
+
+
+def private_paths(attack_port, legit_port):
+    """Trial A: one atomic bundle, private destination IP selects the attacker or legitimate backend port."""
+    flows = (f"in_port=3,ip,nw_dst=172.16.0.1,actions=output:{attack_port}\n"
+             f"in_port=3,ip,nw_dst=172.16.0.2,actions=output:{legit_port}\n"
+             f"in_port={attack_port},actions=output:3\nin_port={legit_port},actions=output:3\n")
     subprocess.run(["ovs-ofctl", "-O", "OpenFlow13", "--bundle", "replace-flows", "s2", "-"],
                    input=flows, text=True, check=True)
 
@@ -90,6 +100,11 @@ def main():
         os.environ.update(RCD_DUPLEX_RATE="0", RCD_FRONT_FQ="1")
     if args.cake_source_only:
         os.environ.update(RCD_DUPLEX_RATE="0", RCD_FRONT_FQ="0")
+    a_mode = os.environ.get("RCD_A_MODE", "")
+    if a_mode not in ("", "a", "noa"):
+        ap.error("RCD_A_MODE must be empty, a or noa")
+    if a_mode and args.stealth_monitor is not None:
+        ap.error("RCD_A_MODE does not support the single-tree stealth monitor rollback")
     os.makedirs(args.out, exist_ok=True)
     ctypes.CDLL("libc.so.6", use_errno=True).prctl(36, 1)
     setLogLevel("warning")
@@ -103,19 +118,30 @@ def main():
     victim = net.addHost("h1", ip="172.16.0.1/24", mac="02:00:00:00:00:01")
     honey = net.addHost("h2", ip="172.16.0.1/24", mac="02:00:00:00:00:01")
     attacker = net.addHost("a1", ip="10.0.0.3/24", mac="00:00:00:00:00:03")
+    legit = vlegit = hlegit = None
+    if a_mode:  # trial A: legitimate source IP owns a separate service tree and private backend IP
+        legit = net.addHost("l1", ip="10.0.0.5/24", mac="00:00:00:00:00:05")
+        vlegit = net.addHost("vlegit", ip="172.16.0.2/24", mac="02:00:00:00:00:02")
+        hlegit = net.addHost("hlegit", ip="172.16.0.2/24", mac="02:00:00:00:00:02")
+    extra = [host for host in (legit, vlegit, hlegit) if host]
     net.addLink(front, s1, port2=1)
     net.addLink(attacker, s1, port2=3, cls=Link, cls2=TCIntf, params2={"delay": args.delay, "bw": None})
     net.addLink(victim, s2, port2=1)
     net.addLink(honey, s2, port2=2)
     net.addLink(front, s2, port2=3, intfName1="front-private", addr1="02:00:00:00:00:03",
                 params1={"ip": "172.16.0.3/24"})
+    if a_mode:
+        net.addLink(legit, s1, port2=5, cls=Link, cls2=TCIntf, params2={"delay": args.delay, "bw": None})
+        net.addLink(vlegit, s2, port2=5)
+        net.addLink(hlegit, s2, port2=6)
     net.build()
-    root = agent = relay = None
+    root = agent = relay = legit_root = None
+    base_svc = exp1_tls.SVC
     try:
         net.start()
         add_ids_port()
         congestion = {}
-        for host in (front, victim, honey, attacker):
+        for host in (front, victim, honey, attacker, *extra):
             before = host.cmd("sysctl -n net.ipv4.tcp_congestion_control").strip()
             use_bbr = args.bbr or (args.bbr_public_only and host in (front, attacker))
             if use_bbr:
@@ -129,21 +155,31 @@ def main():
         with open(f"{args.out}/congestion_control.json", "w") as fh:
             json.dump(congestion, fh, indent=2)
         if args.pin_cpu is not None:
-            for host in (front, victim, honey, attacker):
+            for host in (front, victim, honey, attacker, *extra):
                 os.sched_setaffinity(host.pid, {args.pin_cpu})
-        for host in (front, victim, honey, attacker):
+        for host in (front, victim, honey, attacker, *extra):
             for intf in host.intfNames():
                 no_offload(host, intf)
-        for sw, ports in (("s1", (1, 3)), ("s2", (1, 2, 3))):
+        for sw, ports in (("s1", (1, 3, 5) if a_mode else (1, 3)), ("s2", (1, 2, 3, 5, 6) if a_mode else (1, 2, 3))):
             for port in ports:
                 subprocess.run(f"ethtool -K {sw}-eth{port} {OFFLOADS} >/dev/null 2>&1", shell=True)
         front.cmd("ip addr replace 172.16.0.3/24 dev front-private; "
                   "ip neigh replace 172.16.0.1 lladdr 02:00:00:00:00:01 nud permanent dev front-private")
-        for host in (victim, honey):
+        if a_mode:
+            front.cmd("ip neigh replace 172.16.0.2 lladdr 02:00:00:00:00:02 nud permanent dev front-private")
+        for host in (victim, honey, *extra[1:]):
             host.cmd(f"ip neigh replace 172.16.0.3 lladdr 02:00:00:00:00:03 nud permanent dev {host.name}-eth0")
-        private_path(1)
+        if a_mode:
+            private_paths(1, 5)
+        else:
+            private_path(1)
         attacker.cmd(f"tc qdisc replace dev a1-eth0 root tbf rate {RATE[args.proto]} burst 64kb latency 400ms")
         shape_return_link(args.proto, args.delay)
+        if a_mode:  # same shaping as the attacker link
+            legit.cmd(f"tc qdisc replace dev l1-eth0 root tbf rate {RATE[args.proto]} burst 64kb latency 400ms")
+            if os.environ.get("RCD_DUPLEX_RATE") == "1":
+                subprocess.run(f"tc qdisc replace dev s1-eth5 root handle 1: tbf rate {RATE[args.proto]} burst 64kb latency 400ms && "
+                               f"tc qdisc add dev s1-eth5 parent 1:1 handle 10: netem delay {args.delay}", shell=True, check=True)
         if args.packet_return:
             # TBF asks its child for packets whose netem delay has expired, then
             # gates their departure with a bucket holding about one full frame.
@@ -192,11 +228,23 @@ def main():
                     fh.write(intf + "\n" + host.cmd(f"ethtool -k {intf}"))
         if not wait_connected():
             sys.exit("switch did not connect to controller")
+        if a_mode:
+            exp1_tls.PER_TREE_MQTT = True
+            exp1_tls.SVC = f"{base_svc}-a-legit"
+            legit_root = start_services(vlegit, args.proto, service_ip="172.16.0.2")
+            exp1_tls.SVC = f"{base_svc}-a-attacker"
         root = start_services(victim, args.proto, service_ip="172.16.0.1")
-        relay = front.popen(["socat", f"TCP4-LISTEN:{PORT[args.proto]},bind=10.0.0.1,reuseaddr,fork,nodelay",
-                             f"TCP4:172.16.0.1:{PORT[args.proto]},nodelay"],
-                            stdout=open(f"{args.out}/relay.log", "w"), stderr=subprocess.STDOUT,
-                            start_new_session=True)
+        if a_mode:
+            with open(f"{args.out}/service_trees_before.json", "w") as fh:
+                json.dump({"attacker": exp1_tls.tree(root), "legit": exp1_tls.tree(legit_root)}, fh)
+            relay = front.popen(["python3", "/work/experiments/exp1_spe/a_isolation_relay.py", "--out", f"{args.out}/relay.jsonl",
+                                 "--port", str(PORT[args.proto])],
+                                stdout=open(f"{args.out}/relay.log", "w"), stderr=subprocess.STDOUT, start_new_session=True)
+        else:
+            relay = front.popen(["socat", f"TCP4-LISTEN:{PORT[args.proto]},bind=10.0.0.1,reuseaddr,fork,nodelay",
+                                 f"TCP4:172.16.0.1:{PORT[args.proto]},nodelay"],
+                                stdout=open(f"{args.out}/relay.log", "w"), stderr=subprocess.STDOUT,
+                                start_new_session=True)
 
         handover = {}
 
@@ -204,8 +252,19 @@ def main():
             started = time.monotonic()
             handover["alert"] = time.time_ns()
             info = migrate(victim, honey, root, args.out)
+            legit_info = None
+            if info["ok"] and a_mode == "noa":  # ablation: whole service moves, legitimate tree too
+                os.makedirs(f"{args.out}/transfer_legit", exist_ok=True)
+                legit_info = migrate(vlegit, hlegit, legit_root, f"{args.out}/transfer_legit")
+            info["attacker_ok"] = info["ok"]
+            info["ok"] = info["ok"] and (legit_info is None or legit_info["ok"])
+            if a_mode:
+                info.update(a_mode=a_mode, legit_transfer=legit_info)
             if info["ok"]:
-                private_path(2)
+                if a_mode:
+                    private_paths(2, 6 if a_mode == "noa" else 5)
+                else:
+                    private_path(2)
                 if args.inject_jitter_us:
                     honey.cmd(f"tc qdisc replace dev h2-eth0 root netem delay {args.inject_jitter_us:g}us {args.inject_jitter_us:g}us")
                 handover["done"] = time.time_ns()
@@ -262,8 +321,10 @@ def main():
         attacker.cmd(f"tcpdump -i a1-eth0 -s 96 -U -w {args.out}/a1.pcap 'host 10.0.0.1 and tcp' >{capture_log} 2>&1 &")
         if args.packet_diagnostics:
             front.cmd(f"tcpdump -i front-eth0 -s 96 -U -w {args.out}/front.pcap 'tcp port {PORT[args.proto]}' >{args.out}/front_capture.log 2>&1 &")
-        for host in (victim, honey):
+        for host in (victim, honey, *extra[1:]):
             host.cmd(f"tcpdump -i {host.name}-eth0 -s 96 -U -w {args.out}/{host.name}.pcap 'tcp port {PORT[args.proto]}' >/dev/null 2>&1 &")
+        if a_mode:
+            legit.cmd(f"tcpdump -i l1-eth0 -s 96 -U -w {args.out}/l1.pcap 'host 10.0.0.1 and tcp' >/dev/null 2>&1 &")
         time.sleep(1)
         t0 = time.time()
         client = workload(attacker, args.proto, args.out, args.seconds)
@@ -278,7 +339,7 @@ def main():
         attacker.cmd("pkill -INT tcpdump; kill $(cat /tmp/a1_stunnel.pid 2>/dev/null) 2>/dev/null")
         if args.packet_diagnostics:
             front.cmd("pkill -INT tcpdump")
-        for host in (victim, honey):
+        for host in (victim, honey, *extra):
             host.cmd("pkill -INT tcpdump")
         time.sleep(1)
         with open(f"{args.out}/meta.json", "w") as fh:
@@ -301,7 +362,9 @@ def main():
                        "return_headroom": args.return_headroom,
                        "h2_fq_mbps": args.h2_fq_mbps if args.proto == "h2" and args.fq_source_only else None,
                        "client_exit": client.returncode, "method": "stable_tcp_proxy_criu",
+                       "a_mode": a_mode or None,
                        "outside_paper": ["permanent TCP relay", "private switch", "CRIU backend transfer"]
+                           + (["source-IP relay with per-identity service trees and private backend IPs"] if a_mode else [])
                            + (["frontend gso_max_segs=1"] if args.single_segment else [])
                            + ([f"receiver TBF {args.h2_fq_mbps*(1+args.return_headroom):g}mbit burst1540 before delayed child dequeue"] if args.packet_return else [])
                            + ([f"H2 frontend fq workload calibration {args.h2_fq_mbps:g}mbit"] if args.h2_fq_mbps != 52. else [])
@@ -319,6 +382,11 @@ def main():
                 pass
         if root:
             stop_services(root, args.out, args.proto)
+        if legit_root:
+            exp1_tls.SVC = f"{base_svc}-a-legit"
+            os.makedirs(f"{args.out}/legit_tree", exist_ok=True)
+            stop_services(legit_root, f"{args.out}/legit_tree", args.proto)
+        exp1_tls.SVC = base_svc
         if agent:
             agent.shutdown()
         net.stop()

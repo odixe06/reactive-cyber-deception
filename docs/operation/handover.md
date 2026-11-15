@@ -1,31 +1,22 @@
-# Bàn giao — 2026-11-15 20:30, tiếp tục backup
+# Bàn giao — 2026-11-15 21:29, backup hoàn tất
 
 ## Trạng thái
 
-User yêu cầu kiểm tra treo, xóa backup xong nhưng giữ official.
-Job cũ `spe-full-backup-resume-20261115-2030` cancelled21:18:50 để ngăn prune official.
-20/21part root3 verified, `.001` thiếu remote sau40phút upload không timeout.
-Job mới `spe-full-backup-retain-official-20261115`, PID29432, queue delivery,
-systemd-inhibit sleep; timeout900s x3 cho upload, reuse SHA remote.
-User chốt chỉ giữ run chính thức. Dùng analysis/selected_raw_sha256.json xác định640run và admission tương ứng; giữ source/shared metadata/báo cáo tracked. Script scripts/prune_backed_up_excluded_full.py --apply chỉ xóa excluded theo inventory sau remoteSHA + localSHA.
-Chưa xóa raw. Các part staging đã verified được uploader xóa ngay.
+Backup3root full/ablation hoàn tất. Uploader `spe-full-backup-retain-official-20261115`
+succeeded0; watcher cleanup succeeded0. Không còn job backup/cleanup đang chạy.
+Remote57part và3manifest SHA/size kiểm lại PASS; completion.json có đủ3root.
+Staging trống; diskfree109.61GiB.
 
-[Restore/receipts/log](backup-20261115-full/RESTORE.md).
-Log `docs/operation/backup-20261115-full/retain-official.log`.
-State `/home/odixe/.codex/long-jobs/jobs/spe-full-backup-retain-official-20261115/state.json`.
-
-Cleanup lượt đầu đã verify: watcher succeeded, xóa2643file excluded root1/root2,
-12.156.006.446bytes (~11,32GiB); receipt `backup-20261115-full/excluded-prune.json`.
-18600selectedfiles của640run vẫn đủ local. RemoteSHA root1/root2 kiểm lại PASS.
-Root3backup vẫn running, chưa completion; không xóa excluded root3 trước receipt.
-Ổ còn72GiB lúc kiểm. Không còn cleanup process chạy.
+User chốt chỉ giữ run chính thức:640run/18600selectedfiles còn đủ local; admission,
+source và báo cáo giữ. Xóa2643file excluded root1/root2 (~11,32GiB), SHA verified;
+root3 không có excluded run files cần xóa. [Restore/receipts](backup-20261115-full/RESTORE.md).
+Registry có link backup và policy localraw. Raw official vẫn untracked có chủ đích;
+không gitadd raw, không mở archive/ mặc định.
 
 ## Bước tiếp
 
-1. Khi completion đến kiểm state/log, completion.json, remote SHA/size; official raw vẫn local.
-2. Nếu lỗi sửa đúng bước, giữ raw và staging chưa backup đầy đủ.
-3. Cập nhật registry backup location và push receipts/docs khi hoàn tất.
-4. Chạy scripts/prune_backed_up_excluded_full.py --apply sau receipt root3; kiểm đủ18600 selectedfiles còn local, push deletion receipt. Không mở archive/.
+Task backup/dọn excluded hoàn tất; chờ yêu cầu mới. Không tự chạy campaign.
+Khi cần khôi phục excluded: dùng Release và manifestSHA theo RESTORE.md vào thư mục trống.
 
 ## Ngữ cảnh nghiên cứu
 
@@ -35,4 +26,4 @@ Không đổi N/method hoặc tự chạy campaign mới.
 
 ## Việc tay
 
-Giữ máy bật, mạng ổn định trong lúc backup. Chưa cần thao tác khác.
+Không cần. Có thể tắt máy.

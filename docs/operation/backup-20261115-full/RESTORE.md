@@ -4,20 +4,21 @@ Release private: https://github.com/odixe06/reactive-cyber-deception/releases/ta
 
 ## Trạng thái
 
-**21:19 ngày2026-11-15: đổi policy theo user, giữ raw official local.**
-Job cũ cancelled21:18:50 để ngăn prune official. Log cũ xác nhận20/21part;
-part `.001` thiếu remote sau hơn40phút, gh upload chưa có timeout.
-Job mới `spe-full-backup-retain-official-20261115`, log `retain-official.log`.
-Upload timeout900s/lần, tối đa3lần; tái dùng assets khớp SHA/size.
-User chốt chỉ giữ640run chính thức và admission tương ứng theo selected_raw_sha256.json.
-`prune_backed_up_excluded_full.py --apply` xóa excluded đã remote/local SHA verified;
-giữ source/shared metadata và tracked reports. Deletion inventory: `excluded-prune*.json`.
-Part staging được xóa ngay sau SHA/size remote khớp; archive staging xóa sau receipt.
-Không xóa raw của640run được chọn dù backup xong. Root1/root2 đã verified; root3 đang hoàn tất.
-Không backup archive/ hoặc credentials.
+**Hoàn tất 2026-11-15 21:29.**
+Job `spe-full-backup-retain-official-20261115` succeeded0; `completion.json` ghi backup đủ3root.
+Remote57part (18+18+21), manifests SHA/size kiểm lại PASS.
+Staging `.backup-full-20261115/` trống. Không backup archive/ hoặc credentials.
+
+User chốt chỉ giữ run chính thức:640run/18600selectedfiles vẫn đủ local, kèm admission,
+source/shared metadata và báo cáo tracked. Giữ cả kết quả fail thuộc mẫu chính thức.
+Cleanup root1/root2 xóa2643file excluded,12156006446bytes (~11,32GiB), sau remoteSHA
+và localSHA khớp; inventory `excluded-prune.json`. Root3 không có excluded run files
+cần xóa; kiểm cuối `excluded-prune-20261115-212913.json`.
+Receipts root ghi local_deleted=false vì officialraw vẫn local; deletion chi tiết theo
+excluded-prune*.json, không suy toàn root còn nguyên từ flag này.
 
 Mỗi root có manifest SHA từng file và receipt SHA archive/parts.
-Archive được đọc lại so SHA từng member trước upload; GitHub digest/size xác minh assets.
+Archive đã đọc lại so SHA từng member trước upload; GitHub digest/size xác minh assets.
 
 ## Khôi phục
 

@@ -1,3 +1,10 @@
+## 2026-11-15 21:29 — backup đủ3root, official giữ local
+
+Uploader succeeded0;57part/3manifest remoteSHA/size PASS, staging trống.
+Cleanup cuối0file mới; root3 không có excludedrun cần xóa. Đủ18600selectedfiles/640run
+còn local. Tổng xóa2643excludedfile/12156006446bytes; free109.61GiB.
+Cập nhật restore/registry/handover, version receipts/manifests/logs. Không việc tay; có thể tắt máy.
+
 ## 2026-11-15 — xác minh cleanup root1/root2 hoàn tất
 
 Watcher succeeded0. Receipt excluded-prune.json: root1 xóa2322file/9881259952bytes;

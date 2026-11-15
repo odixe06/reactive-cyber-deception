@@ -4,12 +4,12 @@ Release private: https://github.com/odixe06/reactive-cyber-deception/releases/ta
 
 ## Trạng thái
 
-**Đã pause theo yêu cầu user lúc17:41:54 ngày2026-11-15.**
-Root1 vàroot2 upload/verifySHA xong; root3 chưabackup. Chưa xóa rawlocal.
-`pause-after-root2.json` xácnhận mốcdừng; không có `completion.json` toàn3root.
-Uploadercancelled cóchủđích; watcher succeeded. Không tựresume.
-Sau user yêu cầu tiếp tục: script parallel kiểmremote2receipt, bỏqua2rootđãbackup,
-rồi xửlýroot3; chỉsauđủ3rootverify mớiprunelocaluntracked.
+**Đã resume theo yêu cầu user lúc20:30 ngày2026-11-15.**
+Job `spe-full-backup-resume-20261115-2030` running; log `resume-2030.log`.
+Root1/root2 đã upload/verifySHA trước pause; script kiểm lại remote receipts rồi
+xử lý root3. Chưa có completion toàn3root tại thời điểm resume.
+Chỉ sau đủ3rootverify mới prune local untracked theo inventory.
+`pause-after-root2.json` giữ làm bằng chứng lịch sử.
 
 Phạm vi: ba root full/ablation ngày2026-11-14, gồm partial ngoàiN, source snapshot,
 PCAP, telemetry, application ledgers. Không backup archive/ hoặc credentials.

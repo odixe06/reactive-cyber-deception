@@ -1,3 +1,11 @@
+## 2026-11-15 20:30 — resume backup theo yêu cầu user
+
+Đọc context/handover/restore/lessons; không uploader cũ còn chạy.
+Launch `spe-full-backup-resume-20261115-2030`, running PID7994, queue delivery,
+systemd-inhibit sleep. Tái dùng script upload part song song, verify trước prune.
+Controller thiếu executable bit; gọi bằng bash thành công, không sửa skill.
+Chưa cần việc tay ngoài giữ máy/mạng hoạt động.
+
 ## 2026-11-15 17:42 — đã pause sau root2
 
 Root1/2remoteassetsSHAverifyPASS; uploadercancelled17:41:54, watcher succeeded,

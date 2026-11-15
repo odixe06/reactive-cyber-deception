@@ -1,32 +1,31 @@
-# Bàn giao — 2026-11-15 17:42, đã pause theo yêu cầu user
+# Bàn giao — 2026-11-15 20:30, tiếp tục backup
 
-## Trạng thái khi tắt máy
+## Trạng thái
 
-Không còn tiến trình backup/upload. Uploader `spe-full-backup-parallel-20261115`
-cancelled17:41:54 theo yêu cầu; watcher `spe-backup-pause-root2-20261115` succeeded.
-User chốt dừng sau root2, không tự resume.
+User yêu cầu tiếp tục backup/push GitHub. Job `spe-full-backup-resume-20261115-2030`
+đã xác nhận running, supervisor PID7994, dùng systemd-inhibit chặn sleep.
+Script `scripts/backup_full_release_parallel.py` kiểm SHA remote root1/root2,
+backup root3 và upload part song song theo số part/dung lượng staging, dự phòng8GiB.
+Chỉ sau đủ3root verify mới rehash local rồi prune raw untracked theo inventory.
+Giữ mọi báo cáo tracked; không chạy campaign mới.
 
-Root1 (`full_ablation_kernel43_3600_20261114`) và root2
-(`full_ablation_resume4_kernel43_3600_20261114`) đã upload privateRelease và verifySHA.
-Root3 (`full_ablation_resume10_kernel43_3600_20261114`) chưa backup; raw cả3root vẫn local,
-chưa xóa. Staging `.backup-full-20261115/` trống; ổ còn108GiB theo df.
-[Restore/receipts/log](backup-20261115-full/RESTORE.md), receipt `pause-after-root2.json`.
+[Restore/receipts/log](backup-20261115-full/RESTORE.md).
+Log: `docs/operation/backup-20261115-full/resume-2030.log`.
+State: `/home/odixe/.codex/long-jobs/jobs/spe-full-backup-resume-20261115-2030/state.json`.
+Delivery queue tự gửi completion về thread hiện tại; không model polling.
 
-## Sau khi user yêu cầu tiếp tục
+## Bước tiếp
 
-1. Không chạy lại setup đo: task hiện tại chỉ backup, không campaign.
-2. Chạy script `scripts/backup_full_release_parallel.py` qua longjobs/inhibit ở jobname mới.
-   Script verifyremote2receipt rồi bỏ qua2root đãbackup, xử lýroot3.
-3. Chỉ sau đủ3rootverify mới kiểm lạiSHA và xóa fileuntracked theoinventory;
-   giữtrackedreports/audits. Nếu lỗi: giữraw, chẩnđoán bước lỗi, không bỏfile.
-4. Kiểm completion/remoteassets/dung lượng; cậpnhậtregistry vịtrírawremote vàpushdocs.
+1. Khi completion đến: kiểm state/log, completion.json, SHA/size assets remote và dung lượng.
+2. Nếu lỗi: giữ raw còn lại, sửa đúng bước lỗi; không bỏ file hoặc chạy lại đo.
+3. Khi đủ3root verified/pruned: cập nhật registry vị trí raw remote, restore và push docs/receipts.
 
 ## Ngữ cảnh nghiên cứu
 
 Campaign640run/320pairs hoàn tất. [Results](../results.md), [findings](../findings.md).
-Policykhớp nhưngcópackagethrottle/hostswap; chưachứngminh causal.
-KhôngđổiN/methodhoặctựchạycampaignmới.
+Policy khớp nhưng có package throttle/host swap; chưa chứng minh causal.
+Không đổi N/method hoặc tự chạy campaign mới.
 
 ## Việc tay
 
-Có thể tắt máy. Sau bật máy, chỉ yêu cầu tiếp tục backup khi sẵn sàng.
+Giữ máy bật, mạng ổn định trong lúc backup. Chưa cần thao tác khác.

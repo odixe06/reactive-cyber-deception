@@ -9,9 +9,11 @@ Job cũ cancelled21:18:50 để ngăn prune official. Log cũ xác nhận20/21pa
 part `.001` thiếu remote sau hơn40phút, gh upload chưa có timeout.
 Job mới `spe-full-backup-retain-official-20261115`, log `retain-official.log`.
 Upload timeout900s/lần, tối đa3lần; tái dùng assets khớp SHA/size.
-Giữ toàn bộ `results/official/` kể cả partial trong lúc chờ user chốt phạm vi.
+User chốt chỉ giữ640run chính thức và admission tương ứng theo selected_raw_sha256.json.
+`prune_backed_up_excluded_full.py --apply` xóa excluded đã remote/local SHA verified;
+giữ source/shared metadata và tracked reports. Deletion inventory: `excluded-prune*.json`.
 Part staging được xóa ngay sau SHA/size remote khớp; archive staging xóa sau receipt.
-Không xóa raw official dù backup xong. Root1/root2 đã verified; root3 đang hoàn tất.
+Không xóa raw của640run được chọn dù backup xong. Root1/root2 đã verified; root3 đang hoàn tất.
 Không backup archive/ hoặc credentials.
 
 Mỗi root có manifest SHA từng file và receipt SHA archive/parts.

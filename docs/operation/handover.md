@@ -7,19 +7,21 @@ Job cũ `spe-full-backup-resume-20261115-2030` cancelled21:18:50 để ngăn pru
 20/21part root3 verified, `.001` thiếu remote sau40phút upload không timeout.
 Job mới `spe-full-backup-retain-official-20261115`, PID29432, queue delivery,
 systemd-inhibit sleep; timeout900s x3 cho upload, reuse SHA remote.
-Giữ toàn bộ results/official/, kể cả partial; đã hỏi user phạm vi partial/excluded.
+User chốt chỉ giữ run chính thức. Dùng analysis/selected_raw_sha256.json xác định640run và admission tương ứng; giữ source/shared metadata/báo cáo tracked. Script scripts/prune_backed_up_excluded_full.py --apply chỉ xóa excluded theo inventory sau remoteSHA + localSHA.
 Chưa xóa raw. Các part staging đã verified được uploader xóa ngay.
 
 [Restore/receipts/log](backup-20261115-full/RESTORE.md).
 Log `docs/operation/backup-20261115-full/retain-official.log`.
 State `/home/odixe/.codex/long-jobs/jobs/spe-full-backup-retain-official-20261115/state.json`.
 
+Cleanup đang chạy PID29901 (exec session4582); watcher `excluded-prune-watch-20261115` PID30468, queue delivery, log `backup-20261115-full/excluded-prune-watch.log`. Receipt lượt đầu `excluded-prune.json`; các lượt sau dùng timestamp. Khi watcher xong kiểm file và bytes đã xóa rồi push receipt.
+
 ## Bước tiếp
 
 1. Khi completion đến kiểm state/log, completion.json, remote SHA/size; official raw vẫn local.
 2. Nếu lỗi sửa đúng bước, giữ raw và staging chưa backup đầy đủ.
 3. Cập nhật registry backup location và push receipts/docs khi hoàn tất.
-4. Chỉ xóa partial trong official nếu user xác nhận phạm vi; không mở archive/.
+4. Chạy scripts/prune_backed_up_excluded_full.py --apply sau receipt root3; kiểm đủ18600 selectedfiles còn local, push deletion receipt. Không mở archive/.
 
 ## Ngữ cảnh nghiên cứu
 

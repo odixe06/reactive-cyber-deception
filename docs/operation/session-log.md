@@ -1,3 +1,12 @@
+## 2026-11-15 — user chốt chỉ giữ run chính thức
+
+Thêm cleanup exact inventory theo selected_raw_sha256.json:640run và admission giữ local,
+source/shared metadata/tracked reports giữ. Chỉ xóa excluded khi receipt remoteSHA/size
+và localSHA khớp; root chưa receipt bỏ qua. CleanupPID29901 đang chạy;
+watcher excluded-prune-watch-20261115 PID30468 queue completion, không model polling.
+Python hệ thống thiếu scipy; cleanup đọc audited selectedmanifest, không import analysis.
+Sau root3backup chạy cleanup lần nữa để xử lý excluded còn lại và push receipts.
+
 ## 2026-11-15 21:19 — giữ official, khôi phục part cuối
 
 User đổi policy: xóa file backup xong nhưng giữ official.

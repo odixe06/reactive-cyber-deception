@@ -1,3 +1,11 @@
+## 2026-11-15 — xác minh cleanup root1/root2 hoàn tất
+
+Watcher succeeded0. Receipt excluded-prune.json: root1 xóa2322file/9881259952bytes;
+root2 xóa321file/2274746494bytes; tổng2643file/~11,32GiB. Tất cả file trong deletion
+inventory đã vắng;18600selectedfiles vẫn tồn tại. RemoteSHA/size backups2root PASS.
+Root3uploader vẫn running, chưa completion; đợi receipt rồi cleanup excluded root3.
+Diskfree72GiB tại kiểm tra.
+
 ## 2026-11-15 — user chốt chỉ giữ run chính thức
 
 Thêm cleanup exact inventory theo selected_raw_sha256.json:640run và admission giữ local,

@@ -14,7 +14,11 @@ Chưa xóa raw. Các part staging đã verified được uploader xóa ngay.
 Log `docs/operation/backup-20261115-full/retain-official.log`.
 State `/home/odixe/.codex/long-jobs/jobs/spe-full-backup-retain-official-20261115/state.json`.
 
-Cleanup đang chạy PID29901 (exec session4582); watcher `excluded-prune-watch-20261115` PID30468, queue delivery, log `backup-20261115-full/excluded-prune-watch.log`. Receipt lượt đầu `excluded-prune.json`; các lượt sau dùng timestamp. Khi watcher xong kiểm file và bytes đã xóa rồi push receipt.
+Cleanup lượt đầu đã verify: watcher succeeded, xóa2643file excluded root1/root2,
+12.156.006.446bytes (~11,32GiB); receipt `backup-20261115-full/excluded-prune.json`.
+18600selectedfiles của640run vẫn đủ local. RemoteSHA root1/root2 kiểm lại PASS.
+Root3backup vẫn running, chưa completion; không xóa excluded root3 trước receipt.
+Ổ còn72GiB lúc kiểm. Không còn cleanup process chạy.
 
 ## Bước tiếp
 

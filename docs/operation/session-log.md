@@ -1,3 +1,10 @@
+## 2026-11-15 — dọn toàn bộ file tạm backup đã nhận diện
+
+Xóa staging rỗng .backup-full-20261115, workdir ~/rcd-backup-work-20261114
+và3cache.pyc helper; tổng15888289bytes. Workdir cũ có manifests.tar.gz/SHA256SUMS
+remoteSHA/size PASS, localmeta khớp archive. Không backup process đang chạy.
+Giữ rawofficial, scripts và versioned restore/receipts/logs.
+
 ## 2026-11-15 21:29 — backup đủ3root, official giữ local
 
 Uploader succeeded0;57part/3manifest remoteSHA/size PASS, staging trống.

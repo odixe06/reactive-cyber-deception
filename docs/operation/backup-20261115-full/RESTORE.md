@@ -7,7 +7,7 @@ Release private: https://github.com/odixe06/reactive-cyber-deception/releases/ta
 **Hoàn tất 2026-11-15 21:29.**
 Job `spe-full-backup-retain-official-20261115` succeeded0; `completion.json` ghi backup đủ3root.
 Remote57part (18+18+21), manifests SHA/size kiểm lại PASS.
-Staging `.backup-full-20261115/` trống. Không backup archive/ hoặc credentials.
+Staging `.backup-full-20261115/` đã xóa sau hoàn tất. Không backup archive/ hoặc credentials.
 
 User chốt chỉ giữ run chính thức:640run/18600selectedfiles vẫn đủ local, kèm admission,
 source/shared metadata và báo cáo tracked. Giữ cả kết quả fail thuộc mẫu chính thức.
@@ -51,3 +51,11 @@ SHAtrước/saukhớp; ownership-repair.json ghi chi tiết. Không bỏ file un
 Đã probe mọi file đọc được trước relaunch; chưauploadasset/chưaxóaraw ởlượt lỗi.
 
 Upload chuyển song song17:07 theo yêu cầu user; v2cancelled cóchủđích. Script parallel táisửdụngarchive/assetSHAkhớp, maxworker=min(sốpart,diskfree dành staging/1900MiB), dựphòng8GiB. Không chạyhaiuploadercùnglúc.
+
+## Dọn file tạm sau backup
+
+Theo yêu cầu user: xóa staging rỗng đợt15/11, cache Python helper backup và
+`/home/odixe/rcd-backup-work-20261114` (~15MB). Trước xóa workdir14/11,
+SHA/size `manifests.tar.gz` và `SHA256SUMS` khớp Release `backup-2026-11-14-trial`;
+mọi file meta (trừ marker.done) khớp member trong archive manifest.
+Giữ manifest/receipt/log versioned làm bằng chứng phục hồi; không xóa raw chính thức.

@@ -5,7 +5,7 @@
 Backup3root full/ablation hoàn tất. Uploader `spe-full-backup-retain-official-20261115`
 succeeded0; watcher cleanup succeeded0. Không còn job backup/cleanup đang chạy.
 Remote57part và3manifest SHA/size kiểm lại PASS; completion.json có đủ3root.
-Staging trống; diskfree109.61GiB.
+Staging và workdir tạm14/11 đã xóa sau verify manifest remote; diskfree109.61GiB.
 
 User chốt chỉ giữ run chính thức:640run/18600selectedfiles còn đủ local; admission,
 source và báo cáo giữ. Xóa2643file excluded root1/root2 (~11,32GiB), SHA verified;

@@ -1,4 +1,4 @@
-"""Back up exact full campaign roots, verify archive and GitHub SHA, then prune untracked raw."""
+"""Back up exact full campaign roots, verify archive and GitHub SHA, then preserve official raw and prune other untracked raw."""
 import hashlib
 import json
 import os
@@ -38,7 +38,18 @@ def upload(path):
     if existing and existing.get('digest') == 'sha256:' + digest and existing['size'] == path.stat().st_size:
         print('REMOTE_SHA_REUSED', path.name, flush=True)
         return {'name':path.name,'sha256':digest,'size':existing['size'],'url':existing['browser_download_url']}
-    run(['gh','release','upload',TAG,str(path),'--repo',REPO,'--clobber'])
+    for attempt in range(3):
+        try:
+            run(['gh','release','upload',TAG,str(path),'--repo',REPO,'--clobber'], timeout=900)
+            break
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
+            if attempt == 2:
+                raise
+            remote = json.loads(subprocess.check_output(['gh','api',f'repos/{REPO}/releases/tags/{TAG}']))
+            actual = next((a for a in remote['assets'] if a['name'] == path.name), None)
+            if actual and actual.get('digest') == 'sha256:' + digest and actual['size'] == path.stat().st_size:
+                break
+            print('UPLOAD_RETRY', path.name, attempt + 1, flush=True)
     remote = json.loads(subprocess.check_output(['gh','api',f'repos/{REPO}/releases/tags/{TAG}']))
     asset = next(a for a in remote['assets'] if a['name'] == path.name)
     assert asset['digest'] == 'sha256:' + digest, path.name
@@ -125,6 +136,12 @@ for name in NAMES:
 # delete only exact inventory members which Git does not track.
 tracked=set(subprocess.check_output(['git','ls-files','-z']).decode().split('\0'))
 for receipt in receipts:
+    # Owner requires official evidence to remain available for local inspection.
+    if Path(receipt['root']).is_relative_to('results/official'):
+        receipt.update(local_deleted=False,local_retained_reason='Owner requires official raw retained locally')
+        path=META/(Path(receipt['root']).name+'.receipt.json');save(path,receipt);upload(path)
+        print('OFFICIAL_LOCAL_RETAINED',receipt['root'],flush=True)
+        continue
     hashes=json.loads((META/(Path(receipt['root']).name+'.files.json')).read_text())
     for name,expected in hashes.items():
         assert sha(Path(name))==expected, 'Local changed: '+name
@@ -138,6 +155,6 @@ for receipt in receipts:
     receipt.update(local_deleted=True,deleted_files=deleted,deleted_apparent_bytes=freed)
     path=META/(source.name+'.receipt.json');save(path,receipt);upload(path)
     print('LOCAL_PRUNED',source,deleted,freed,flush=True)
-save(META/'completion.json',{'status':'BACKUP_VERIFIED_LOCAL_RAW_PRUNED','release':f'https://github.com/{REPO}/releases/tag/{TAG}','roots':receipts,'disk_free_bytes':shutil.disk_usage(ROOT).free})
+save(META/'completion.json',{'status':'BACKUP_VERIFIED_OFFICIAL_LOCAL_RETAINED','release':f'https://github.com/{REPO}/releases/tag/{TAG}','roots':receipts,'disk_free_bytes':shutil.disk_usage(ROOT).free})
 upload(META/'completion.json')
-print('FULL_BACKUP_PRUNE_COMPLETE',flush=True)
+print('FULL_BACKUP_OFFICIAL_RETAINED_COMPLETE',flush=True)

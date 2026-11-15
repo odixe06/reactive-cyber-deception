@@ -2,23 +2,24 @@
 
 ## Trạng thái
 
-User yêu cầu tiếp tục backup/push GitHub. Job `spe-full-backup-resume-20261115-2030`
-đã xác nhận running, supervisor PID7994, dùng systemd-inhibit chặn sleep.
-Script `scripts/backup_full_release_parallel.py` kiểm SHA remote root1/root2,
-backup root3 và upload part song song theo số part/dung lượng staging, dự phòng8GiB.
-Chỉ sau đủ3root verify mới rehash local rồi prune raw untracked theo inventory.
-Giữ mọi báo cáo tracked; không chạy campaign mới.
+User yêu cầu kiểm tra treo, xóa backup xong nhưng giữ official.
+Job cũ `spe-full-backup-resume-20261115-2030` cancelled21:18:50 để ngăn prune official.
+20/21part root3 verified, `.001` thiếu remote sau40phút upload không timeout.
+Job mới `spe-full-backup-retain-official-20261115`, PID29432, queue delivery,
+systemd-inhibit sleep; timeout900s x3 cho upload, reuse SHA remote.
+Giữ toàn bộ results/official/, kể cả partial; đã hỏi user phạm vi partial/excluded.
+Chưa xóa raw. Các part staging đã verified được uploader xóa ngay.
 
 [Restore/receipts/log](backup-20261115-full/RESTORE.md).
-Log: `docs/operation/backup-20261115-full/resume-2030.log`.
-State: `/home/odixe/.codex/long-jobs/jobs/spe-full-backup-resume-20261115-2030/state.json`.
-Delivery queue tự gửi completion về thread hiện tại; không model polling.
+Log `docs/operation/backup-20261115-full/retain-official.log`.
+State `/home/odixe/.codex/long-jobs/jobs/spe-full-backup-retain-official-20261115/state.json`.
 
 ## Bước tiếp
 
-1. Khi completion đến: kiểm state/log, completion.json, SHA/size assets remote và dung lượng.
-2. Nếu lỗi: giữ raw còn lại, sửa đúng bước lỗi; không bỏ file hoặc chạy lại đo.
-3. Khi đủ3root verified/pruned: cập nhật registry vị trí raw remote, restore và push docs/receipts.
+1. Khi completion đến kiểm state/log, completion.json, remote SHA/size; official raw vẫn local.
+2. Nếu lỗi sửa đúng bước, giữ raw và staging chưa backup đầy đủ.
+3. Cập nhật registry backup location và push receipts/docs khi hoàn tất.
+4. Chỉ xóa partial trong official nếu user xác nhận phạm vi; không mở archive/.
 
 ## Ngữ cảnh nghiên cứu
 

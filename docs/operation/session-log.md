@@ -1,3 +1,11 @@
+## 2026-11-15 21:19 — giữ official, khôi phục part cuối
+
+User đổi policy: xóa file backup xong nhưng giữ official.
+Job cũ20/21part verified; `.001` chưa remote sau40phút; chưa chứng minh nguyên nhân mạng.
+Cancelcontroller để ngăn prune; thêm timeout900s x3, giữ toàn bộ official.
+Launch `spe-full-backup-retain-official-20261115` PID29432; py_compile PASS.
+Staging verified xóa ngay như trước; chưa xóa raw official. Hỏi user phạm vi partial/excluded.
+
 ## 2026-11-15 20:30 — resume backup theo yêu cầu user
 
 Đọc context/handover/restore/lessons; không uploader cũ còn chạy.

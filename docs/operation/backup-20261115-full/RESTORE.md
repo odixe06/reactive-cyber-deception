@@ -4,23 +4,18 @@ Release private: https://github.com/odixe06/reactive-cyber-deception/releases/ta
 
 ## Trạng thái
 
-**Đã resume theo yêu cầu user lúc20:30 ngày2026-11-15.**
-Job `spe-full-backup-resume-20261115-2030` running; log `resume-2030.log`.
-Root1/root2 đã upload/verifySHA trước pause; script kiểm lại remote receipts rồi
-xử lý root3. Chưa có completion toàn3root tại thời điểm resume.
-Chỉ sau đủ3rootverify mới prune local untracked theo inventory.
-`pause-after-root2.json` giữ làm bằng chứng lịch sử.
+**21:19 ngày2026-11-15: đổi policy theo user, giữ raw official local.**
+Job cũ cancelled21:18:50 để ngăn prune official. Log cũ xác nhận20/21part;
+part `.001` thiếu remote sau hơn40phút, gh upload chưa có timeout.
+Job mới `spe-full-backup-retain-official-20261115`, log `retain-official.log`.
+Upload timeout900s/lần, tối đa3lần; tái dùng assets khớp SHA/size.
+Giữ toàn bộ `results/official/` kể cả partial trong lúc chờ user chốt phạm vi.
+Part staging được xóa ngay sau SHA/size remote khớp; archive staging xóa sau receipt.
+Không xóa raw official dù backup xong. Root1/root2 đã verified; root3 đang hoàn tất.
+Không backup archive/ hoặc credentials.
 
-Phạm vi: ba root full/ablation ngày2026-11-14, gồm partial ngoàiN, source snapshot,
-PCAP, telemetry, application ledgers. Không backup archive/ hoặc credentials.
-Báo cáo/audit/manifest đang Git-track giữ local; chỉ raw untracked trong inventory mới bị xóa.
-
-## Kiểm tra
-
-Mỗi root có `<root>.files.json` (SHA từng file), `<root>.receipt.json` (SHA archive,
-SHA/size từng part và trạng thái xóa). Archive đọc lại từng member, so SHA với file
-nguồn; upload so SHA256/size do GitHub trả về. Tất cả root phải upload/verify xong
-mới kiểm lại SHA local và xóa file untracked. Không xóa theo glob hoặc theo outcome.
+Mỗi root có manifest SHA từng file và receipt SHA archive/parts.
+Archive được đọc lại so SHA từng member trước upload; GitHub digest/size xác minh assets.
 
 ## Khôi phục
 

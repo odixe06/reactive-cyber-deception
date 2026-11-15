@@ -1,4 +1,40 @@
+## 2026-11-15 — đồng bộ GitHub theo yêu cầu user
+
+Bỏ trạng thái pilot/full chưa chạy trong README hiện hành; cập nhật runbook/handover. Version docs và artifact tổng hợp/audit; raw PCAP/log lớn giữ local, archive không truy cập. Không thay source đo.
+
+## 2026-11-15 — user hỏi khác biệt phần cứng
+
+Ràtelemetry640run; phát hiệnpackagethrottle/hostswap, ghi findings và JSONoperation. Policykhônglệch nhưngkhôngđồngnhất runtime; causalchưachứngminh. Bổ sungreport/receipt/results; khônglọc hoặc rerun.
+
+## 2026-11-15 — đóng full/ablation mã hóa audit có giới hạn
+
+Post-auditv2PASS:18600selectedfileSHA,9624originalSHAroot3khớp,155source/root,
+1280policyreadback/640cpulock;12KScellđủN20. FullKS0/20mỗigiao thức, upperCI16,1%.
+SupplementPASS72pairedCI;bybootvàAcontrolnull40cặp phụthuộcđủ.
+AUDITED_REPORT/README/results/findings/registry/handovercậpnhật; root1/2thiếuSHAgốccuối,
+IRQdeviceidentityvà6Acontrolordinalfailuresnêu rõ. Khôngrerunmeasurement/khôngđổimethod.
+Khôngjobđangchạy;khôngviệctay;chưacommitpush.
+
+## 2026-11-15 — combined analysis đủ320pairs; post-audit v2 đang chạy
+
+Đọc state/artifacts analysis. Fullprimary candidate SSH20/H219/MQTT20 trên20; SSHcontent0/5 dùfunctional5/5.
+Khởi post_audit v1 lỗi đường invocation A-suite; v2 sửa đúng runner, giữ v1/log; không rerunmeasurement.
+Registry/results ghi pending; chờ SHA/profile/numeric/KS12cells rồi chốt báo cáo.
+
+## 2026-11-15 — full đo xong, phân tích đang chạy
+
+Root3 hoàn tất264; coverage640 không thiếu core artifacts, source155 khớp. Combined analyzer PID314728; watcher queue spe-full-analysis-watch-20261115. Audit/kết luận còn chờ.
+
+# Phiên 2026-11-14 — tiếp full mã hóa
+
+User xác nhận setup xong. Không có full_campaign đang chạy; kernel43, đĩa trống186G. Launch root3/start-block10 qua longjobs `spe-full-resume10-20261114`, queue completion, giữ source/protocol. Sau hoàn tất audit/combined analysis ba root; không retry anomaly.
+
 # Nhật ký phiên
+
+## 2026-11-14 (tối) — root 2 nối tiếp, dừng chủ động để tắt máy
+
+Root `full_ablation_resume4_kernel43_3600_20261114` (`--start-block 4`) launch 12:47, SIGTERM 18:49 theo yêu cầu user:
+block 4–9 hoàn tất (216 lượt), block 10 dở loại. Stack đã stop. Tiếp `--start-block 10` root mới. [State](handover.md).
 
 ## 2026-11-14 — full/ablation Exp1 mã hóa: preflight, bỏ pilot, campaign dừng vì đĩa đầy
 

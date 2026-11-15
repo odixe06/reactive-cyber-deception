@@ -1,5 +1,9 @@
 # Lượt chạy thử: không phải kết quả chính thức
 
+> 2026-11-14: raw untracked `exp1/`, `exp1_spe/` đã xóa local sau backup Release private `backup-2026-11-14-trial`
+> (mỗi thư mục con = `<exp>__<tên>.tar.zst.NNN`, ghép `cat … | zstd -d | tar -x`; `manifests.tar.gz` = SHA256 từng file,
+> `SHA256SUMS` = part). File git-tracked (README/report/log nhỏ) vẫn tại chỗ.
+
 > 2026-11-14: raw local `exp1_tls/` đã xóa (đĩa đầy, user chốt). Bản đầy đủ, khớp SHA256 6.699 file, trong Release
 > `backup-2026-10-30-v2` ([RESTORE](../../docs/operation/backup-20261030-v2/RESTORE.md)); link `exp1_tls/` dưới đây trỏ tới bản đó.
 
@@ -228,3 +232,5 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 - `exp1/module_screening_20261105/`: sàng lọc6 ứng viên×3 workload và controls,20 block/520run, trước chọn full/ablation; toàn bộ trial.
 
 - `exp1/module_screening_20261105_boot2/`: tiếp4block r5–r8 sau reboot để đạt8/cell theo user; boot riêng, paired trong block, không phải official.
+
+- Exp1 SPE full2026-11-14: partial block4 tại `results/official/exp1_spe/full_ablation_kernel43_3600_20261114` (ENOSPC,55meta ngoàiN); partial block10 tại `results/official/exp1_spe/full_ablation_resume4_kernel43_3600_20261114` (user shutdown,8meta ngoàiN). Loại nguyênblock, rawgiữtạichỗ; không cộng vào640combined. Hai partialkhông phải methodfailures đượclọc.

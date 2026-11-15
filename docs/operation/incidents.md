@@ -1,5 +1,12 @@
 # Sự cố vận hành
 
+## 2026-11-14 ~11:55 — backup trial: tmpfs đầy, verify manifest sai (lỗi script agent)
+
+`scripts/backup_trial_release.sh` lần 1 đặt part tạm trên `/tmp` (tmpfs 7,7G) → ENOSPC khi split `full_preflight` (10G);
+chưa upload part nào của thư mục đó. Chạy lại với workdir trên đĩa `~/rcd-backup-work-20261114`. Lần 2 upload xong, mọi
+part khớp digest Release; bước `sha256sum -c` báo sai do 2 thư mục rỗng sinh dòng manifest `-` (đọc stdin = chính
+manifest). Kiểm lại bằng Python: 53.257/53.257 file khớp, xóa 6.239 file untracked, giữ 47.018 file git-tracked. Không mất dữ liệu.
+
 ## 2026-11-14 09:22 — campaign full/ablation dừng vì đĩa root đầy (ENOSPC)
 
 Campaign `results/official/exp1_spe/full_ablation_kernel43_3600_20261114` (start 03:10) dừng tại lượt 223

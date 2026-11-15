@@ -241,6 +241,6 @@ nhập vào balancedN. Khác kernel/profile/source phải root mới và kiểm 
 
 - [Exp1 reconstruction](analysis/exp1-baseline-reconstruction-20261105.md), [metric](analysis/exp1-metrics-20261105.md), [module protocol](analysis/exp1-ablation-protocol-20261105.md).
 - [Logging/timeout](analysis/exp1-timeout-diagnosis-20261106.md), [recovery](analysis/exp1-baseline-recovery-20261105.md), [findings](findings.md), [lessons](lessons-learned.md).
-- [Exp1 mã hóa](../experiments/exp1_spe/README.md): baselineB1 đã audit120; full/ablation chưa mở.
+- [Exp1 mã hóa](../experiments/exp1_spe/README.md): baseline B1 audit120; full/ablation audit640 có giới hạn, xem report và bàn giao.
 - [Reset raw kernel42](operation/baseline-reset-20261107/README.md), [reset trước đó](operation/baseline-reset-20261106/README.md).
 - [Setup](setup.md), [restore backup](operation/backup-20261030-v2/RESTORE.md), [Kaggle ledger](operation/kaggle-runs.md).

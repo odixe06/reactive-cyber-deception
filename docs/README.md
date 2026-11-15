@@ -50,3 +50,5 @@ publication/backup ở `operation/`; không cần nạp toàn bộ vào context.
 
 - [Rà context và GitHub sync2026-11-13](operation/github-sync-20261113/README.md) — scope Git, kiểm secrets/link/test và receipt push.
 - [Sync sau A preflight2026-11-13](operation/github-sync-20261113-evening/README.md) — checkpoint phiên khóa, source/evidence/docs mới và verification GitHub.
+
+- [Rà nhiễu phần cứng full mã hóa 2026-11-15](operation/full-hardware-audit-20261115.json) — telemetry640run, package throttle/hostswap; đối chiếu và giới hạn tại findings.

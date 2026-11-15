@@ -1,6 +1,6 @@
 # Kết quả chiến dịch mới
 
-Các campaign Exp1 plaintext và baseline B1 mã hóa đã hoàn tất audit. [Registry](../classification.json) quyết định
+Các campaign Exp1 plaintext, baseline B1 và full/ablation mã hóa đã hoàn tất audit (giới hạn riêng trong report). [Registry](../classification.json) quyết định
 phân loại; không import historicalcohort vào N mới.
 
 | Root | Nội dung |
@@ -25,6 +25,11 @@ Baseline kernel43 hoàn tất;chi tiết280 trongreportcontinuation; [trạng th
 [kết quả](../../docs/results.md), [resetreceipt](../../docs/operation/baseline-reset-20261107/README.md).
 Rawtrial khác và những cohortcũ dưới prefixofficial giữnguyên,khôngpromote.
 
-- `exp1_spe/full_ablation_kernel43_3600_20261114/`: full/noO/noD/noA ([protocol](../../experiments/exp1_spe/full_protocol.json)),
-  **dừng giữa chừng 2026-11-14 09:22 (ENOSPC)**; block 1–3 hoàn tất (222 lượt), block 4 dở loại nguyên. Nối tiếp = root mới
-  `--start-block 4`. Chưa audit, chưa có kết quả.
+
+Full/ablation mã hóa:640lượt/320cặp, block1–20, audit raw/numeric/KS PASS với giới hạnSHAroot1–2.
+
+| Root | Nội dung |
+|---|---|
+| [full_ablation prefix](exp1_spe/full_ablation_kernel43_3600_20261114/README.md) | Block1–3/168lượt; block4dởtrialtạichỗ, ENOSPC |
+| [resume4](exp1_spe/full_ablation_resume4_kernel43_3600_20261114/README.md) | Block4–9/208lượt; block10dởtrialtạichỗ, user shutdown |
+| [resume10/report](exp1_spe/full_ablation_resume10_kernel43_3600_20261114/AUDITED_REPORT.md) | Block10–20/264lượt; combined640, full/noO/noD/noA; controlsghépcặp cùngworkload/nhánh/block, trongcùngroot |

@@ -1,5 +1,29 @@
 # Phát hiện đã kiểm chứng
 
+## Full mã hóa: policy giống nhưng runtime có nhiễu — 2026-11-15
+
+Rà640run đượcchọn:40run cópackage_throttle_count tăng,34run cóswap_out_bytes tăng
+trongít nhấtmộtmonitor (admission gồmsetup/traffic, runmonitor hẹp hơn). Với runmonitor
+nếu có,khôngcóthìadmission:36/32run. CPU2core_throttle_count khôngtăng; không
+suypackageevent tácđộngđúngCPUlab. Nhiệt mẫu30–97°C, guard98°C khôngđảmbảokhôngthrottle.
+Block17 primarySSH/noO/redirect: packagecount+4562,time+18047ms ởadmission,
+runmonitor+3795/time+14091ms. Block2 contentH2/full/control: hostswapout+1800056832byte.
+Cácpairđó vẫn đạt candidate; chưa xácnhận nhiễu làmđổi verdict. Hostswap khôngphảilabswap
+(containerSwapMax0), nhưngcóthểchia sẻIO/băngthôngRAM/packagepower.
+H2fullblock10fail khôngghi throttle/swap; SSHcontentfullblock1–4fail cũngkhôngghi
+throttle/swap ởmonitor. SSHcontentfullblock5redirect cópackageevent+1/3ms,swapout+69632byte.
+Không quytoànbộfailurechohardware; khôngkhẳngđịnhhardwarekhôngảnhhưởng.
+Giữmọirun/N/threshold; chưa có bằngchứng causal hoặc pairedrerun cùngđiềukiện.
+[Telemetry chi tiết640run](operation/full-hardware-audit-20261115.json).
+
+## Full/ablation mã hóa: functional đủ, SSH content còn lộ hiệu năng — 2026-11-15
+
+640run/320pairs đạt hànhvikỳvọng từngnhánh; fullprimarybudgetSSH20/H219/MQTT20trên20,
+fullSSHcontentfunctional5/5 nhưngcandidate0/5do|ΔRTT|,khôngsuyphiênsốnglàstealth.
+H2full19/20so noO2/20;pairedfull−noO giảm|ΔRTT|11,668msvàgap66,022ms,CI95khác0.
+D phục vụhoney/noDreal;A giữlegit/noAdivertlegit5/5. KhôngsuyOgiúpmọigiao thức.
+[Bằng chứng/CI/giới hạn](../results/official/exp1_spe/full_ablation_resume10_kernel43_3600_20261114/AUDITED_REPORT.md).
+
 ## Preflight full/ablation: relay lỗi sau tap end là teardown — 2026-11-14
 
 Mọi 16 lượt primary H2/SSH (redirect+control, 4 nhánh) có đúng 1 lỗi relay EPIPE/ECONNRESET trên socket client,

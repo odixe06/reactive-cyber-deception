@@ -1,5 +1,33 @@
 # Kết quả — campaign mới
 
+## Full/ablation Exp1 mã hóa — 640 lượt, audit PASS có giới hạn (2026-11-15)
+
+640 lượt/320 cặp, block1–20: primary20/cell, suite5/cell; full/noO/noD/noA.
+Chọn168+208+264 lượt từ ba root, loại nguyên block4/root1 và block10/root2 dở.
+Source155 khớp; không thiếu640 bộ meta/PCAP/events. Audit raw/numeric/KS PASS:18600fileSHA mới,9624SHAgốcroot3khớp; root1/2 thiếuSHAgốccuối do ngắt, chỉkiểm hiệntrạng.
+
+| Full workload | N cặp | Functional | Budget candidate |
+|---|---:|---:|---:|
+| SSH-in-TLS primary |20|20/20|20/20|
+| H2 primary |20|20/20|19/20|
+| MQTT primary |20|20/20|20/20|
+| H2 content |5|5/5|5/5|
+| SSH content |5|5/5|0/5|
+| MQTT witness |5|5/5|5/5|
+| A isolation |5|5/5|Không gate performance; control expected4/5|
+
+H2/full fail throughput ởblock10; SSHcontent/full mọi lượt fail |ΔRTT|≤3ms,
+block3 còn fail throughput. Không kết luận stealth cho mọi workload.
+H2/noO chỉ2/20 candidate; paired full−noO: Δgap−66,022ms CI95[−96,831;−35,213],
+|ΔRTT|−11,668ms CI95[−18,429;−4,908]. Chưa suy O cải thiện mọi giao thức.
+D content đúng; noD giữreal nhưpositivecontrol; A giữlegit trênvictim, noA divertlegit.
+[Chi tiết mean/CI/paired](../results/official/exp1_spe/full_ablation_resume10_kernel43_3600_20261114/analysis/REPORT.md).
+KS combined12cell hoàn tất riêng vìanalyzer nhiều root bỏKS: fullmedianD SSH0,138/H20,027/MQTT0,048; detection0/20mỗiô, Wilson95[0;0,161]. Chỉmôtả, khônggate; khôngchứngminh bấtkhảpháthiện.
+B1/full khác campaign, chỉ so mô tả; không paired.
+[Báo cáo đầy đủ/giới hạn integrity/IRQ/controlfailures](../results/official/exp1_spe/full_ablation_resume10_kernel43_3600_20261114/AUDITED_REPORT.md).
+
+Policygiữđúng nhưngruntimecónhiễu: packagecounter tăng40/640run,hostswapout tăng34/640run trongmonitor; chưachứngminh tácđộngmetric. [Ràhardware](findings.md).
+
 ## Baseline B1 mã hóa — hoàn tất audit 2026-11-13
 
 **120 lượt/N20 mỗi ô, 60 B1 +60 matched controls.** Giữ102/block1–17,

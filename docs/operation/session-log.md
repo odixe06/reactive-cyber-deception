@@ -1,3 +1,25 @@
+## 2026-11-15 17:42 — đã pause sau root2
+
+Root1/2remoteassetsSHAverifyPASS; uploadercancelled17:41:54, watcher succeeded,
+khôngprocesscònsống. Root3chưabackup; raw3rootchưaxóa; stagingtrống, free108GiB.
+Cậpnhậtrestore/handover; usercóthểtắtmáy,khôngautoresume.
+
+## 2026-11-15 — user yêu cầu dừng sau root2
+
+Đã hỏi/chốt rootthứhai/resume4,khôngchờtoànbộ3root. Watcher localreceipt→remoteSHAverify→cancelcontroller,completionqueue; giữraw và chưaautoresume.
+
+## 2026-11-15 17:07 — upload tối đa part song song
+
+User yêu cầu hơn4luồng, tốiđa cóthể. Cancelv2qua controller rồi launchspe-full-backup-parallel-20261115. ChỉuploadpartchưacóSHAkhớp;maxworker theo part/disk, giữ8GiBfree; verifytrướcdọn giữnguyên.
+
+## 2026-11-15 — recovery backup
+
+JobđầufailPermissionErrorroot600partialCRIUlog. Dockerisolatedchown27root-ownedentries,SHAbefore/afterkhớp,allfileprobePASS. Bổsungpreflight; launchv2,khôngbỏraw.
+
+## 2026-11-15 — backup full và dọn local
+
+User yêu cầu backup rồi dọn raw/context. Job spe-full-backup-prune-20261115 đang chạy: ba root125GB, privateRelease, kiểm memberSHA/GitHubdigest trước xóa untracked. Handover/CONTEXT gọn lại; báo cáo và evidence giữ.
+
 ## 2026-11-15 — đồng bộ GitHub theo yêu cầu user
 
 Bỏ trạng thái pilot/full chưa chạy trong README hiện hành; cập nhật runbook/handover. Version docs và artifact tổng hợp/audit; raw PCAP/log lớn giữ local, archive không truy cập. Không thay source đo.

@@ -1,36 +1,32 @@
-# Bàn giao — 2026-11-15, full/ablation Exp1 mã hóa hoàn tất audit có giới hạn
+# Bàn giao — 2026-11-15 17:42, đã pause theo yêu cầu user
 
-## Trạng thái cuối
+## Trạng thái khi tắt máy
 
-Đo640run/320pairs xong05:07; analyzer xong06:01; post-audit v2 xong06:26:38.
-Supplement A control-null/byboot/pairedCI hoàn tất. Không còn job đang chạy; stack đo đãdừng.
-[Report](../../results/official/exp1_spe/full_ablation_resume10_kernel43_3600_20261114/AUDITED_REPORT.md),
-[kết quả chính thức và giới hạn](../results.md), [registry](../../results/classification.json).
+Không còn tiến trình backup/upload. Uploader `spe-full-backup-parallel-20261115`
+cancelled17:41:54 theo yêu cầu; watcher `spe-backup-pause-root2-20261115` succeeded.
+User chốt dừng sau root2, không tự resume.
 
-Ba root dưới results/official/exp1_spe/: prefix `full_ablation_kernel43_3600_20261114`
-giữblock1–3/168; `full_ablation_resume4_kernel43_3600_20261114` giữblock4–9/208;
-`full_ablation_resume10_kernel43_3600_20261114` giữblock10–20/264.
-Partialblock4/root1 vàblock10/root2 ngoàiN,63meta giữtạichỗ.
+Root1 (`full_ablation_kernel43_3600_20261114`) và root2
+(`full_ablation_resume4_kernel43_3600_20261114`) đã upload privateRelease và verifySHA.
+Root3 (`full_ablation_resume10_kernel43_3600_20261114`) chưa backup; raw cả3root vẫn local,
+chưa xóa. Staging `.backup-full-20261115/` trống; ổ còn108GiB theo df.
+[Restore/receipts/log](backup-20261115-full/RESTORE.md), receipt `pause-after-root2.json`.
 
-## Audit và artifact
+## Sau khi user yêu cầu tiếp tục
 
-Root3/AUDITED_REPORT.md và analysis/{analysis.json,REPORT.md,raw_numeric_audit.json,
-selected_raw_sha256.json,ks_combined.json,paired_numeric_audit.json,by_boot.json,a_control_null.json}.
-Root1/2 không có SHA manifestcuối gốc; kiểm hiệntrạng, không chứng minh integrity trướcaudit.
-IRQdistribution khớpba boot, deviceidentity chưa chứngminh. Những giới hạn giữtrongreport/registry.
-Audit v1 lỗi đườnginvocation A-suite; v2 sửa đúngrunner rồiPASS, giữhai script/log.
-Longjobs cuối `spe-full-postaudit-v2-20261115`: succeeded; state dưới ~/.codex/long-jobs/jobs/.
+1. Không chạy lại setup đo: task hiện tại chỉ backup, không campaign.
+2. Chạy script `scripts/backup_full_release_parallel.py` qua longjobs/inhibit ở jobname mới.
+   Script verifyremote2receipt rồi bỏ qua2root đãbackup, xử lýroot3.
+3. Chỉ sau đủ3rootverify mới kiểm lạiSHA và xóa fileuntracked theoinventory;
+   giữtrackedreports/audits. Nếu lỗi: giữraw, chẩnđoán bước lỗi, không bỏfile.
+4. Kiểm completion/remoteassets/dung lượng; cậpnhậtregistry vịtrírawremote vàpushdocs.
 
-## Bổ sung hỏi hardware
+## Ngữ cảnh nghiên cứu
 
-Đã rà640telemetry; cópackagethrottle/hostswap dùpolicykhớp. Xem findings và operation/full-hardware-audit-20261115.json. Chưa chứngminh causal; khônglọc/rerun; report/receiptđãbổsung giới hạn.
-
-## Việc tiếp
-
-Yêu cầu tiếp tục campaign đã hoàn tất. Không tự mở chiến dịch hoặc sửa method.
-Nếu user muốn cải thiện stealth: cần chốt scope riêng cho SSHcontent (functionalPASS nhưngbudget0/5)
-và H2/full có1/20throughputfail; giữ nguyên campaign này làm bằngchứng.
+Campaign640run/320pairs hoàn tất. [Results](../results.md), [findings](../findings.md).
+Policykhớp nhưngcópackagethrottle/hostswap; chưachứngminh causal.
+KhôngđổiN/methodhoặctựchạycampaignmới.
 
 ## Việc tay
 
-Không cần. User đã yêu cầu commit/push phiên này; kiểm Git để xác nhận commit mới nhất. Máy có thể dùng bình thường.
+Có thể tắt máy. Sau bật máy, chỉ yêu cầu tiếp tục backup khi sẵn sàng.

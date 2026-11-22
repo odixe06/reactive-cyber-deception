@@ -1,0 +1,28 @@
+{
+  "frozen_before_new_scoring": "2026-11-18T01:57:18.061030+07:00",
+  "full": "hybrid+sentence_style+typed_validation+canonical_entity_registry; NO_FORMAT",
+  "arms": {
+    "without_sentence_style": "repair_fields(sentence_style=False), retain typed+canonical registry",
+    "without_typed_validation": "disable valid_field hook in isolated entity module; retain registry/collision repair and structural JSON safety/fallback",
+    "without_entity_registry": "EntityRepair(registry=False), typed validation kept; same as historical typed arm",
+    "without_phone_normalization": "EntityRepair(registry=True,canonical_phone=False); same as historical entity_surface"
+  },
+  "fixed_scaffold": "field JSON prompt/parser/typed fallback/template renderer/literal safety remain common; not independently ablated here",
+  "models": [
+    "Llama-3-8B",
+    "gpt-oss-20B",
+    "Qwen3-8B",
+    "Gemini-flash-lite"
+  ],
+  "runs": [
+    1,
+    2
+  ],
+  "docs_per_run": 1000,
+  "new_llm_inferences": 0,
+  "date_control": "Faker datetime frozen to raw created_at for hybrid; entity reference from original canonical filemtime; exact-byte hybrid/full replay required; historical cumulative differences recorded, new matched scoring for allarms",
+  "evaluation": "fresh common-session full/baseline/Faker+4LOO per model;1000ID/cell, same frozen encoders/metric",
+  "analysis": "per-run paired full-minus-ablation, mean/sampleSD over2generation-run means; no document pseudoreplication; no outcome retry",
+  "trial_only": "FormatP5 stays trial",
+  "limitations": "Post-selection retrospective design; parser/template foundation not ablated; typed repair and registry interact so candidate type check disabled together with typed validation."
+}

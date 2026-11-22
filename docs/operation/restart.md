@@ -1,9 +1,9 @@
 # Kiểm / khởi động lại
 
-Đọc [bàn giao](handover.md), rồi [runbook](../runbook.md). Không tự resume job từ
-notification cũ. Runtime locks mất sau reboot; setup5lệnh chỉ khi boot mới/stackdừng.
+Đọc [bàn giao](handover.md) và [runbook](../runbook.md). Khóa runtime cần áp
+lại sau reboot khi stack dừng. Đối chiếu notification với trạng thái job thật.
 
-## Trạng thái cần kiểm
+## Kiểm host và trạng thái job
 
 ```bash
 uname -r
@@ -11,26 +11,20 @@ docker ps
 cat /sys/devices/system/clocksource/clocksource0/current_clocksource
 ```
 
-Baseline280/full280/ablation840 đã hoàn tất raw audit và báo cáo;
-stack dừng, không còn lượt Exp1 plaintext cần resume.
-Root/receipt/report ở [bàn giao](handover.md); không tựlaunch cohort mới.
-
-Sau reboot, khi stack dừng, chạy5lệnh trong
+Đối chiếu job active, PID và boot trong [bàn giao](handover.md) với manifest.
+Sau reboot, khi stack dừng, áp profile đo theo
 [runbook](../runbook.md#khôi-phục-khóa-sau-reboot). Snapshot `/run/rcd-*` của boot
-cũ không được restore sang boot mới; setup tạo snapshot mới. Raw/source/manifest/
-checkpoint và longjobs state trên disk vẫn giữ. IRQ có thể đổi số: đối chiếu
-identity/phạm vi CPU và policy theo checkpoint, không mặc định tương đương.
+cũ giữ provenance tại root đo. Setup tạo snapshot mới. IRQ có thể đổi số,
+đối chiếu phạm vi CPU và policy theo checkpoint.
 
-## Phần khác
+## Điểm vào theo experiment
 
-- Exp1 mã hóa: baseline120 đã đo và audit; trạng thái cuối ở [bàn giao](handover.md),
-  [report](../../results/official/exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/AUDITED_REPORT.md).
-  User2026-11-13 mở pilotF→D→A→P để chọnfull; job/trạngthái hiện hành ở bàn giao.
-  Không tựresume/relaunch khi chưa reviewfailure hoặc từnotificationcũ; officialfull/ablation chưa mở.
-- Exp3: [Kaggle ledger](kaggle-runs.md); không sinh lại corpus đã đủ. Chỉ xem kernel dự án đã push.
-- Exp2–4: chỉ chạy khi có yêu cầu mới; historicalcohort là trial theo registry.
+- **Exp1 plaintext và mã hóa** đã audit. Xem [report và controls](../../results/official/README.md).
+- **Exp2** đã audit 280 lượt. Với campaign mới, dùng
+  `sudo bash scripts/exp2_host_setup.sh` khi stack dừng sau reboot.
+  `EXP2_HOST_READY` xác nhận khóa host. [Runbook Exp2](../runbook.md#exp2).
+- **Exp3** xem [Kaggle ledger](kaggle-runs.md) và [publisher canonical](../runbook.md#exp3--công-bố-canonical-từ-output-đã-audit).
+- **Exp4** đã audit 40 lượt baseline PC. [Runbook Exp4](../runbook.md#exp4--baseline-pc).
 - Backup/runtime: [restore](backup-20261030-v2/RESTORE.md).
 
-Nativehost dùngtsc; không áp workaroundWSL/Hyper-V hoặc dừngNTP của phiên cũ.
-Các findings và lệnh lịch sử ở [runbook](../runbook.md), [findings](../findings.md),
-[session-log](session-log.md); không cần đọc toàn bộ khi restart.
+Native host tham chiếu dùng `tsc`. Lịch sử vận hành ở [session log](session-log.md).

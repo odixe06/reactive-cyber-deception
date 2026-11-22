@@ -1,29 +1,18 @@
-# Bàn giao — 2026-11-15 21:29, backup hoàn tất
+# Bàn giao — 2026-11-22
 
-## Trạng thái
+Stack đo đã dừng. Các campaign hiện hành đã audit.
 
-Backup3root full/ablation hoàn tất. Uploader `spe-full-backup-retain-official-20261115`
-succeeded0; watcher cleanup succeeded0. Không còn job backup/cleanup đang chạy.
-Remote57part và3manifest SHA/size kiểm lại PASS; completion.json có đủ3root.
-Staging và workdir tạm14/11 đã xóa sau verify manifest remote; diskfree109.61GiB.
+| Experiment | Trạng thái và bằng chứng |
+|---|---|
+| Exp1 plaintext và SPE | [Baseline, full và ablation](../../results/official/README.md#exp1-plaintext) |
+| Exp2 | 280 lượt, 20 khối. [Báo cáo và selection](../../results/official/README.md#exp2-kvm) |
+| Exp3 | Canonical full và 4 LOO. [Báo cáo](../../results/official/README.md#exp3-honeydata), [Kaggle ledger](kaggle-runs.md) |
+| Exp4 | 40 lượt baseline PC. [Báo cáo và giới hạn](../results.md#exp4--baseline-pc) |
 
-User chốt chỉ giữ run chính thức:640run/18600selectedfiles còn đủ local; admission,
-source và báo cáo giữ. Xóa2643file excluded root1/root2 (~11,32GiB), SHA verified;
-root3 không có excluded run files cần xóa. [Restore/receipts](backup-20261115-full/RESTORE.md).
-Registry có link backup và policy localraw. Raw official vẫn untracked có chủ đích;
-không gitadd raw, không mở archive/ mặc định.
+Đã chuẩn hóa chỉ mục experiment, gom receipt vận hành theo nhóm và chạy
+429 test. Evidence thuộc diện Git ignore của các campaign Exp2–4 mới đã
+kiểm SHA trên [backup private](backup-20261122-evidence/RESTORE.md).
+Root và snapshot kết quả giữ nguyên.
 
-## Bước tiếp
-
-Task backup/dọn excluded hoàn tất; chờ yêu cầu mới. Không tự chạy campaign.
-Khi cần khôi phục excluded: dùng Release và manifestSHA theo RESTORE.md vào thư mục trống.
-
-## Ngữ cảnh nghiên cứu
-
-Campaign640run/320pairs hoàn tất. [Results](../results.md), [findings](../findings.md).
-Policy khớp nhưng có package throttle/host swap; chưa chứng minh causal.
-Không đổi N/method hoặc tự chạy campaign mới.
-
-## Việc tay
-
-Không cần. Có thể tắt máy.
+[Khởi động lại](restart.md), [runbook](../runbook.md),
+[session log](session-log.md), [receipt](receipts/README.md).

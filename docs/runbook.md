@@ -2,7 +2,9 @@
 
 Chạy từ repo root. Python: `/home/odixe/Tools/miniconda3/envs/rcd/bin/python`.
 Trạng thái/root/job thật: [bàn giao](operation/handover.md).
-Source/config: [experiments](../experiments/README.md); ràng buộc: [quyết định](decisions.md).
+Source và protocol ở [mục lục experiment](../experiments/README.md). Đường dẫn
+output và cách tra lượt ở [cấu trúc kết quả](../results/README.md). Ràng buộc
+từng campaign ở [quyết định](decisions.md).
 
 ## Khôi phục khóa sau reboot
 
@@ -41,33 +43,11 @@ Runner verify images/actualDockerresources/CPU-RAM-IRQ-partition/backgroundbudge
 Không build image, chỉnh governor/C-state/NTP hay sửa frozen source khi job chạy.
 Image IDs dùng chung ở `experiments/exp1/image_manifest.json`.
 
-## Exp1: recipe tái lập sau khi campaign hiện tại đã hoàn tất
+## Exp1 plaintext
 
-A theo IP nguồn: [scope/protocol](analysis/exp1-spe-a-isolation-20261113.md),
-preflight4 rồi reviewraw, pilot8 riêng; giữ common/lockedprofile như baseline.
-Không chạy lệnh này khi job đo khác đang hoạt động:
-
-```bash
-/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -m experiments.exp1_spe.a_isolation_campaign --phase preflight --out results/trial/exp1_spe/<fresh-A-root> --plan-only
-/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -u -m experiments.exp1_spe.a_isolation_campaign --phase preflight --out results/trial/exp1_spe/<fresh-A-root>
-/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -m scripts.audits.audit_exp1_spe_a_isolation --phase preflight --root results/trial/exp1_spe/<fresh-A-root>
-```
-
-Tools: OpenSSL TLS client/sourceport cốđịnh + OpenSSH authenticatedchannel,
-Python ledger/endpointfixture/opaquerelay, CRIU, OVS, Snort, tcpdump; pytest
-kiểm collector/EOF/barrier/endpointnegativecontrol và exactflow; auditor replay
-SHA/guards/resourceallocation/application/network/KS. Không gọi SSHpilot là
-H2/MQTTproof; không thay B1/120 hoặc tựmở full từ workflowexit0.
-
-Baseline280/full280/ablation840 và baseline mã hóa120 đã audit xong; không chạy lại
-các lệnh dưới chỉ để tiếp task cũ. Khi được yêu cầu campaign mới: giữ root mới,
-kiểm profile và evidence tương thích.
-
-Kernel đổi42→43 nên không continuation/import campaign đã xóa raw. Revalidate
-runtime trên kernel hiện tại ở **root mới**; evidence42 chỉ tham khảo.
-User2026-11-10:cap3,6GHz,CI95%mean/request/s±1%,p99±3%;báo thêm±1%thamchiếu. Không chạy
-recipe lịch sử vào root cũ. [Protocol](../experiments/exp1/baseline_protocol.json),
-[isolation](../experiments/exp1/runtime_partition_pilot_protocol.json).
+Baseline 280, full 280 và ablation 840 đã audit. Với campaign mới, tạo root
+mới và kiểm profile trên kernel đang boot. [Protocol baseline](../experiments/exp1/baseline_protocol.json),
+[protocol cô lập runtime](../experiments/exp1/runtime_partition_pilot_protocol.json).
 
 Ví dụ validation14, chưa tự mở official:
 
@@ -103,6 +83,143 @@ ra trial, **không retry**. Missingartifact/profile/source/CLI drift dừng harn
 Redirect/detector/appfailures là outcomes; không chạy lại tới pass. Nhiệt/throttling
 chỉ evidence vận hành, không nằm bảng/plot kết quả chính thức.
 
+## Exp2
+
+Arm, N, tiêu chí, guard: `experiments/exp2/protocol.json`; mô tả arm: [experiments/exp2](../experiments/exp2/README.md).
+Campaign đã hoàn thành 280 lượt. Dùng các lệnh dưới cho lần chạy mới có
+phê duyệt. Thời gian tham chiếu khoảng 15 giờ khi lượt không bị loại.
+
+**Điều kiện.** Giữ máy rảnh, cắm sạc, tránh suspend hoặc reboot trong từng root đo.
+Sau reboot, nối qua root mới theo khối hoàn chỉnh khi đã xác minh prefix.
+Official chỉ chạy khi user đồng ý.
+
+**1. Khóa host** (bắt buộc sau reboot; chạy lại trong cùng boot cũng được: bước đã áp và đọc lại đúng thì bỏ qua, trạng thái khác thì
+dừng để kiểm, không tự restore):
+
+```bash
+cd /home/odixe/project/reactive-cyber-deception
+docker stop rcd-controller rcd-ids rcd-lab
+sudo bash scripts/exp2_host_setup.sh        # phải in EXP2_HOST_READY
+```
+
+Smoke không khóa (bỏ `compose.locked.yaml`) tạo container ngoài `rcd.slice` → cũng chạy lại lệnh này trước phép đo.
+
+**2. Kiểm trước khi chạy** (cả ba phải đúng):
+
+```bash
+PY=/home/odixe/Tools/miniconda3/envs/rcd/bin/python
+$PY -m pytest tests/test_exp2_official.py tests/test_clone_wait_ack.py tests/test_exp2_selection.py -q
+git status --short experiments/exp2 lab controller rcd ids scripts compose.yaml    # ghi nhận source đang dùng
+$PY -c "import psutil; v=psutil.cpu_percent(interval=10, percpu=True); print(round(sum(x for i,x in enumerate(v) if i not in range(2,8))/(len(v)-6),1))"    # ≤ 10
+```
+
+Số cuối > 10: còn tải nền, tìm bằng `ps -eo pcpu,psr,args --sort=-pcpu | head`, dừng rồi đo lại.
+
+**3. Chạy** (một root mới cho mỗi campaign; không sửa file source trong lúc chạy, runner dừng nếu SHA đổi):
+
+```bash
+$PY -B -u -m experiments.exp2.run --stage preflight --out "results/trial/exp2/preflight_$(date +%Y%m%d-%H%M%S)"
+NAME=full_ablation_$(uname -r)_$(date +%Y%m%d-%H%M%S)
+nohup $PY -B -u -m experiments.exp2.retry_cooldown --stage official --out results/official/exp2/$NAME \
+    > results/official/exp2/$NAME.log 2>&1 &
+echo $NAME
+```
+
+**Nối qua reboot khi user đã chọn giữ prefix.** Xác định khối đầu tiên còn thiếu
+từ manifest và selection. Ví dụ sau khi audit khối 1–18:
+
+```bash
+$PY -B -u -m experiments.exp2.retry_cooldown --stage official --first-rep 19 \
+    --out "results/official/exp2/${NAME}"
+```
+
+`continuation.json` ghi parent, boot/kernel, SHA và danh sách prefix đã audit.
+Chọn nguyên khối đủ 14 lượt cùng boot/root, gồm hai controls. Giữ seed và N cuối 20.
+Báo pooled và theo boot/kernel nếu có nhiều môi trường đo.
+Khi chạy lại cùng root trong cùng boot, giữ nguyên `--first-rep`. Mỗi root giới hạn 5 attempt/khối;
+không mở root mới để reset giới hạn khi chưa được user cho phép.
+
+Guard official áp dụng từ [protocol Exp2](../experiments/exp2/protocol.json) và
+[measurement limits](../experiments/measurement_limits.json). Mỗi lượt chờ
+CPU package ≤80°C ổn định 10 giây và housekeeping ≤10% trong cửa sổ 10 giây.
+Mỗi bước admission có timeout 900 giây. Workload dừng nếu CPU package >98°C.
+Nếu tải housekeeping trung bình sau lượt >10%, loại cả attempt của khối.
+Launcher `experiments.exp2.retry_cooldown` đợi 180 giây từ receipt loại rồi
+kiểm lại guard nhiệt và tải trước attempt kế. Launcher official áp giới hạn 5 attempt/khối.
+Chỉ chờ khi còn attempt. Manifest ghi guard và profile thực tế.
+
+**4. Theo dõi** (đọc file, không chạy việc nặng):
+
+```bash
+tail -3 results/official/exp2/$NAME.log                     # EXP2_RUN i/280 arm/rN
+grep -c EXP2_RUN results/official/exp2/$NAME.log
+grep EXP2_BLOCK_EXCLUDED results/official/exp2/$NAME.log    # khối bị loại vì tải housekeeping
+cat results/official/exp2/$NAME/housekeeping_wait.json      # guard đang chờ máy rảnh?
+```
+
+Xong khi log có `EXP2_COHORT_COMPLETE`; `runs.csv`, `aggregate.csv` nằm trong root.
+
+**5. Khi campaign dừng** (dòng cuối log là `RuntimeError`):
+
+| Thông báo | Nghĩa | Làm gì |
+|---|---|---|
+| `housekeeping CPUs stayed busy` | 900 s liền CPU housekeeping > 10 % | Dừng tải nền, chạy lại đúng lệnh bước 3 với cùng `NAME` |
+| `CPU package did not cool` | Không về ≤ 80 °C trong 900 s | Như trên sau khi máy nguội |
+| `Operational anomaly` | Guard nhiệt 98 °C, lỗi startup hoặc thiếu `meta.json`; cả khối đã chuyển sang `results/trial/exp2/runtime_exclusions/$NAME/` | Audit `exclusion.json` + run trong đó, rồi chạy lại cùng lệnh |
+| `attempt limit reached` | Một khối đã chạm giới hạn attempt ghi trong manifest | Dừng hẳn, báo agent/user quyết |
+| `Incomplete run already exists` | Run bị ngắt tay, không có `study.json` | Audit, chuyển cả khối lặp đó sang `runtime_exclusions` bằng tay, rồi chạy lại |
+| `Cohort source/profile/boot/plan changed` | Đã reboot hoặc đổi source/profile | Root mới (`NAME` khác); root cũ giữ nguyên, báo agent để nối N |
+| `Frozen source changed` | File source bị sửa lúc đang chạy | Khôi phục file, audit, root mới nếu nội dung đã khác |
+
+Chạy lại cùng lệnh trong cùng boot: run đã có `study.json` được giữ (`EXP2_PRESERVED`), chỉ chạy phần còn thiếu. Khối bị loại vì tải
+housekeeping tự chạy lại sau cooldown và khi guard thấy máy rảnh. Không retry-to-pass: thất bại của phương pháp là kết quả,
+ở lại trong N.
+
+**6. Sau campaign.** Báo agent audit raw (guard, log controller rỗng, `housekeeping_load.json`, số khối bị loại), ghi bảng vào
+[results](results.md) và root vào `results/official/README.md`. Evidence được
+version hóa theo [cấu trúc results](../results/README.md). PCAP lưu kèm backup private.
+
+## Exp3 — công bố canonical từ output đã audit
+
+[Source và protocol](../experiments/exp3/README.md).
+Hai publisher dùng raw và điểm có sẵn. Báo cáo hiện hành ở
+[canonical full](../results/official/exp3/canonical_full_20261118/REPORT.md) và
+[canonical ablation](../results/official/exp3/canonical_ablation_20261118/REPORT.md).
+
+```bash
+PY=/home/odixe/Tools/miniconda3/envs/rcd/bin/python
+$PY -B -m experiments.exp3.canonical_publish
+$PY -B -m experiments.exp3.ablation_publish
+```
+
+Marker hoàn tất là `CANONICAL_FULL_OFFICIAL_COMPLETE` và
+`CANONICAL_ABLATION_AUDIT_PUBLICATION_COMPLETE`. Xác minh 1.000 ID/ô và
+SHA trong `publication.json`. Source generations/metrics dạng hardlink
+và provenance ở `selection.json`. P5 thuộc trial theo quyết định ngày 18/11.
+Nếu cần bổ sung artifact hợp lệ, kiểm source và ghi [Kaggle ledger](operation/kaggle-runs.md)
+khi có kernel mới.
+
+## Exp4 — baseline PC
+
+Giữ khóa host Exp2, cắm nguồn AC, stack đo khác đã dừng. Nếu reboot và khóa
+chưa áp dụng, dùng `sudo bash scripts/exp2_host_setup.sh` từ repo root.
+Guard check cgroup lúc container chạy, boot/kernel, pin image, nguồn và tải
+trước/sau. Chạy tuần tự hai nhóm trên một cấu hình.
+
+```bash
+PY=/home/odixe/Tools/miniconda3/envs/rcd/bin/python
+$PY -B -u -m experiments.exp4.run --pilot-quota-us 1300 --out results/trial/exp4/<fresh-pilot-root>
+$PY -B -u -m experiments.exp4.run --pilot-root results/trial/exp4/<fresh-pilot-root> --out results/official/exp4/<fresh-baseline-root>
+$PY -B -m experiments.exp4.report --root results/official/exp4/<fresh-baseline-root>
+```
+
+Pilot xong khi có `selection.json` và `EXP4_PILOT_COMPLETE`. Campaign xong
+khi đủ 20 lượt/điều kiện, có `audit.json`, `aggregate.csv` và
+`EXP4_BASELINE_COMPLETE`. Cùng boot và manifest có thể chạy lại lệnh campaign
+với đúng `--out` cũ. Runner kiểm SHA lượt đã nhận trước khi tiếp tục.
+Đường dẫn cùng các giới hạn phần cứng ở
+[Exp4](../experiments/exp4/README.md).
+
 ## Ablation sau full
 
 Saufull280vàreportbaseline–full,launcher riêng;protocolfreeze ở
@@ -129,103 +246,28 @@ Sauactualcompatibility/sourceauditmớilaunch. Khônggọilauncherfresh`ablation
 markerresumechỉbáoartifactscomplete,notificationphảiauditcombinedraw/bootstrata.
 Rootthật/verifierscript/logở[handover](operation/handover.md).
 
+## Exp1 mã hóa
+
+[Exp1 SPE](../experiments/exp1_spe/README.md) dẫn tới B1/120, full và ablation/640
+cùng protocol và các pilot lịch sử. Dùng root mới cho campaign mới.
+
+```bash
+SPE_BASELINE="results/official/exp1_spe/baseline_$(date +%Y%m%d-%H%M%S)"
+$PY -B -u -m experiments.exp1_spe.baseline_campaign --out "$SPE_BASELINE"
+SPE_FULL="results/official/exp1_spe/full_ablation_$(date +%Y%m%d-%H%M%S)"
+$PY -B -u -m experiments.exp1_spe.full_campaign --phase campaign --out "$SPE_FULL"
+```
+
+B1 dừng ở guard hoặc lỗi harness đầu tiên và giữ bằng chứng khối chưa đủ.
+`EXP1_SPE_BASELINE_120_COMPLETE` xác nhận artifact và cleanup. Full/ablation
+dùng `completion_audit.json` và audit độc lập. Thất bại phương pháp ở lại
+trong N. Kiểm `--help` trước khi nối từ prefix đã audit sang root mới.
+
 ## Long jobs và dừng
 
-PilotF sauB1, user2026-11-13 chọnF→D→A→P rồi chọnfull theo bằngchứng:
-[reviewmetric](analysis/exp1-spe-full-review-20261113.md),
-[protocol](../experiments/exp1_spe/pilot_f_protocol.json). Fresh24trial/N2cell,
-B1/F+O×redirect/control×SSH/H2/MQTT. `--plan-only` không đổi stack/pháttraffic:
-
-```bash
-/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -m experiments.exp1_spe.pilot_f_campaign --out results/trial/exp1_spe/<fresh-pilot-root> --plan-only
-/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -u -m experiments.exp1_spe.pilot_f_campaign --out results/trial/exp1_spe/<fresh-pilot-root>
-```
-
-Qua longjobs/inhibit/taskset8–15, marker`EXP1_SPE_F_PILOT_24_COMPLETE`.
-Anomaly đầu dừng, raw tại chỗ; currentrep không admitted, khôngretry/importofficial.
-Completion chỉ workflow, cần review outcome/raw trước điD; không mặc định F đạt.
-
-SuiteD-H2 sauFauditPASS: [metric/collector](analysis/exp1-spe-application-suite-20261113.md),
-[protocol](../experiments/exp1_spe/pilot_d_h2_protocol.json). Fresh12trial/N2cell,
-B1/F/F+D×redirect/control, cùngclientđọc/hash. Không nhập vàoB1/120.
-
-```bash
-/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -m experiments.exp1_spe.pilot_d_h2_campaign --out results/trial/exp1_spe/<fresh-D-H2-root> --plan-only
-/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -u -m experiments.exp1_spe.pilot_d_h2_campaign --out results/trial/exp1_spe/<fresh-D-H2-root>
-```
-
-Qua longjobs/inhibit/taskset8–15, marker`EXP1_SPE_D_H2_PILOT_12_COMPLETE`.
-Control/Appfailuresgiữoutcome; emptyclientlogđượctínhkhicófile, attemptledger
-quyếtđịnhcompleteness. SSH/MQTT chưa đo trongstageH2; khôngtựmởA/P trướcđó.
-
-SSHreadsuite sauD-H2audit: [protocol](../experiments/exp1_spe/ssh_content_protocol.json),
-[metric/collector](analysis/exp1-spe-ssh-suite-20261113.md). KhácSSHuploadbaseline;
-preflight2/control+F+Dredirect, reviewxongmớiphasepilot12fresh,khôngimport.
-
-```bash
-/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -m experiments.exp1_spe.ssh_content_campaign --phase preflight --out results/trial/exp1_spe/<fresh-SSH-preflight-root> --plan-only
-/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -u -m experiments.exp1_spe.ssh_content_campaign --phase preflight --out results/trial/exp1_spe/<fresh-SSH-preflight-root>
-```
-
-Qua longjobs/inhibit/taskset8–15;marker`EXP1_SPE_SSH_CONTENT_PREFLIGHT_COMPLETE`.
-Pilotdùng`--phase pilot`ởfreshrootriêng,marker`EXP1_SPE_SSH_CONTENT_PILOT_COMPLETE`.
-Khôngtựmởpilotkhipreflightmethod/harnessfail;giữraw/outcomes,khôngretryđếnpass.
-
-MQTT receiver witness: [scope/metric](analysis/exp1-spe-mqtt-witness-20261113.md),
-[protocol](../experiments/exp1_spe/mqtt_witness_protocol.json). Cùng client B1/F;
-preflight2 review rồi mới pilot8, không F+D/honey-content claim.
-
-```bash
-/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -m experiments.exp1_spe.mqtt_witness_campaign --phase preflight --out results/trial/exp1_spe/<fresh-MQTT-witness-root> --plan-only
-/home/odixe/Tools/miniconda3/envs/rcd/bin/python -B -u -m experiments.exp1_spe.mqtt_witness_campaign --phase preflight --out results/trial/exp1_spe/<fresh-MQTT-witness-root>
-```
-
-Qua longjobs/inhibit/taskset8–15; marker `EXP1_SPE_MQTT_WITNESS_PREFLIGHT_COMPLETE`.
-Pilot riêng dùng `--phase pilot`, marker `EXP1_SPE_MQTT_WITNESS_PILOT_COMPLETE`.
-TCP1883 như baseline; không gọi receiver witness là MQTT-over-TLS/durable storage.
-Baseline Exp1 mã hóa, user2026-11-12 chốt20/cell=120fresh (3protocol×2arm).
-ChẩnđoánH2 hoàn tất;giữB1/MSS/queue vàworkloadnguyên,khôngobserver.
-KS chỉmôtả,khôngpassgate. Protocol `experiments/exp1_spe/baseline_protocol.json`:
-
-```bash
-$PY -B -u -m experiments.exp1_spe.baseline_campaign --out results/official/exp1_spe/<fresh-baseline-root>
-```
-
-Chạyqua longjobs/inhibit/taskset8–15 nhưmọicampaignmạng. Guard/harnessanomaly
-đầutiên thìdừng/quarantinecảblock6ra`results/trial/exp1_spe/runtime_exclusions/`,
-khôngretry;methodfailuresgiữtrongN. Rootđãmanifestkhôngresume. Marker
-`EXP1_SPE_BASELINE_120_COMPLETE` chỉsauartifact120/analysis/cleanup;
-completionnotificationphảikiểmrawđộclập. [Nguồn/cơchế/giớihạn](analysis/exp1-spe-baseline-diagnosis-20261112.md).
-
-Continuation đã audit prefix102/block1–17: root mới, chỉ rep18–20. Không gọi fresh
-launcher để nối. Worker `--start-rep` tránh sinh lại rep1–17; launcher kiểm hash raw,
-source/profile/protocol/boot; chỉ cho phép hai source scheduler khác snapshot cũ.
-
-```bash
-$PY -B -u -m experiments.exp1_spe.baseline_campaign --continue-from results/official/exp1_spe/baseline_b1_kernel43_3600_20261112 --out results/official/exp1_spe/<new-continuation-root>
-```
-
-Sau reboot thêm `--allow-reboot`: chỉ cho đổi bootID/IRQnumber khi kernel/Python/
-images/protocol/limits/source đo và profile còn giữ; phân bố IRQ affinity phải khớp.
-Trong cùngboot vẫn so exact toàn profile. User đã chấp nhận giới hạn thiếu device
-identity bootcũ. `measurement_end` kiểm trước analysis; `campaign_end` vẫn giữ.
-
-Vẫn qua longjobs/inhibit/taskset. `combined_run_map.json` trỏ102 cũ +18 mới;
-không sửa raw cũ. Marker `EXP1_SPE_BASELINE_RESUME18_COMBINED120_COMPLETE`.
-Completion phải audit cả hai root; hash root mới không duyệt nội dung symlink.
-CSV analyzer ở `combined/redirect/{rounds,aggregate}.csv`; report/metrics/KS/wire ở root mới.
-
-Exp1 mã hóa smoke B1: [protocol/runner](../results/trial/exp1_spe/baseline_smoke_kernel43_3600_20261112/README.md).
-6run=N1redirect+control/SSH,H2,MQTT,60s/H2stream16/duplex/MQTTcompat/requestcap100000.
-`pipeline.py` trong root trial chỉ chạy một lần; không relaunch root đã cómanifest.
-Reproduce phải tạo root mới cùng script trước khi launch. Source/config/metric giữ;
-wrapper bổ sung admission/thermalabort/hostpolicy/resourcebudget/snapshot/audit/cleanup.
-Chỉ có6run không đủ empiricalKS p; không tự mởofficial20/cell.
-
-Dùng `codex-long-jobs`, `--delivery auto --viewer none`, `systemd-inhibit --what=sleep`
-và `taskset -c 8-15`. Launcher skill cài hiện tại cần gọi bằng `bash`.
-Successmarker `EXP1_FRESH_BASELINE_280_COMPLETE` chỉ sau receipt280 và cleanup.
-Không modelpoll; completionqueue kích hoạt audit. Exit0/markerpause không bằng đủN.
+Dùng `codex-long-jobs` với `--delivery auto --viewer none`,
+`systemd-inhibit --what=sleep` và `taskset -c 8-15`. Đối chiếu marker
+hoàn tất, số lượt và audit artifacts sau notification.
 
 ```bash
 bash /home/odixe/.codex/skills/codex-long-jobs/scripts/codex-long-jobs status --name <job>

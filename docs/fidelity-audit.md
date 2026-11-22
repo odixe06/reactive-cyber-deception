@@ -59,17 +59,30 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 
 ## Exp2 — Redirection + copy on-demand (§4.3, Fig. 5)
 
+[Báo cáo official 280 lượt](../results/official/exp2/full_ablation_combined280_20261122/REPORT.md)
+ghi kết quả baseline, full và ablation. PREPARE chạy trước alert trong full,
+với workload 125 request này. Báo cáo có số gộp và theo boot/kernel.
+
 | Mục | Bài | Rebuild | Trạng thái → hành động |
 |---|---|---|---|
 | KVM, "victim machine image", CoW | §3.3, §4.3.1 | qcow2 overlay + QEMU-KVM | ✅ (QEMU trực tiếp thay libvirt: ⚙️ libvirtd không ổn định trong container WSL2) |
 | Cấu hình VM | không nói; code tác giả **2048 MiB, 1 vCPU** | 2048 MiB, 1 vCPU (`lab/clone_manager.py`) | ✅ default hiện hành; cohort cũ giữ trial theo reset |
 | Sẵn sàng của clone | code tác giả `sleep(15)` cố định; bài đo KPI#2 | probe TCP → KPI#2 đo được | ✅ (bài định nghĩa KPI#2 là thời gian tới khi hoạt động) |
 | Boot chain guest | Không công bố image/systemd; Exp2 không LLM | Từ 2026-10-25 mask chờ ISO honeydata không dùng trong **image riêng Exp2**, giữ cold boot/CoW và hai probe | ⚙️ chi tiết ngoài bài được công khai; đã chọn sau 3 cặp native, [N19](deviations.md), [kết quả](results.md) |
-| Số gói | Fig. 5 trục x **~125** | 400 | 🔧 **sửa → 125** (đủ cho redirect ở gói 100) |
-| Chế độ giữ flow | chữ: "redirect ở gói 100", "spike khi tạo honeypot"; Fig. 5: latency attacker phẳng 154–156 ms, thời gian dựng honey ~4.8 s vẽ trên trục phụ; code tác giả **giữ flow (blocking)** | async + blocking | 🔧 **user chốt blocking** (2026-10-21): theo chữ + code tác giả; campaign chỉ chạy blocking |
+| Số gói | Fig. 5 trục x **~125** | 125 request/lượt | ✅ protocol official |
+| Chế độ giữ flow | chữ: "redirect ở gói 100", "spike khi tạo honeypot"; Fig. 5: latency attacker phẳng 154–156 ms, thời gian dựng honey ~4.8 s vẽ trên trục phụ; code tác giả **giữ flow (blocking)** | Baseline blocking. Full thêm PREPARE, ACK splitting, Clock, Transport và Handover | ⚙️ Hai nhóm ablation theo clone đã sẵn sàng hoặc còn chờ. Direct boot là arm mở rộng. [Protocol](../experiments/exp2/protocol.json) |
 | Exp2 "không LLM" | §4.3 | chế độ `honeydata` là smoke riêng | ➖ không đưa vào đánh giá Exp2 |
 
 ## Exp3 — Honeydata (§3.3, §4.4, Fig. 6)
+
+User chốt canonical full ngày 18/11 từ output đã đo, gồm hybrid, typed validation
+và canonical entity repair. Bảng có 4 model và 2×1.000 mỗi model/nhánh.
+Full có xử lý bổ sung ngoài LLM. Định nghĩa được chọn sau khi xem kết quả.
+FormatP5 và EMAIL regression thuộc provenance trial. [Report hiện hành](../results/official/exp3/canonical_full_20261118/REPORT.md).
+
+4 LOO gồm sentence-style, typed validation, entity registry và PHONE normalization,
+56 ô × 1.000 trên runtime chấm ghép. Fixed JSON scaffold chưa ablate.
+[Report ablation](../results/official/exp3/canonical_ablation_20261118/REPORT.md).
 
 | Mục | Bài | Rebuild | Trạng thái → hành động |
 |---|---|---|---|
@@ -89,10 +102,11 @@ Ký hiệu cột **Trạng thái**: ✅ giống bài · ⚙️ lệch bắt bu�
 
 | Mục | Bài | Rebuild | Trạng thái → hành động |
 |---|---|---|---|
-| Phần cứng | RPi4/4GB, paperkhôngnêuxung/revision | cgroupcontroller0.30coregiảđịnh/4GiB, IDS/labngoài budget | ⚙️ khôngcóthiếtbị; publicreferencecalibrationbịbácbỏ vìworkers4vs1, xem [hardwareprofile](paper/pi4-hardware-profile.md) |
-| Số gói | Fig. 8 trục x **0–120** | 299 | 🔧 **sửa → 120** |
-| Ca, rule, attack gói 100 | §4.5.1 | ca "1 Attacker", rule Listing 1 | ✅ |
-| Bão hòa với tải thấp hơn Exp1 | §4.5.1 | 10 host thay 30 | ✅ |
+| Phần cứng | Hai Pi 4/4 GB, cùng LAN, xung/revision chưa công bố | PC x86, Ryu CPU2/4 GiB với quota ước lượng, lab CPU4–7/4 GiB, IDS có budget riêng | ⚙️ [Tham chiếu ước lượng và giới hạn](paper/pi4-hardware-profile.md) |
+| Số gói | Fig. 8 trục x **0–120** | 120 yêu cầu TCP theo quy ước Exp1 | ✅ chiều dài lượt |
+| Ca, rule, mốc 100 | §4.5.1 | Ca một client, Snort Listing 1, TCP core tác giả qua adapter Exp1 | ✅ [Baseline PC](../experiments/exp4/README.md) |
+| Bão hòa với tải thấp hơn Exp1 | §4.5.1 | 10 nguồn ICMP, lưới offered rate dưới tải Exp1 | ⚙️ Chọn trước campaign từ pilot vì bài không công bố rate |
+| Phép đo | Latency, RAM và CPU tại controller | RTT request/reply, RSS Ryu, CPU theo quota, thêm số cgroup | ⚙️ Bài thiếu định nghĩa scope và mẫu số CPU |
 
 ## Tình trạng bổ sung khi dừng 2026-10-26
 

@@ -1,0 +1,8 @@
+# Apply after compose.yaml, experiments/exp2/compose.common.yaml and experiments/compose.locked.yaml.
+services:
+  controller:
+    command: [ryu-manager, --default-log-level, "30", --ofp-tcp-listen-port, "6653", rcd_controller.author_kvm_baseline]
+    volumes:
+      - ./experiments/exp2/baseline/author_kvm_baseline.py:/app/rcd_controller/author_kvm_baseline.py:ro
+      - ./experiments/exp2/baseline/author_source_manifest.json:/app/rcd_controller/author_kvm_source_manifest.json:ro
+      - ./data/cache/exp2-author/e4e3eb16061c59fd780274b41919caefa17def61:/author-kvm:ro

@@ -76,7 +76,7 @@ Marker`EXP1_ENVIRONMENT_PAUSED` là đường controlledexit,córeceipt vàexclu
 raw. Phải audit marker/checkpoint/validrunfiles trước báoN;không lấy jobexit0
 làm chứng cứ đủ20/cell. Guardkilllabexit137 được phân biệtOOM bằngevent/
 State.OOMKilled;invalidattempt nằmngoài rootofficial đểanalyzer rglob không
-nhậplại. [Audit](operation/baseline-locked-20261106-audit.json).
+nhậplại. [Audit](operation/receipts/exp1/baseline-locked-20261106-audit.json).
 
 ## Khóa tài nguyên và xóa baseline — 2026-11-06
 
@@ -118,7 +118,7 @@ Làm rõ guard:90°C là admissionlimit agent chọn thận trọng,không phả
 giảm hiệu năng đã đo. Intel i5-12500H Tjunction100°C,coretempcrit cũng100°C;
 trip phụthuộc CPU/BIOS. Vượt90 không tự chứng minh kết quả sai. Tăngguard
 chỉ giảmhủy,không ngăn throttling. Review/citations ở
-[operatoraudit](operation/baseline-locked-20261106-audit.json);policy90chưa đổi.
+[operatoraudit](operation/receipts/exp1/baseline-locked-20261106-audit.json);policy90chưa đổi.
 
 ## Baseline Exp1: hoàn tất không đồng nghĩa hết bottleneck — 2026-11-06
 

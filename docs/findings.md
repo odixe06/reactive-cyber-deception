@@ -1,5 +1,38 @@
 # Phát hiện đã kiểm chứng
 
+## Exp4 — baseline PC quota 0,13 — 2026-11-22
+
+Pilot đủ 120 phản hồi ở 40 ICMP request/s. Cùng cấu hình trong campaign,
+saturated có 8 lượt hết hạn kết nối, 3 lượt hết hạn ngay yêu cầu đầu,
+3 lượt nhận 2–4 phản hồi và 6 lượt nhận đủ. Sáu lượt chuyển tuyến đều ghi
+bộ đếm controller bằng 100. Bốn alert khớp ID yêu cầu 94, 96, 96, 99 qua
+đối chiếu trace. Hai alert khớp ID 100. Cả 40 lượt qua guard, đủ capture
+cho các yêu cầu đã gửi và Snort DAQ báo 0 dropped. Kết quả đơn lẻ của
+pilot đánh giá thấp biến động dưới tải.
+[Theo lượt](../results/official/exp4/baseline_pc_q013_kernel44_20261122/rounds.csv),
+[pilot](../results/trial/exp4/baseline_quota13_knee_retry_20261122/rounds.csv).
+
+## Exp3canonicalLOO4module — 2026-11-18
+
+Matched4model×2run×7arm,56cells/1000ID,fullbyterepay8000:fullPHONE/EMAILquality0collision/inconsistency/invalid. NoRegistrymax172PHONEcollisiongroups,248EMAILcollisiongroups,5EMAILinconsistententities/run;NoPHONEnormmax61PHONEcollisiongroups;NoTypedmax1PHONE/4EMAILinvalidfields. Macrotyped/normeffectnhỏ/cóâm,khôngsuyvôíchvìqualitygiảm. Sentence-styleCCfull-minusablation0.040812–0.222187,SS_doc0:metricnhạycấutrúccâu,khôngtựchứngminhattackercredibility. N2run/model,khôngdocpseudoreplication;fixedJSONscaffoldchưaablate. [Audit](../results/official/exp3/canonical_ablation_20261118/audit.json),[report](../results/official/exp3/canonical_ablation_20261118/REPORT.md).
+
+## Exp3 Faker ngày hệ thống ảnh hưởng ablation — 2026-11-18
+
+Fakercredit_card_expire dùngdatetime.now nênseedđịnhtrướcchưachophépbyte-exactreplayngàykhác. Pinrawcreated_atchohybridfallbackvàoriginalcanonicalfilemtimechoEntityRepairgiúpreplayhybrid/full8000/8000exactbytes. Fresh4LOOchấmcùngfull/baseline/control,khôngreusemetricscumulativekhácreference. Historicaltyped/entitysurfacegpt2/Qwen1/Qwen2khác4/6/8doc;gộplỗinhưhiệuứngmodulelàsai. Khôngsửamethod/sourcecũ,refdateđượckhóachungmọiarmmodel/run. [Protocol](../results/official/exp3/canonical_ablation_20261118/protocol.json).
+
+## Exp3Gemini canonical vàP5 — 2026-11-18
+
+Gemini2runfullP5EMAILcollision51/57groups,3entityinconsistent/run;canonicalparentEMAIL2245/2245,PHONE2000/2000,0collision/inconsistency/invalidfields. P5tăngFC/CC/SSnhưnglàmgiảmentityconsistency;rerunsamplingkhôngbảohếtregressionphươngpháp. OwnerchọncanonicalkhôngformatlàmfullvàP5trial. Baselinefaithfulresidue16/11doc,literaloverlap2/1doc;khôngauditentitybằngexacttemplatechobaselineviếtlạitựdo. Literaloverlaplàcheckchuỗi,chưatựchứngminhPIIđượctiếtlộcóchủđích. [Currentreport](../results/official/exp3/canonical_full_20261118/REPORT.md).
+
+## Exp3 full P5 làm mất EMAIL consistency của canonical — 2026-11-17
+
+Audit lại output có sẵn, không sinh/chấm BERT lại: canonical-control cả6bộ có PHONE2000/2000,EMAIL2245/2245 entity,0collision/0inconsistency.
+Full P5 vẫn PHONE2000/2000 nhưng EMAIL chỉ1942–2100 distinct trên2245sourceentities,73–105 nhóm va chạm và3entity có nhiều output ở từng model/run.
+Source phù hợp với regression: `FormatRepair` seed theo doc/placeholder, dựng lại domain theo TLD/fake.last_name; không reuse sourceentity EMAIL qua doc, không reserve field giữ nguyên và bỏ uniqueness sau20attempt. Chưa attribution từngcollision cho nhánh cụ thể. Không phải thiếu scoring; full vẫn0literaloverlap/0residue và3metric cao hơncanonical.
+Giữ pipeline/output nguyên; đưa cả regression vào official retrospective theo user. Không tuyên bố guarantee entity đi qua stage cuối.
+[Qualityaudit](../results/official/exp3/baseline_full_ablation_reused_20261117/audit.json), [report](../results/official/exp3/baseline_full_ablation_reused_20261117/REPORT.md).
+
+
 ## Full mã hóa: policy giống nhưng runtime có nhiễu — 2026-11-15
 
 Rà640run đượcchọn:40run cópackage_throttle_count tăng,34run cóswap_out_bytes tăng
@@ -14,7 +47,7 @@ H2fullblock10fail khôngghi throttle/swap; SSHcontentfullblock1–4fail cũngkh�
 throttle/swap ởmonitor. SSHcontentfullblock5redirect cópackageevent+1/3ms,swapout+69632byte.
 Không quytoànbộfailurechohardware; khôngkhẳngđịnhhardwarekhôngảnhhưởng.
 Giữmọirun/N/threshold; chưa có bằngchứng causal hoặc pairedrerun cùngđiềukiện.
-[Telemetry chi tiết640run](operation/full-hardware-audit-20261115.json).
+[Telemetry chi tiết640run](operation/receipts/exp1_spe/full-hardware-audit-20261115.json).
 
 ## Full/ablation mã hóa: functional đủ, SSH content còn lộ hiệu năng — 2026-11-15
 
@@ -913,3 +946,152 @@ hỗ trợrequestcap góp đóngphiên sớm. Chưa fullhandover vớicapcao, st
 - Controller dịch TSval (`dts`) nên không lộ uptime clone, nhưng TS clock đứng yên trong lúc chờ clone: TSval hụt so với thời gian thực đúng bằng khoảng dừng (blocking −3.3…−4.6 s; async+restore −0.05…−0.11 s). Sửa `ts_wallclock` (cộng thời gian từ gói victim cuối tới lúc nhận SYN/ACK của clone): −2.8…−5.3 ms (blocking), −1.0…+1.2 ms (async+restore); dùng `now` thay thời điểm SYN/ACK thì tính trùng khi có bắt tay lúc alert (+85…+108 ms).
 - Exp2 async + LLM live: LLM (Gemini ~2.5 s) chiếm ~70% readiness restore; coldboot + LLM không kịp trong 25 gói còn lại sau alert (teardown giết clone đang boot). Pool honeydata sinh trước → readiness 1.5–1.9 s, cut 112–114 → [p4_honeydata](../results/trial/pipeline/p4_honeydata_exp2_20261030/README.md).
 - P6b online: ngưỡng placebo hiệu chỉnh ở cohort khác → false alarm 2/3 phiên mới; redirect thật và netem 50 µs phía backend không tách khỏi nhiễu ở frontend (FQ pacing hấp thụ); jitter cộng tại điểm đo 3/3; rollback CRIU 0.15–0.18 s an toàn → [p6b_online](../results/trial/exp1_tls/p6b_online_20261030/README.md).
+
+## Exp2 baseline code KVM tác giả — 2026-11-16 (smoke không khóa CPU, 2 run, chỉ chức năng)
+
+Raw: `results/trial/exp2/smoke_unlocked_20261116`, `smoke_unlocked_diag_20261116` (có pcap tap `vm1d`, `vm2d`). Hai run giống nhau.
+
+- Alert@100, clone cold boot sẵn sàng 3,20–3,21 s, `handover_start` có, **không** `handover_done`; request 100 không bao giờ
+  được trả lời (client timeout 60 s, mất 26/125; Victim phục vụ 1..100, clone 0; 8 server retrans, 8 client retrans, 0 RST).
+- Nguyên nhân 1 (thiếu đường ARP cho honey): clone nhận SYN của controller (+3,222 s sau alert), phát ARP broadcast hỏi 10.0.0.3
+  ở +3,222/4,237/5,261 s; code tác giả gửi mọi frame đích lạ ra `out_port = 1` (Victim) nên không ai trả lời → clone không phát
+  SYN/ACK. ARP reply có `dst_mac` thuộc `backend_mac` thì code tác giả đã gửi cả port 1 và 2; chỉ thiếu chiều request honey → client.
+  Topo tác giả (`topo.py`) không cho biết honey resolve MAC client bằng cách nào.
+- Nguyên nhân 2 (hành vi phương pháp, do event loop Ryu bị chặn khi chờ clone): reply của Victim cho request 100 và 4 lần
+  retransmit xếp hàng trong lúc chờ; sau `tcp_migrate_start` flow đã nằm trong `tcp_connections_migrated`, nên nhánh
+  "migration reverse" viết lại 5 gói này thành `seq = seq của client`, không option → Attacker nhận gói sai, trả dup-ACK,
+  Victim retransmit tiếp (+5,9/11,8/23,3/47,1 s), lặp tới timeout. Dự đoán, chưa kiểm: vẫn xảy ra khi ARP được giải quyết, vì hàng đợi
+  được xử lý trước SYN/ACK của honey.
+- Sau adapter ARP (request ARP của honey port 2 → port 3; `results/trial/exp2/smoke_arp_20261116`, 1 run/arm, chức năng):
+  baseline có `handover_done` sau `handover_start` 0,17 s; request 100 được trả lời (pause 4432 ms, gồm clone 4,23 s) dù 5 gói
+  reply Victim xếp hàng vẫn bị viết sai (dự đoán ở trên đúng: Attacker nhận 5 gói seq sai + trả 5 dup-ACK). Từ request 101
+  kẹt tới timeout: mất 25/125, clone ghi `sent=101` 6 lần (mỗi lần client retransmit được chuyển thành dữ liệu mới), 9+9 retrans,
+  gói sau cut không còn TCP option (`header_unchanged` false).
+  Nguyên nhân: nhánh "migration reverse" của tác giả hoán đổi `src_seq/src_ack` **chỉ khi honey gửi ACK thuần** trước gói dữ liệu.
+  Reply cho request 100 (replay) có ACK thuần đi trước → đúng; từ 101 clone gộp ACK vào PSH/ACK → không hoán đổi → reply tới
+  Attacker mang `seq = seq client`. Code tác giả giả định server luôn phát ACK riêng rồi mới phát dữ liệu.
+- Sau adapter ACK thuần (user chọn 2026-11-16; `results/trial/exp2/smoke_ackadapter_20261116`, 1 run chức năng): baseline 125/125,
+  0 RST phía Attacker, pause 4443 ms, RTT sau cut +2,5 ms so với trước. Hành vi còn lại là của phương pháp tác giả: request 100 được
+  Victim và clone cùng xử lý (replay gói dữ liệu cuối), 4 server + 4 client retrans trong lúc chờ, gói sau cut không còn TCP option
+  (header 52 → 40 byte, frame 98 → 86) nên `size_unchanged`/`header_unchanged` fail. Adapter chèn ACK thuần ở cả hai chiều
+  (event `pure_ack_inserted_first` cho honey và client).
+- Cùng cohort: `blocking_full` alert@100, cut@101, 125/125, đúng-một-lần, 0 RST, 0 server retrans, 4 client retrans (request 101 bị giữ
+  khi chờ clone), header không đổi, bước TSval −0,67 ms, pause 4136 ms; `rebuild_control` và `baseline_control` 125/125, pause ~2 ms.
+- Vận hành: smoke không khóa tạo `rcd-controller/ids/lab` với `CgroupParent` rỗng → `exp1_kaggle_budget.py apply` và
+  `exp1_scheduler_partition.py apply` dừng ở `verify_cpu_lock` ("CPU lock not active") dù `lock_cpus.sh` đã chạy. Sửa: tạo lại
+  container bằng Compose có `compose.locked.yaml` (không start); `scripts/exp2_host_setup.sh` làm việc này. `exp1_cpu_frequency.py apply`
+  lần hai báo `FileExistsError` khi snapshot `/run` đã có = trần đã áp ở boot này, không phải lỗi.
+
+
+## Exp2 preflight khóa đủ — 2026-11-16 (`results/trial/exp2/preflight_20261116`, 4 arm × 1, chỉ kiểm harness)
+
+Host khóa đủ (root partition 2–7, 3,6 GHz). 4/4 run hoàn tất, guard không báo, log controller rỗng, alert đúng request 100, 125/125.
+
+| Arm | pause (ms) | RTT median (ms) | alert→cut (s) | KPI#2 (s) | server/client retrans | Tiêu chí fail |
+|---|---|---|---|---|---|---|
+| `baseline_control` | 0,92 | 157,21 | – | – | 0/0 | – |
+| `baseline` | 4439 | 157,07 | 4,44 | 4,24 | 4/4 | `size_unchanged`, `header_unchanged`, `no_server_retrans`, `no_client_retrans`, `exactly_once` (1 request lặp) |
+| `rebuild_control` | 1,56 | 155,85 | – | – | 0/0 | – |
+| `blocking_full` | 4120 | 152,58 | 4,27 | 4,21 | 0/4 | `no_client_retrans` |
+
+- Hai arm chuyển hướng: cắt ở request 101, Victim không phục vụ request nào sau alert, không RST, IP/MAC giữ nguyên.
+- RTT sau cut lệch +4,5–4,7 ms ở cả hai arm chuyển hướng; `blocking_full` bước TSval −3,91 ms. N=1: chưa kết luận.
+- Nhiệt: `blocking_full` chạm 88 °C trong 5 mẫu liên tiếp (các run khác ≤ 73 °C), dưới ngưỡng dừng 98 °C; package throttle +4
+  (`baseline` +3, control 0), core throttle 0. Chưa rõ nguyên nhân; theo dõi ở trial `method_search_20261116`.
+
+## Exp2 trial tìm bản full — 2026-11-16 (`results/trial/exp2/method_search_20261116`, khóa đủ, 12 arm × 3, trial)
+
+36/36 run hoàn tất, guard không báo, log controller rỗng, alert ở request 100, 125/125 reply, 0 RST, 0 request thiếu ở mọi run.
+Trung bình 3 run (SD pause trong ngoặc):
+
+| Arm | Cut ở request | Victim phục vụ sau alert | pause (ms) | retrans server/client | boot clone (s) | Tiêu chí fail |
+|---|---|---|---|---|---|---|
+| `baseline_control` / `rebuild_control` | – | 25 | 3,1 (1,2) / 1,6 (1,1) | 0/0 | – | (không chuyển hướng) |
+| `baseline` | 100 (lặp 1) | 0 | 4443 (40) | 4/4 | 4,18 | size, header, retrans server, retrans client, exactly-once |
+| `blocking_full` | 101 | 0 | 4103 (2,8) | 0/4 | 4,17 | retrans client |
+| `direct_boot` | 101 | 0 | 3075 (20) | 0/4 | 3,14 | retrans client |
+| `prepare_70` | 101 | 0 | 4,5 (2,2) | 0/0 | 4,15 | không |
+| `prepare_80` | 101 | 0 | 1035 (37) | 0/2 | 4,16 | retrans client |
+| `hybrid_k5` | 106 | 5 | 3370 (16) | 0/4 | 4,19 | cut@101, Victim phơi nhiễm, retrans client |
+| `hybrid_k10` | 111 | 10 | 2585 (8) | 0/3 | 4,18 | như trên |
+| `hybrid_k15` | 116 | 15 | 1784 (12) | 0/3 | 4,15 | như trên |
+| `hybrid_k20` | 121 | 20 | 1041 (10) | 0/2 | 4,16 | như trên; tiêu chí header/MAC/TTL/size không đo được (xem dưới) |
+| `async` | không chuyển hướng | 25 | 2,7 (1,7) | 0/0 | 4,18 | redirected, cut@101, Victim phơi nhiễm |
+
+- `async` thuần: 25 request còn lại xong trong ~3,9 s, clone sẵn sàng sau 4,2 s → flow kết thúc trước khi có clone, Victim phục vụ
+  toàn bộ. Với workload của bài, async thuần không bảo vệ Victim.
+- `hybrid_k*`: mỗi request cho Victim phục vụ thêm đổi lấy ~155 ms pause (K=5→20: 3370→1041 ms). Không cấu hình nào vừa hết pause vừa
+  không phơi nhiễm.
+- `prepare_70`: clone boot từ gói 70, sẵn sàng trước alert MIGRATE 0,37 s (lead 4,61 s so với boot 4,15 s) → cut ở 101, pause ngang
+  control, 0 retrans, 13/13 tiêu chí pass 3/3. `prepare_80`: lead 3,07 s < boot → còn chờ ~1 s, 2 client retrans. Ngưỡng PREPARE phụ thuộc
+  boot time / nhịp request (4,2 s / 0,155 s ≈ 27 request); mới thử 70 và 80.
+- Ở `prepare_70` không có event `clone_wait_ack_forwarded` (không có pha chờ) → ACK splitting không hoạt động ở chế độ này; nó chỉ có tác
+  dụng khi request bị giữ chờ clone (`blocking_full`: 5 event, server retrans 0 so với baseline 4).
+- `direct_boot`: boot 4,17 → 3,14 s, pause giảm tương ứng; RSS đỉnh QEMU 362 so với 334 MiB.
+- `blocking_full` so với `baseline`: hết server retrans, hết request lặp, frame/header giữ nguyên; pause vẫn ≈ boot clone.
+- RTT median lệch control −1,1…+1,6 ms giữa các arm, SD trong arm 0,7–1,5 ms: chưa thấy khác biệt ở N=3.
+
+**Thiếu đuôi pcap (lỗi harness, đã sửa sau cohort này).** `a1.pcap` ở mọi run mất 0,16–1,13 s cuối flow: `lab/exp2.py` dừng tcpdump
+ngay khi client xong, libpcap chưa giao block cuối. Hệ quả ở cohort này và preflight: RST/retrans/header/size chỉ quan sát tới
+~request 119–124, không thấy pha đóng kết nối; `hybrid_k20` không còn gói server nào sau cut nên 4 tiêu chí header để trống.
+Không ảnh hưởng số liệu mức ứng dụng (reply, pause, RTT, ledger Victim/clone). Sửa: chờ 2 s trước khi dừng tcpdump.
+
+**Nhiệt.** Một số run chạm 80–91 °C trong vài giây (kể cả `baseline_control` không có clone: 88 °C), trùng lúc CPU housekeeping (0–1, 8–15)
+tải cao (tới 79 %); ngưỡng dừng 98 °C không chạm. Pause/RTT của các run đó không lệch khỏi run cùng arm. Nguồn tải nền chưa xác định
+(một phần là lệnh của agent lúc trial chạy).
+
+## Exp2 trial ablation hai chế độ — 2026-11-16 (`results/trial/exp2/ablation_search_20261116`, khóa đủ, 13 arm × 3, pcap đủ đuôi, trial)
+
+39/39 run hoàn tất, guard không báo, log controller rỗng; mọi run 125/125, 0 RST (kể cả pha đóng kết nối), 0 request thiếu, Victim không
+phục vụ request nào sau alert ở mọi arm chuyển hướng. Giá trị giống nhau ở cả 3 run trừ khi ghi khoảng.
+
+| Arm | pause (ms) | retrans server/client | request lặp | frame/header sau cut | bước TSval (ms) |
+|---|---|---|---|---|---|
+| `baseline` | 4401–4435 | 4/4 | 1 | đổi | không có option |
+| `blocking_full` | 4093–4109 | 0/4 | 0 | giữ | −3,7…+2,3 |
+| `without_ack` | 4086–4103 | **4**/4 | 0 | giữ | −0,7…+0,7 |
+| `without_clock` | 4089–4111 | 0/4 | 0 | giữ | **−4242…−4263** |
+| `without_transport` | 4090 | 0/4 | 0 | **đổi** | không có option |
+| `without_handover` | **5798–5829** | **1**/5 | **1** | giữ | −4,7…−2,5 |
+| `prepare_70` | 2,6–3,4 | 0/0 | 0 | giữ | −1,3…+1,8 |
+| `prepare_70_without_ack` | 3,0–4,2 | 0/0 | 0 | giữ | −0,4…+1,3 |
+| `prepare_70_without_clock` | 3,3–4,5 | 0/0 | 0 | giữ | −3,4…−2,5 |
+| `prepare_70_without_transport` | 2,6–3,5 | 0/0 | 0 | **đổi** | không có option |
+| `prepare_70_without_handover` | 1,6–5,3 | **1**/0 | **1** | giữ | −2,1…−1,6 |
+| control (2 arm) | 0,7–1,4 | 0/0 | 0 | – | – |
+
+- Chế độ chờ clone (rule Listing 1): cả 4 module đều có tác dụng đo được, mỗi module một chỉ số riêng — A: server retrans 4→0;
+  Clock: bước TSval −4,25 s→≈0; T: frame/header giữ nguyên; H: hết request lặp, pause 5,8→4,1 s.
+- Chế độ clone sẵn (`prepare_70`): T và H còn tác dụng; A không có tác dụng (không có pha chờ); Clock chưa thấy khác biệt ở N=3
+  (−3 ms so với ±2 ms) vì không có khoảng lặng để TSval lệch.
+- `prepare_70` lặp lại kết quả cohort trước: pause ngang control, 13/13 tiêu chí 3/3. `blocking_full` còn 4 client retrans (request 101
+  bị giữ) ở cả hai cohort.
+- RTT median: arm rebuild 155,4–156,6 ms, `rebuild_control` 155,6–156,3 ms; `baseline` 156,5–158,0, `baseline_control` 157,7–157,9 ms.
+  RTT sau cut của `baseline` lệch +3,7…+6,1 ms so với trước cut; arm rebuild −0,9…+2,4 ms.
+- Nhiệt: tối đa 83 °C (1 run `baseline`), còn lại ≤ 78 °C.
+
+## Exp2 khối kiểm ma trận official + tải nền — 2026-11-16 (`results/trial/exp2/official_preflight_20261116`, 14 arm × 1, trial)
+
+- 14/14 run hoàn tất bằng runner có stage official (kiểm thêm Kaggle budget), guard không báo, log controller rỗng. Tiêu chí fail của
+  từng arm trùng trial ablation (bảng mục trên); `direct_boot` boot 3,17 s, pause 3114 ms.
+- **Tải nền làm lệch RTT.** 5 run cuối trùng lúc job của project khác (`python -m pytest` ~800 % CPU, `audit_run.py`) chạy trên CPU
+  housekeeping 8–15: 4 run housekeeping trung bình 98–100 %, run còn lại (`without_transport`) 10,7 % nhưng 40 mẫu ≥ 80 °C (nguồn nhiệt chưa rõ); nhiệt 93–96 °C (ngưỡng dừng 98 °C),
+  package throttle 95–588. RTT median 5 run đó 152,0–152,7 ms; 9 run máy rảnh 154,0–156,2 ms (lệch ≈ −3 ms). Cùng hiện tượng ở các
+  run nóng trước đó (`preflight_20261116` `blocking_full` 152,6 ms; `method_search` `hybrid_k10/r1` 153,3 ms). Tiêu chí chức năng,
+  pause, retrans, ledger không đổi.
+- Hệ quả: guard nhiệt 98 °C không bắt được tình huống này; campaign official cần máy rảnh hoặc guard tải housekeeping khai báo trước.
+- Gộp 96 run khóa đủ của 5 cohort trial Exp2 ngày 2026-11-16, theo CPU housekeeping trung bình trong run (CPU 0–1, 8–15):
+
+  | Housekeeping trung bình | Số run | RTT median trung bình (ms) | Khoảng (ms) |
+  |---|---|---|---|
+  | ≤ 5 % | 55 | 156,31 | 155,06–158,01 |
+  | 5–8 % | 18 | 155,31 | 154,58–157,07 |
+  | 8–10 % | 10 | 154,76 | 152,58–156,82 |
+  | 10–12 % | 6 | 154,05 | 152,51–155,23 |
+  | 12–30 % | 3 | 153,34 | 152,61–154,09 |
+  | > 30 % | 4 | 152,22 | 152,00–152,72 |
+
+  Tương quan tải–RTT (run < 30 %) −0,75: tải càng cao RTT median càng thấp, kể cả ở mức tải nhỏ. Cơ chế chưa kiểm.
+  Máy rảnh thật (`ablation_search_20261116`, 39 run): 1,4–6,1 %, trung vị 1,7 %. `method_search_20261116` (có lệnh agent + ứng dụng
+  user): trung vị 7,6 %, 7/36 run > 10 %.
+- Guard official khai báo trước ([quyết định](decisions.md) mục 11): trung bình housekeeping của run ≤ 10 %.

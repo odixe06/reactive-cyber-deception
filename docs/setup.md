@@ -1,11 +1,11 @@
 # Cài đặt môi trường
 
-## Host native — kiểm lại 2026-11-13
+## Host native — profile tham chiếu
 
-Ubuntu 26.04.1 LTS native, kernel 7.0.0-43-generic; i5-12500H, 16 luồng, RAM 15,34 GiB,
-swap 512 MiB; RTX 3050 Laptop 4 GiB, driver 595.99.02. GPU local dùng cho task ngắn phù hợp;
-LLM 7–8B và task dài dùng Kaggle. Chi tiết đo máy dùng chung ở `/home/odixe/project/mobihet/knowledge/local-env.md`.
-Không coi máy hiện tại tương đương số đo môi trường cũ của bài thực nghiệm.
+Host kiểm ngày 22/11/2026 dùng Ubuntu 26.04.1 LTS native, i5-12500H,
+16 luồng, RAM 15,34 GiB và swap host 8 GiB. Kernel lúc kiểm là
+`7.0.0-44-generic`. Đọc kernel từng lượt từ manifest. Mô hình và workload
+Kaggle theo [LLM hosting](llm-hosting.md).
 
 Docker Engine 29.1.3, Compose 2.40.3 đã cài và daemon trả lời. User `odixe` thuộc nhóm `docker`;
 nếu shell chưa nhận nhóm mới, đăng nhập lại.
@@ -27,19 +27,13 @@ Kaggle CLI đã nâng và pin **2.2.5** ngày 27/10, cả `rcd` và `nckh` dùng
 
 ## Kiểm tra sau cài
 
-Snapshot khi thiết lập 25/10: 49 test (`tests` và `scripts/kaggle`) PASS; import sentence-transformers/transformers và các LLM client thành công.
-Bốn image `rcd/lab:dev`, `rcd/controller:dev`, `rcd/ids:dev`, `rcd/honeydata:dev` đã build.
-Kiểm trong container tạm không có mạng: Mininet 2.3.0, OVS 2.17.12, QEMU 6.2.0,
-CRIU 4.3, Ryu 4.34, Snort 2.9.15.1 và honeydata imports đều PASS.
-[Bằng chứng lúc setup](operation/host-setup-2026-10-25.json). Sau đó user đã thêm `.env`,
-VM/data cần thiết được restore và các trial native đã chạy. Trạng thái cuối và số
-test mới nhất xem [handover](operation/handover.md); cách restore máy mới tại
-[restore](operation/backup-20261030-v2/RESTORE.md). Không dùng snapshot setup hoặc Release30/10 làm trạng thái campaign tháng11.
+Chạy `python -m pytest -q` trong env `rcd`. Đọc image IDs và cấu hình
+tài nguyên cần thiết trong protocol từng experiment.
+[Snapshot kiểm image tháng 10](operation/receipts/host/host-setup-2026-10-25.json).
 
-Profile đo hiện hành và5lệnh setup sau reboot: [runbook](runbook.md). CPU2–7
-rootexclusive/cap3,6GHz, controller2GiB/lab6GiB/IDS1GiB, RAMparent9GiB/noswap;
-không chạy recipe rootCompose đơn lẻ để thu official. Chỉ build khi không có campaign
-đang đo; imagepin phải được kiểm trước khi chạy.
+Khóa chung dùng CPU2–7, trần 3,6 GHz và cgroup 9 GiB. Chi tiết RAM, swap
+và quota từng container theo overlay. [Runbook](runbook.md#khôi-phục-khóa-sau-reboot),
+[bàn giao](operation/handover.md), [khôi phục máy mới](operation/backup-20261030-v2/RESTORE.md).
 
 ## Image Docker
 | Image | Base | Nội dung chính |

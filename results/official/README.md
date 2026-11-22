@@ -1,35 +1,64 @@
-# Kết quả chiến dịch mới
+# Danh mục chiến dịch official
 
-Các campaign Exp1 plaintext, baseline B1 và full/ablation mã hóa đã hoàn tất audit (giới hạn riêng trong report). [Registry](../classification.json) quyết định
-phân loại; không import historicalcohort vào N mới.
+Tra từng lượt theo [cấu trúc kết quả](../README.md). [Registry](../classification.json)
+ghi phân loại và trạng thái của từng root, gồm các checkpoint và root lịch sử.
+[Kết quả tổng hợp](../../docs/results.md) ghi N, metric và giới hạn.
 
-| Root | Nội dung |
+## Exp1 plaintext
+
+| Campaign | Báo cáo | Control và provenance |
+|---|---|---|
+| Baseline | [280 lượt](exp1/paper_baseline_kernel43_3600_resume_20261110/REPORT.md) | 252 parent + 28 nối. Cặp theo cell và lặp từ `control_map.json` |
+| Full | [280 lượt](exp1/full_thl_clock_kernel43_3600_20261110/REPORT.md) | Full T*+H+L, cặp cùng root. Validation14 thuộc trial |
+| Ablation | [840 lượt](exp1/ablation_tstar_h_l_resume168_20261112/REPORT.md) | 20 khối qua 6 root. Mỗi khối có fresh full reference và controls. 105 lượt partial ngoài N |
+
+[Source và protocol](../../experiments/exp1/README.md). Baseline trước reset và
+các root phụ xem registry hoặc [danh mục trial](../trial/README.md).
+
+## Exp1 mã hóa
+
+| Campaign | Báo cáo | Control và provenance |
+|---|---|---|
+| Baseline B1 | [120 lượt](exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/AUDITED_REPORT.md) | 102 prefix + 18 replacement. Ghép redirect/control cùng giao thức, khối và root. Continuation18 cũ thuộc trial |
+| Full/ablation | [640 lượt, 320 cặp](exp1_spe/full_ablation_resume10_kernel43_3600_20261114/AUDITED_REPORT.md) | [Prefix](exp1_spe/full_ablation_kernel43_3600_20261114/README.md) khối 1–3, [resume4](exp1_spe/full_ablation_resume4_kernel43_3600_20261114/README.md) khối 4–9, resume10 khối 10–20. Ghép cùng arm, workload, khối và root |
+
+[Source và protocol](../../experiments/exp1_spe/README.md).
+
+## Exp2 KVM
+
+[Protocol và runner](../../experiments/exp2/README.md). Ghép baseline với
+`baseline_control`; ghép các arm rebuild với `rebuild_control`. Control phải
+cùng khối và root.
+
+| Root | Khối hoặc vai trò |
 |---|---|
-| [baseline B1 replacement18](exp1_spe/baseline_b1_replace18_kernel43_3600_20261113/README.md) | Hoàn tất120/N20auditPASS;102giữ+18thay;raw2242checks/3100SHA/73source,metric60/wire60/KS3/CI/report;H2thấtbạibudgetgiữ |
-| [baseline B1 continuation18 cũ](exp1_spe/baseline_b1_resume18_kernel43_3600_20261112/README.md) | Trial ngoàiN theo user2026-11-13:thay bảo thủ cả18 do final policy rejection;raw giữ nguyên |
-| [baseline B1 prefix102](exp1_spe/baseline_b1_kernel43_3600_20261112/README.md) | Giữ102/N17 raw auditPASS;2 H2block18 cũtrial; nối18 tại replacementroot |
-| [ablation_tstar_h_l_resume168_20261112](exp1/ablation_tstar_h_l_resume168_20261112/README.md) | Hoàn tất840/N20 qua6root rawauditPASS; pairedCI/Wilson/byboot/report/PNG;105partialtrialngoàiN |
-| [ablation_tstar_h_l_resume252_20261112](exp1/ablation_tstar_h_l_resume252_20261112/README.md) | Userpause/shutdown:cancelled;84 mới/block15–16+588 cũ=672/N16 auditPASS;3rawblock17trial,checkpointđãlưu,còn168 |
-| [ablation_tstar_h_l_resume378_20261111](exp1/ablation_tstar_h_l_resume378_20261111/README.md) | Dừngpolicy drift/userpause;126 mới/block12–14+462 cũ=588/N14 raw audit PASS;42 block15trial, còn252 |
-| [ablation_tstar_h_l_resume462_20261111](exp1/ablation_tstar_h_l_resume462_20261111/README.md) | 84 mới/block10–11 raw audit PASS+378 cũ=462/N11;18 partial block12 trial, đã nối root thứ tư sau reboot |
-| [ablation_tstar_h_l_resume_20261111](exp1/ablation_tstar_h_l_resume_20261111/README.md) | Dừngpolicy driftlần2;210new+168parent=378auditPASS,N9;24partialblock10ngoàiN,target840 |
-| [ablation_tstar_h_l_kernel43_3600_20261110](exp1/ablation_tstar_h_l_kernel43_3600_20261110/README.md) | DừngpolicyCPUdrift;168lượt/4blockauditPASS,18partialtrial;target840,N4/cellchưađủ20 |
-| [full_thl_clock_kernel43_3600_20261110](exp1/full_thl_clock_kernel43_3600_20261110/README.md) | Full280+validation14 reauditPASS;baseline–fullreport/CI/plot,khôngimporttrial |
-| [paper_baseline_kernel43_3600_resume_20261110](exp1/paper_baseline_kernel43_3600_resume_20261110/README.md) | Hoàn tất audit280=28new/block19–20+252parent;report/controls cùngroot |
-| [paper_baseline_kernel43_3600_20261110](exp1/paper_baseline_kernel43_3600_20261110/README.md) | Fresh280 sauauditkernel43 isolation24+validation14;controls trongcùngroot,khôngimporttrial |
-| [paper_baseline_3600_20261107](exp1/paper_baseline_3600_20261107/README.md) | Kernel42/rawđãxóa theo user; giữprovenance, khôngresume |
-| [paper_baseline_fixed_20261106](exp1/paper_baseline_fixed_20261106/README.md) | Rawgiữ,tấtcảtrial/profilecũ |
-| `paper_baseline_locked_20261106` | DừngN0,khôngresume |
+| [Kết quả gộp 280 lượt](exp2/full_ablation_combined280_20261122/REPORT.md) | 20 khối đã audit. 252 kernel 43 + 28 kernel 44. [Selection](exp2/full_ablation_combined280_20261122/selection.json) |
+| [Initial](exp2/full_ablation_kernel43_3600_20261116/) | Khối 1 |
+| [Resume266](exp2/full_ablation_resume266_kernel43_3600_20261117/) | Khối 2 |
+| [Resume252](exp2/full_ablation_resume252_window_20261117/) | Khối 3–13 |
+| [Resume98](exp2/full_ablation_resume98_kernel43_20261117/) | Khối 14–17 |
+| [Round2](exp2/full_ablation_resume42_round2_20261117/) | Attempt loại vận hành ở khối 18 |
+| [Round3](exp2/full_ablation_resume42_round3_20261118/) | Khối 18 |
+| [Round4](exp2/full_ablation_resume28_round4_20261118/) | Khối 19 bị gián đoạn khi tắt máy. [Audit](../../docs/operation/receipts/exp2/exp2-round4-interrupted-20261122-audit.json) |
+| [Partial 182](exp2/partial_combined182_20261117/), [238](exp2/partial_combined238_20261117/), [252](exp2/partial_combined252_20261118/) | Snapshot đã audit trước khi nối |
+| [Kernel 44](exp2/full_ablation_resume28_kernel44_3600_20261122/README.md) | 28 lượt hợp lệ khối 19–20. 5 lượt loại vận hành ở attempt đầu khối 20 |
 
-Baseline kernel43 hoàn tất;chi tiết280 trongreportcontinuation; [trạng thái](../../docs/operation/handover.md),
-[kết quả](../../docs/results.md), [resetreceipt](../../docs/operation/baseline-reset-20261107/README.md).
-Rawtrial khác và những cohortcũ dưới prefixofficial giữnguyên,khôngpromote.
+## Exp3 honeydata
 
+| Campaign | Báo cáo | Control và provenance |
+|---|---|---|
+| Canonical full | [Baseline, full, cumulative](exp3/canonical_full_20261118/REPORT.md) | 4 model, 2 lượt/model, 1.000 tài liệu/lượt. Faker N độc lập 1 |
+| Canonical ablation | [4 LOO, 56 ô](exp3/canonical_ablation_20261118/REPORT.md) | Ghép baseline/full/ablation theo model và lượt, dùng cùng runtime chấm. Faker N độc lập 1 |
 
-Full/ablation mã hóa:640lượt/320cặp, block1–20, audit raw/numeric/KS PASS với giới hạnSHAroot1–2.
+[Source, publisher và protocol](../../experiments/exp3/README.md).
+[Reused 2026-11-17](exp3/baseline_full_ablation_reused_20261117/REPORT.md) và
+[Gemini theo định nghĩa P5](exp3/gemini_remaining_20261117/) là provenance lịch sử.
+P5 thuộc [trial](../trial/exp3/format_p5_demoted_20261118/relocation.json).
 
-| Root | Nội dung |
-|---|---|
-| [full_ablation prefix](exp1_spe/full_ablation_kernel43_3600_20261114/README.md) | Block1–3/168lượt; block4dởtrialtạichỗ, ENOSPC |
-| [resume4](exp1_spe/full_ablation_resume4_kernel43_3600_20261114/README.md) | Block4–9/208lượt; block10dởtrialtạichỗ, user shutdown |
-| [resume10/report](exp1_spe/full_ablation_resume10_kernel43_3600_20261114/AUDITED_REPORT.md) | Block10–20/264lượt; combined640, full/noO/noD/noA; controlsghépcặp cùngworkload/nhánh/block, trongcùngroot |
+## Exp4 Pi 4
+
+Baseline PC hoàn tất 20 cặp và audit PASS ngày 2026-11-22.
+[Báo cáo](exp4/baseline_pc_q013_kernel44_20261122/REPORT.md),
+[biểu đồ](exp4/baseline_pc_q013_kernel44_20261122/fig8_pc_baseline.png),
+[manifest](exp4/baseline_pc_q013_kernel44_20261122/manifest.json),
+[phạm vi phần cứng](../../experiments/exp4/README.md).

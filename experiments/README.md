@@ -1,24 +1,27 @@
-# Thực nghiệm hiện hành
+# Cấu trúc experiment
 
-- `exp1/`: không mã hóa. [Cấu trúc và ứng viên](exp1/README.md).
-- `exp1_spe/`: mã hóa/adaptive-window. [Cấu hình](exp1_spe/README.md).
+| Experiment | Source và protocol | Kết quả |
+|---|---|---|
+| Exp1 plaintext | [exp1/](exp1/README.md) | [Baseline, full, ablation](../results/official/README.md#exp1-plaintext) |
+| Exp1 mã hóa | [exp1_spe/](exp1_spe/README.md) | [B1, full, ablation](../results/official/README.md#exp1-mã-hóa) |
+| Exp2 KVM | [exp2/](exp2/README.md) | [Baseline, full, ablation và controls](../results/official/README.md#exp2-kvm) |
+| Exp3 honeydata | [exp3/](exp3/README.md) | [Canonical full và ablation](../results/official/README.md#exp3-honeydata) |
+| Exp4 Pi 4 | [exp4/](exp4/README.md) | [Baseline chính thức trên PC](../results/official/README.md#exp4-pi-4) |
 
-Source/config/Compose theo experiment và phương pháp. Root `compose.yaml` là
-runtime dùng chung Exp1–4; engine/controller, lab và measurement library dùng
-chung vẫn ở `controller/`, `lab/`, `rcd/`. Không nhân bản engine theo nhánh.
+Mỗi README dùng chung bốn mục gồm phạm vi, source và cấu hình, chạy lại,
+kết quả và lượt chạy. Đặt cấu hình riêng trong `experiments/<experiment>/`.
+Root `compose.yaml`, `controller/`, `lab/`, `ids/` và `rcd/` chứa runtime dùng
+chung. Profile khóa mạng dùng [compose.locked.yaml](compose.locked.yaml),
+[cpu_lock.py](cpu_lock.py) và [measurement_limits.json](measurement_limits.json).
 
-`cpu_lock.py`, `compose.locked.yaml`: khóa cấu hình đo mạng dùng chung, xem `scripts/lock_cpus.sh`.
+[Runbook](../docs/runbook.md) ghi lệnh và guard. [Bàn giao](../docs/operation/handover.md)
+ghi job đang chạy. [Cấu trúc kết quả](../results/README.md) ghi quy tắc đặt root
+và tra raw, controls, báo cáo, provenance.
 
-Kiểm chịu ngoại tải Exp1 hiện tại: `exp1/runtime_robustness.py`,
-`runtime_robustness_protocol.json`, `background_challenge.py`,
-`report_runtime_robustness.py`;[phạm vi/cách tính](../docs/analysis/exp1-runtime-robustness-20261106.md).
-Chỉ chạy khi campaign chính thức đã dừng;mọi dữ liệu thuộc trial.
+Kiểm chịu ngoại tải Exp1 nằm trong `exp1/runtime_robustness.py`,
+`exp1/runtime_robustness_protocol.json`, `exp1/background_challenge.py` và
+`exp1/report_runtime_robustness.py`. Chạy ngoài cửa sổ đo official và lưu trial.
+[Phạm vi và cách tính](../docs/analysis/exp1-runtime-robustness-20261106.md).
 
-Exp1 plaintext baseline280/full280/ablation840 và baseline B1 mã hóa120 đã audit xong.
-Full plaintext dùng T*+H+L (T*=T+Clock); full/ablation mã hóa chưa mở.
-Trạng thái/N/giới hạn ở [kết quả](../docs/results.md), job và việc tiếp ở
-[bàn giao](../docs/operation/handover.md). Cohort trước reset giữ trial; không nhập
-lại vào N của campaign mới.
-
-`archive/` chứa launchers/config/tài liệu đã thay thế; mặc định không đọc/tìm.
-Ledger đổi đường dẫn/checksum: [cleanup](../docs/operation/cleanup-20261105.json).
+Launchers/config đã thay thế nằm trong `archive/`. Phạm vi đọc mặc định là active.
+[Ledger đường dẫn và SHA](../docs/operation/receipts/sessions/cleanup-20261105.json).

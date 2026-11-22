@@ -1,3 +1,215 @@
+## 2026-11-22 — Chuẩn hóa cấu trúc và đồng bộ GitHub
+
+Chuẩn hóa 5 README experiment, gom 26 receipt, dọn 309 file sinh tạm và xóa
+bản đề xuất cũ đã được thay bởi quyết định và protocol. 429 test PASS.
+Giữ root campaign, kiểm link tài liệu và backup 1.626 file ngoài Git.
+[Hướng dẫn khôi phục](backup-20261122-evidence/RESTORE.md).
+
+## 2026-11-22 13:16 — Exp4 baseline PC hoàn tất
+
+Hai job exit 0, đã chạy lại audit 40 lượt, 360 SHA raw, 34 SHA source,
+profile/guard trước và sau. Stack đã dừng.
+[Kết quả](../results.md#exp4--baseline-pc), [phát hiện](../findings.md#exp4--baseline-pc-quota-013--2026-11-22).
+
+## 2026-11-22 12:07 — Exp4 baseline PC
+
+Đọc §4.5 và thử quota 0,13 từ Geekbench 6.7.1 cùng single-core recipe.
+Dựng runner từ baseline Exp1 và Listing 1, giữ host lock Exp2. Test liên
+quan 43 PASS. Pilot 1.000 request/s không kết nối, 25 chưa bão hòa, 50 thiếu
+reply. Pilot 40 dừng do 100°C, lần thử lại đạt 97,42% quota, 120 reply và
+đúng mốc 100. Mở job 20 cặp, source/images/boot đã khóa.
+[Bàn giao](handover.md), [catalog trial](../../results/trial/README.md).
+
+## 2026-11-22 05:48 — Exp2 hoàn tất 280 lượt
+
+Job 68647 exit 0 và có EXP2_COHORT_COMPLETE. Audit 28 lượt mới, replay
+280 metric, kiểm 9.360 SHA prefix và 54 SHA source, ghi 1.040 SHA raw mới.
+Khối 20 loại 5 lượt vì 14,10% tải, invocation attempt kế sau 205,03 giây.
+Tổng 102 lượt loại vận hành và 12 lượt khối dở ngoài N. Báo cáo gộp
+N=20/arm, theo boot/kernel và đối chứng ghép đã công bố local. Lab đã dừng.
+[Report](../../results/official/exp2/full_ablation_combined280_20261122/REPORT.md).
+
+## 2026-11-22 05:03 — thử nối Exp2
+
+User yêu cầu thử lại sau timeout. Kiểm boot, khóa, source và hai lượt đã lưu.
+Nối cùng root từ checkpoint, PID 68647. Cap 5, cooldown 180 giây và guard giữ
+nguyên. [Bàn giao](handover.md).
+
+## 2026-11-22 04:48 — hết admission Exp2
+
+Job 58809 dừng trước lượt 3 sau 900 giây, tải 15,5%. Audit lại 2 lượt,
+PCAP/replay/guard, 9.360 artifact SHA và 54 source SHA đều khớp.
+Còn 26 lượt. Dừng stack, đo lại 14,33%/10 giây. Chờ giảm tải.
+[Bàn giao](handover.md).
+
+## 2026-11-22 04:32 — áp 5 attempt/khối Exp2
+
+Lượt 2 qua admission 2,5% và hoàn thành với housekeeping 9,68%. Dừng job
+55025 tại khoảng chờ giữa lượt để áp cap mới, giữ hai lượt đã replay metric.
+Chỉ đổi cap và SHA runner trong manifest, lưu phiên bản cũ. Cooldown 180 giây
+và ngưỡng guard giữ nguyên. 32 test PASS. Nối job 58809. [Bàn giao](handover.md).
+
+## 2026-11-22 04:25 — nối Exp2 với cooldown
+
+User giữ 3 attempt/khối, thêm 180 giây sau loại vì tải và yêu cầu chạy lại.
+Launcher bổ sung thời gian chờ trước guard nhiệt và housekeeping. Runner,
+manifest và checkpoint khớp source/profile cũ. 31 test PASS. Job 55025
+đã xác nhận EXP2_PRESERVED. Admission chạy theo ngưỡng cũ. [Bàn giao](handover.md).
+
+## 2026-11-22 04:12 — kiểm lại sau thông báo job Exp2
+
+State và log cùng xác nhận timeout admission. Kiểm lại raw lượt đã lưu,
+9.360 artifact SHA, 54 source SHA, boot, khóa và image IDs đều khớp.
+Tải housekeeping 15,23%/10 giây. Chờ giảm tải để nối 27 lượt.
+
+## 2026-11-22 — nối Exp2 trên kernel 44 và chuẩn hóa tài liệu
+
+Journal xác nhận round4 dừng khi tắt máy giữa direct_boot/r19. Giữ 252 lượt
+khối 1–18. 97 lượt loại vận hành và 12 lượt khối dở ngoài N. User đồng ý kernel
+44 và xác nhận EXP2_HOST_READY. Source 54 SHA, prefix 9.360 SHA, image IDs,
+golden image, Python packages, lock/policy/budget và 27 test PASS. Launch job
+28 lượt khối 19–20 với guard tải và nhiệt đã khóa. Lưu lượt đầu, audit PCAP,
+metrics, guard PASS. Admission lượt kế hết 900 giây ở 15,7%, đo lại 15,05%.
+Lab đã dừng. Chờ giảm tải rồi nối 27 lượt cùng root/boot.
+Xem [bàn giao](handover.md) và [audit round4](receipts/exp2/exp2-round4-interrupted-20261122-audit.json).
+
+Chuẩn hóa index Exp1 plaintext/mã hóa, Exp2, Exp3, Exp4 và đường dẫn lượt đo.
+Cập nhật context, restart và links official hiện hành. Raw giữ đường dẫn gốc
+để kiểm provenance. Chi tiết tại [cấu trúc kết quả](../../results/README.md).
+
+## 2026-11-18T03:53:00.705588+07:00 — kiểm lại/nốiExp2round4
+
+252valid/replayguard/source/prefix9360SHA PASS;hostlock/policyPASS,CPU47°C,housekeeping17,19%/10s. Ownerchotiếpsaucapkhối19;đợtmới3attempt/khối19–20,target28,95excludedgiữ. Longjob82220queueauto/chờquiet<=10%;khôngsửamethod. Exp3đãhoàn tấtkhôngđộng.
+
+## 2026-11-18 — canonical4LOOhoàn tất56cells
+
+4kernelCOMPLETE/pull80file0missing;56cells×1000/scorerc0/encoder/meanCSV/sourceSHA PASS. Import/publish112links,32pairedrows,fullreplay8000,FakerN1. Modulequality:registrycollision172PHONE/248EMAIL+5inconsistent;PHONEnorm61collision;typed1PHONE/4EMAILinvalidmax. Sentence-styledeltaCC0.040812–0.222187,SS0;negative/zeroeffects giữ.8testPASS. Docs/ledger/registry/currentfullreportlinkupdated. KhôngjobExp3cònchạy;Exp2vẫnchờbudget28remaining.
+
+## 2026-11-18 — 4canonicalLOO/4Kagglekernels
+
+Full/hybrid8000byteexact/SHA PASS,8testPASS.Fakerdatehistoricalpin.4LOO4model×2×1000,0LLMcalls,56GPUcells.4private2T4kernelsone/account,outlookcheck/dinhan25/novahihi/heykewtiie,35min/stall20. Watcher59646running/queueauto,pullERROR/COMPLETE;chưametricsaudit. Exp2chờ28remaining.
+
+## 2026-11-18 — Gemini hoàn tất;ownerđổi full khôngformat
+
+14ômetricKaggleauditPASS/2000raw/derive.P5EMAILcollision51/57+3inconsistent/run,canonical0. BaselineGeminiresidue16/11doc,literaloverlap2/1doc;1historicalnetworkerrorpreserved. Userchọncanonicalkhôngformatlàmfull,P5trial. Officialcanonical_full_20261118:42cells4model+Faker,84linksSHA;P5view/filemovevớireceipt;historicalreportsmarkSUPERSEDED. Retrospectiveselection/LOOmissingghirõ. Exp2vẫn252,còn28,chờbudget;khôngjobnềncònđượcclaimrunning.
+
+## 2026-11-18 01:25 — Gemini2000/derivePASS,pushKagglescoring
+
+2x1000rawexactIDs/params/prompt/sourcePASS,16schemasai giữ;derivefrozen5arms/run1000IDs. Baseline/Fakercũbyteidentical,cùngGPUeval. Accountoutlookcheck17,26h/reserved0,pushv1rcd-exp3-gemini-official-20261118/private2T4pinimage/budget35/stall20. Watcher53561longjobsqueue/pullERRORvàCOMPLETE. ChưađiểmNofficial. Exp2vẫnchờbudget28remaining.
+
+## 2026-11-18 01:00 — khối19hếtbudget
+
+Round3giữ14khối18;auditPASSsource/prefix/PCAP/guard/log. Combined252/N18,còn28. Khối19housekeeping11,07/12,04/11,74%>10%;6newexcluded,tổng95ngoàiN. Combinedpartial252+bootstrata,stoplabidle,pendingownerbudgetdecision;Geminiunaffected.
+
+## 2026-11-18T00:27:58.732006+07:00 — nối42/496 sau reboot
+
+Ownerhostsetup;lock/policyPASS,CPU66°C.238prefix8840SHA/sourcePASS.Gemini1504rawexact752/run/sourcePASS,oldprocessidentitygoneboot. Exp2round3job31399max3/khối,89excludedgiữ;Geminiresume496job31415samemanifest. Cả2queueauto;chưanewNofficial.
+
+## 2026-11-17 14:12 — round2budgethết
+
+Attempt2/3khối18housekeeping10,78/11,59%>10%,7+8runloại;rootround2tổng16,ctổng89ngoàiN. 0newvalid,238/N17giữ,còn42.8840prefix/sourceSHAPASS. Stoplabidle,khôngretrybudget;Geminiunaffectedđợiquota15:01.
+
+## 2026-11-17T13:45:51.433941+07:00 — owner yêu cầu thử lại
+
+Preflight51°C,source/boot/hostpolicy/238prefixSHA PASS; nốisamerootround2 attempt2/3 bằnglongjobrcd-exp2-round2-attempt2-20261117. Guard98°C/10% giữnguyên;74excludedgiữngoàiN. Geminiunaffected.
+
+## 2026-11-17 13:40 — thermalabortlặp
+
+Round2admission41°C nhưngdirect_boot/r18nhiệt99°C≈9s,monitor137,khôngOOM.0newvalid,giữ238,còn42,total74excluded. Prefix8840SHA/sourcePASS. Khôngrelaunchunchanged;đợiownercoolingcheck,giữ2attemptkhối18. Geminiunaffected.
+
+## 2026-11-17T13:36:53.818530+07:00 — owner cho tiếp42run
+
+Bootmới;lock/policyPASS,nhiệt92°C chờadmission80. Verify8840SHAfile/238prefix+1412GeminiSHA. Exp2rootround2job14717max3/khối,giữ73exclusions; Geminioldprocessidentitymất reboot,đãnốijob14734samemanifest588missing,chờquota. Cả2queueauto.
+
+## 2026-11-17 10:42 — khối18 hết3attempt
+
+Housekeeping12,51/14,42/10,15%>10%. Audit56new/238combinedPASS,N17,còn42. Tổng73excluded ngoàiN. Combined238+bootstrata;stoplabidle. Pendingownerdecision3attemptthêm;Geminiunaffected. Xemaudit/handover.
+
+## 2026-11-17T09:20:22.000916+07:00 — Exp2 thermal recovery
+
+99°C>98°C guardkilllab,khôngOOM;28run14–15auditPASS,tổng210/280,còn70. Nhiệtvề36°C;guard/source/boot/prefixPASS. Nốisameroot/trong3attempt bằnglongjob38088,queue. Evidencekhối16attempt1giữngoàiN,tổng57excluded. Xemaudit/handover.
+
+## 2026-11-17 — kiểm lại key3 theo owner
+
+Key thứ ba lưu ngoài Git. Generate probe trả 403. [Receipt đã ẩn thông tin nhạy cảm](receipts/exp3/gemini-key3-probe-20261117.json).
+
+## 2026-11-17 08:36 — nối sau reboot
+
+Bootmới,kernel43; ownerhostsetup,agentlock/policyPASS. Verify6760fileSHA/182prefix+1412GeminiSHA. Exp2resume98job5883first_rep14; Geminiresume588job5240running/chờquota15:01. Cả2queueauto,khôngdeadlinecũ. Xemhandover.
+
+## 2026-11-17 07:10 — đóng phiên trước tắt máy
+
+TimerPASS; Gemini cancel_effective07:10, Exp2scheduledpause. Kiểm lại182selection/source/SHAprefix và1412rawSHA PASS. Dockerkhôngcontainerchạy. Handoverviếtlạitrạngtháicuối; session-summary cóaggregatepartial vàbước nối. Khôngrestartlocaljob.
+
+## 2026-11-17 06:22 — Exp2 scheduledpause auditPASS
+
+154new+28prefix=182/280,N13,98remaining;2newexcluded,total50. Combinedpartial/commonanalyzer +bootstrata. Gemini1412raw auditexact706/run+source/SHA;3keydaily500exhausted,1key403;reset15:01. Timer07:10 giữnguyên. Xemhandover/audit.
+
+## 2026-11-17 03:10 — tiếp tục có hạn giờ
+
+Owner máy rảnh, còn4h45; đặt deadline07:10 để tổnghợp trước07:50. Exp2rootresume252 mới/3attempt mỗikhối giữguard10% và28prefixSHA;27testPASS, job151124running. Gemini273/2000 lúc03:04, giữjob127308. Timerlongjob151751 canceljobcònchạy07:10 +receipt+autoqueue; khôngtựshutdown. Chi tiết tại handover.
+
+## 2026-11-17 02:38 — Exp2 lại dừng do tải, giữ28run
+
+Jobresume266 failed exit1 lúc02:35:18: khối3 hết3attempt guard10%, tínhlại sampleskhớp12,49/10,10/14,40%. Rootmới còn14run khối2; parent14run khối1 giữnguyên,combined28/N2,còn252. Rootmới loại24run (11khối2,13khối3), cảhairoot48excluded ngoàiN.
+PartialauditPASS requiredfiles/14PCAP/logcontroller/source/boot/520parentSHA; [receipt](receipts/exp2/exp2-resume266-20261117-audit.json). Không bugcode đượcxácnhận, không nớiguard/resetattempt/mởrootláchlimit. Snapshotload sau dừng8,2%/10s; khôngPIDtrace quákhứ nênkhông attribution actor. Gemini jobkhôngbịdừng, vẫnworkflowhiệnhành. Sauaudit stoprcd-labidle, controller/ids đãdừng; giải phóngtài nguyênlab, không dừngGemini. Cần ownerxửlýtải vàquyết sauattemptlimit.
+
+## 2026-11-17 — chuẩn bị chạy Gemini full/ablation/cumulative
+
+User yêu cầu Gemini cho phầncònthiếu, ưu tiênfull/without_format. 2000field-generation dùngchungmọinhánh; baseline đãcó. User bổ sung3key vàxácnhận khácproject/tàikhoản, cho phép xoaykhiquota hết.
+Lưuprivate mode600 ngoàiGit, modelaccess3/3PASS; keycũ modelgetPASS. Thêmrunner `experiments/exp3/gemini_generate.py` vàtest:18PASS, rawschemafail giữ nguyên/khôngretry chọnđẹp; quota receiptsanitized, resetPacific. Model/params/processing giữ nguyên; chấmBERT đểKaggle khi sinhxong. Launch `rcd-exp3-gemini-fields-20261117`, supervisor127308, running/queue; outputđầu1/2000strictOK. Root/job/nextsteps ở [handover](handover.md).
+
+## 2026-11-17 — Exp3 baseline/full/ablation official từ kết quả Kaggle cũ
+
+User cho tái sử dụng và yêu cầu đưa official; có quyền chạy bù khi thiếu, giữ method. Rà cohortfaithful/hybrid/typed/entity/canonical/P5, đủoutput/metric nên không gọi LLM/BERT.
+Thêm `experiments/exp3/{protocol.json,reuse.py,publish.py,README.md}`: audit IO/CSV throttled10% của1CPU housekeeping; exactID/means/finite/SHA, PHONE/EMAIL quality. Audit40ô×1000,109SHA,58historicalentries PASS; publisher tạo80hardlink raw/metric và selectioncatalog/baseline/full/ablation/cumulative/control views.
+Full=P5, ablation thật=without_format; laddercũ ghi đúng ý nghĩa, pilot100 không nhập1000. Phát hiện full phá EMAIL consistency:73–105collisiongroups,3inconsistententities/run; canonicalcontrol0. Báo nguyênoutcome, không sửa method.
+Root `results/official/exp3/baseline_full_ablation_reused_20261117`; registry/results/fidelity/index/handover cập nhật. Exp2 vẫn được giữ nền; không chạm sourcefrozen củaExp2.
+
+## 2026-11-17 — nối Exp2 sau reboot, giữ14 + chạy266
+
+User yêu cầu chạy lại/tiếp tục; phát hiện boot đổi, đã hỏi và user chọn giữ14/chạy266.
+Host/source/profile PASS; thêm runner `--first-rep`, manifest field; 27test PASS kiểm đúng suffix/pairedcontrols và reject0/21 trước startup.
+Auditprefix14,520fileSHA lưu `continuation.json` root mới; giữ nguyên root cũ/24excluded. Method/image/policy/golden khớp; chỉ orchestration runner đổi.
+Launch job `rcd-exp2-resume266-20261117`, supervisor71988, queue; targetkhối2–20,266run, combined280/N20. Root và lệnh ở [handover](handover.md).
+
+## 2026-11-16 21:42 — Exp2 dừng do tải housekeeping, hết3attempt khối2
+
+Job failed exit1 lúc21:39:51. Replay host_samples khớp3guard:11,11/11,61/10,87% >10%. Giữ14run khối1, N1/arm;24run khối2 (12+4+8) đã loại ngoài N. Partial audit PASS source/boot/artifacts/14PCAP/log controller rỗng; [receipt](receipts/exp2/exp2-official-20261116-audit.json). Không lỗi code được xác nhận, không sửa source/guard, không reset retry. Cần user xử lý tải và quyết định sau giới hạn; rcd-lab cònUp, controller/ids dừng.
+
+## 2026-11-16 20:51 — khởi chạy Exp2 official
+
+Đọc index/handover, quyết định, findings, deviations, runbook và source Exp2. User yêu cầu bắt đầu official;
+không cần xin lại quyền chạy. Máy đã reboot (boot ID ở handover), Docker inactive, sudo cần mật khẩu tương tác.
+User hoàn tất `sudo bash scripts/exp2_host_setup.sh`; readback lock/policy/budget/images PASS.
+Suite Exp2 24/24 PASS, housekeeping 10 s = 4,3%, trống đĩa 64 GiB.
+Launch `rcd-exp2-official-20261116`, supervisor79554, root `results/official/exp2/full_ablation_kernel43_3600_20261116`;
+đã kiểm running, target280/N20/14arm+control; không nhập trial. Completion queue về phiên, sau đó audit.
+Skill long-jobs 0.4.2: queue available, update check not-due; gọi wrapper qua bash vì thiếu executable bit.
+Trạng thái tiếp tục: [handover](handover.md).
+
+## 2026-11-16 — dựng Exp2 official: baseline + trial + ma trận chốt, official chưa chạy
+
+User chốt yêu cầu Exp2 ([quyết định](../decisions.md)). Tạo `experiments/exp2/`: adapter baseline
+code KVM tác giả pin SHA, `study.py` (arm baseline/full/ablation/ứng viên/control), `run.py`, `analysis.py`,
+Compose/rule/config. Controller thêm (mặc định tắt): `clone.exposure_budget` (async clone + selective blocking),
+`clone.prepare_msg` (clone sớm theo rule PREPARE), giữ payload khi chờ clone dù tắt H; `RCD_CLONE_PORTS`
+ở clone manager. Unit test 22 pass (kèm `tests/test_exp2_selection.py`). Adapter baseline import được trong image controller pin.
+Smoke chức năng baseline **không khóa CPU** ×2 (`results/trial/exp2/smoke_unlocked*_20261116`): alert@100, clone ready 3,2 s,
+không handover, request 100 timeout; nguyên nhân ở [findings](../findings.md) (thiếu đường ARP honey → client; reply Victim
+xếp hàng bị nhánh migration reverse viết sai). Phiên tiếp (04:30–): user chạy 4 lệnh khóa, 2 lệnh sau lỗi vì container smoke nằm ngoài `rcd.slice` → thêm
+`scripts/exp2_host_setup.sh` (một lệnh, tạo lại container + 4 bước khóa + kiểm). Thêm adapter ARP cho baseline; smoke
+`results/trial/exp2/smoke_arp_20261116` 4 arm: baseline redirect nhưng kẹt từ request 101 (code tác giả cần ACK thuần của honey),
+`blocking_full` 125/125, control sạch. User chọn thêm adapter ACK thuần cho baseline ([quyết định](../decisions.md)) → smoke `smoke_ackadapter_20261116`: baseline 125/125.
+User chạy `scripts/exp2_host_setup.sh` → khóa đủ. Preflight khóa `results/trial/exp2/preflight_20261116` 4/4 sạch.
+Trial `results/trial/exp2/method_search_20261116` (12 arm × 3) xong 36/36: `prepare_70` pause ngang control, `async` thuần không chuyển hướng kịp,
+`hybrid_k*` đổi phơi nhiễm lấy pause. Tìm và sửa lỗi thiếu đuôi `a1.pcap` (`lab/exp2.py`), kiểm ở `captail_check_20261116`.
+Thêm arm `prepare_70_without_*`; trial `ablation_search_20261116` (13 arm × 3) xong 39/39: 4 module đều có tác dụng ở chế độ chờ clone;
+ở `prepare_70` chỉ T và H còn tác dụng. User chốt full = `prepare_70`, ablation hai chế độ, N=20, arm phụ do agent chọn (`direct_boot`). Thêm `protocol.json`, stage official,
+deviations; khối kiểm `official_preflight_20261116` 14/14 sạch chức năng, phát hiện tải nền project khác làm lệch RTT ≈ −3 ms.
+User đồng ý thêm guard tải housekeeping và hoãn official vì máy đang bận: thêm guard (≤ 10 %, loại/chạy lại cả khối) vào stage official,
+24 test pass; viết quy trình chạy official đầy đủ ở [runbook](../runbook.md). Chưa chạy official, chưa commit.
+
 ## 2026-11-15 — dọn toàn bộ file tạm backup đã nhận diện
 
 Xóa staging rỗng .backup-full-20261115, workdir ~/rcd-backup-work-20261114
@@ -1106,7 +1318,7 @@ Thông báo hủy đến sau audit trước; state xác nhận SIGTERM theo user
 block3 có2;1run dở thiếuoutcome/integrity. Không campaign_receipt cuối.
 Ba container dừng;không resume hoặc sửa raw. Tiếp tục chờ output user
 retarget3900 để kiểm định tài nguyên.
-[Receipt](baseline-fixed-cancel-verification-20261106.json).
+[Receipt](receipts/exp1/baseline-fixed-cancel-verification-20261106.json).
 
 ## 2026-11-06 — audit kiểm chịu ngoại tải4GHz
 
@@ -1244,7 +1456,7 @@ Audit52snapshotSHA/currentCPU/RAM/CLI/images đúng,khôngOOM. Nofficial0/280,
 0/20block,nextrep1;excluded giữngoàirootphântích. Stackdừng,khôngjob chạy.
 Chờuser cải thiện điềukiện vận hành,không tự sửaprofile hoặcrelaunchunchanged.
 Không thêmoperationaldiagnostics vào kết quảchínhthức.
-[Audit](baseline-locked-20261106-audit.json),[handover](handover.md).
+[Audit](receipts/exp1/baseline-locked-20261106-audit.json),[handover](handover.md).
 
 ## 2026-11-06 — user chốt guard vận hành
 
@@ -1543,7 +1755,7 @@ tradeoffs ởREADME/lessons. Research3pipelineproposal chỉkếhoạchNOTRUN.
 Notion83trial+3proposal,89/89pageđọcbackđạt; ZIPcompact/rawindex/PDF/primaryrefsđủ.
 Không còn worker RCD/cloud đang chạy, không mở thử nghiệm mới. Source/evidence/docs
 đã tách 6 commit theo chủ đề, push private tới `aec16fe`, xác minh remote khớp.
-[Receipt dừng](session-close-20261027.json); commit bàn giao cuối theo `git log`.
+[Receipt dừng](receipts/sessions/session-close-20261027.json); commit bàn giao cuối theo `git log`.
 Trạng thái chuẩn ở [handover](handover.md).
 
 ## 2026-10-27 — tiếp phiên sau dừng ngay11:03

@@ -166,6 +166,8 @@ class RcdController(app_manager.RyuApp):
         self.migrating: set = set()
         self.pre: dict = {}              # key -> PreHandshake opened at alert time
         self.migrate_tried: set = set()  # flows already moved (or tried) with CRIU
+        self.clone_wait: dict = {}       # key -> requests the victim may still serve while the clone boots
+        self.clone_jobs: dict = {}       # key -> {port | error}: one clone per flow, shared by PREPARE and MIGRATE
         self.fast_flows: set = set()     # trial: public flow stays on a permanent TCP frontend
         # SYN to the new backend when the alert arrives (authors' code) instead of at the cut;
         # RCD_HANDSHAKE_AT_ALERT=0 selects the earlier cut-time handshake for comparison
@@ -297,8 +299,19 @@ class RcdController(app_manager.RyuApp):
                          backend_port=self.protected[ip.dst]["port"], c_syn=s)
                 self.flows[key] = f
                 self.rec.event("flow_new", key)
+            if payload and f.state == ESTABLISHED and key in self.clone_wait:
+                # Exp2 hybrid (trial 2026-11-16, outside the paper): asynchronous clone, selective
+                # blocking. The victim serves `exposure_budget` requests after the alert; later
+                # requests wait for the clone, ACKs still pass with ack_during_clone.
+                if self.clone_wait[key] > 0:
+                    self.clone_wait[key] -= 1
+                else:
+                    f.state = HANDOVER
+                    self.rec.event("selective_block_start", key, c2s_pkts=f.c2s_data_pkts)
             if f.state == HANDOVER:
-                if not self.handover_integrity:
+                clone_hold = (key in self.migrating and key not in self.handovers
+                              and self.cfg.get("clone", {}).get("blocking"))  # the paper's wait, not module H
+                if not self.handover_integrity and not clone_hold:
                     # Ablation: keep forwarding to the current backend instead of holding
                     # bytes until the new connection is ready (the source demo's approach).
                     f.on_client(s)
@@ -437,6 +450,12 @@ class RcdController(app_manager.RyuApp):
             return
         if not self.cfg.get("react", True):  # control runs: the alert is logged, the flow stays on the victim
             return
+        if text.startswith(self.cfg.get("clone", {}).get("prepare_msg") or "\0"):
+            # Exp2 trial 2026-11-16 (outside the paper): an early-warning rule starts the clone;
+            # the flow stays on the victim until the MIGRATE alert.
+            if key not in self.clone_jobs:
+                hub.spawn(self.prepare, key, f, pillar)
+            return
         if f.redirected and self.cfg.get("on_repeat_alert", "revert") == "ignore":
             return
         self.migrating.add(key)
@@ -449,9 +468,15 @@ class RcdController(app_manager.RyuApp):
             elif self.cfg.get("migrate", {}).get("enabled"):
                 return self.migrate(key, f)
             elif self.cfg.get("clone", {}).get("enabled"):
-                if self.cfg["clone"].get("blocking"):
+                c = self.cfg["clone"]
+                if c.get("blocking") and "exposure_budget" in c:
+                    self.clone_wait[key] = int(c["exposure_budget"])
+                elif c.get("blocking"):
                     f.state = HANDOVER  # authors' KVM code: the flow waits until the clone is up
-                port, why = self.request_clone(key, f, pillar), "clone"
+                try:
+                    port, why = self.clone_port(key, f, pillar), "clone"
+                finally:
+                    self.clone_wait.pop(key, None)
             else:
                 port, why = sorted(self.honey_ports)[0], "static_honey"
             self.honey_ports.add(port) if port != f.victim_port else None
@@ -511,6 +536,26 @@ class RcdController(app_manager.RyuApp):
         if p is not None and p.synack is not None:  # the client moved on: drop the stale backend socket
             self.out([p.port], build_frame(f.client, f.server, Seg(seq=add(p.syn_seq, 1), ack=0, flags=RST, window=0)))
         self.out([port], build_frame(f.client, f.server, h.syn))
+
+    def prepare(self, key, f: Flow, pillar: str) -> None:
+        try:
+            self.clone_port(key, f, pillar)
+        except Exception as e:
+            self.rec.event("prepare_error", key, error=repr(e))
+
+    def clone_port(self, key, f: Flow, pillar: str) -> int:
+        job = self.clone_jobs.get(key)
+        if job is None:
+            job = self.clone_jobs[key] = {}
+            try:
+                job["port"] = self.request_clone(key, f, pillar)
+            except Exception as e:
+                job["error"] = e
+        while not job:
+            hub.sleep(0.002)
+        if "error" in job:
+            raise job["error"]
+        return job["port"]
 
     def request_clone(self, key, f: Flow, pillar: str) -> int:
         c = self.cfg["clone"]

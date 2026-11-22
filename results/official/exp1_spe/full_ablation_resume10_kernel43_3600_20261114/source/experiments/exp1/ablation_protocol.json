@@ -1,0 +1,21 @@
+{
+  "status": "frozen_before_fresh_grouped_ablations_20261110",
+  "prerequisite_full_root": "results/official/exp1/full_thl_clock_kernel43_3600_20261110",
+  "repetitions_per_cell": 20,
+  "runs_per_block": 42,
+  "total_runs": 840,
+  "method_arms": ["full", "without_transport", "without_handover", "without_isolation"],
+  "controls": ["full_control", "reactive_control"],
+  "cases": ["one/nosat", "one/sat", "two/nosat", "two/sat", "seq/nosat", "seq/sat", "seq/nosat/echo_ID"],
+  "counts": {"three_ablations_including_echo": 420, "fresh_full_reference_including_echo": 140, "controls_including_echo": 280},
+  "order": "Within each repetition, seeded shuffled six-arm blocks for each case/env/probe; same-case controls shared only where inactive modules do not affect no-redirect behavior",
+  "control_mapping": {"full": "full_control", "without_transport": "full_control", "without_handover": "full_control", "without_isolation": "reactive_control"},
+  "unchanged": "Same method flags/configs already piloted; baseline/full measurement analyzer/windows,250 requests, IDS rules,2000 ICMP PPS/30 sources/56B,resources/images/WARNING30/host policy and operational limits",
+  "Tstar": {"ablation": "without_transport", "disabled": ["preserve_transport_metadata", "ts_wallclock"], "primary": "header_changed_any", "supporting": ["post_missing_timestamp_fraction", "window_post_pre_ratio_max", "timestamp_clock_residual_abs_max_ms"]},
+  "H": {"ablation": "without_handover", "primary": "backend_duplicate_executions", "supporting": ["server_repeated_start_seq", "backend_missing_total", "verified_echo_success_all", "p99_minus_control_ms"]},
+  "L": {"ablation": "without_isolation", "primary": "ctrl_cpu_mean", "supporting": ["packet_in_per_s", "p99_minus_control_ms", "rtt_nominal_attack_deviation_worst"]},
+  "analysis": "Pair each ablation with fresh full reference within repetition/case/env/probe. Continuous/count effects: ablation minus full, mean/sampleSD and paired Student-t95%CI; label degenerate intervals. Boolean endpoints: Wilson rates plus paired discordance; no marginal Wilson-as-effect CI. Raw and own-control-adjusted timing, correctness/route/alerts/capture/DAQ/PPS/clock and CPU/RAM reported for all arms. Shared controls and common full reference correlate contrasts. Exploratory multiple-endpoint analysis, no uncorrected confirmatory significance claims.",
+  "selection": "Retain only clear measured pipeline benefit/problem improvement, reporting regressions and tradeoffs; resource savings are pipeline benefit, not automatically better deception. Tstar contrast does not identify Clock alone. Unknown timestamps remain N/A, not zero. Do not change metric/load or exclude method failures after seeing results.",
+  "freshness": "No pilot/validation imports. Original baseline/full campaigns remain frozen; new full reference belongs only to this paired ablation cohort, never silently pooled into original full N20.",
+  "operational_policy": "Stop first operational/harness anomaly without retry. Preserve entire rejected matched repetition block outside scientific analysis tree. Keep admitted detector/method/application failures as outcomes. Common limits and cleanup unchanged."
+}

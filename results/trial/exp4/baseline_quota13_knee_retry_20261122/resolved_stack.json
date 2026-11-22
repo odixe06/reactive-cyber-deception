@@ -1,0 +1,223 @@
+{
+  "network": {
+    "name": "rcd-exp4-ctrl",
+    "ipam": {},
+    "internal": true
+  },
+  "services": {
+    "lab": {
+      "build": {
+        "context": "/home/odixe/project/reactive-cyber-deception/lab",
+        "dockerfile": "Dockerfile"
+      },
+      "cgroup_parent": "rcd.slice",
+      "cgroup": "host",
+      "cpuset": "4-7",
+      "command": null,
+      "container_name": "rcd-lab",
+      "devices": [
+        {
+          "source": "/dev/kvm",
+          "target": "/dev/kvm",
+          "permissions": "rwm"
+        }
+      ],
+      "entrypoint": null,
+      "hostname": "lab",
+      "image": "rcd/lab:dev",
+      "mem_limit": "4294967296",
+      "memswap_limit": "4294967296",
+      "networks": {
+        "ctrl": null
+      },
+      "privileged": true,
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/lib/modules",
+          "target": "/lib/modules",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "/home/odixe/project/reactive-cyber-deception",
+          "target": "/work",
+          "bind": {
+            "create_host_path": true
+          }
+        }
+      ]
+    },
+    "controller": {
+      "build": {
+        "context": "/home/odixe/project/reactive-cyber-deception/controller",
+        "dockerfile": "Dockerfile"
+      },
+      "cgroup_parent": "rcd.slice",
+      "cpu_period": 10000,
+      "cpu_quota": 1300,
+      "cpuset": "2",
+      "command": [
+        "ryu-manager",
+        "--default-log-level",
+        "30",
+        "--ofp-tcp-listen-port",
+        "6653",
+        "rcd_controller.author_baseline"
+      ],
+      "container_name": "rcd-controller",
+      "entrypoint": null,
+      "environment": {
+        "RCD_CONFIG": "/etc/rcd/experiments/exp1/baseline/controller.yaml",
+        "RCD_HANDSHAKE_AT_ALERT": "1"
+      },
+      "hostname": "controller",
+      "image": "rcd/controller:dev",
+      "mem_limit": "4294967296",
+      "memswap_limit": "4294967296",
+      "networks": {
+        "ctrl": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "snortsock",
+          "target": "/tmp",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "/home/odixe/project/reactive-cyber-deception/controller/config",
+          "target": "/etc/rcd",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "/home/odixe/project/reactive-cyber-deception/experiments",
+          "target": "/etc/rcd/experiments",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "/home/odixe/project/reactive-cyber-deception/results/live/controller",
+          "target": "/data/metrics",
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "/home/odixe/project/reactive-cyber-deception/experiments/exp1/baseline/author_baseline.py",
+          "target": "/app/rcd_controller/author_baseline.py",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "/home/odixe/project/reactive-cyber-deception/experiments/exp1/baseline/author_source_manifest.json",
+          "target": "/app/rcd_controller/author_source_manifest.json",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "/home/odixe/project/reactive-cyber-deception/data/cache/exp1-author/e4e3eb16061c59fd780274b41919caefa17def61",
+          "target": "/author",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        }
+      ]
+    },
+    "ids": {
+      "build": {
+        "context": "/home/odixe/project/reactive-cyber-deception/ids",
+        "dockerfile": "Dockerfile"
+      },
+      "cap_add": [
+        "NET_ADMIN",
+        "NET_RAW"
+      ],
+      "cgroup_parent": "rcd.slice",
+      "cpuset": "4-7",
+      "command": null,
+      "container_name": "rcd-ids",
+      "depends_on": {
+        "controller": {
+          "condition": "service_started",
+          "required": true
+        },
+        "lab": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "IDS_RULES": "/paper-exp4/snort.rules",
+        "IDS_VERBOSE_STATS": "1"
+      },
+      "image": "rcd/ids:dev",
+      "mem_limit": "1073741824",
+      "memswap_limit": "1073741824",
+      "network_mode": "service:lab",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "snortsock",
+          "target": "/tmp",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "/home/odixe/project/reactive-cyber-deception/results/live/pcap",
+          "target": "/data/pcap",
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "/home/odixe/project/reactive-cyber-deception/experiments/exp1",
+          "target": "/paper-exp1",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "/home/odixe/project/reactive-cyber-deception/ids/run.sh",
+          "target": "/usr/local/bin/ids-run",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "/home/odixe/project/reactive-cyber-deception/experiments/exp4/snort.rules",
+          "target": "/paper-exp4/snort.rules",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        }
+      ]
+    }
+  }
+}

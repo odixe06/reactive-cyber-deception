@@ -1,0 +1,1492 @@
+{
+  "stage": "official",
+  "status": "official_exp2_baseline_full_ablation",
+  "protocol": {
+    "status": "frozen_20261116_before_official",
+    "question": "Can the system create an on-demand honeypot copy of the Victim and redirect the active TCP connection to it without the Attacker noticing, while keeping the connection continuous?",
+    "repetitions_per_arm": 20,
+    "arms": [
+      "baseline",
+      "prepare_70",
+      "prepare_70_without_ack",
+      "prepare_70_without_clock",
+      "prepare_70_without_transport",
+      "prepare_70_without_handover",
+      "blocking_full",
+      "without_ack",
+      "without_clock",
+      "without_transport",
+      "without_handover",
+      "direct_boot"
+    ],
+    "matched_controls": {
+      "baseline": "baseline_control",
+      "all rebuild arms": "rebuild_control"
+    },
+    "runs_per_block": 14,
+    "total_runs": 280,
+    "roles": {
+      "baseline": "Author KVM code (pinned commit) with the thin adapters listed in docs/decisions.md",
+      "prepare_70": "FULL: ACK splitting + Clock + Transport + Handover + PREPARE rule at packet 70 (clone ready before the MIGRATE alert)",
+      "prepare_70_without_*": "Ablations of FULL in the clone-ready regime",
+      "blocking_full": "FULL without PREPARE: paper Listing 1 only, requests wait for the clone",
+      "without_*": "Ablations in the waiting regime (without PREPARE and without the named module)",
+      "direct_boot": "Extension outside FULL: blocking_full with direct kernel boot of the clone"
+    },
+    "common": "Exp1 locked hardware profile, pinned images, WARNING30, VM 2048 MiB/1 vCPU, golden victim-no-honeydata.qcow2 cold boot CoW (direct_boot arm: same image, direct kernel boot), clone on OVS port 2, netem 150 ms, 125 requests, MIGRATE rule = paper Listing 1",
+    "order": "Matched blocks: every arm and both controls once per repetition, order shuffled with seed 20261116 + repetition",
+    "criteria_paper": [
+      "alert_at_100",
+      "redirected",
+      "cut_by_101",
+      "no_loss",
+      "no_rst",
+      "same_ip_mac",
+      "no_extra_hop",
+      "size_unchanged"
+    ],
+    "criteria_added": [
+      "no_server_retrans",
+      "no_client_retrans",
+      "header_unchanged",
+      "exactly_once",
+      "victim_unexposed"
+    ],
+    "numeric": [
+      "pause_ms",
+      "rtt_median_ms",
+      "rtt_post_cut_shift_ms",
+      "ts_clock_step_ms",
+      "victim_post_alert_requests",
+      "requests_duplicated",
+      "alert_to_ready_s",
+      "alert_to_cut_s",
+      "kpi2_ready_s",
+      "kpi1_rss_mb_peak",
+      "controller_cpu_pct_mean",
+      "controller_rss_mb_max"
+    ],
+    "analysis": "Each run is one replicate: mean, sample SD, N and pass counts per arm from the unchanged common analyzer. Method failures are outcomes and stay in N.",
+    "housekeeping_guard": {
+      "max_mean_cpu_pct": 10,
+      "admission_window_s": 10,
+      "admission_timeout_s": 900,
+      "basis": "Declared before official from trial load only: quiet-machine runs 1.4-6.1 % (ablation_search_20261116, 39 runs); background jobs on CPU 0-1,8-15 shift the RTT median (docs/findings.md)"
+    },
+    "exclusion": "Operational only, never outcome-based, whole matched block moved to results/trial/exp2/runtime_exclusions/, at most max_attempts_per_block attempts per block. (a) environment_invalid.json, startup_error.txt or missing meta.json: campaign stops for audit. (b) Mean housekeeping CPU of any run above housekeeping_guard.max_mean_cpu_pct: block is rerun after the admission guard sees the housekeeping CPUs quiet.",
+    "provenance": "No preflight, smoke or trial run is imported. Basis for the method: results/trial/exp2/method_search_20261116 and ablation_search_20261116 (docs/findings.md). Not carried into official: async (no redirection before the flow ends), hybrid_k* (Victim serves K requests after the alert)."
+  },
+  "seed": 20261116,
+  "count": 125,
+  "arms": [
+    "baseline",
+    "prepare_70",
+    "prepare_70_without_ack",
+    "prepare_70_without_clock",
+    "prepare_70_without_transport",
+    "prepare_70_without_handover",
+    "blocking_full",
+    "without_ack",
+    "without_clock",
+    "without_transport",
+    "without_handover",
+    "direct_boot"
+  ],
+  "reps": 20,
+  "first_rep": 2,
+  "plan": [
+    {
+      "rep": 2,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 2,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 2,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 2,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 2,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 2,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 2,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 2,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 2,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 2,
+      "arm": "baseline"
+    },
+    {
+      "rep": 2,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 2,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 2,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 2,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 3,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 3,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 3,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 3,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 3,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 3,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 3,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 3,
+      "arm": "baseline"
+    },
+    {
+      "rep": 3,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 3,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 3,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 3,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 3,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 3,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 4,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 4,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 4,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 4,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 4,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 4,
+      "arm": "baseline"
+    },
+    {
+      "rep": 4,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 4,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 4,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 4,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 4,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 4,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 4,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 4,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 5,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 5,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 5,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 5,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 5,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 5,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 5,
+      "arm": "baseline"
+    },
+    {
+      "rep": 5,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 5,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 5,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 5,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 5,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 5,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 5,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 6,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 6,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 6,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 6,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 6,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 6,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 6,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 6,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 6,
+      "arm": "baseline"
+    },
+    {
+      "rep": 6,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 6,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 6,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 6,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 6,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 7,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 7,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 7,
+      "arm": "baseline"
+    },
+    {
+      "rep": 7,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 7,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 7,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 7,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 7,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 7,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 7,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 7,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 7,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 7,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 7,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 8,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 8,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 8,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 8,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 8,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 8,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 8,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 8,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 8,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 8,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 8,
+      "arm": "baseline"
+    },
+    {
+      "rep": 8,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 8,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 8,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 9,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 9,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 9,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 9,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 9,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 9,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 9,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 9,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 9,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 9,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 9,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 9,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 9,
+      "arm": "baseline"
+    },
+    {
+      "rep": 9,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 10,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 10,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 10,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 10,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 10,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 10,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 10,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 10,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 10,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 10,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 10,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 10,
+      "arm": "baseline"
+    },
+    {
+      "rep": 10,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 10,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 11,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 11,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 11,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 11,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 11,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 11,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 11,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 11,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 11,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 11,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 11,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 11,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 11,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 11,
+      "arm": "baseline"
+    },
+    {
+      "rep": 12,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 12,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 12,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 12,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 12,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 12,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 12,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 12,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 12,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 12,
+      "arm": "baseline"
+    },
+    {
+      "rep": 12,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 12,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 12,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 12,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 13,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 13,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 13,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 13,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 13,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 13,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 13,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 13,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 13,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 13,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 13,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 13,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 13,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 13,
+      "arm": "baseline"
+    },
+    {
+      "rep": 14,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 14,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 14,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 14,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 14,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 14,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 14,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 14,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 14,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 14,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 14,
+      "arm": "baseline"
+    },
+    {
+      "rep": 14,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 14,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 14,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 15,
+      "arm": "baseline"
+    },
+    {
+      "rep": 15,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 15,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 15,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 15,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 15,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 15,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 15,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 15,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 15,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 15,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 15,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 15,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 15,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 16,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 16,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 16,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 16,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 16,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 16,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 16,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 16,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 16,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 16,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 16,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 16,
+      "arm": "baseline"
+    },
+    {
+      "rep": 16,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 16,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 17,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 17,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 17,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 17,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 17,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 17,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 17,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 17,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 17,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 17,
+      "arm": "baseline"
+    },
+    {
+      "rep": 17,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 17,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 17,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 17,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 18,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 18,
+      "arm": "baseline"
+    },
+    {
+      "rep": 18,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 18,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 18,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 18,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 18,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 18,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 18,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 18,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 18,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 18,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 18,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 18,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 19,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 19,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 19,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 19,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 19,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 19,
+      "arm": "baseline"
+    },
+    {
+      "rep": 19,
+      "arm": "without_clock"
+    },
+    {
+      "rep": 19,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 19,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 19,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 19,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 19,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 19,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 19,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 20,
+      "arm": "without_ack"
+    },
+    {
+      "rep": 20,
+      "arm": "prepare_70_without_transport"
+    },
+    {
+      "rep": 20,
+      "arm": "prepare_70_without_handover"
+    },
+    {
+      "rep": 20,
+      "arm": "without_transport"
+    },
+    {
+      "rep": 20,
+      "arm": "baseline_control"
+    },
+    {
+      "rep": 20,
+      "arm": "prepare_70_without_ack"
+    },
+    {
+      "rep": 20,
+      "arm": "baseline"
+    },
+    {
+      "rep": 20,
+      "arm": "without_handover"
+    },
+    {
+      "rep": 20,
+      "arm": "blocking_full"
+    },
+    {
+      "rep": 20,
+      "arm": "prepare_70"
+    },
+    {
+      "rep": 20,
+      "arm": "direct_boot"
+    },
+    {
+      "rep": 20,
+      "arm": "rebuild_control"
+    },
+    {
+      "rep": 20,
+      "arm": "prepare_70_without_clock"
+    },
+    {
+      "rep": 20,
+      "arm": "without_clock"
+    }
+  ],
+  "default_log_level": 30,
+  "resource_profile": {
+    "host": {
+      "system.slice": "0-1,8-15",
+      "user.slice": "0-1,8-15",
+      "init.scope": "0-1,8-15"
+    },
+    "cgroup_parent": {
+      "/rcd-controller": "rcd.slice",
+      "/rcd-lab": "rcd.slice",
+      "/rcd-ids": "rcd.slice"
+    },
+    "reserved_cpus": "2-7",
+    "memory_min_bytes": 9663676416,
+    "memory_max_bytes": "9663676416",
+    "memory_swap_max_bytes": "0",
+    "irq_default_mask": 65283,
+    "workqueue_mask": 65283,
+    "cpu_partition": "root",
+    "exclusive_cpus_effective": "2-7",
+    "irq_affinity": {
+      "0": "0-1,8-15",
+      "1": "0-1,8-15",
+      "10": "0-1,8-15",
+      "11": "0-1,8-15",
+      "12": "0-1,8-15",
+      "120": "0-1,8-15",
+      "121": "0-1,8-15",
+      "122": "0-1,8-15",
+      "123": "0-1,8-15",
+      "124": "0-1,8-15",
+      "125": "0-1,8-15",
+      "126": "0-1,8-15",
+      "13": "0-1,8-15",
+      "134": "0-1,8-15",
+      "14": "0-1,8-15",
+      "142": "0-1,8-15",
+      "143": "0-1,8-15",
+      "15": "0-1,8-15",
+      "158": "0-1,8-15",
+      "159": "0-15",
+      "16": "0-1,8-15",
+      "160": "2",
+      "161": "3",
+      "162": "6",
+      "163": "7",
+      "164": "0",
+      "165": "1",
+      "166": "4",
+      "167": "5",
+      "168": "8",
+      "169": "9",
+      "17": "0-1,8-15",
+      "170": "10",
+      "171": "11",
+      "172": "12",
+      "173": "13",
+      "174": "14",
+      "175": "15",
+      "176": "0-1,8-15",
+      "177": "0-1,8-15",
+      "178": "0-1,8-15",
+      "179": "0-1,8-15",
+      "180": "0-1,8-15",
+      "181": "0-1,8-15",
+      "182": "0-1,8-15",
+      "183": "0-1,8-15",
+      "184": "0-1,8-15",
+      "185": "0-1,8-15",
+      "186": "0-1,8-15",
+      "187": "0-1,8-15",
+      "188": "0-1,8-15",
+      "189": "0-1,8-15",
+      "190": "0-1,8-15",
+      "191": "0-1,8-15",
+      "192": "0-1,8-15",
+      "193": "0-1,8-15",
+      "194": "0-1,8-15",
+      "195": "0-1,8-15",
+      "196": "0-1,8-15",
+      "2": "0-15",
+      "27": "0-1,8-15",
+      "3": "0-1,8-15",
+      "4": "0-1,8-15",
+      "5": "0-1,8-15",
+      "6": "0-1,8-15",
+      "7": "0-1,8-15",
+      "8": "0-1,8-15",
+      "9": "0-1,8-15"
+    }
+  },
+  "measurement_guard": {
+    "max_cpu_package_c": 98,
+    "resume_cpu_package_c": 80,
+    "cool_stable_seconds": 10,
+    "cool_timeout_seconds": 900,
+    "max_attempts_per_block": 3,
+    "scope": "Operational admission and abort guard, identical across Exp1 arms and controls; no method metric or ablation contribution",
+    "exclusion_unit": "Entire matched repetition block; move all attempted runs to trial outside the official analysis tree before retry",
+    "reporting": "Keep guard readings and rejected attempts in operational evidence only; no temperature or throttling in official result tables or plots"
+  },
+  "host_policy": {
+    "profile": "performance",
+    "no_turbo": "0",
+    "ac_online": "1",
+    "policies": {
+      "0": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "4500000",
+        "related_cpus": "0",
+        "affected_cpus": "0"
+      },
+      "1": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "4500000",
+        "related_cpus": "1",
+        "affected_cpus": "1"
+      },
+      "2": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3600000",
+        "related_cpus": "2",
+        "affected_cpus": "2"
+      },
+      "3": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3600000",
+        "related_cpus": "3",
+        "affected_cpus": "3"
+      },
+      "4": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3600000",
+        "related_cpus": "4",
+        "affected_cpus": "4"
+      },
+      "5": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3600000",
+        "related_cpus": "5",
+        "affected_cpus": "5"
+      },
+      "6": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3600000",
+        "related_cpus": "6",
+        "affected_cpus": "6"
+      },
+      "7": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3600000",
+        "related_cpus": "7",
+        "affected_cpus": "7"
+      },
+      "8": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "8",
+        "affected_cpus": "8"
+      },
+      "9": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "9",
+        "affected_cpus": "9"
+      },
+      "10": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "10",
+        "affected_cpus": "10"
+      },
+      "11": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "11",
+        "affected_cpus": "11"
+      },
+      "12": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "12",
+        "affected_cpus": "12"
+      },
+      "13": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "13",
+        "affected_cpus": "13"
+      },
+      "14": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "14",
+        "affected_cpus": "14"
+      },
+      "15": {
+        "scaling_driver": "intel_pstate",
+        "scaling_governor": "powersave",
+        "energy_performance_preference": "balance_performance",
+        "scaling_min_freq": "400000",
+        "scaling_max_freq": "3300000",
+        "related_cpus": "15",
+        "affected_cpus": "15"
+      }
+    }
+  },
+  "images": {
+    "/rcd-controller": "sha256:9be14d8107495bd8662f97947e2c1701d50d268e48ac005914ae3d2780ee0153",
+    "/rcd-lab": "sha256:1d5b821ef00fb164b5549bbde8fa0a1dba7f24eb7d264768e03b672b3dee4e4a",
+    "/rcd-ids": "sha256:a4b25c3bc8f2ae757ff361ded4e9dddfc8a99964d46a8567b13f94ef22af1f28"
+  },
+  "source_hashes": {
+    "experiments/exp2/run.py": "0add646739f122102c0364ce35b15f841e616009503bc3e0de9019d9f5fec227",
+    "experiments/exp2/study.py": "ef7f5bad3c2b3a3a57c74570ace2fcc30adede16a5a6fd7f6aa8419d90ec9281",
+    "experiments/exp2/analysis.py": "55cb0a441899ad23fad7e257ffc4b4115b8f2877a7b2f3a8e5fb8c857ec06900",
+    "experiments/exp2/compose.common.yaml": "7311e9c103f808ad7cbfe8b541680a3f7687469115bd0fe8698d0cd33ab2a36b",
+    "experiments/exp2/rebuild.compose.yaml": "e38b2ca00d4629ca30feb30f5b86f411a1ed6ec3ee0842aa1856df8690c57d78",
+    "experiments/exp2/baseline/compose.yaml": "e066c5ea97c30658a777dab8621303b6485e37351632bb4f6faf42d1584e428d",
+    "experiments/exp2/baseline/author_kvm_baseline.py": "59233876fd569c76a3e674435b5c5e04abcd4fd3960c2f2699af06e6a09c8996",
+    "experiments/exp2/baseline/author_source_manifest.json": "8c9a6a9245751d60c10b8afb34234fb57dcf9b091ee0c296b80f3009994e48e6",
+    "experiments/exp2/baseline/prepare_source.py": "0d0c22f085a6ef9ca56e4d94e269b857579a924f240a5ac5f1f1186919fe9dc2",
+    "data/cache/exp2-author/e4e3eb16061c59fd780274b41919caefa17def61/tcp_redirection.py": "fc39a65a7b91edc4283d8574ff5c832934431b2a59631849292ea549505d474c",
+    "data/cache/exp2-author/e4e3eb16061c59fd780274b41919caefa17def61/tcp_util.py": "2cc1ff7f279212bf971d9ba477583e3c0adc6736fd5ad66481349bf152353d0f",
+    "controller/rcd_controller/app.py": "36c164f528cb80d28fa119aa1cfc8d61382a7bbfb91e7c67fef48c6328486844",
+    "controller/rcd_controller/tcpstate.py": "3fd226a9601bdaaf279518fd5f14363b73cae52230d68e690da235685a09fa96",
+    "lab/exp2.py": "c7c3838634c4a82400208cd7a4d0c267e3e3abff6f8dbbee05d54177c07ed6ce",
+    "lab/exp1.py": "2636cfc1db6f86bb5b05262efdf186e7b5ea78c5a863fa9f48ab7a044e0d7661",
+    "lab/clone_manager.py": "6604eb511f1b73c9326f96917ce22a52efba8d09cf50f07ff53c09d5841a1fff",
+    "rcd/netexp/latency_client.py": "b2b57ebde37a8bd1f018422f02fe102ec02bde1f422e6c042eeff163320d3aab",
+    "rcd/netexp/run_exp1.py": "39a11e3190f315ca52e9d49850aff5636d926a4f40f1d3dd98e55429489bbb9e",
+    "rcd/netexp/measurement_guard.py": "c4e44a39969e7ca8a64519491d40d66faf90ae2f25224819f8df14c8abab821a",
+    "ids/run.sh": "efe87ef7e6d7d02a58f102cd759179fa3ff67e68137c67ea93268b5c6c1fb452",
+    "compose.yaml": "426e56738b9381b7a9819ad33752777b9b3b5816789e81addaba2f1d57a2b2dc",
+    "experiments/compose.locked.yaml": "4fe8f3eb7660c7bcb1a0604df51ebf439623b4aa892e38305ef74cf30fc26be3",
+    "experiments/cpu_lock.py": "3bb92995e718fe29ed8a55fe261a2e4e22e15f67390dc55862d8ead379ebc4ec",
+    "scripts/lock_cpus.sh": "e92659f5d9f4f045246bda34aaa6b8c002aa8bf34660d46d901ba3c8dfc7f6c0",
+    "experiments/exp1/image_manifest.json": "7f81f01c7052b32a3b04004ddec50de904cf69233a11249867787236a189460b",
+    "experiments/exp1/resources.py": "ff5b93ec2aa4435063eadcd214fab082edf6283ab55a37a5d41805c77d2e5c03",
+    "experiments/exp1/host_policy.py": "c1c0b7bde99d4ccc75d00de47ec91358baef2aab78d3724387062a2c4c012a2b",
+    "experiments/exp1/host_policy.json": "6aac455f1cbf90afdc11bfee2870b186f7ad672ae6191f14e2a202d298665978",
+    "experiments/measurement_limits.json": "89ed890594b0eefff9e8fe59b4d2c577199c47d63126d7ea6c8883e74f1f1fe1",
+    "scripts/exp1_kaggle_budget.py": "880d706f9f19e10823ca4d0b040a65910b63473d85e8da96e0adc27ea05dc78d",
+    "experiments/exp2/configs/baseline.yaml": "9290cb3249612b387c0ffd3d0a53da99bb72b8ad25d5c27ad489df0baba1825e",
+    "experiments/exp2/rules/migrate.rules": "ca43d69e6fb35872c22081f9b48562419e1de0a82255036d07f31dee98f1edc8",
+    "experiments/exp2/configs/blocking_full.yaml": "d8841592465a4bfc11458df8d9cf1d3510c9c4a832e399e55fb757040d0d891d",
+    "experiments/exp2/configs/without_ack.yaml": "cbc48a5bcac2fc56abac7cf9d7ef7e4108798761e172253065613f7f6fd44652",
+    "experiments/exp2/configs/without_clock.yaml": "129c267be1a67799f2052306a5c930cbd4f7c7b9946659006086380c129b2de8",
+    "experiments/exp2/configs/without_transport.yaml": "32d5e71e44dd543c76912c13d49cb2cfa4dcd4e0dd13bd4d98a115209367e62b",
+    "experiments/exp2/configs/without_handover.yaml": "c18917ee3429d5f31d5dbe9163d7f086dfa17f0d9e0296b7096ab848d78889e6",
+    "experiments/exp2/configs/direct_boot.yaml": "d8841592465a4bfc11458df8d9cf1d3510c9c4a832e399e55fb757040d0d891d",
+    "experiments/exp2/configs/async.yaml": "9fc6e7a22d89291d8295cb5087a56182785051b97ed98e143537fa65fb73f74a",
+    "experiments/exp2/configs/hybrid_k5.yaml": "ac586d20c08cc35a14c1706f2192689beb51d95b335e03c5abdced72591d1bbb",
+    "experiments/exp2/configs/hybrid_k10.yaml": "52090bf4609f19bf82526666ab8283f5010bd36c9bd4f63bcb98f2674d15620d",
+    "experiments/exp2/configs/hybrid_k15.yaml": "b825ac2ab38383c6079b458910cbe055d63a26ad3560274ed491399ac89f4d7e",
+    "experiments/exp2/configs/hybrid_k20.yaml": "36e53a4c4367b59dfbf07b2ceeb5d97ef2185ac9dd2f684969a2ddd9e7128617",
+    "experiments/exp2/configs/prepare_70.yaml": "5533df76bdc6acb8e334141cf1f44ec4a7d59a8347a80ba005752a6ee412ff11",
+    "experiments/exp2/rules/prepare_70.rules": "b9ba20e7470f9a34cd2a56eccdeb3315582cf989e0d45b5d43f8cf1349e0d103",
+    "experiments/exp2/configs/prepare_80.yaml": "5533df76bdc6acb8e334141cf1f44ec4a7d59a8347a80ba005752a6ee412ff11",
+    "experiments/exp2/rules/prepare_80.rules": "8c937729d47df4efa93796cc9609e87bcd3c62d6bcd6809d09eb1c4cc3760d5c",
+    "experiments/exp2/configs/prepare_70_without_ack.yaml": "da5e8062f486a40448bc45aeb21a4f469e2861680a9082c48288b945562aa2a9",
+    "experiments/exp2/configs/prepare_70_without_clock.yaml": "33fcd6757bb5ec46b0d614b92e200b795dd8b9a1d5a4e43f1a45421ecafcdb4e",
+    "experiments/exp2/configs/prepare_70_without_transport.yaml": "9941bd45d2d55a6721c4666eef70ac4418a46e818cf398c8f7f4a3d939512e84",
+    "experiments/exp2/configs/prepare_70_without_handover.yaml": "f5e4752eb959dd3795ea489b3fe453c455078cae6490e498d664868f3ead05e1",
+    "experiments/exp2/configs/baseline_control.yaml": "1153a77170a4cdcb7f9fc4e455e1f331d89f8e4599604286ece4b453a22de659",
+    "experiments/exp2/configs/rebuild_control.yaml": "7577328d8974959adfd50a54c723d56cae6ac89da061b1cc0b176537199b8fb2",
+    "experiments/exp2/protocol.json": "1faf6afc9c0287e016dc579193a33f833c0e0fefde55044a6950ffa74cbdb5a0"
+  },
+  "golden_image": {
+    "path": "/work/lab/images/victim-no-honeydata.qcow2",
+    "bytes": 1095696384,
+    "mtime": 1792944596.074224
+  },
+  "boot_id": "2edcfeb5-640e-455c-b956-c67fae6ccd12",
+  "kernel": "7.0.0-43-generic",
+  "host_python": "3.11.17 (main, Oct 13 2026, 16:45:47) [GCC 15.3.0]",
+  "host_packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "dpkt": "1.9.8",
+    "psutil": "7.2.2",
+    "PyYAML": "6.0.3"
+  },
+  "clocksource": "tsc"
+}

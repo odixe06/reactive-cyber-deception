@@ -1,0 +1,857 @@
+{
+  "status": "PASS_complete_4modules_4models",
+  "time": "2026-11-18T02:19:58.074915+07:00",
+  "cells": 56,
+  "document_observations": 56000,
+  "paired_rows": 32,
+  "linked_files_verified": 112,
+  "new_llm_inferences": 0,
+  "full_and_hybrid_replay_exact_documents": 8000,
+  "runtime": [
+    {
+      "model": "Gemini-flash-lite",
+      "kernel": "outlookcheck/rcd-exp3-ablation-m3-20261118",
+      "runtime": {
+        "python": "3.12.13",
+        "torch": "2.10.0+cu128",
+        "cuda": "12.8",
+        "n_gpus": 2,
+        "gpus": [
+          "Tesla T4 sm_75",
+          "Tesla T4 sm_75"
+        ],
+        "cpus": 4,
+        "disk_tmp_gb": 966.9,
+        "disk_working_gb": 19.5,
+        "transformers": "5.0.0",
+        "accelerate": "1.13.0"
+      },
+      "probe_log_sha256": "ac6a1d9feb7efdb25f148962697fce4dfd77afe43058f4ff165434f9d44b5725"
+    },
+    {
+      "model": "Llama-3-8B",
+      "kernel": "dinhan25/rcd-exp3-ablation-m0-20261118",
+      "runtime": {
+        "python": "3.12.13",
+        "torch": "2.10.0+cu128",
+        "cuda": "12.8",
+        "n_gpus": 2,
+        "gpus": [
+          "Tesla T4 sm_75",
+          "Tesla T4 sm_75"
+        ],
+        "cpus": 4,
+        "disk_tmp_gb": 966.9,
+        "disk_working_gb": 19.5,
+        "transformers": "5.0.0",
+        "accelerate": "1.13.0"
+      },
+      "probe_log_sha256": "1d4dc7751787249e578f36ba9b7202def27709f139b0120040efdf1aa3d8c8b8"
+    },
+    {
+      "model": "gpt-oss-20B",
+      "kernel": "novahihi/rcd-exp3-ablation-m1-20261118",
+      "runtime": {
+        "python": "3.12.13",
+        "torch": "2.10.0+cu128",
+        "cuda": "12.8",
+        "n_gpus": 2,
+        "gpus": [
+          "Tesla T4 sm_75",
+          "Tesla T4 sm_75"
+        ],
+        "cpus": 4,
+        "disk_tmp_gb": 966.9,
+        "disk_working_gb": 19.5,
+        "transformers": "5.0.0",
+        "accelerate": "1.13.0"
+      },
+      "probe_log_sha256": "54d605366081d9f8c1f2c037742da8c988743e69c625eefdcc00e778d5845233"
+    },
+    {
+      "model": "Qwen3-8B",
+      "kernel": "heykewtiie/rcd-exp3-ablation-m2-20261118",
+      "runtime": {
+        "python": "3.12.13",
+        "torch": "2.10.0+cu128",
+        "cuda": "12.8",
+        "n_gpus": 2,
+        "gpus": [
+          "Tesla T4 sm_75",
+          "Tesla T4 sm_75"
+        ],
+        "cpus": 4,
+        "disk_tmp_gb": 966.9,
+        "disk_working_gb": 19.5,
+        "transformers": "5.0.0",
+        "accelerate": "1.13.0"
+      },
+      "probe_log_sha256": "8f835ee68caa07cad43c6b0dbff6e2368b361f021c003cdf0f4a834a5965899e"
+    }
+  ],
+  "quality": [
+    {
+      "model": "Gemini-flash-lite",
+      "arm": "full",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Gemini-flash-lite",
+      "arm": "without_entity_registry",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 516,
+        "source_entities": 2000,
+        "collisions": 161,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 1612,
+        "source_entities": 2245,
+        "collisions": 248,
+        "inconsistent_entities": 5,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Gemini-flash-lite",
+      "arm": "without_phone_normalization",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 1935,
+        "source_entities": 2000,
+        "collisions": 55,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Gemini-flash-lite",
+      "arm": "without_sentence_style",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Gemini-flash-lite",
+      "arm": "without_typed_validation",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 4
+      }
+    },
+    {
+      "model": "Gemini-flash-lite",
+      "arm": "full",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Gemini-flash-lite",
+      "arm": "without_entity_registry",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 515,
+        "source_entities": 2000,
+        "collisions": 172,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 1622,
+        "source_entities": 2245,
+        "collisions": 235,
+        "inconsistent_entities": 5,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Gemini-flash-lite",
+      "arm": "without_phone_normalization",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 1936,
+        "source_entities": 2000,
+        "collisions": 61,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Gemini-flash-lite",
+      "arm": "without_sentence_style",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Gemini-flash-lite",
+      "arm": "without_typed_validation",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 3
+      }
+    },
+    {
+      "model": "Llama-3-8B",
+      "arm": "full",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Llama-3-8B",
+      "arm": "without_entity_registry",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 110,
+        "source_entities": 2000,
+        "collisions": 23,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 1918,
+        "source_entities": 2245,
+        "collisions": 152,
+        "inconsistent_entities": 5,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Llama-3-8B",
+      "arm": "without_phone_normalization",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 1991,
+        "source_entities": 2000,
+        "collisions": 9,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Llama-3-8B",
+      "arm": "without_sentence_style",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Llama-3-8B",
+      "arm": "without_typed_validation",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 1
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 1
+      }
+    },
+    {
+      "model": "Llama-3-8B",
+      "arm": "full",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Llama-3-8B",
+      "arm": "without_entity_registry",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 84,
+        "source_entities": 2000,
+        "collisions": 21,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 1912,
+        "source_entities": 2245,
+        "collisions": 129,
+        "inconsistent_entities": 5,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Llama-3-8B",
+      "arm": "without_phone_normalization",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 1992,
+        "source_entities": 2000,
+        "collisions": 8,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Llama-3-8B",
+      "arm": "without_sentence_style",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Llama-3-8B",
+      "arm": "without_typed_validation",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 3
+      }
+    },
+    {
+      "model": "gpt-oss-20B",
+      "arm": "full",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "gpt-oss-20B",
+      "arm": "without_entity_registry",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 218,
+        "source_entities": 2000,
+        "collisions": 68,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2001,
+        "source_entities": 2245,
+        "collisions": 114,
+        "inconsistent_entities": 5,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "gpt-oss-20B",
+      "arm": "without_phone_normalization",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 1921,
+        "source_entities": 2000,
+        "collisions": 40,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "gpt-oss-20B",
+      "arm": "without_sentence_style",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "gpt-oss-20B",
+      "arm": "without_typed_validation",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "gpt-oss-20B",
+      "arm": "full",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "gpt-oss-20B",
+      "arm": "without_entity_registry",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 258,
+        "source_entities": 2000,
+        "collisions": 75,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2024,
+        "source_entities": 2245,
+        "collisions": 117,
+        "inconsistent_entities": 5,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "gpt-oss-20B",
+      "arm": "without_phone_normalization",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 1932,
+        "source_entities": 2000,
+        "collisions": 44,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "gpt-oss-20B",
+      "arm": "without_sentence_style",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "gpt-oss-20B",
+      "arm": "without_typed_validation",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "arm": "full",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "arm": "without_entity_registry",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 134,
+        "source_entities": 2000,
+        "collisions": 59,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 1809,
+        "source_entities": 2245,
+        "collisions": 199,
+        "inconsistent_entities": 5,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "arm": "without_phone_normalization",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 1943,
+        "source_entities": 2000,
+        "collisions": 33,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "arm": "without_sentence_style",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "arm": "without_typed_validation",
+      "run": 1,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 1
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "arm": "full",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "arm": "without_entity_registry",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 134,
+        "source_entities": 2000,
+        "collisions": 55,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 1823,
+        "source_entities": 2245,
+        "collisions": 195,
+        "inconsistent_entities": 5,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "arm": "without_phone_normalization",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 1949,
+        "source_entities": 2000,
+        "collisions": 29,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "arm": "without_sentence_style",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "arm": "without_typed_validation",
+      "run": 2,
+      "PHONE": {
+        "distinct_normalized": 2000,
+        "source_entities": 2000,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      },
+      "EMAIL": {
+        "distinct_normalized": 2245,
+        "source_entities": 2245,
+        "collisions": 0,
+        "inconsistent_entities": 0,
+        "invalid_fields": 0
+      }
+    }
+  ],
+  "publisher_sha256": "7380de17b7f60cfb8c256e0948e57da4c43c20f082b55be8e985a23a2cfbdb03",
+  "protocol_sha256": "44a6cbe9e7889ad20533d8922602ef2abd86d8a13ea15edc88c17a6e5f7f2641",
+  "derivation_audit_sha256": "14312495b513c74f5cd2f2ad939944d7ccfe6916b073b1f7ea29426a9e6d1157"
+}

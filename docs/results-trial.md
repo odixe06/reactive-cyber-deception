@@ -1,5 +1,8 @@
 # Lượt chạy thử (không phải kết quả chính thức)
 
+[Danh mục trial](../results/trial/README.md) ghi từng đợt.
+[Cấu trúc lượt chạy](../results/README.md) dẫn tới raw, chứng từ loại và registry.
+
 ## H2 B1 socket probe — 2026-11-12
 
 2/2rawaudit43PASS,76artifactSHA/72frozenSHA;actualMSS1448→524giữ451sample,
@@ -119,7 +122,7 @@ Smoke 1 lần/giao thức (`results/trial/exp1_tls/pre_audit/smoke`, `table2.csv
 | Phiên sau redirect | gãy ngay (client "Broken pipe") | 0.3 s, 3 RST từ nginx honey | broker honey từ chối, client kết nối lại |
 | Bài | ΔRTT +1.4 ms, ΔTh −1.2 %, p = 0.11 | +1.6 ms, −1.8 %, p = 0.14 | +0.9 ms, −1.7 %, p = 0.18 |
 
-Đánh giá: **không tái lập được**. Cơ chế dịch seq/ack giữ kết nối TCP (attacker không nhận RST do cơ chế gây ra), nhưng tiến trình dịch vụ trên honey là một instance mới, không có trạng thái phiên của victim (khóa TLS/SSH, preface HTTP/2, phiên MQTT) nên đóng kết nối. Bài không mô tả cơ chế nào giải quyết điểm này. Hướng xử lý: [improvements.md](improvements.md) mục C (để giai đoạn cải tiến).
+Đánh giá của trial: tiến trình dịch vụ mới trên honey thiếu trạng thái phiên của victim (khóa TLS/SSH, preface HTTP/2, phiên MQTT) nên đóng kết nối. Phương án CRIU, proxy và kết quả đo mới nằm ở [Exp1 mã hóa](../experiments/exp1_spe/README.md).
 
 ## Exp2 — Redirection + copy on-demand, KVM (§4.3, Fig. 5)
 

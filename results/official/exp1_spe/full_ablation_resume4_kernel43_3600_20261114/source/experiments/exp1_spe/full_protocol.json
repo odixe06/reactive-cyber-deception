@@ -1,0 +1,47 @@
+{
+  "locked_at": "2026-11-14",
+  "classification": {"preflight": "trial", "pilot": "trial", "campaign": "official_candidate_after_audit"},
+  "question": "Can an active encrypted attacker session be moved from victim to honeypot without attacker-visible performance/timing anomalies, while keeping application state, serving honey content and leaving legitimate clients on the victim? Which modules contribute?",
+  "branches": {
+    "full": {"config_dir": "trial/proxy_fast", "honey_blob": true, "a_mode": "a", "a_suite_branch": "f_a"},
+    "noO": {"config_dir": "trial/proxy", "honey_blob": true, "a_mode": "a", "a_suite_branch": "f_a"},
+    "noD": {"config_dir": "trial/proxy_fast", "honey_blob": false, "a_mode": "a", "a_suite_branch": "f_a"},
+    "noA": {"config_dir": "trial/proxy_fast", "honey_blob": true, "a_mode": "noa", "a_suite_branch": "f_noa"}
+  },
+  "modules": "full = B1 (redirect+CRIU in netns) + F stable frontend/private backend switch + O OVS public fastpath/IDS mirror + D honey content overlay in honey mount namespaces + A source-IP owned service trees (attacker-only migration). F is the base of A/D and is not ablated separately (user 2026-11-14); full vs B1/120 is descriptive across campaigns. P dropped (gap at cut under F equals control)",
+  "workloads": {
+    "primary_ssh": {"kind": "run", "proto": "ssh", "script": "exp1_spe_full.py", "suite": false},
+    "primary_h2": {"kind": "run", "proto": "h2", "script": "exp1_spe_full.py", "suite": false},
+    "primary_mqtt": {"kind": "run", "proto": "mqtt", "script": "exp1_spe_full.py", "suite": false},
+    "content_h2": {"kind": "run", "proto": "h2", "script": "exp1_spe_content.py", "suite": true},
+    "content_ssh": {"kind": "run", "proto": "ssh", "script": "exp1_spe_ssh_content.py", "suite": true},
+    "mqtt_witness": {"kind": "run", "proto": "mqtt", "script": "exp1_spe_mqtt_witness.py", "suite": true},
+    "a_suite": {"kind": "a_suite", "proto": "ssh", "script": "exp1_spe_a_isolation.py", "suite": true}
+  },
+  "runner_options": "60s, H2 streams16, duplex rate, MQTT CRIU compat broker, H2 max requests100000; same for every branch/arm; no MSS/MTU/queue tuning, no image rebuild",
+  "phases": {
+    "preflight": {"primary_blocks": 1, "suite_blocks": 1, "seed": 2026111401, "runs": 56},
+    "pilot": {"primary_blocks": 2, "suite_blocks": 2, "seed": 2026111402, "runs": 112},
+    "campaign": {"primary_blocks": 20, "suite_blocks": 5, "seed": 2026111403, "runs": 640}
+  },
+  "order": "block = one repetition of every (workload, branch) cell active in that block, shuffled by phase seed; redirect/control adjacent; arm order shuffled except a_suite redirect then control (control needs redirect cut offset; order confound retained). Plan generated in full then filtered by start block, so continuation roots keep the same order",
+  "continuation": "an interrupted root keeps raw in place; its incomplete block is excluded whole (not by outcome); a fresh root resumes at that block with the same protocol/source/profile; combined analysis uses complete blocks only",
+  "resources": "exact Exp1 common/locked profile: CPU2-7 cap3.6GHz/root exclusive, controller CPU2/2GiB, lab4-7/6GiB, IDS4-7/1GiB, parent9GiB/Swap0, IRQ/background budget/AC/Performance/images/WARNING30/IDS100-60s; orchestration CPU8-15; no extra resources for the second tree or legitimate host",
+  "guards": "per run thermal admission, runtime/policy readback before and after, source hash freeze, artifact presence; campaign start/measurement end/end readback; stop at first operational/harness anomaly, no retry; method/application/performance failures are outcomes. No concurrent analysis or other workloads while measuring",
+  "a_suite_missing_cut": "redirect without cut is a method failure: its own control is not measurable (N/A, counted as failure), campaign continues",
+  "metrics": {
+    "primary_budgets": "baseline five: signed dRTT<=3ms, |dTh|<=2%, legacy exact-seq retrans<0.2%, no RST, session continues; plus |dRTT|<=3ms, corrected interval-overlap<0.2%, H2 modal post-handover server segment equals own control. Fixed 20s windows as baseline analyzer",
+    "gap_at_cut": "max inter-arrival of server-to-attacker packets in [alert-0.2s, handover_done+1s] on attacker tap minus same-offset window of own control (ms); added 2026-11-13 because the five budgets average a short stall away",
+    "relay_errors": "A-mode relays: errors with identity; primary run passes when every error is at or after the attacker's first FIN/RST on the tap (teardown); reported per branch",
+    "ks": "ks_protocol.json unchanged, descriptive; empirical p only with >=6 controls per cell",
+    "content_h2_ssh": "existing ledgers: attempts=terminal, no duplicate/missing/invalid; D branches: real before cut>0, honey for postcut requests>0, postcut real/other/failed=0; noD: postcut real>0 (positive control); controls all real",
+    "mqtt_witness": "existing receiver witness: all published IDs received once in order with valid checksum, plus network budgets",
+    "a_suite": "functional isolation per role as a_isolation_protocol with relay_gate_revision; D: response body must match endpoint (honey bytes from honey namespace, real from victim); noA must divert legitimate clients. Performance budgets reported descriptively with control-vs-control null between blocks of the same branch (user 2026-11-14), not a gate"
+  },
+  "analysis": "per branch x workload: mean +- sample SD, t CI95 for dRTT/dTh/gap; pass counts with Wilson CI95. Ablation effect = full minus ablation, paired by block (both measured in the same block), mean and t CI95; pass-rate difference descriptive. Full vs B1/120 side by side, not paired",
+  "launch_gate": "campaign launches only after pilot workflow completes without harness anomaly and every pilot redirect shows the branch's expected functional behavior (migration ok; full/noO/noD A isolation; noA legit diversion; D branches honey content and noD real content). Performance budgets are outcomes, not gates",
+  "limits": "fixed lab source-IP identity, not account identity or spoofing resistance; random-byte honey is not semantic credibility; MQTT is not TLS; Python source-IP relay replaces socat for every branch; second tree/legit host idle in primary/content workloads",
+  "analysis_revision_20261114": "after preflight (trial, before pilot/campaign; analyzer only, raw unchanged): (1) relay_errors end reference = attacker first FIN/RST on tap, else tap last packet, because the primary capture stops before client teardown (all 16 primary H2/SSH redirect+control runs: one client-socket EPIPE/ECONNRESET 0.01-0.3s after tap end); (2) a_suite functional_pass = redirect expected behavior (as launch_gate); control expected behavior reported separately (control Snort alert at ordinal 97 seen in A8 and preflight noD/noO controls)",
+  "launch_gate_revision_20261114": "user 2026-11-14: skip pilot when preflight already gives enough basis. Preflight root results/trial/exp1_spe/full_preflight_kernel43_3600_20261114 completed 56/56 runs without harness anomaly and every redirect (28/28 cells, every branch x workload) showed expected functional behavior under analysis_revision_20261114, so the campaign launches without the pilot phase; pilot definition kept unused",
+  "imports": 0
+}

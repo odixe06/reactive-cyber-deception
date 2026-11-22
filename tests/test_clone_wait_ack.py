@@ -25,15 +25,17 @@ def handler():
     return namespace["handle_tcp"]
 
 
-def drive(handler, enabled=True, payload=b"request101", flags=T.ACK | T.PSH, cutting=False, integrity=True):
+def drive(handler, enabled=True, payload=b"request101", flags=T.ACK | T.PSH, cutting=False, integrity=True,
+          state=T.HANDOVER, budget=None):
     client = T.Endpoint("10.0.0.3", 33333, "00:00:00:00:00:03")
     server = T.Endpoint("10.0.0.1", 11111, "00:00:00:00:00:01")
     key = (client.ip, client.port, server.ip, server.port)
     flow = T.Flow(client=client, server=server, client_port=3, victim_port=1, backend_port=1,
                   c_syn=T.Seg(seq=100, ack=0, flags=T.SYN))
-    flow.state, flow.c_nxt, flow.c_ack, flow.s_nxt = T.HANDOVER, 101, 500, 532
+    flow.state, flow.c_nxt, flow.c_ack, flow.s_nxt = state, 101, 500, 532
     sent = []
-    controller = NS(flows={key: flow}, buffers={}, migrating={key}, handover_integrity=integrity,
+    controller = NS(flows={key: flow}, buffers={}, migrating={key}, handover_integrity=integrity, cuts={},
+                    clone_wait={} if budget is None else {key: budget},
                     handovers={key: object()} if cutting else {}, ids_port=4,
                     cfg={"clone": {"enabled": True, "blocking": True, "ack_during_clone": enabled}},
                     out=lambda ports, data: sent.append((ports, data)), rec=NS(event=lambda *args, **kwargs: None))
@@ -70,3 +72,23 @@ def test_exp1_no_handover_integrity_forwards_instead_of_buffering(handler):
 def test_baseline_and_active_cut_keep_existing_buffering(handler, options):
     flow, buffered, sent = drive(handler, **options)
     assert not sent and buffered == [b"original-frame"] and flow.c_ack == 500
+
+
+def test_selective_blocking_serves_budget_then_holds(handler):
+    flow, buffered, sent = drive(handler, state=T.ESTABLISHED, budget=1)
+    assert flow.state == T.ESTABLISHED and not buffered, "request inside the exposure budget must reach the victim"
+    assert sent == [([1, 4], b"original-frame")]
+    flow, buffered, sent = drive(handler, state=T.ESTABLISHED, budget=0)
+    assert flow.state == T.HANDOVER and buffered == [b"original-frame"], "request past the budget escaped to the victim"
+    assert len(sent) == 1 and sent[0][1].flags == T.ACK and sent[0][1].payload == b""
+
+
+def test_selective_blocking_never_holds_pure_ack(handler):
+    flow, buffered, sent = drive(handler, state=T.ESTABLISHED, budget=0, payload=b"", flags=T.ACK)
+    assert flow.state == T.ESTABLISHED and not buffered and sent == [([1, 4], b"original-frame")]
+
+
+def test_clone_wait_holds_payload_without_handover_integrity(handler):
+    flow, buffered, sent = drive(handler, integrity=False)
+    assert buffered == [b"original-frame"], "ablation of H must not disable the paper's clone wait"
+    assert len(sent) == 1 and sent[0][1].payload == b""

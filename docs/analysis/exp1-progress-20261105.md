@@ -56,7 +56,7 @@ cell đẹp. CI/so sánh cuối theo protocol sau đủ dữ liệu; bảng này
 [pause verification](../../results/trial/exp1/module_screening_20261105/pause_verification.json),
 [105run metrics](../../results/trial/exp1/module_screening_20261105/pause_run_metrics.csv),
 [mean/SD/N4](../../results/trial/exp1/module_screening_20261105/pause_balanced_aggregate.csv),
-[receipt dừng](../operation/session-pause-20261105.json).
+[receipt dừng](../operation/receipts/sessions/session-pause-20261105.json).
 
 Job cancelled16:30:10UTC+7 theo user; controller/IDS/lab stopped, Mininet clean.
 Không tự chạy lại. Sau reboot, manifest cũ khóa boot_id: dùng root mới, kiểm

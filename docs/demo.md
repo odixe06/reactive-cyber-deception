@@ -1,7 +1,8 @@
 # Demo bằng tay (để quay video)
 
 Lệnh từ repo root; `PY=/home/odixe/Tools/miniconda3/envs/rcd/bin/python`.
-Demo ghi vào `results/demo/` (không commit), không nhập N chính thức.
+Demo ghi vào `results/demo/` hoặc root mới dưới `results/trial/<experiment>/`
+khi dùng trial runner. [Cấu trúc lượt chạy](../results/README.md).
 Đây là hướng dẫn chạy khi user muốn quay; phiên rà tài liệu không chạy thêm traffic.
 Không hứa latency phẳng hoặc không mất gói trước khi đọc số đo.
 
@@ -64,25 +65,19 @@ N1 không đủ SD/CI hoặc empiricalKS; KS là mô tả, không pass gate.
 
 ## Demo 3 — Chuyển hướng + nhân bản theo yêu cầu (Exp2, Fig. 5, KVM)
 
-Báo động kích hoạt clone KVM từ image vàng (copy-on-write). Flow được giữ tới khi
-clone sẵn sàng (KPI#2); config `blocking_ack` gửi ACK trong lúc chờ. Image hiện
-hành `victim-no-honeydata.qcow2` phải đã restore/kiểm trước demo;2GiB/1vCPU.
-Không dùng image cũ chưa mask dịch vụ để diễn giải kết quả cải tiến.
+Arm `blocking_full` minh họa trạng thái chờ clone KVM sau alert. Runner dùng
+golden `victim-no-honeydata.qcow2`, VM 2 GiB/1 vCPU và chạy thêm
+`rebuild_control` trong cùng khối. Full official `prepare_70` boot clone sớm.
+[Các arm và protocol](../experiments/exp2/README.md).
 
 ```bash
-# A: dùng image đã restore/kiểm theo asset manifest; không build lại chỉ để quay
-export RUN_DIR=./results/demo/exp2 RCD_CONFIG=exp2_blocking_ack.yaml
-mkdir -p $RUN_DIR/controller $RUN_DIR/pcap
-docker compose up -d --no-build lab controller ids
-# B
-tail -F results/demo/exp2/controller/events.csv       # clone_requested -> clone_ready (KPI#2) -> handover_done
-# C: máy ảo clone xuất hiện
-watch -n 1 "docker exec rcd-lab sh -c 'pgrep -af qemu-system | cut -c1-150'"
-# A
-docker exec rcd-lab python3 /work/lab/exp2.py --count 125 --out /work/results/demo/exp2
-docker compose stop controller ids
+OUT=results/trial/exp2/demo_blocking_$(date +%Y%m%d_%H%M%S)
+$PY -B -u -m experiments.exp2.run --stage trial --out "$OUT" --reps 1 --arms blocking_full
 ```
-Điểm cần quay:
+
+Theo dõi `$OUT/blocking_full/r1/controller/events.csv` và `rtt_a1.csv` trong
+cùng lượt. Lấy số liệu sau khi runner viết `metrics_run.json`.
+
 - Tiến trình `qemu-system` xuất hiện sau alert.
 - `clone_ready` mang thời gian sẵn sàng.
 - RTT attacker có spike lúc giữ flow (Fig. 5).

@@ -50,6 +50,7 @@ def score(i, run):
                          f"{OUT}/eval_run{run}.log", f"run{run}", max(60, DEADLINE - time.time()), env=env)
     log("scored", run=run, rc=rc, ok=os.path.exists(f"{OUT}/run{run}/summary.json"))
 
+progress()
 threads = [threading.Thread(target=score, args=(i, run)) for i, run in enumerate(RUNS)]
 for t in threads:
     t.start()
@@ -83,7 +84,7 @@ def build(owner: str, runs: list[int], models: list[str], corpus: Path, results:
     (ds / "dataset-metadata.json").write_text(json.dumps(
         {"title": dataset_slug, "id": f"{owner}/{dataset_slug}", "licenses": [{"name": "other"}]}, indent=2))
     head = f"RUNS = {runs!r}\nREQUIRE = {require}\n"
-    cells = (LOG, f"BUDGET_S = {budget * 60}\nSTALL_S = 0\n" + GUARD, ENV, head + EVAL)
+    cells = (LOG, f"BUDGET_S = {budget * 60}\nSTALL_S = 1200\n" + GUARD, ENV, head + EVAL)
     nb = nbformat.v4.new_notebook()
     nb.cells = [nbformat.v4.new_code_cell(c) for c in cells]
     nb.metadata.update({

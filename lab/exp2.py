@@ -75,6 +75,7 @@ def main():
         p = a1.popen(["python3", "/work/rcd/netexp/latency_client.py", "--server", "10.0.0.1",
                       "--count", str(args.count), "--timeout", "60", "--out", f"{args.out}/rtt_a1.csv"])
         p.wait()
+        time.sleep(2)  # libpcap delivers a block after up to 1 s; stopping earlier drops the tail of the flow
         a1.cmd("pkill -INT tcpdump")
         insts = http("GET", "/instances")
         with open(f"{args.out}/instances.json", "w") as fh:

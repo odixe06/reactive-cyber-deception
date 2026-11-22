@@ -34,7 +34,8 @@ IMAGES = Path(os.environ.get("RCD_IMAGES", "/work/lab/images"))
 RUNTIME = Path(os.environ.get("RCD_VM_RUNTIME", "/var/lib/rcd-vms"))
 GOLDEN = {"victim1": Path(os.environ.get("RCD_GOLDEN_IMAGE", str(IMAGES / "victim-golden.qcow2")))}
 VICTIM_MAC = "00:00:00:00:00:01"
-CLONE_PORTS = list(range(20, 30))
+# Exp2 official (2026-11-16): RCD_CLONE_PORTS=2 puts the clone on the authors' honey port.
+CLONE_PORTS = [int(p) for p in os.environ.get("RCD_CLONE_PORTS", ",".join(map(str, range(20, 30)))).split(",")]
 VM_MEM_MB = int(os.environ.get("RCD_VM_MEM_MB", "2048"))   # authors' KVM code: 2048 MiB, 1 vCPU
 HONEYDATA_URL = os.environ.get("RCD_HONEYDATA_URL", "http://honeydata:8000")
 # P1 (2026-10-30, outside the paper, off by default): "" = original manager; "reserve" = port/name

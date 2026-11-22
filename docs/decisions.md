@@ -4,6 +4,13 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 
 | Chủ đề | Quyết định | Ngày |
 |---|---|---|
+| Exp4 baseline PC | User yêu cầu baseline theo bài, 20 lần lặp, giữ guard đồng nhất và dùng PC vì không có Pi 4. User yêu cầu ước lượng cấu hình trước, dùng grid search nếu cần. Chạy 20 cặp normal/saturated trên khóa host hiện hành. [Phạm vi](../experiments/exp4/README.md). | 2026-11-22 |
+| Giới hạn và khoảng chờ giữa attempt Exp2 | User tăng giới hạn từ 3 lên 5 attempt mỗi khối. Sau khi loại vì quá tải, chờ 180 giây trước khi kiểm lại guard cho attempt kế. Giữ nguyên mọi ngưỡng và nối checkpoint cùng boot/root. | 2026-11-22 |
+| Hoàn tất Exp2 sau cập nhật máy | User chấp thuận kernel `7.0.0-44-generic` cho khối 19–20, giữ 252 lượt đã audit trên kernel 43. Giữ cùng protocol, seed, profile, thermal và housekeeping guards. Ghi kernel/boot theo khối trong báo cáo. User xác nhận host setup đã in `EXP2_HOST_READY`. | 2026-11-22 |
+| Cấu trúc experiment và lượt chạy | User yêu cầu chuẩn hóa toàn bộ experiment và đường dẫn output, cập nhật tài liệu/context trong lúc Exp2 chạy. Dùng [mục lục experiment](../experiments/README.md) và [cấu trúc lượt chạy](../results/README.md). | 2026-11-22 |
+| Exp3 Gemini nhánh còn thiếu | User yêu cầu chạy Gemini cho các nhánh còn lại; ưu tiên full + ablation bỏformat, cumulative làm từ chungoutput. Chốt2run×1000field-generation, không nhân lượtAPI theo sốnhánh; baselinefaithful đãcó giữlại. User bổ sung3key thuộc3project/tàikhoản khácnhau và cho dùng/xoay cùngkeycũ khi hếtquota. Giữ model/prompt/corpus/params/pipeline hiện tại; không sửa EMAIL regression tronglô này. SinhAPI localnhẹ; CC/BERT chấmKaggle, không nhiễuExp2. | 2026-11-17 |
+| Exp3 official: tái sử dụng baseline/full/ablation | User yêu cầu làm tương tự Exp2, cho lấy kết quả đã có không cần chạy lại; yêu cầu rõ đưa vào official và chia baseline/full cải tiến/ablation nếu có. Được tái sử dụng cohort lịch sử sau audit, ghi provenance/giới hạn, không gọi lại LLM chỉ để đổi tên campaign. User cho chạy bù bất kỳ artefact/điểm còn thiếu trên Kaggle/API khi cần, miễn giữ phương pháp hiện tại. Sinh/chấm nặng dùng Kaggle; tránh nhiễu Exp2 local. | 2026-11-17 |
+| Exp2 official: baseline/full/ablation | User yêu cầu bản chính thức Exp2 gồm baseline, full (mọi cải tiến), ablation từng cải tiến; câu hỏi: tạo honeypot sao chép Victim theo yêu cầu, chuyển hướng TCP đang hoạt động mà Attacker không phát hiện, giữ liên tục kết nối. Chốt: (1) **Baseline** ưu tiên nội dung build trong bài → rồi repo tác giả → cuối cùng mới thêm adapter khi vẫn không chạy được. (2) **Cách tạo clone** = phương án bài chọn (victim machine image, cold boot, CoW) cho mọi nhánh; restore snapshot không vào ma trận chính. (3) **Blocking giữ làm chế độ gốc**; ACK splitting chắc chắn vào full. (4) **Async** là ứng viên contribution: phải thử nghiệm và đánh giá ảnh hưởng tới việc bảo vệ Victim, đề xuất tiêu chí phù hợp, có thể bổ sung cải tiến khi chạy async. (5) Được điều chỉnh/bổ sung cơ chế khác dựa trên thông tin đã biết + trial đã chạy để xem còn cải thiện gì. (6) Phần cứng và giá trị liên quan đồng nhất baseline ở mọi nhánh; tiêu chí bổ sung được phép khi tiêu chí bài/baseline không đủ chứng minh module. (7) **Async + blocking**: cân nhắc kết hợp asynchronous cloning với selective blocking thay vì chỉ dùng một trong hai. (8) Nếu thiếu cơ sở để chốt bản full chính thức thì **được chạy trial** để tìm phương pháp; official vẫn chỉ chạy khi user đồng ý. (9) **Adapter baseline**: code tác giả như công bố không chạy đủ trong lab ([findings](findings.md)); user chọn thêm adapter mỏng, giữ nguyên logic seq/ack của tác giả: ARP request của honey → client, và đưa ACK thuần qua code tác giả trước PSH/ACK khi thiếu. Kết quả "như công bố" chỉ ghi ở findings, không thành arm riêng. (10) **Chốt sau trial** ([findings](findings.md) mục trial tìm full/ablation): **full = ACK splitting + Clock + Transport + Handover + PREPARE(70)** (arm `prepare_70`); **ablation hai chế độ đủ**: 4 ablation trên nền `prepare_70` (clone sẵn) + `blocking_full` và 4 `without_*` (chờ clone); **N=20/arm** + 2 control ghép. Arm phụ: user giao agent chọn — bỏ phương án trade-off lớn, giữ phương án cải thiện câu hỏi nghiên cứu → bỏ `async` (không chuyển hướng kịp) và `hybrid_k*` (Victim phục vụ K request sau alert), giữ `direct_boot` làm arm mở rộng ngoài full (boot clone 4,17→3,14 s, không phơi nhiễm; đổi cách boot nên không vào full theo mục 2). Protocol: `experiments/exp2/protocol.json`. (11) **Guard tải housekeeping** (user đồng ý hướng này): ở stage official, trước mỗi run chờ CPU housekeeping (0–1, 8–15) ≤ 10 % trong 10 s (quá 900 s thì dừng campaign); run nào trung bình > 10 % thì loại cả khối lặp sang trial và chạy lại khối, tối đa 3 lần/khối. Ngưỡng 10 % do agent đặt từ số liệu tải của trial (máy rảnh 1,4–6,1 %; đề xuất ban đầu 25 % quá lỏng vì RTT đã lệch từ ~8–10 %), khai báo trước official, không theo outcome. (12) User hoãn vì máy bận, sau đó **yêu cầu bắt đầu official ở phiên 20:45 ngày 2026-11-16**; đã chạy bước sudo khóa host sau reboot. Chạy theo [runbook](runbook.md) mục Exp2, không cần hỏi lại quyền launch. (13) **Tiếp sau reboot 2026-11-17**: user yêu cầu chạy lại các case bị loại và tiếp tục; chọn rõ **giữ14run khối1 + chạy266run khối2–20 ở boot mới**. Giữ guard10%, workload/module/seed/N; root mới có tối đa3attempt/khối,24excluded cũ giữ ngoài N. Phân tích pooled và theo boot, control ghép cùng khối/boot. Arm/ứng viên và cách chạy: [experiments/exp2](../experiments/exp2/README.md) | 2026-11-17 |
 | Backup và giữ raw official | User chốt chỉ giữ run chính thức local; partial/excluded chỉ xóa sau backup remote SHA/size và local SHA khớp. Campaign full hiện tại giữ640run theo selected_raw_sha256.json, admission tương ứng, source/shared metadata và báo cáo tracked; không xóa chỉ theo tên thư mục official | 2026-11-15 |
 | Dọn đĩa khi campaign full dừng | Đĩa đầy giữa campaign; user chốt tạm xóa local thứ không còn cần trong dự án (giữ bản backup), rồi tổng hợp dừng phiên tắt máy, chưa nối tiếp. Agent chỉ xóa `results/trial/exp1_tls` (48 GB, SHA khớp Release 30/10 VERIFIED); raw chưa backup không xóa | 2026-11-14 |
 | Full/ablation Exp1 mã hóa | Sau A pilot8 (isolation2/2, noA nhạy2/2; perf suite4client nhiễu control-vs-control ±64ms/±24% ≫ budget) user chốt **A vào full**: chi phí hiệu năng A đo bằng5budget trên primary1client; suite A gate chức năng, hiệu năng báo mô tả kèm null control-vs-control, khóa trước đo. **Script full tích hợp** F+O+D+A cho ssh/h2/mqtt, ablation tắt từng module bằng env; preflight1/cell→pilotN2 trước launch; **sửa 2026-11-14**: user "đủ căn cứ thì chạy chính thức luôn" → preflight đạt (56/56, 28/28 redirect functional, không harness anomaly) nên **bỏ pilot**, launch campaign thẳng (`launch_gate_revision_20261114` trong protocol). Nhánh **full/noO/noD/noA** (full=B1+F+O+D+A); F không ablate riêng, không chạy B1 mới; full so B1/120 cũ chỉ mô tả khác campaign. B1/120 vẫn là baseline chính thức | 2026-11-14 |
@@ -82,3 +89,33 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 | Môi trường | Mọi module bằng **Docker** (`compose.yaml`); conda env **`rcd`** (Python 3.11); KVM cho clone; RPi giả lập cgroup | 2026-10-20 |
 | Docs | Hướng dẫn chạy lại test, ghi rõ **công cụ dùng để test** ([runbook.md](runbook.md)) | 2026-10-20 |
 | Giao tiếp | Tiếng Việt, ngắn gọn; hỏi khi chưa chắc; việc tay thì đưa lệnh cho user; log chi tiết để dễ xác định lỗi | 2026-10-20 |
+
+
+### 2026-11-17 — cửa sổ máy4h45
+
+Owner máy rảnh và yêu cầu tiếp tục Exp2/3 với codex-long-jobs tựgọi; tổnghợp trước tắt≈07:50. ĐợtExp2mới giữ28prefix, tốiđa3attempt/khối,10%guard giữ nguyên, khôngxóaexclusion. Ngừng nhậnkhối06:15; chốtlocaljob07:10 giữcheckpoint, dành40phút tổnghợp. Khôngtựshutdown.
+
+
+### 2026-11-17 — owner cấp đợt tiếp sau khối18max3
+
+Owner yêu cầu tiếp tụchoàn tất42lượt thiếu. Đợtoperational mới3attempt/khối18–20,giữ238prefix/73excluded vàmethod/guard10%/nhiệt98°C. Rootround2 córeceipt238/SHA8840files; khácbootkhai báo.
+
+
+### 2026-11-18 — owner tiếp phiên/hostsetup và Geminiquota
+
+OwnerđãchạyExp2setup,yêucầutiếpvàchạyGeminiquotahồi. CấpExp2round3max3attempt/khối18–20,giữ238prefix/89excluded vàguardmethod. Geminiresume1504raw+496missing,samemodel/params/source, khôngfreshgeneration lại.
+
+
+### 2026-11-18 — Exp3 full mới canonical, FormatP5→trial
+
+Ownerchọn nhánhwithout_format/canonical-controllàm **full chính** sauxemmetric/quality. Full=hybrid+typedvalidation+canonicalentityrepair;FormatP5vàregressiongiữtrial,SHA/lịchsửkhôngxóa. Ápdụng4model,bảngchínhnewrootcanonical_full_20261118. Oldwithout_formatkhôngcòngọiablation;laddercumulativegiữtên,chưađủLOOmọimodule. Khôngsinh/chấmlại;ghi rõpost-selection/retrospective.
+
+
+### 2026-11-18 — bổ sung4ablationfullcanonical
+
+Useryêucầubổsungablation. Tắtriêngsentence-style/typedvalidation/entityregistry/PHONEcanonicalization;fixedJSONprompt/parser/fallback/renderer/literalsafetygiữchung.4model×2run×1000,sharedrawkhôngLLMthêm;chấmcùngGPUruntimevớifull/baseline/Faker,pairedperrun.Fakerdatephụthuộcthờigiankhóaenvironmenthistoricalvàrequirefullbyterepay;khôngchỉnhoutcomes. P5trialgiữ nguyên.
+
+
+### 2026-11-18 — kiểm lại và tiếpExp2round4
+
+OwnerchotiếpExp2sauđãbiếtkhối19max3. Giữ252valid/95excluded,đợtmới3attempt/khối19–20,target28,guard10%/98°C vàmethodgiữ nguyên. Prefix9360SHA/guard/source/hostlockPASS;load17,19% nênchờadmissionkhôngnớiguard.

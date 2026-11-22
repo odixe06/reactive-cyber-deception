@@ -1,5 +1,42 @@
 # Kết quả — campaign mới
 
+## Exp2 official — 280 lượt hoàn tất audit, N=20/arm
+
+20 khối × 14 lượt, gồm 12 arm và hai đối chứng ghép cùng khối, boot và root.
+252 lượt kernel 43 và 28 lượt kernel 44. Kiểm 9.360 SHA prefix, 1.040 SHA
+raw mới, 54 SHA source và tính lại đủ 280 metric. [Report](../results/official/exp2/full_ablation_combined280_20261122/REPORT.md),
+[audit](../results/official/exp2/full_ablation_combined280_20261122/audit.json).
+
+Full `prepare_70` có pause **3,16 ± 1,09 ms**, baseline **4422,58 ± 23,71 ms**.
+Full đạt 20/20 redirect, không mất phản hồi, không RST, không server retrans
+và xử lý đúng một lần. Tại workload này, PREPARE giảm thời gian chờ sau alert.
+Bảng theo boot/kernel ghi N=18 và N=2 mỗi arm. [Aggregate](../results/official/exp2/full_ablation_combined280_20261122/aggregate.csv),
+[theo kernel](../results/official/exp2/full_ablation_combined280_20261122/by_kernel.csv).
+
+Tổng 102 lượt loại vận hành và 12 lượt khối gián đoạn ngoài N. Khối 20
+loại 5 lượt ở attempt đầu vì tải 14,10%, rồi hoàn thành attempt 2 sau
+cooldown. Thất bại phương pháp giữ trong N. [Receipt](../results/trial/exp2/runtime_exclusions/full_ablation_resume28_kernel44_3600_20261122/block20_attempt01/exclusion.json).
+
+## Exp3 — official full mới không format (2026-11-18)
+
+**4LOO đãhoàn tất/auditPASS:** sentence-style/typedvalidation/entityregistry/PHONEcanonicalization,4model×2×1000;56metriccells(full/baseline/Faker+4LOO)100%coverage,112fileviewsSHA. [Ablationreport](../results/official/exp3/canonical_ablation_20261118/REPORT.md),[paired32row](../results/official/exp3/canonical_ablation_20261118/paired_ablation.csv). KhôngLLMcallmới;full/hybridbyteexact8000. Full8ô0PHONE/EMAILcollision/inconsistency/invalid. Bỏregistry:tới172PHONE/248EMAILcollisiongroups+5EMAILinconsistententities/run. BỏPHONEnorm:tới61PHONEcollisiongroups/run. Bỏtyped:tới1PHONE/4EMAILinvalidfields/run;macrođổi nhỏ/cóhồiquy. Sentence-styledeltaCC+0.040812–0.222187,SS_doc0;khôngsuytăngattackercredibilitytừmetricđơnthuần. Giữmọizero/negativeeffects,2run/modelkhôngpseudoreplication.
+
+User chọnfull=hybrid+typed validation+canonicalentityrepair,FormatP5→trial; quyết định sauxemquality/outcomes,khôngfreshvalidation. [Reporthiệnhành](../results/official/exp3/canonical_full_20261118/REPORT.md),42ô×1000observations:4model×5nhánh×2run+Faker2ô(Nđộclập1). Mỗimodel/nhánh2generationruns; mean±sampleSDgiữa2runmeans,khôngdocreplicate.
+
+Full mới:
+
+| Model | FC | CC BERT | SS_doc |
+|---|---:|---:|---:|
+| Llama-3-8B | 0.987654 ± 0.000187 | 0.950786 ± 0.000415 | 0.925361 ± 0.000046 |
+| gpt-oss-20B | 0.988915 ± 0.000041 | 0.950682 ± 0.000847 | 0.922539 ± 0.000109 |
+| Qwen3-8B | 0.988381 ± 0.000131 | 0.946512 ± 0.000339 | 0.926761 ± 0.000017 |
+| Gemini-flash-lite | 0.990382 ± 0.000266 | 0.943121 ± 0.000690 | 0.926876 ± 0.000056 |
+
+Full cả8ô0PHONE/EMAILcollision/0inconsistency/0invalidfield;0placeholder/literaloverlap. Gemini newfull cả3metriccao hơnbaseline;baseline run1/run2 placeholder16/11doc,literaloverlap2/1doc. Chưa cóauditentitytươngđươngchobaselinefaithfulviếtlạitựdo,khôngsuybaselinekhôngcollision. MộtRemoteProtocolErrorlịchsửbaseline cóoutputsuccessreplacement;coverage1000/run.
+Canonical từnggọiwithout_format, nay làfull; khôngcòngọiablation. Hybrid/typed/entity_surface làcumulative;4moduleLOOđãbổsungriêng,JSONscaffoldchưaablate. QwenSSgiảmso baseline:giữoutcome.
+Gemini2000rawexactID/params/prompt/sourcePASS,16schemasaiqua frozenrepair;Kaggleoutlookcheck/rcd-exp3-gemini-official-20261118v1chấm14ô×1000cùngruntime,T4×2,BERTuncased/MiniLM,644giây,20filepull0missing;metricfinite/summarymeanPASS. 3modelcũreuse,crosssessionlimitgiữrõ.
+FormatP5regressiontrong [trial](../results/trial/exp3/format_p5_demoted_20261118/relocation.json),điểmcũ/SHA/audittiếptụcgiữ;khôngxoábằngchứng. Oldreportreused/GeminiP5đãmarkSUPERSEDED,khôngofficialhiệnhành.
+
 ## Full/ablation Exp1 mã hóa — 640 lượt, audit PASS có giới hạn (2026-11-15)
 
 640 lượt/320 cặp, block1–20: primary20/cell, suite5/cell; full/noO/noD/noA.
@@ -122,6 +159,27 @@ ClockbaselineN/A do mấtTS,khôngso như0. Đónggópnhóm đãkiểm bằngabl
 - Partial19cũ8finalized+1pendingkhôngvàoN280;khôngimporttrial/historicalcampaign.
 
 Tiến độ/job vàviệctiếp ở [bàn giao](operation/handover.md).
+
+## Exp4 — baseline PC
+
+**Hoàn tất 20 cặp trên PC, audit PASS ngày 2026-11-22.** Kiểm 360 SHA raw,
+34 SHA source và guard trước/sau. Giữ cả 40 lượt. Ryu dùng 0,13 core Intel
+và trần 4 GiB. Tải bão hòa chốt 40 ICMP request/s.
+
+| Phép đo | Normal | Saturated |
+|---|---:|---:|
+| RTT trung bình theo lượt, ms | 212,93 ± 9,58 (N=20) | 2.748,00 ± 3.505,94 (N=9) |
+| Đỉnh RSS Ryu, MiB | 54,80 ± 0,00 | 54,83 ± 0,10 |
+| CPU cgroup, % quota | 43,01 ± 3,88 | 89,03 ± 9,02 |
+| Đủ 120 phản hồi | 20/20 | 6/20 |
+| Cảnh báo khớp yêu cầu số 100 | 20/20 | 2/20 |
+| Chuyển tuyến | 20/20 | 6/20 |
+
+RTT saturated có số đo ở 9/20 lượt. Chức năng suy giảm ở mức tải đã khóa.
+Tương đương Pi 4 và phạm vi CPU/RAM trong bài chưa được xác nhận.
+[Báo cáo](../results/official/exp4/baseline_pc_q013_kernel44_20261122/REPORT.md),
+[audit](../results/official/exp4/baseline_pc_q013_kernel44_20261122/report_audit.json),
+[fidelity audit](fidelity-audit.md#exp4--raspberry-pi-4-45-fig-78).
 
 ## Baseline trước reset
 

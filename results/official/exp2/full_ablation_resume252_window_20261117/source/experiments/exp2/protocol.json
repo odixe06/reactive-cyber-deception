@@ -1,0 +1,29 @@
+{
+  "status": "frozen_20261116_before_official",
+  "question": "Can the system create an on-demand honeypot copy of the Victim and redirect the active TCP connection to it without the Attacker noticing, while keeping the connection continuous?",
+  "repetitions_per_arm": 20,
+  "arms": ["baseline", "prepare_70", "prepare_70_without_ack", "prepare_70_without_clock", "prepare_70_without_transport",
+           "prepare_70_without_handover", "blocking_full", "without_ack", "without_clock", "without_transport",
+           "without_handover", "direct_boot"],
+  "matched_controls": {"baseline": "baseline_control", "all rebuild arms": "rebuild_control"},
+  "runs_per_block": 14,
+  "total_runs": 280,
+  "roles": {
+    "baseline": "Author KVM code (pinned commit) with the thin adapters listed in docs/decisions.md",
+    "prepare_70": "FULL: ACK splitting + Clock + Transport + Handover + PREPARE rule at packet 70 (clone ready before the MIGRATE alert)",
+    "prepare_70_without_*": "Ablations of FULL in the clone-ready regime",
+    "blocking_full": "FULL without PREPARE: paper Listing 1 only, requests wait for the clone",
+    "without_*": "Ablations in the waiting regime (without PREPARE and without the named module)",
+    "direct_boot": "Extension outside FULL: blocking_full with direct kernel boot of the clone"
+  },
+  "common": "Exp1 locked hardware profile, pinned images, WARNING30, VM 2048 MiB/1 vCPU, golden victim-no-honeydata.qcow2 cold boot CoW (direct_boot arm: same image, direct kernel boot), clone on OVS port 2, netem 150 ms, 125 requests, MIGRATE rule = paper Listing 1",
+  "order": "Matched blocks: every arm and both controls once per repetition, order shuffled with seed 20261116 + repetition",
+  "criteria_paper": ["alert_at_100", "redirected", "cut_by_101", "no_loss", "no_rst", "same_ip_mac", "no_extra_hop", "size_unchanged"],
+  "criteria_added": ["no_server_retrans", "no_client_retrans", "header_unchanged", "exactly_once", "victim_unexposed"],
+  "numeric": ["pause_ms", "rtt_median_ms", "rtt_post_cut_shift_ms", "ts_clock_step_ms", "victim_post_alert_requests", "requests_duplicated", "alert_to_ready_s", "alert_to_cut_s", "kpi2_ready_s", "kpi1_rss_mb_peak", "controller_cpu_pct_mean", "controller_rss_mb_max"],
+  "analysis": "Each run is one replicate: mean, sample SD, N and pass counts per arm from the unchanged common analyzer. Method failures are outcomes and stay in N.",
+  "housekeeping_guard": {"max_mean_cpu_pct": 10, "admission_window_s": 10, "admission_timeout_s": 900,
+    "basis": "Declared before official from trial load only: quiet-machine runs 1.4-6.1 % (ablation_search_20261116, 39 runs); background jobs on CPU 0-1,8-15 shift the RTT median (docs/findings.md)"},
+  "exclusion": "Operational only, never outcome-based, whole matched block moved to results/trial/exp2/runtime_exclusions/, at most max_attempts_per_block attempts per block. (a) environment_invalid.json, startup_error.txt or missing meta.json: campaign stops for audit. (b) Mean housekeeping CPU of any run above housekeeping_guard.max_mean_cpu_pct: block is rerun after the admission guard sees the housekeeping CPUs quiet.",
+  "provenance": "No preflight, smoke or trial run is imported. Basis for the method: results/trial/exp2/method_search_20261116 and ablation_search_20261116 (docs/findings.md). Not carried into official: async (no redirection before the flow ends), hybrid_k* (Victim serves K requests after the alert)."
+}

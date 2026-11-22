@@ -1,5 +1,22 @@
 # Raspberry Pi 4: thông số và phạm vi cấu hình — 2026-10-26
 
+## Ước lượng cho baseline PC — 2026-11-22
+
+| Geekbench 6.7.1 Linux, một core | Điểm |
+|---|---:|
+| Pi 4 Model B Rev 1.2, 4 GB, 1,5 GHz, Debian 13 AArch64 | [257](https://browser.geekbench.com/v6/cpu/19113071) |
+| Pi 4 Model B Rev 1.2, 4 GB, 1,8 GHz, Debian 13 AArch64 | [298](https://browser.geekbench.com/v6/cpu/18519327) |
+| Intel i5-12500H Linux x86, trung vị 3 mẫu | [2354](https://browser.geekbench.com/v6/cpu/19135325) ([2151](https://browser.geekbench.com/v6/cpu/19331646), [2415](https://browser.geekbench.com/v6/cpu/18264804)) |
+
+Tỷ lệ điểm Pi/Intel khoảng 0,109–0,127. Chọn ngân sách 1300 µs/10000 µs
+cho Ryu theo cận trên làm tròn. Mẫu Intel công khai đến 4,5 GHz,
+CPU2 của host đo khóa trần 3,6 GHz. Bản tải Geekbench local hết timeout,
+nên chưa đo trên đúng host. Tỷ lệ điểm là ước lượng năng lực tính toán,
+còn khác tập lệnh, cache, bộ nhớ, NIC, lịch CFS và workload Ryu. Mốc 1,5/1,8 GHz
+là thông tin tham chiếu, bài không nêu xung thực. Pilot giữ nguyên quota,
+thử mức tải ICMP và chọn mức thấp nhất đạt bão hòa theo ngân sách Ryu.
+[Protocol](../../experiments/exp4/protocol.json).
+
 ## Nguồn chính thức, khác với thông tin bài công bố
 
 [Raspberry Pi hardware documentation](https://www.raspberrypi.com/documentation/computers/sbcs.html)
@@ -21,7 +38,7 @@ Memoryswap=memory tắt swapcontainer; đây là giảđịnh trial, paper khôn
 [Profilecontrollerrole](../../results/trial/exp4/pi4_role_limits_20261026/README.md)
 đã kiểm Compose và runtime cgroup, chưa chạyRyu/networkExp4. CPU8–11 là bốn
 core vật lýkhácnhau trên host hiện tại; lab/IDS12–15 vẫn ngoài budgetRAMcontroller.
-Đây chưa phải haiPi được môphỏng đầyđủ. Không thay officialquota0.30.
+Đây là trial cấu trúc trên PC. Quota 0,30 khi đó là giả định cũ.
 
 ## Hai mức1.5/1.8GHz user yêu cầu so
 
@@ -43,7 +60,7 @@ Publicbenchmark đã thử để tránh quota tùyý nhưng **bị bác bỏ**: 
 với4worker, raw1800 có1worker. CùngCPUusage100% khôngcùngrecipe. 10benchmarkCPU
 và4networkobservations giữ tại [trial](../../results/trial/exp4/pi4_indirect_calibration_20261026/README.md),
 không phải phép so1.5/1.8GHz đãhoànthành. Đãthêmguard chặn cảcalibration/network
-trước chạy. Không thayofficial0.30/khôngchọnprofile4hostcore làmPi tươngđương.
+trước chạy. Đợt tháng 10 kết thúc khi chưa chọn profile tương đương Pi.
 
 Với userkhôngcóPi, phươngán thực tế vẫn là resourcebudget trênPC cósourcebenchmark
 độc lập và khai báo giới hạn, nhưng phải tìm **reference matched thật sự** trước.

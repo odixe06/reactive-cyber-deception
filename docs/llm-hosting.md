@@ -10,6 +10,13 @@
 
 Smoke v2 (2 tài liệu): Gemini FC 0.88–0.97 SS 0.92; gpt-oss (Groq) FC 0.82–1.00 SS 0.93.
 
+## Gemini bổ sung 2026-11-17
+
+Modelget `gemini-3.5-flash-lite` PASS với keycũ và3keymới đượcuser cho phép từproject khác; credentialsngoàiGit.
+RunnerExp3 dùng4key,14RPMglobal, cùngparams0.7/0.95/4096; pending2000fieldoutput chofull/ablation/cumulative.
+500RPD/project làsốđocũ, chưa cóđoRPDmới; limitslàtheoproject ([Google](https://ai.google.dev/gemini-api/docs/rate-limits)).
+Quota thực tế sẽ lưu alias/quotaId/quotaValue trong key_state.json khi429, khôngincredential. [Vận hành](operation/handover.md).
+
 ## 1. API
 
 | Provider | Model | Free tier đo được (2026-10-21) | Ghi chú |

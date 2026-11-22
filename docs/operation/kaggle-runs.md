@@ -6,6 +6,7 @@ Mỗi account tối đa 2 GPU session cùng lúc.
 
 | Kernel | Push | Việc | Trạng thái | Output → nơi dùng |
 |---|---|---|---|---|
+| `outlookcheck/rcd-exp3-gemini-official-20261118` v1 | 2026-11-18T01:21:46.717372+07:00 | Gemini full/without_format/faithful/Faker/hybrid/typed/entity_surface,2run×7file×1000doc; privatebundle,2T4,pinimage,budget35min/stall20min | COMPLETE/pull20files0missing;14cells×1000auditPASS;644s;canonicalfullcurrent/P5trial | `kaggle/out/rcd-exp3-gemini-official-20261118/` → `results/official/exp3/gemini_remaining_20261117` |
 | `nguyenminhtran060113/rcd-format-repair-eval-20261030` v1 | 2026-10-30T10:41:31+07:00 | P5 format repair + canonical control + Faker, 2×7×1000; private 2T4/GUARD35min | COMPLETE v1, 748 s; watcher pull lỗi ConnectTimeout, pull tay 20/0 missing, 14 CSV×1000 import | `kaggle/out/rcd-format-repair-eval-20261030/` → `results/trial/exp3/format_repair_20261030/` |
 | `anhtruong1909/rcd-canonical-eval-20261027` v1 | 2026-10-27T13:58:28.596276+07:00 | CanonicalPHONErepair+entityv1+hybrid+Faker,2×10×1000;private2T4/GUARD45min | COMPLETEv1;pull26/0missing,20CSV×1000/import/pairedqualityauditPASS | `kaggle/out/rcd-canonical-eval-20261027/` → `results/trial/exp3/entity_normalized_repair_20261027/` |
 | `anhtruong1909/rcd-quality-eval-20261027` | 2026-10-27T09:15:01.462047+07:00 | Typed/entity repair:2×1000/model,3models+hybrid controls+Faker,10files/run; GUARD45min,private2T4 | COMPLETEv1; pull exit0,26files/0missing; đủ2×10×1000CSV, đãimport/auditquality exit0 | `kaggle/out/rcd-quality-eval-20261027/` → `results/trial/exp3/quality_eval_20261027/` |
@@ -41,3 +42,11 @@ Mỗi account tối đa 2 GPU session cùng lúc.
 | `takids1909/rcd-llm-probe-gptoss` v2 | 2026-10-21 19:35 | Probe gpt-oss-20b llama.cpp (build source, 1 GPU, 8 slot, 10 tài liệu v2) | COMPLETE: 3.73 tài liệu/phút, build 27 phút | `kaggle/out/probe-gptoss-v2/` |
 | `takids1909/rcd-llm-probe-gptoss` v1 | 2026-10-21 | Probe gpt-oss: vLLM MXFP4 + llama.cpp | ERROR có kiểm soát: vLLM cần sm ≥ 8.0; CMake thiếu `cuda_driver` | log trong [../llm-hosting.md](../llm-hosting.md) |
 | `minhtrit06/rcd-llm-probe-{boot,mount,fetch,hf,vllm}`, `takids1909/rcd-llm-probe-vllm`, `anhtruong1909/rcd-llm-probe-{hf,vllm}` | 2026-10-21 | Probe khả thi tự host (khởi động image, mount vs HF, transformers, vLLM v1–v4) | COMPLETE / dừng tay (v1) | kết quả trong [../llm-hosting.md](../llm-hosting.md) §2 |
+
+| `dinhan25/rcd-exp3-ablation-m0-20261118` v1 | 2026-11-18T02:00:50.457782+07:00 | Llama-3-8B full/baseline/Faker+4LOO,2×7×1000;private2T4,pinimage,35min/stall20 | COMPLETE;pull20files/kernel0missing;14cells×1000auditPASS | `kaggle/out/rcd-exp3-ablation-m0-20261118/` |
+
+| `novahihi/rcd-exp3-ablation-m1-20261118` v1 | 2026-11-18T02:00:51.134746+07:00 | gpt-oss-20B full/baseline/Faker+4LOO,2×7×1000;private2T4,pinimage,35min/stall20 | COMPLETE;pull20files/kernel0missing;14cells×1000auditPASS | `kaggle/out/rcd-exp3-ablation-m1-20261118/` |
+
+| `heykewtiie/rcd-exp3-ablation-m2-20261118` v1 | 2026-11-18T02:00:51.520707+07:00 | Qwen3-8B full/baseline/Faker+4LOO,2×7×1000;private2T4,pinimage,35min/stall20 | COMPLETE;pull20files/kernel0missing;14cells×1000auditPASS | `kaggle/out/rcd-exp3-ablation-m2-20261118/` |
+
+| `outlookcheck/rcd-exp3-ablation-m3-20261118` v1 | 2026-11-18T02:00:52.894361+07:00 | Gemini-flash-lite full/baseline/Faker+4LOO,2×7×1000;private2T4,pinimage,35min/stall20 | COMPLETE;pull20files/kernel0missing;14cells×1000auditPASS | `kaggle/out/rcd-exp3-ablation-m3-20261118/` |

@@ -1,4 +1,28 @@
-# Lượt chạy thử: không phải kết quả chính thức
+# Danh mục trial
+
+[Cấu trúc lượt chạy](../README.md) và [registry](../classification.json) dùng
+chung cho trial và official. Lượt loại vận hành có receipt tại
+`<experiment>/runtime_exclusions/<campaign>/` nếu runner hỗ trợ. Exp2 round4
+giữ khối 19 dở tại root gốc, xem [audit gián đoạn](../../docs/operation/receipts/exp2/exp2-round4-interrupted-20261122-audit.json).
+
+- [Exp4 pilot quota 0,13 thử tải cao](exp4/baseline_quota13_load_pilot_20261122/rounds.csv),
+  2026-11-22. Normal đủ 120 reply và chuyển tuyến. 1.000 ICMP request/s làm
+  TCP không thiết lập được kết nối. Dừng lưới cao, giữ 2 lượt đo và lượt 2.000
+  request/s dở. [Pilot lưới thấp](exp4/baseline_quota13_low_load_pilot_20261122/manifest.json).
+- [Exp4 pilot 25 và 50 request/s](exp4/baseline_quota13_low_load_pilot_20261122/rounds.csv).
+  Quota 0,13. Mức 25 dùng 68,71% quota và đủ 120 reply. Mức 50 dùng 98,83% quota,
+  21/120 reply và 1 RST. Một attempt 25 bị loại do [housekeeping 10,45%](exp4/runtime_exclusions/baseline_quota13_low_load_pilot_20261122/one_sat_r1_attempt01/housekeeping_load.json).
+  Giữ lượt 75 dở. [Pilot lưới 40–48](exp4/baseline_quota13_knee_pilot_20261122/manifest.json).
+- [Exp4 pilot 40–48 request/s, thermal abort](exp4/baseline_quota13_knee_pilot_20261122/one_sat_r1/environment_invalid.json).
+  Normal qua guard, 40 request/s bị dừng ở 100°C. Tải housekeeping khoảng
+  21% trước khi dừng. Giữ dữ liệu và profile làm trial.
+- [Exp4 pilot thử lại, chọn 40 request/s](exp4/baseline_quota13_knee_retry_20261122/selection.json).
+  N1 mỗi điều kiện. Saturated dùng 97,42% quota, RTT trung bình 472,81 ms,
+  120/120 reply và kích hoạt đúng mốc 100. [Số đo](exp4/baseline_quota13_knee_retry_20261122/rounds.csv).
+
+- [Exp2 kernel 44, khối 20 attempt 1](exp2/runtime_exclusions/full_ablation_resume28_kernel44_3600_20261122/block20_attempt01/exclusion.json).
+  Loại 5 lượt do housekeeping đạt 14,10% ở `baseline_control/r20`.
+  Attempt 2 nằm trong [báo cáo official](../official/exp2/full_ablation_combined280_20261122/REPORT.md).
 
 > 2026-11-14: raw untracked `exp1/`, `exp1_spe/` đã xóa local sau backup Release private `backup-2026-11-14-trial`
 > (mỗi thư mục con = `<exp>__<tên>.tar.zst.NNN`, ghép `cat … | zstd -d | tar -x`; `manifests.tar.gz` = SHA256 từng file,
@@ -186,6 +210,16 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 | exp4/reactive_icmp_cache_20261026 | Ba nhánh×3run, reactivecacheđạtRTT/chức năng, labCPUtăng; giữtrial |
 | exp2/direct_kernel_resumed_20261026 | Full paired directboot/control, cohort mới; chi tiết và trạng thái tại README/manifest |
 | exp2/ack_during_clone_20261026 | ACKsplit khi chờcoldclone, ba cặp4→0retrans; chọnofficial, giữbufferpayload/blocking |
+| exp2/smoke_unlocked_20261116 | Smoke chức năng baseline code tác giả, **không khóa CPU**, 1 run; không phải phép đo. Alert@100, clone ready 3,2 s, không handover, request 100 timeout |
+| exp2/smoke_arp_20261116 | Smoke chức năng sau adapter ARP baseline, container trong `rcd.slice` nhưng partition member/chưa Kaggle budget → không phải phép đo. 4 arm×1: baseline redirect nhưng kẹt từ request 101; `blocking_full` 125/125; 2 control sạch. Xem [findings](../../docs/findings.md) |
+| exp2/preflight_20261116 | Preflight **khóa đủ** (root partition 2–7, 3,6 GHz), 4 arm×1 (pcap cũng thiếu đuôi): guard sạch; baseline 125/125 pause 4439 ms, `blocking_full` 125/125 pause 4120 ms, 2 control sạch. N=1, chỉ kiểm harness |
+| exp2/method_search_20261116 | Trial khóa đủ tìm bản full, 12 arm × 3, 36/36 sạch. `a1.pcap` thiếu 0,16–1,13 s cuối flow (lỗi harness) → RST/retrans/header chỉ tới ~request 119–124. Kết luận: [findings](../../docs/findings.md) mục "Exp2 trial tìm bản full" |
+| exp2/captail_check_20261116 | Kiểm bản sửa đuôi pcap (`lab/exp2.py` chờ 2 s trước khi dừng tcpdump), 3 run khóa đủ: thấy đủ FIN, 25/5 gói server sau cut. Chỉ kiểm harness |
+| exp2/ablation_search_20261116 | Trial khóa đủ, pcap đủ đuôi: baseline, `blocking_full` + 4 ablation, `prepare_70` + 4 ablation, 2 control, 3 lặp, 39/39 sạch. Kết luận: [findings](../../docs/findings.md) mục "Exp2 trial ablation hai chế độ" |
+| exp2/official_preflight_20261116 | Một khối kiểm ma trận official (12 arm + 2 control × 1) bằng runner đã có stage official, 14/14 sạch về chức năng; 5 run cuối dính tải nền project khác (RTT median lệch ≈ −3 ms, 93–96 °C). Không nhập vào N |
+| exp2/runtime_exclusions/ | Khối lặp bị loại khỏi campaign official Exp2 (sự cố vận hành hoặc tải housekeeping > 10 %), mỗi khối một `exclusion.json`; ngoài N. Chưa có khối nào |
+| exp2/smoke_ackadapter_20261116 | Smoke chức năng baseline sau adapter ACK thuần (1 run, partition member → không phải phép đo): 125/125, cut@100 (replay), pause 4443 ms, request 100 xử lý 2 lần, 4+4 retrans, option TCP mất sau cut |
+| exp2/smoke_unlocked_diag_20261116 | Như trên + pcap tap `vm1d`/`vm2d` để chẩn đoán: clone nhận SYN, ARP hỏi 10.0.0.3 ×3 không ai trả → không SYN/ACK. Xem [findings](../../docs/findings.md) |
 
 | Experiment | Trial | Kết luận |
 |---|---|---|
@@ -234,3 +268,7 @@ Mọi lần chạy sai kỹ thuật hoặc chỉ để thử đều nằm ở đ
 - `exp1/module_screening_20261105_boot2/`: tiếp4block r5–r8 sau reboot để đạt8/cell theo user; boot riêng, paired trong block, không phải official.
 
 - Exp1 SPE full2026-11-14: partial block4 tại `results/official/exp1_spe/full_ablation_kernel43_3600_20261114` (ENOSPC,55meta ngoàiN); partial block10 tại `results/official/exp1_spe/full_ablation_resume4_kernel43_3600_20261114` (user shutdown,8meta ngoàiN). Loại nguyênblock, rawgiữtạichỗ; không cộng vào640combined. Hai partialkhông phải methodfailures đượclọc.
+
+| `exp3/format_p5_demoted_20261118` | Exp3 2026-11-18 | Ownerchọncanonicalkhôngformatlàmfull,P5trialdoEMAILcollision/inconsistency;khôngphảilỗievaluator. Giữview3model/Gemini,gen/metricsGeminiP5/SHArelocation;3modelP5sourcevẫntạiformat_repair_20261030. |
+
+| `exp3/ablation_replay_debug_20261118` | Exp3 2026-11-18 | PartialderivefailedFakerdateexpiryreplay,trướcchấmGPU,ngoàiN. Correctedhistoricalreferencefullreplay8000PASSởofficialablationroot. |

@@ -71,9 +71,8 @@ học chung: đo readiness/phase/downtime cùngscope và kiểm trạngthái/clo
 không dùng mức tăngtốcVM làm kết quả của P. P3managementisolation cũng không
 chứng minh A giữ oldlegit; hai yêu cầu khác nhau.
 
-F hiện là relayTCPopaque, không giải mã TLS/SSH; khác ý tưởngC2TLSterminator
-trong [improvements cũ](../improvements.md). CRIU đã có ởB1, không tính như
-đónggóp mới độc lập. Không tự ghép kiến trúc khác vì trùng ký hiệu module.
+F dùng relay TCP opaque xuyên TLS/SSH. CRIU đã có trong B1. Xem phương án và
+phạm vi đã chọn ở [Exp1 SPE](../../experiments/exp1_spe/README.md).
 
 ## Việc chuyển tiếp
 

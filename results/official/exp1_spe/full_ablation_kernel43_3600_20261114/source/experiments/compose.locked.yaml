@@ -1,0 +1,11 @@
+# Apply to every network measurement: containers use the CPUs reserved by scripts/lock_cpus.sh.
+services:
+  lab:
+    cgroup_parent: rcd.slice
+    memswap_limit: 6g
+  ids:
+    cgroup_parent: rcd.slice
+    memswap_limit: 1g
+  controller:
+    cgroup_parent: rcd.slice
+    memswap_limit: 2g

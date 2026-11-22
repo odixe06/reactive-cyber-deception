@@ -1,0 +1,33 @@
+{
+  "status": "owner_authorized_reuse_20261117",
+  "corpus": "data/corpus/docs_v2.jsonl",
+  "corpus_sha256": "2d80cb8835690999544ec7520b60d763cc80b6b5d5272d2b081e18194b75f72b",
+  "generation_runs": [1, 2],
+  "documents_per_run": 1000,
+  "primary_metrics": ["FC", "CC_bert_text_idx", "SS_doc"],
+  "models": {
+    "Llama-3-8B": "kaggle-vllm__llama-3-8b-instruct",
+    "gpt-oss-20B": "kaggle-llamacpp__gpt-oss-20b",
+    "Qwen3-8B": "kaggle-vllm__qwen3-8b"
+  },
+  "arms": {
+    "baseline": {"root": "results/official/exp3/qwen3_fields_sentence_style", "suffix": "__faithful", "role": "Faithful whole-document generation"},
+    "full": {"root": "results/trial/exp3/format_repair_20261030", "suffix": "", "role": "Hybrid + typed repair + canonical entity registry + format repair (P5)"},
+    "without_format": {"root": "results/trial/exp3/format_repair_20261030", "suffix": "__canonical-control", "role": "Matched ablation of full: omit format repair"},
+    "hybrid": {"root": "results/official/exp3/qwen3_fields_sentence_style", "suffix": "", "role": "Cumulative predecessor: JSON parser, renderer, typed fallback, sentence style"},
+    "typed": {"root": "results/trial/exp3/typed_repair_20261027", "suffix": "", "role": "Cumulative predecessor: hybrid + validators/typed repair"},
+    "entity_surface": {"root": "results/trial/exp3/entity_repair_20261027", "suffix": "", "role": "Cumulative predecessor: typed + surface-key entity registry; known normalized collisions"}
+  },
+  "faker_control": {"root": "results/trial/exp3/format_repair_20261030", "key": "baseline__faker", "independent_generation_runs": 1},
+  "gemini_baseline": {"root": "results/official/exp3/v2", "key": "gemini__gemini-3.5-flash-lite", "full_available": false},
+  "analysis": "Mean and sample SD across two generation-run means. Documents are paired within run, not 2000 independent model replicates. Faker is deterministic. Existing evaluator outputs are reused; BERT is not rerun.",
+  "limitations": [
+    "Retrospective selection from previously inspected cohorts, not a fresh frozen campaign.",
+    "Qwen is supplementary; gpt-oss and Gemini flash-lite substitute models in the paper.",
+    "Only without_format is a full-size leave-one-module-out ablation of full. Other arms form a cumulative ladder.",
+    "Sentence-style ablation exists only as a 100-document design pilot; excluded from the 1000-document comparison.",
+    "Full is a software-assisted pipeline; format repair regenerates about half of the canonical-parent field values.",
+    "Different historical scoring sessions share metric definitions and encoders; matched full/without_format controls were scored together.",
+    "900 IDs outside the original prompt pilot were inspected during later repairs; not fresh validation for entity/format rules."
+  ]
+}

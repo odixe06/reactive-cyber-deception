@@ -17,7 +17,7 @@ modulephươngpháp/khôngnhậncônglogfixchoT*/H/L. [Bằngchứng](analysis/e
 | N4 | Listing 1: `track by_dst, count 100` | `track by_src, count 100, seconds 60` | Ca "2 Attackers, cả hai ở gói 100" cần đếm theo nguồn; code tác giả cũng dùng by_src |
 | N5 | KVM qua libvirt `createXML` | QEMU-KVM gọi trực tiếp (`-enable-kvm`), overlay qcow2 từ image vàng | libvirtd trong container trên WSL2/cgroup v2 kém ổn định; vẫn là KVM |
 | N6 | RAM/CPU "tại SDN Controller" (không rõ phạm vi) | Ghi cả process `ryu-manager` (RSS, CPU%) và cgroup container controller | Bài không nói; 660 MB gợi ý đo toàn máy/VM |
-| N7 | Raspberry Pi 4 thật | Giới hạn cgroup (CPU quota giả định0.30, RAM4GiB) chỉcontroller; IDS/lab ngoài budget | Không có thiết bị; user chọn 2026-10-21 |
+| N7 | Hai Raspberry Pi 4 thật | Baseline PC khóa quota Ryu 0,13 core Intel và RAM 4 GiB. Lab và IDS dùng budget riêng. | Thiếu thiết bị. Quota theo tham chiếu Geekbench, tải theo pilot. [Phần cứng](paper/pi4-hardware-profile.md) |
 | N8 | Mininet trực tiếp trên host | Mininet + OVS trong container `lab` privileged | User yêu cầu dựng mọi module bằng Docker |
 | N9 | "Nhiều kết nối ICMP song song" làm bão hòa (không nêu cường độ) | 30 host `ping -f -l 25` (vòng kín) → RTT attacker ~300 ms, CPU Ryu ~100 % 1 core | Hiệu chỉnh 2026-10-21: `ping -i` (≤40 host) chỉ +9 ms; tải mở `hping3` ở/qua ngưỡng (~8–10k packet-in/s) cho kết quả hai trạng thái hoặc làm OVS mất kết nối controller. Vòng kín giữ hàng đợi cố định → nằm trong dải 200–500 ms của bài |
 | N10 | Analyzer phân loại CIA (không nói cách) | Theo **message** của rule (`MIGRATE`→C, tiền tố `RCD-C/I/A`) | `ryu.lib.snortlib` giải mã struct Alertpkt sai endian/padding → `sig_id` không dùng được |
@@ -59,6 +59,10 @@ thử CFS3334/1000 thay10000/3000 và nhánh thêm ICMPpreload40, đo scope từ
 không chứng minh Pi thật hay thêm padding CPU/RAM.
 
 ## Honeydata (Exp3)
+
+Tái sử dụng official2026-11-17: chọn baseline/fullP5/without_format từ cohort đã sinh/chấm, không tạo campaign fresh;
+ladder khác ghi đúng phạm vi, pilot100 không thay1000. Raw giữ tại nguồn, official views dùng hardlink+SHA.
+Đây là lựa chọn retrospective theo user, có regression EMAIL được giữ nguyên; [protocol/report](../experiments/exp3/README.md).
 
 | # | Bài | Rebuild | Lý do |
 |---|---|---|---|
@@ -157,3 +161,20 @@ không chứng minh Pi thật hay thêm padding CPU/RAM.
 - [Nginxcap](../results/trial/exp1_tls/h2_request_cap_20261027/README.md): envprocess
   RCD_H2_MAX_REQUESTS thêm directive choNginx1.18, default cũ.4control cơchế;
   chưa chọnofficial/fullhandover. ModuleP1/P2/P3 vẫn chỉ kếhoạch.
+
+## Exp2 official 2026-11-16 (chi tiết đo: [findings](findings.md); quyết định: [decisions](decisions.md))
+
+- **Adapter baseline** (code tác giả commit `e4e3eb16…` như công bố không chạy đủ trong lab): clone manager thay libvirt rỗng +
+  `sleep(15)`; `esperar()` không tồn tại → no-op; ARP request của honey → client; ACK thuần đưa qua code tác giả trước PSH/ACK sau
+  handover. Logic seq/ack của tác giả giữ nguyên. File: `experiments/exp2/baseline/author_kvm_baseline.py`.
+- **Rule `PREPARE`** (ngoài bài, chỉ ở arm `prepare_70*`): cùng match với Listing 1, ngưỡng 70 gói, chỉ khởi động clone; cắt vẫn ở
+  alert MIGRATE gói 100 của Listing 1. Ngưỡng suy từ boot clone ≈ 4,2 s và nhịp request ≈ 0,155 s (≈ 27 request) của workload này;
+  mới thử 70 và 80. Chi phí clone boot thừa khi flow không tới gói 100: chưa đo.
+- **Clone ở OVS port 2** (`RCD_CLONE_PORTS=2`) cho mọi arm vì code tác giả cố định honey ở port 2.
+- **Tiêu chí thêm ngoài bài**: `no_server_retrans`, `no_client_retrans`, `header_unchanged`, `exactly_once`, `victim_unexposed`, bước
+  TSval, pause, số request Victim phục vụ sau alert. Lý do: tiêu chí bài không phân biệt được tác dụng từng module.
+- **Arm `direct_boot`** (mở rộng ngoài full): cùng image, QEMU boot kernel trực tiếp; khác cách boot của bài.
+- **Guard tải housekeeping** (official): chờ CPU 0–1, 8–15 ≤ 10 % trước mỗi run; run trung bình > 10 % → loại cả khối lặp, chạy lại
+  (tối đa 3 lần). Guard vận hành, không phải metric; lý do: tải nền làm lệch RTT median ([findings](findings.md)).
+- **Capture**: tcpdump dừng 2 s sau khi client xong để giữ đủ đuôi flow (không đổi workload).
+- **Profile phần cứng**: dùng lại profile khóa Exp1 cho mọi arm (bài không nêu cấp phát từng thành phần).

@@ -1,0 +1,4 @@
+# Paper Listing 1.
+alert tcp any any -> 10.0.0.1 any (msg:"MIGRATE"; flags:PA; threshold:type threshold,track by_dst,count 100,seconds 60; sid:1000001;)
+# Trial 2026-11-16, outside the paper: early warning starts the clone.
+alert tcp any any -> 10.0.0.1 any (msg:"PREPARE"; flags:PA; threshold:type threshold,track by_dst,count 70,seconds 60; sid:1000003;)

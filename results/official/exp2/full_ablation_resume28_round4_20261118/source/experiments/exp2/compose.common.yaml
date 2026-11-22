@@ -1,0 +1,17 @@
+# Exp2 official: same allocation as the Exp1 locked profile, for every arm (baseline included).
+services:
+  lab:
+    cpuset: "4-7"
+    mem_limit: 6g
+  controller:
+    cpuset: "2"
+    cpu_quota: 0
+    mem_limit: 2g
+  ids:
+    cpuset: "4-7"
+    mem_limit: 1g
+    environment:
+      IDS_VERBOSE_STATS: "1"
+    volumes:
+      - ./experiments/exp2:/paper-exp2:ro
+      - ./ids/run.sh:/usr/local/bin/ids-run:ro

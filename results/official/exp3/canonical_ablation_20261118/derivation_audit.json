@@ -1,0 +1,227 @@
+{
+  "status": "derived_pending_scoring",
+  "models": {
+    "m0": "Llama-3-8B",
+    "m1": "gpt-oss-20B",
+    "m2": "Qwen3-8B",
+    "m3": "Gemini-flash-lite"
+  },
+  "arms": [
+    "without_sentence_style",
+    "without_typed_validation",
+    "without_entity_registry",
+    "without_phone_normalization"
+  ],
+  "checks": [
+    {
+      "model": "Llama-3-8B",
+      "prefix": "m0",
+      "run": 1,
+      "full_replay_exact_docs": 1000,
+      "hybrid_replay_exact_docs": 1000,
+      "historical_ablation_matching_docs": {
+        "without_entity_registry": 1000,
+        "without_phone_normalization": 1000
+      },
+      "entity_faker_reference": "2026-10-27T13:38:27.728274+07:00",
+      "entity_reference_file": "results/trial/exp3/entity_normalized_repair_20261027/run1/generations/kaggle-vllm__llama-3-8b-instruct.jsonl"
+    },
+    {
+      "model": "Llama-3-8B",
+      "prefix": "m0",
+      "run": 2,
+      "full_replay_exact_docs": 1000,
+      "hybrid_replay_exact_docs": 1000,
+      "historical_ablation_matching_docs": {
+        "without_entity_registry": 1000,
+        "without_phone_normalization": 1000
+      },
+      "entity_faker_reference": "2026-10-27T13:38:36.177135+07:00",
+      "entity_reference_file": "results/trial/exp3/entity_normalized_repair_20261027/run2/generations/kaggle-vllm__llama-3-8b-instruct.jsonl"
+    },
+    {
+      "model": "gpt-oss-20B",
+      "prefix": "m1",
+      "run": 1,
+      "full_replay_exact_docs": 1000,
+      "hybrid_replay_exact_docs": 1000,
+      "historical_ablation_matching_docs": {
+        "without_entity_registry": 1000,
+        "without_phone_normalization": 1000
+      },
+      "entity_faker_reference": "2026-10-27T13:38:30.369230+07:00",
+      "entity_reference_file": "results/trial/exp3/entity_normalized_repair_20261027/run1/generations/kaggle-llamacpp__gpt-oss-20b.jsonl"
+    },
+    {
+      "model": "gpt-oss-20B",
+      "prefix": "m1",
+      "run": 2,
+      "full_replay_exact_docs": 1000,
+      "hybrid_replay_exact_docs": 1000,
+      "historical_ablation_matching_docs": {
+        "without_entity_registry": 996,
+        "without_phone_normalization": 996
+      },
+      "entity_faker_reference": "2026-10-27T13:38:39.017088+07:00",
+      "entity_reference_file": "results/trial/exp3/entity_normalized_repair_20261027/run2/generations/kaggle-llamacpp__gpt-oss-20b.jsonl"
+    },
+    {
+      "model": "Qwen3-8B",
+      "prefix": "m2",
+      "run": 1,
+      "full_replay_exact_docs": 1000,
+      "hybrid_replay_exact_docs": 1000,
+      "historical_ablation_matching_docs": {
+        "without_entity_registry": 994,
+        "without_phone_normalization": 994
+      },
+      "entity_faker_reference": "2026-10-27T13:38:33.408180+07:00",
+      "entity_reference_file": "results/trial/exp3/entity_normalized_repair_20261027/run1/generations/kaggle-vllm__qwen3-8b.jsonl"
+    },
+    {
+      "model": "Qwen3-8B",
+      "prefix": "m2",
+      "run": 2,
+      "full_replay_exact_docs": 1000,
+      "hybrid_replay_exact_docs": 1000,
+      "historical_ablation_matching_docs": {
+        "without_entity_registry": 992,
+        "without_phone_normalization": 992
+      },
+      "entity_faker_reference": "2026-10-27T13:38:41.938040+07:00",
+      "entity_reference_file": "results/trial/exp3/entity_normalized_repair_20261027/run2/generations/kaggle-vllm__qwen3-8b.jsonl"
+    },
+    {
+      "model": "Gemini-flash-lite",
+      "prefix": "m3",
+      "run": 1,
+      "full_replay_exact_docs": 1000,
+      "hybrid_replay_exact_docs": 1000,
+      "historical_ablation_matching_docs": {
+        "without_entity_registry": 1000,
+        "without_phone_normalization": 1000
+      },
+      "entity_faker_reference": "2026-11-18T01:20:13.383995+07:00",
+      "entity_reference_file": "results/official/exp3/gemini_remaining_20261117/run1/generations/gemini__gemini-3.5-flash-lite__without_format.jsonl"
+    },
+    {
+      "model": "Gemini-flash-lite",
+      "prefix": "m3",
+      "run": 2,
+      "full_replay_exact_docs": 1000,
+      "hybrid_replay_exact_docs": 1000,
+      "historical_ablation_matching_docs": {
+        "without_entity_registry": 1000,
+        "without_phone_normalization": 1000
+      },
+      "entity_faker_reference": "2026-11-18T01:20:24.783813+07:00",
+      "entity_reference_file": "results/official/exp3/gemini_remaining_20261117/run2/generations/gemini__gemini-3.5-flash-lite__without_format.jsonl"
+    }
+  ],
+  "input_sha256": {
+    "results/official/exp3/qwen3_fields_sentence_style/run1/generations/kaggle-vllm__llama-3-8b-instruct.jsonl": "d9f815723aefc9a4924a0bf064ea49a4bccc9cf975eda56419c0483740a012c6",
+    "results/trial/exp3/format_repair_20261030/run1/generations/kaggle-vllm__llama-3-8b-instruct__canonical-control.jsonl": "59fa24a41e78e94747443ea9e518834646472716ac4d01dfd26ce98e2f9ff817",
+    "results/trial/exp3/typed_repair_20261027/run1/generations/kaggle-vllm__llama-3-8b-instruct.jsonl": "c5312a49da7f08c17381732504fadd35d6dbf93cda4af0037d4e79cc5d915f3c",
+    "results/trial/exp3/entity_repair_20261027/run1/generations/kaggle-vllm__llama-3-8b-instruct.jsonl": "13916e668f34da8f3a966ab28323702ecd9c8f11a75888c9af02f981220d4144",
+    "results/official/exp3/qwen3_fields_sentence_style/run1/generations/kaggle-vllm__llama-3-8b-instruct__faithful.jsonl": "4b2040b5809602c525d32f04af7031209c5e072f74a5a360502d73c704b6b80a",
+    "results/official/exp3/qwen3_fields_sentence_style/run2/generations/kaggle-vllm__llama-3-8b-instruct.jsonl": "332a1a393b5deeb8b3af3c72693fe247d6ea5d234d0c305b133ef2bb519632bd",
+    "results/trial/exp3/format_repair_20261030/run2/generations/kaggle-vllm__llama-3-8b-instruct__canonical-control.jsonl": "53fa162268846c2591761da2356b84154fd35dd46b4fcc985668863ee3369fcc",
+    "results/trial/exp3/typed_repair_20261027/run2/generations/kaggle-vllm__llama-3-8b-instruct.jsonl": "7cae9270a35cbc11bda94e65ce5f3fefdc38a3ff897810b157f8141673e10697",
+    "results/trial/exp3/entity_repair_20261027/run2/generations/kaggle-vllm__llama-3-8b-instruct.jsonl": "6c158fa8f220973741eaf9e08ea59200ce9153e4abc1fba9834bf13584fa5e55",
+    "results/official/exp3/qwen3_fields_sentence_style/run2/generations/kaggle-vllm__llama-3-8b-instruct__faithful.jsonl": "1ecc3a416829cb277ce8b23170eb5aac67863b569c1d9f89c5389912649189be",
+    "results/official/exp3/qwen3_fields_sentence_style/run1/generations/kaggle-llamacpp__gpt-oss-20b.jsonl": "9f5b9c338cb82df38175f7d62bd5cffdc040d6cf5f90a748fea742d7e53da2b7",
+    "results/trial/exp3/format_repair_20261030/run1/generations/kaggle-llamacpp__gpt-oss-20b__canonical-control.jsonl": "5ddb6c9d18c2ed21d270ef4e756f9c6696c0bd9a1c89e0cea6f5246456ebbb89",
+    "results/trial/exp3/typed_repair_20261027/run1/generations/kaggle-llamacpp__gpt-oss-20b.jsonl": "3ee62bfaed0eaab021d7ecde18ddf09212b69d1629f034085b586a32ca92aac7",
+    "results/trial/exp3/entity_repair_20261027/run1/generations/kaggle-llamacpp__gpt-oss-20b.jsonl": "f30a65ea437e9fdbc3361bbbb8ddac705e6ea885825b1462987e78bca8eb2e4c",
+    "results/official/exp3/qwen3_fields_sentence_style/run1/generations/kaggle-llamacpp__gpt-oss-20b__faithful.jsonl": "760226c1e5e8b951c39b31847f454375021304f7db6663ff840c41ac5063bdda",
+    "results/official/exp3/qwen3_fields_sentence_style/run2/generations/kaggle-llamacpp__gpt-oss-20b.jsonl": "3063c0fa6e61a44a74c4cff977d71d27f1a7baf5bd84c8db88723fe35cb3b5e8",
+    "results/trial/exp3/format_repair_20261030/run2/generations/kaggle-llamacpp__gpt-oss-20b__canonical-control.jsonl": "30305af23ef7540511aa05bacab8709bcfbee4317d57360ebd964ebd3cdc47bb",
+    "results/trial/exp3/typed_repair_20261027/run2/generations/kaggle-llamacpp__gpt-oss-20b.jsonl": "f1dff3e29499f417ee9bed3901da9a120424157aaaeb2fe2da86c00dfa3112cf",
+    "results/trial/exp3/entity_repair_20261027/run2/generations/kaggle-llamacpp__gpt-oss-20b.jsonl": "eeac732ddc6dcaae0419e77cabb44d78ef994d8ba351325be2bf423a86606636",
+    "results/official/exp3/qwen3_fields_sentence_style/run2/generations/kaggle-llamacpp__gpt-oss-20b__faithful.jsonl": "a120c4303549e67358b77fa6796c18a8ad12359944a5e6562cc76329109b75e7",
+    "results/official/exp3/qwen3_fields_sentence_style/run1/generations/kaggle-vllm__qwen3-8b.jsonl": "4ba077a2fdc5ef51a2096a59825d308c3db77168188b94ec2c72000e97e5d492",
+    "results/trial/exp3/format_repair_20261030/run1/generations/kaggle-vllm__qwen3-8b__canonical-control.jsonl": "36065b0c28a15c34e848a6cc9bd8c8210dec4d21e7aff20d4f60a1180c8c78b5",
+    "results/trial/exp3/typed_repair_20261027/run1/generations/kaggle-vllm__qwen3-8b.jsonl": "8302a63ec0eb73c0ae1a991c89ae173ee2ce0588fa42c0e2d7348a83f3392bf9",
+    "results/trial/exp3/entity_repair_20261027/run1/generations/kaggle-vllm__qwen3-8b.jsonl": "f716643e4c6803b174cb39a3812b76812da033c324e5ca585d9a8e6b19ebf5b2",
+    "results/official/exp3/qwen3_fields_sentence_style/run1/generations/kaggle-vllm__qwen3-8b__faithful.jsonl": "6f225e2f4cf6e999c0d5eb5e705c1eb75e0a297e938907ab6452d87ff18e3d10",
+    "results/official/exp3/qwen3_fields_sentence_style/run2/generations/kaggle-vllm__qwen3-8b.jsonl": "c55c3111dea2b7e5e57437685f094803122ad62f8bdd7a5b6b3714426fdcd605",
+    "results/trial/exp3/format_repair_20261030/run2/generations/kaggle-vllm__qwen3-8b__canonical-control.jsonl": "8b8f8c1228df64de30e86fa233771f22957173af534171b7c4ccc30fadf04acd",
+    "results/trial/exp3/typed_repair_20261027/run2/generations/kaggle-vllm__qwen3-8b.jsonl": "d176d63cc71aaab598706e7e42426acea257a2ec886220aec268599d0c3e3d26",
+    "results/trial/exp3/entity_repair_20261027/run2/generations/kaggle-vllm__qwen3-8b.jsonl": "a754d85a68d65f8816bc8490da906afb913744c7df9f93e425aa101d06a13b27",
+    "results/official/exp3/qwen3_fields_sentence_style/run2/generations/kaggle-vllm__qwen3-8b__faithful.jsonl": "09f542a8d0f56402f6997341634075f7e516ceb421f5503d20a542ad57a844f6",
+    "results/official/exp3/gemini_remaining_20261117/run1/generations/gemini__gemini-3.5-flash-lite__hybrid.jsonl": "bc99b1f7c51b1829ef37911f4c21276981b7eb24b01ef1a26266e89e46f79ea9",
+    "results/official/exp3/gemini_remaining_20261117/run1/generations/gemini__gemini-3.5-flash-lite__without_format.jsonl": "22d6a743e71b8a756a5570a2c16c28487abfce29c612557bd0ac3824fac59c14",
+    "results/official/exp3/gemini_remaining_20261117/run1/generations/gemini__gemini-3.5-flash-lite__typed.jsonl": "9f0bda20a7d4b0f0e1e9b0726f4f0eeb8504ea187c14663cfb25f38f5c9429f2",
+    "results/official/exp3/gemini_remaining_20261117/run1/generations/gemini__gemini-3.5-flash-lite__entity_surface.jsonl": "a88d77970d0d6a9714037c9ac57c1d880709cc81284d33353f3ab73b1e27b92a",
+    "results/official/exp3/gemini_remaining_20261117/run1/generations/gemini__gemini-3.5-flash-lite__faithful.jsonl": "79ce8b73ef5a02c80e26d84c9eb11047cb008abdf97343ec0cd8eb726758e7ca",
+    "results/official/exp3/gemini_remaining_20261117/run2/generations/gemini__gemini-3.5-flash-lite__hybrid.jsonl": "605be72ede07c822602b9b37c37e71d53fe41533b9b5c6d725c46681fc3a9874",
+    "results/official/exp3/gemini_remaining_20261117/run2/generations/gemini__gemini-3.5-flash-lite__without_format.jsonl": "6dd516c352f6f9bc42d62e9f3ebf6cddcc530a9f4f0cf7d96bab5e03c5e47156",
+    "results/official/exp3/gemini_remaining_20261117/run2/generations/gemini__gemini-3.5-flash-lite__typed.jsonl": "bf54e7b50e8e2b6f4893d4dbfdd64ccfe5e6e43803e4496f1128f03931a017d9",
+    "results/official/exp3/gemini_remaining_20261117/run2/generations/gemini__gemini-3.5-flash-lite__entity_surface.jsonl": "8d7868ddb9dd3bd26ead7b88599108cc077d8f0fc192cf0c135f225c4bbb5478",
+    "results/official/exp3/gemini_remaining_20261117/run2/generations/gemini__gemini-3.5-flash-lite__faithful.jsonl": "b243b532726672b8110d53ecae6bb55e6d28c6f53827e36635e4a83319a357da"
+  },
+  "output_sha256": {
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m0__without_sentence_style.jsonl": "6da2c19de6a2617d5b943a0f54a83626c036ccc53cdee1d71a8108c2d6091410",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m0__without_typed_validation.jsonl": "1d196be4d7709e217bdb0b109e8a459046adc6e25b656a69c662765e1824bc15",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m0__without_entity_registry.jsonl": "4c7bbeb3b371e7a372f269217913a4c7ae2041981acf22994db8ab0430533012",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m0__without_phone_normalization.jsonl": "d0fb87fa372c3e73ffcf6b7348600a6d025993d8edb9278ed262ecf7870b76d4",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m0__full.jsonl": "59fa24a41e78e94747443ea9e518834646472716ac4d01dfd26ce98e2f9ff817",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m0__baseline.jsonl": "4b2040b5809602c525d32f04af7031209c5e072f74a5a360502d73c704b6b80a",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m0__control.jsonl": "328642005a60c80735883b37c0ecab2a75ebc3cbea504cd2877c3faa878b3105",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m0__without_sentence_style.jsonl": "fbc79c826bc7e7c9fed4761f7d45869c1a9760bf0cfa103220c763c18c1cd88f",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m0__without_typed_validation.jsonl": "486b0a7f288e6ae06e7990996cd82a16790c7b1e8722e93a760484b558637a01",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m0__without_entity_registry.jsonl": "14ef500f8ba309212562f4d3ba0b141e563b6b0cea2ad04e4bf9fbb3f88fed49",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m0__without_phone_normalization.jsonl": "18f6541997c676450e4ae3b45e715d776f908a8a59dc1c0b983499816678c3ce",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m0__full.jsonl": "53fa162268846c2591761da2356b84154fd35dd46b4fcc985668863ee3369fcc",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m0__baseline.jsonl": "1ecc3a416829cb277ce8b23170eb5aac67863b569c1d9f89c5389912649189be",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m0__control.jsonl": "328642005a60c80735883b37c0ecab2a75ebc3cbea504cd2877c3faa878b3105",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m1__without_sentence_style.jsonl": "8453d47e81d25f3934fe493fbcbb5126e9b6d7f6f829a0dc8af385e6011bc239",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m1__without_typed_validation.jsonl": "6d0f68334bd9cd846858490ba67d7038cacdcd67fd78925d60f66e74985d83e1",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m1__without_entity_registry.jsonl": "7ac7eb110ef54d4ce6701217a868ce5087231495dd11402c24826190a5392ef8",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m1__without_phone_normalization.jsonl": "30f9c5364c5c56d6f73649673ccecbb74ec2dfb228e7bacc794dd7bed889c557",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m1__full.jsonl": "5ddb6c9d18c2ed21d270ef4e756f9c6696c0bd9a1c89e0cea6f5246456ebbb89",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m1__baseline.jsonl": "760226c1e5e8b951c39b31847f454375021304f7db6663ff840c41ac5063bdda",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m1__control.jsonl": "328642005a60c80735883b37c0ecab2a75ebc3cbea504cd2877c3faa878b3105",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m1__without_sentence_style.jsonl": "01eadccf2c5898f63ec5e98a63ac433c198ce4098550cc1a7cb59673d87ee926",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m1__without_typed_validation.jsonl": "10b4cd15d0484b210a06078b397bae174f2da445cb9e06f9c1154183e049ac74",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m1__without_entity_registry.jsonl": "d07f0ff4766c7de8366cae7f709baca86ff132d1ef7b4c2fec0c1e2b45ceeaac",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m1__without_phone_normalization.jsonl": "f047bf3314b461021aa67513ad8cbc77b0b9a34f6b110fcd41588985e4a5c6ab",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m1__full.jsonl": "30305af23ef7540511aa05bacab8709bcfbee4317d57360ebd964ebd3cdc47bb",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m1__baseline.jsonl": "a120c4303549e67358b77fa6796c18a8ad12359944a5e6562cc76329109b75e7",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m1__control.jsonl": "328642005a60c80735883b37c0ecab2a75ebc3cbea504cd2877c3faa878b3105",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m2__without_sentence_style.jsonl": "7346b4e03443c519b3d151d917c3d582acf4ed68454a1938f8ed4aedb03d8053",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m2__without_typed_validation.jsonl": "4d5d0ee89cc6c634bab08998987bb7076f0ac6d6eb06752b2dd207ac6b0922ef",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m2__without_entity_registry.jsonl": "e971ccbcc2792c47c3541f6f11520a1c2991959f726794d7fe6b6e1c213bcd86",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m2__without_phone_normalization.jsonl": "1417e862948851ff853d4b7195c7746e6848945355db247eb3d9046132369366",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m2__full.jsonl": "36065b0c28a15c34e848a6cc9bd8c8210dec4d21e7aff20d4f60a1180c8c78b5",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m2__baseline.jsonl": "6f225e2f4cf6e999c0d5eb5e705c1eb75e0a297e938907ab6452d87ff18e3d10",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m2__control.jsonl": "328642005a60c80735883b37c0ecab2a75ebc3cbea504cd2877c3faa878b3105",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m2__without_sentence_style.jsonl": "73fedc8e41a72f6eba311ec431638b059c5274ebc1c7eaf60684d16bb8416c29",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m2__without_typed_validation.jsonl": "d7190bad6877f9aae8857418a7093c8215430e4639fa5123c4254e5198f5e22e",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m2__without_entity_registry.jsonl": "f65669091c4dca963dd99d490b103cf1f8296c7977c46d1e634f8d3099b1c8d8",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m2__without_phone_normalization.jsonl": "9b1ca7eb355b19e998b596934b7eae5311f3f488272276a42baea9e0ec98877e",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m2__full.jsonl": "8b8f8c1228df64de30e86fa233771f22957173af534171b7c4ccc30fadf04acd",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m2__baseline.jsonl": "09f542a8d0f56402f6997341634075f7e516ceb421f5503d20a542ad57a844f6",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m2__control.jsonl": "328642005a60c80735883b37c0ecab2a75ebc3cbea504cd2877c3faa878b3105",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m3__without_sentence_style.jsonl": "d1c5796b2e9c085ee1519983b614b01e76bf1a75d8af9b3ddecc25314e80e92a",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m3__without_typed_validation.jsonl": "c1d6b4c9c9e250a0a859347d6f1b4f0dc79bb565119952bf8e9fafc63f1c71bf",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m3__without_entity_registry.jsonl": "d1660e73c65c760096ddb6b0e52a5471d9d8f4948ab6d8c269b16447be82c9b4",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m3__without_phone_normalization.jsonl": "fc7a825a00a1918baed28b7f84528bf577275297fc736353d73f71e98b61d0e6",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m3__full.jsonl": "22d6a743e71b8a756a5570a2c16c28487abfce29c612557bd0ac3824fac59c14",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m3__baseline.jsonl": "a0c25cbd999d67659bc56e5090086d724e0b16a5f5543b3b39dfc4263a2490d5",
+    "results/official/exp3/canonical_ablation_20261118/run1/generations/m3__control.jsonl": "328642005a60c80735883b37c0ecab2a75ebc3cbea504cd2877c3faa878b3105",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m3__without_sentence_style.jsonl": "5c1642ec52c31505ae98b214b7f4dcb8e470c24518442f5890773d9a26235807",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m3__without_typed_validation.jsonl": "a3ebc5b2d798fc687f12d88c63e0e38dfe332701d68f41e6b6105510cc7d0247",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m3__without_entity_registry.jsonl": "5a27a0e55a3295c35b4080bbf9f589808beffecd9f292c0aaf2a731af5dc8309",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m3__without_phone_normalization.jsonl": "cab8bfc1f8bf63e4a0b8ed4304eb9cf4a2c7c01cf71f8f6a70ffb05a350fe903",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m3__full.jsonl": "6dd516c352f6f9bc42d62e9f3ebf6cddcc530a9f4f0cf7d96bab5e03c5e47156",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m3__baseline.jsonl": "569e754f81552ea8668f87899610444f8f9f55a8ad8410991bb8d0dc19d75565",
+    "results/official/exp3/canonical_ablation_20261118/run2/generations/m3__control.jsonl": "328642005a60c80735883b37c0ecab2a75ebc3cbea504cd2877c3faa878b3105"
+  },
+  "source_sha256": {
+    "experiments/exp3/ablation_derive.py": "9730f9bc8a0f765e45badf3c727f5aa55396b24e37b58d15bea5e6b12be3025f",
+    "rcd/honeydata/processing.py": "11690929019994b8a89ccb6912165143ca90a15446e90414d75b635823b8d115",
+    "rcd/honeydata/entity_repair.py": "7ca30c312f6c0671faddff42e3f3c910174e047f186d258f068dcc0745aaaf80"
+  },
+  "date_control_note": "Hybrid fallback frozen rawcreated_at; EntityRepair frozen originalcanonicalfilemtime. Full/hybrid exactbyte replay8000 verified; allarms common reference permodel/run. Historicalcumulatives differ in4/6/8docs for gpt2/Qwen1/Qwen2 due environmentdate; no historicalmetrics imported."
+}

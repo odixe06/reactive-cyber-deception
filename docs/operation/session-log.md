@@ -4,6 +4,8 @@
 [submission/demo](../../submission/demo/README.md). Đối chiếu SHA-256 của
 336 file dữ liệu. Kiểm 432 test, cú pháp code/cấu hình và 13 chế độ xem
 offline. Docker daemon đang dừng. Xem [bàn giao](handover.md) trước khi quay.
+Cập nhật hướng dẫn Kaggle theo helper hiện hành. Lưu ba bản hướng dẫn
+huấn luyện cũ trong archive cục bộ.
 
 ## 2026-11-22 — Chuẩn hóa cấu trúc và đồng bộ GitHub
 

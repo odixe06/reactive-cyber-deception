@@ -12,6 +12,9 @@ Khi cần quay lượt mới, khởi động Docker và kiểm profile theo
 [runbook](../runbook.md#khôi-phục-khóa-sau-reboot). Kiểm CPU đã nguội trước Exp4.
 Xem kịch bản từng clip để chọn tín hiệu cần quay.
 
+Hướng dẫn tải output và tài khoản Kaggle đã cập nhật theo helper trong repo.
+Ba bản hướng dẫn huấn luyện cũ lưu cục bộ dưới `archive/20261213-kaggle-training-references/`.
+
 [Chỉ mục khôi phục PCAP Exp1 SPE](orico-pcap-move-20261212.md) ghi vị trí
 và checksum sau đợt dọn 12/12.
 

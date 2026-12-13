@@ -5,17 +5,29 @@ description: Run GPU notebooks on Kaggle (2x T4) for this project — read quota
 
 # Kaggle notebooks (2x T4)
 
+## Shared kernel push limit
+
+When planning a launch wave, diagnosing QUEUED, or saving a kernel version, read the shared `kaggle-push` skill installed on the host.
+Use the guarded local CLI or SDK entry point for every kernel write. Pushes for each account share a
+120-second cooldown across projects. Other accounts and read operations can proceed during the wait.
+
+For a completed kernel that needs a continuation, start pulling and auditing as soon as its exact
+version reaches `COMPLETE`. Push the continuation only after the checkpoint passes audit and at least
+**15 minutes (900 seconds)** have elapsed since the predecessor completed. Use the Kaggle completion
+time or, if unavailable, the first verified `COMPLETE` observation. Record it with the exact ref and
+follow the shared rule for manual and automated pushes.
+
 The helper scripts live in the repo-root `scripts/kaggle/` (local, shared with the
 `kaggle-llm-hosting` skill); `scripts/kaggle_watch.py` polls kernels and pulls each when it finishes.
 Paths below are repo-root. Python and the Kaggle CLI (2.2.5, OAuth via kagglesdk) come from the
 project env: `PY=/home/odixe/Tools/miniconda3/envs/rcd/bin/python`, with `/home/odixe/Tools/miniconda3/envs/rcd/bin`
 on `PATH` so child processes find `kaggle`.
 
-## Current checkout (2026-10-27)
+## Local tooling
 
-Kaggle CLI is pinned to **2.2.5** in `environment.yml`. For a historical run, use
-`<owner>/<slug>/<version>` consistently for status, files, output and source pulls.
-The output helper preserves that version across every listing page. CLI 2.2.5
+Kaggle CLI is pinned to **2.2.5** in `environment.yml`. For a historical output pull, pass
+`<owner>/<slug>/<version>` to `pull_kernel_output.py`. The helper preserves the
+version across every listing page. CLI 2.2.5
 streams/resumes downloads; the helper still traverses all pages automatically and
 checks missing files. Verify expected artifacts after either path.
 `kernels push --no-run` saves a version without execution; it does not cancel a worker.
@@ -91,7 +103,7 @@ Each account runs **at most 2 GPU batch sessions at once**; a third push is reje
 5. **Watch.** `$PY scripts/kaggle_watch.py <owner>/<slug> ...` in the background (polls every 120 s,
    pulls each finished kernel to `kaggle/out/<slug>/`). On `ERROR`, read the pulled log before
    changing code.
-6. **Pull.** `$PY scripts/kaggle/kaggle_as.py <owner> -- $PY scripts/kaggle/pull_kernel_output.py <owner>/<slug> -p <dest>`;
+6. **Pull.** `$PY scripts/kaggle/kaggle_as.py <owner> -- $PY scripts/kaggle/pull_kernel_output.py <owner>/<slug>/<version> -p <dest>`;
    require exit 0 and verify expected artifact coverage. The kernel log lands in
    `<dest>/<slug>.log`. Recovery and gaps: [pull-outputs.md](references/pull-outputs.md).
    Done when the pull exits 0 and the expected output files parse.
@@ -101,13 +113,7 @@ Each account runs **at most 2 GPU batch sessions at once**; a third push is reje
 
 ## Reference
 
-- [multi-account.md](references/multi-account.md): `list`/`quota`/`health`/`plan`, `ensure`/`use`
-  (global switch; `use` rewrites a repo-root `.mcp.json`, which this project does not have — prefer
-  `kaggle_as.py`), adding an account (browser login = manual action).
-- [kaggle-credentials.md](references/kaggle-credentials.md): layout of `~/.kaggle/`.
-- Provenance: the helpers (now `scripts/kaggle/`) and `references/` were copied verbatim from the
-  MobiHet project (`/home/odixe/project/mobihet/.claude/skills/kaggle-training-notebook`) on
-  2026-10-21. Paths in `references/` such as `.claude/skills/kaggle-training-notebook/scripts/` mean
-  `scripts/kaggle/` here; their MobiHet, Codex, federated-training and W&B passages are evidence from
-  that project, not instructions here. `scripts/kaggle/test_*.py` cover the helpers
-  (`$PY -m pytest -q scripts/kaggle`).
+- [multi-account.md](references/multi-account.md) covers quota, planning and process-scoped commands.
+- [kaggle-credentials.md](references/kaggle-credentials.md) covers the local account store.
+- Some initial helper code came from MobiHet on 2026-10-21. Active helpers are under
+  `scripts/kaggle/` and covered by `$PY -m pytest -q scripts/kaggle`.

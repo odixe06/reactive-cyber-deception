@@ -49,4 +49,6 @@ Done when every item holds:
 - One fact, one place: link instead of copying. When a fact moves, delete the old copy.
 - Dates are absolute (2026-10-22), times local (UTC+7).
 - Docs are in Vietnamese, short, for the user and the next agent; commands are copy-pasteable from the repo root.
-- Owner override (2026-10-24 pre-wipe backup): version docs, agent instructions, skills, helpers and logs in the private repo. Back up large/ignored project data and runtime in its private GitHub Release; keep a restore index and SHA-256 verification. Exclude `.env` and real API/account credentials. Generated lab SSH/TLS keys, VM images and checkpoints are explicitly allowed in the private backup.
+- The 2026-10-24 backup approval covered a private destination, including generated lab SSH/TLS keys,
+  VM images and checkpoints. The current GitHub repo is public. Keep private backup data and credentials
+  out of public commits and releases. Record the backup destination, restore index and SHA-256.

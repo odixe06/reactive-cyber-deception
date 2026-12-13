@@ -177,7 +177,7 @@ housekeeping tự chạy lại sau cooldown và khi guard thấy máy rảnh. Kh
 
 **6. Sau campaign.** Báo agent audit raw (guard, log controller rỗng, `housekeeping_load.json`, số khối bị loại), ghi bảng vào
 [results](results.md) và root vào `results/official/README.md`. Evidence được
-version hóa theo [cấu trúc results](../results/README.md). PCAP lưu kèm backup private.
+version hóa theo [cấu trúc results](../results/README.md). Tra PCAP trong [chỉ mục khôi phục](operation/orico-pcap-move-20261212.md).
 
 ## Exp3 — công bố canonical từ output đã audit
 

@@ -83,3 +83,5 @@ At 50% context-window usage, update local `CONTEXT.md` and its linked documents 
 - Read lessons from `docs/lessons-learned.md` and current findings; do not reopen old trial scripts to rediscover known conclusions.
 - Historical raw stays in place, classified trial; never use old cohorts as official evidence for new campaign.
 - Search active paths explicitly. Exclude `archive/`, historical `results/`, and caches unless current task requires specific evidence.
+
+- **Kaggle kernel push** — use the shared `kaggle-push` skill and its guarded local entry points for kernel writes.

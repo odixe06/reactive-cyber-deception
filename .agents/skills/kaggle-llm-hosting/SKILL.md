@@ -7,6 +7,8 @@ description: Self-host the paper's open LLMs on Kaggle 2x T4 (15 GB each) for Ex
 
 Account, quota, push/pull, the ledger and the 2-sessions-per-account rule live in the
 `kaggle-notebook` skill; run every Kaggle command through `scripts/kaggle/kaggle_as.py <owner> --`.
+For a completed kernel that needs a continuation, follow the pull, audit and 15-minute push wait in
+[kaggle-notebook](../kaggle-notebook/SKILL.md).
 Paths are repo-root. Measured numbers and the probe history: `docs/llm-hosting.md`.
 
 ## Choosing the T4×2 set-up (user, 2026-10-22: optimise by experiment)

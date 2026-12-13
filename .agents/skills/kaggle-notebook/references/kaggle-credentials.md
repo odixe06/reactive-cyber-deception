@@ -30,5 +30,5 @@ CLI is the configured channel for this checkout. Kaggle MCP, a Codex header help
 do not run missing helpers or claim reconnect/authentication from historical notes.
 If MCP is explicitly configured later, verify it independently using an account-scoped native read.
 
-Read [multi-account.md](multi-account.md) for the OAuth workflow. Current project/account policy
-and local setup take precedence over dated observations in that reference.
+See [multi-account.md](multi-account.md) for quota checks, planning and commands
+scoped to a saved account.

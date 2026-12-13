@@ -21,6 +21,10 @@ Ba bản hướng dẫn huấn luyện cũ lưu cục bộ dưới `archive/2026
 [Chỉ mục khôi phục PCAP Exp1 SPE](orico-pcap-move-20261212.md) ghi vị trí
 và checksum sau đợt dọn 12/12.
 
+Lượt [Exp4 Full](../runbook.md#exp4-full-một-lượt) đã kiểm luồng chạy và
+Compose offline. Chưa có số đo live. Docker đang tắt và setup host cần sudo.
+Kernel hiện tại 7.0.0-48, baseline dùng 7.0.0-44. Chốt kernel trước khi chạy.
+
 | Experiment | Trạng thái và bằng chứng |
 |---|---|
 | Exp1 plaintext và SPE | [Baseline, full và ablation](../../results/official/README.md#exp1-plaintext) |

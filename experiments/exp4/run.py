@@ -1,4 +1,4 @@
-"""Run the paper-derived Exp4 baseline with a fixed PC surrogate profile."""
+"""Run Exp4 on a fixed PC surrogate profile, including a single Full trial."""
 
 import argparse
 import csv
@@ -30,6 +30,7 @@ PROTOCOL_PATH = HERE / "protocol.json"
 RULES = "/paper-exp4/snort.rules"
 COMMAND = ["ryu-manager", "--default-log-level", "30", "--ofp-tcp-listen-port", "6653",
            "rcd_controller.author_baseline"]
+FULL_COMMAND = [*COMMAND[:-1], "rcd_controller.app"]
 RAW_FILES = ("meta.json", "host_samples.csv", "controller/samples.csv", "controller/events.csv",
              "a1.pcap", "rtt_a1.csv", "victim.csv", "honey.csv")
 
@@ -65,7 +66,7 @@ def boot_profile():
     }
 
 
-def verify_stack(run, phase, profile, images, quota, period):
+def verify_stack(run, phase, profile, images, quota, period, *, command=COMMAND):
     verify_cpu_lock(run)
     verify_host_policy(run, phase)
     verify_budget()
@@ -88,7 +89,7 @@ def verify_stack(run, phase, profile, images, quota, period):
         if (actual["image"], actual["cpuset"], actual["memory"], actual["memory_swap"],
                 actual["cpu_quota"], actual["cpu_period"]) != (images[name], cpus, memory, memory, *cpu):
             raise RuntimeError(f"Unexpected Docker allocation for {name}")
-        if controller and config["Cmd"] != COMMAND:
+        if controller and config["Cmd"] != command:
             raise RuntimeError("Unexpected controller entrypoint")
         if phase == "before_workload":
             if not actual["running"]:
@@ -161,27 +162,36 @@ def measure(run, env_name, pps, manifest, protocol):
     return result
 
 
-def run_campaign(root, quota, pilot_root=None, pilot_rates=None):
+def run_campaign(root, quota, pilot_root=None, pilot_rates=None, *, full_once=False):
     protocol, limits = read(PROTOCOL_PATH), read(LIMITS_PATH)
-    pilot = pilot_root is None
+    pilot = pilot_root is None and not full_once
     guard = protocol["housekeeping_guard"]
     period = protocol["cfs_period_us"]
     images = read(IMAGE_PATH)["images"]
-    env = environment("baseline", "one")
+    env = environment("full" if full_once else "baseline", "one")
+    command = FULL_COMMAND if full_once else COMMAND
     env.update(COMPOSE_FILE=f'{env["COMPOSE_FILE"]}:{HERE / "compose.yaml"}', IDS_RULES=RULES,
                CONTROLLER_CPU_PERIOD=str(period), CONTROLLER_CPU_QUOTA=str(quota), CONTROLLER_MEM="4g")
-    author = prepare()
     sources = [PROTOCOL_PATH, LIMITS_PATH, IMAGE_PATH, POLICY_PATH, Path(__file__).resolve(),
                *(Path(p) for p in env["COMPOSE_FILE"].split(":")), HERE / "snort.rules",
-               ROOT / env["RCD_CONFIG"], ROOT / "experiments/exp1/baseline/author_source_manifest.json",
-               ROOT / "experiments/exp1/baseline/author_baseline.py", ROOT / "experiments/exp1/host_policy.py",
+               ROOT / env["RCD_CONFIG"], ROOT / "experiments/exp1/host_policy.py",
                ROOT / "experiments/cpu_lock.py", ROOT / "experiments/exp1/study.py", ROOT / "experiments/exp2/run.py",
                ROOT / "scripts/exp1_kaggle_budget.py", ROOT / "ids/run.sh", ROOT / "lab/exp1.py",
                *(ROOT / "rcd/netexp" / name for name in ("run_exp1.py", "measurement_guard.py", "latency_client.py",
-                 "icmp_paced.py", "echo_server.py", "analyze_exp1_integrity.py", "snort_stats.py", "aggregate.py")),
-               *(author / name for name in ("tcp_util.py", "tcp_redirection.py", "topology.py", "client.py", "server.py"))]
+                 "icmp_paced.py", "echo_server.py", "analyze_exp1_integrity.py", "snort_stats.py", "aggregate.py"))]
+    if full_once:
+        sources.extend(ROOT / "controller/rcd_controller" / name for name in ("app.py", "tcpstate.py"))
+    else:
+        author = prepare()
+        sources.extend([ROOT / "experiments/exp1/baseline/author_source_manifest.json",
+                        ROOT / "experiments/exp1/baseline/author_baseline.py",
+                        *(author / name for name in ("tcp_util.py", "tcp_redirection.py",
+                                                     "topology.py", "client.py", "server.py"))])
     manifest = {"platform": boot_profile(), "images": images, "source_sha256": digests(sources), "quota_us": quota}
-    if pilot:
+    if full_once:
+        manifest.update(arm="full", included_in_official_n=False)
+        plan = [(1, "sat", 40)]
+    elif pilot:
         rates = sorted(set(pilot_rates or protocol["pilot_aggregate_request_pps"]))
         if not 0 < rates[0] <= rates[-1] < REQUEST_PPS:
             raise ValueError("Exp4 pilot loads must be positive and below the Exp1 offered load")
@@ -200,7 +210,7 @@ def run_campaign(root, quota, pilot_root=None, pilot_rates=None):
     manifest_file = root / "manifest.json"
     planned = {**manifest, "plan": [list(entry) for entry in plan], "protocol": protocol, "thermal_guard": limits}
     if root.exists():
-        if pilot or read(manifest_file) != planned:
+        if full_once or pilot or read(manifest_file) != planned:
             raise RuntimeError("Existing cohort has a different frozen configuration")
     else:
         root.mkdir(parents=True)
@@ -220,12 +230,12 @@ def run_campaign(root, quota, pilot_root=None, pilot_rates=None):
     sensor = cpu_package_temperature_sensor()
     if sensor is None:
         raise RuntimeError("CPU package temperature sensor unavailable")
-    monitor_profile = None if pilot else pilot_manifest["cpu_lock"]
+    monitor_profile = None if pilot or full_once else pilot_manifest["cpu_lock"]
 
     def verify_before(run):
         nonlocal monitor_profile
-        monitor_profile = verify_stack(run, "before_workload", monitor_profile, images, quota, period)
-        if pilot:
+        monitor_profile = verify_stack(run, "before_workload", monitor_profile, images, quota, period, command=command)
+        if pilot or full_once:
             write(root / "manifest.json", {**read(root / "manifest.json"), "cpu_lock": monitor_profile})
         if digests(sources) != manifest["source_sha256"] or boot_profile() != manifest["platform"]:
             raise RuntimeError("Source, kernel or boot changed")
@@ -246,7 +256,7 @@ def run_campaign(root, quota, pilot_root=None, pilot_rates=None):
             if run.exists():
                 exclude_attempt(run, "interrupted_before_admission")
             print(f"EXP4_START {name} r{rep} {pps} ICMP requests/s", flush=True)
-            for _ in range(limits["max_attempts_per_block"]):
+            for _ in range(1 if full_once else limits["max_attempts_per_block"]):
                 if not (wait_until_cool(sensor, limits, root / "thermal_admission.json")
                         and wait_until_quiet(guard, root / "housekeeping_admission.json")):
                     raise RuntimeError("Host admission timed out")
@@ -262,11 +272,13 @@ def run_campaign(root, quota, pilot_root=None, pilot_rates=None):
                 for service in ("controller", "ids"):
                     log = sh(f"docker logs rcd-{service}")
                     (run / f"{service}_stdout.txt").write_text(log.stdout + log.stderr)
-                verify_stack(run, "after_workload", monitor_profile, images, quota, period)
+                verify_stack(run, "after_workload", monitor_profile, images, quota, period, command=command)
                 if digests(sources) != manifest["source_sha256"] or boot_profile() != manifest["platform"]:
                     raise RuntimeError("Source, kernel or boot changed")
                 if housekeeping_load(run, guard)["within_limit"]:
                     break
+                if full_once:
+                    raise RuntimeError(f"Housekeeping load exceeded its limit at {run}")
                 attempt = exclude_attempt(run, "housekeeping_cpu_guard")
                 print(f"EXP4_EXCLUDED {run.name} attempt {attempt}: housekeeping CPU", flush=True)
             else:
@@ -291,6 +303,9 @@ def run_campaign(root, quota, pilot_root=None, pilot_rates=None):
     finally:
         sh("docker compose stop controller ids lab", env)
 
+    if full_once:
+        print("EXP4_FULL_TRIAL_COMPLETE", flush=True)
+        return
     if pilot:
         if not (root / "selection.json").exists():
             raise RuntimeError("No pilot load met saturation and functional criteria")
@@ -312,18 +327,19 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--pilot-quota-us", type=int)
     mode.add_argument("--pilot-root", type=Path)
+    mode.add_argument("--full-once", action="store_true", help="Run one Full trial at 1300 µs quota and 40 ICMP requests/s")
     parser.add_argument("--pilot-rates", type=int, nargs="+", help="Override the trial ICMP rate grid")
     args = parser.parse_args()
     pilot = args.pilot_root.resolve() if args.pilot_root else None
-    if pilot and args.pilot_rates:
-        parser.error("official rates are fixed by the pilot receipt")
+    if (pilot or args.full_once) and args.pilot_rates:
+        parser.error("--pilot-rates requires --pilot-quota-us")
     root = args.out.resolve()
     if ROOT / f"results/{'official' if pilot else 'trial'}/exp4" not in root.parents:
         parser.error("use a fresh results/{official,trial}/exp4/ directory for this stage")
-    quota = read(pilot / "manifest.json")["quota_us"] if pilot else args.pilot_quota_us
+    quota = 1300 if args.full_once else read(pilot / "manifest.json")["quota_us"] if pilot else args.pilot_quota_us
     if not 1000 <= quota <= read(PROTOCOL_PATH)["cfs_period_us"]:
         parser.error("quota must be 1000 µs or greater, within the CFS period")
-    run_campaign(root, quota, pilot, args.pilot_rates)
+    run_campaign(root, quota, pilot, args.pilot_rates, full_once=args.full_once)
 
 
 if __name__ == "__main__":

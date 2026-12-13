@@ -220,6 +220,23 @@ với đúng `--out` cũ. Runner kiểm SHA lượt đã nhận trước khi ti�
 Đường dẫn cùng các giới hạn phần cứng ở
 [Exp4](../experiments/exp4/README.md).
 
+### Exp4 Full một lượt
+
+Dùng cùng profile PC, image và Snort Listing 1. Chạy controller Exp1 Full
+với bảo toàn transport và đồng hồ TCP, bàn giao toàn vẹn và cache ICMP.
+Quota 1.300/10.000 µs, trần RAM Ryu 4 GiB, 120 request TCP và 40 ICMP request/s.
+
+```bash
+PY=/home/odixe/Tools/miniconda3/envs/rcd/bin/python
+OUT=results/trial/exp4/full_pc_q013_$(date +%Y%m%d_%H%M%S)
+"$PY" -B -u -m experiments.exp4.run --full-once --out "$OUT"
+```
+
+Một lượt dùng một thư mục trial mới. Kiểm `EXP4_FULL_TRIAL_COMPLETE`,
+`manifest.json` và `one_sat_r1/admitted.json` để đọc kết quả, cổng bàn giao,
+số reply, RTT và CPU. Guard dừng khi điều kiện đo lệch. Lượt này có N=1.
+Đối chiếu kernel trong manifest của lượt Full và baseline trước khi so kết quả.
+
 ## Ablation sau full
 
 Saufull280vàreportbaseline–full,launcher riêng;protocolfreeze ở

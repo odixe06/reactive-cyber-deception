@@ -22,6 +22,9 @@ Dùng [runbook Exp4](../../docs/runbook.md#exp4--baseline-pc) để chọn tải
 pilot, sau đó khóa profile trước 20 cặp official. Guard đối chiếu host,
 cgroup, image, source, boot và tải nền.
 
+[Lượt Full](../../docs/runbook.md#exp4-full-một-lượt) dùng cùng profile PC
+và tải nền để đo controller Exp1 Full trong một trial riêng.
+
 ## Kết quả và lượt chạy
 
 Đã audit 20 lượt mỗi điều kiện. [Báo cáo](../../results/official/exp4/baseline_pc_q013_kernel44_20261122/REPORT.md)

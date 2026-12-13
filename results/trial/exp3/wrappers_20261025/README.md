@@ -20,7 +20,7 @@ $PY -m rcd.honeydata.ablation --mode wrappers --source <baseline.jsonl> --out <t
 
 ## Kết quả 2026-10-25
 
-`accanniez/rcd-eval-wrappers-20261025-scoring` COMPLETE, đã import đủ 2 × 1000/model.
+`retired-account-redacted/rcd-eval-wrappers-20261025-scoring` COMPLETE, đã import đủ 2 × 1000/model.
 Trung bình hai run, cùng metric baseline (`CC_bert_text_idx`, `SS_doc`):
 
 | Model | FC gốc → trial | CC gốc → trial | SS gốc → trial | Residue run 1 / 2 |

@@ -23,7 +23,7 @@ $PY -m rcd.honeydata.ablation --mode residue --source <baseline.jsonl> --out <tr
 
 ## Kết quả 2026-10-25
 
-`accanniez/rcd-eval-residue-20261025-scoring` COMPLETE, đã import đủ 2 × 1000/model.
+`retired-account-redacted/rcd-eval-residue-20261025-scoring` COMPLETE, đã import đủ 2 × 1000/model.
 
 | Model | FC gốc → trial | CC gốc → trial | SS gốc → trial | Residue run 1 / 2, gốc → trial |
 |---|---|---|---|---|

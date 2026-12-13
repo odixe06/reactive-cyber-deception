@@ -1,3 +1,9 @@
+## 2026-12-13 — Gom hồ sơ xuất bản báo cáo
+
+Chuyển hồ sơ Notion, LaTeX, hình và generator vào `submission/report/`.
+PDF NT204 giữ trong gói nộp. Sơ đồ SVG và script biểu đồ đợt đầu chuyển vào
+`archive/20261213-report-drafts/`. Giữ bộ skill trong `.agents/skills/`.
+
 ## 2026-12-13 — Rà dự án và gom demo
 
 Đã chuyển hướng dẫn, script và 10 lượt demo vào
@@ -6,6 +12,157 @@
 offline. Docker daemon đang dừng. Xem [bàn giao](handover.md) trước khi quay.
 Cập nhật hướng dẫn Kaggle theo helper hiện hành. Lưu ba bản hướng dẫn
 huấn luyện cũ trong archive cục bộ.
+
+## 2026-11-29 — Rà soát cuối báo cáo
+
+Sửa lỗi gõ và chuẩn hóa nhãn, số liệu khớp nguồn. Hồ sơ cục bộ `submission/report/publication.md#đợt-22-2911`.
+
+## 2026-11-29 — Sửa demo Exp4 chờ CPU ngoài lab
+
+- Take `exp4_sat_kl3gpfcz` đạt guard nhiệt 41°C, chờ CPU ngoài lab
+  khoảng 230 giây, mẫu cuối 13,1%, rồi bị ngắt trước workload.
+- Demo giữ guard nhiệt và profile, ghi CPU ngoài lab vào kết quả.
+  Bỏ chờ và loại lượt theo ngưỡng 10% dành cho campaign. Kiểm bằng
+  tải 13,1% mô phỏng. Take `exp4_sat_hdgkgk_c` vào workload rồi
+  bị guard nhiệt dừng tại 100°C. Thông báo nay ghi nhiệt độ và ngưỡng.
+
+## 2026-11-29 — Chuyển demo Exp3 và Exp4 sang live
+
+- Exp3 sinh một memo từ một yêu cầu Gemini; take `exp3_live_gpaz36ax`
+  đủ 17 trường model, không fallback. Terminal 4 đối chiếu kết quả mới.
+- Exp4 chạy riêng một lượt tải nền; take `exp4_sat_gfk5h528/one_sat_r1`
+  nhận 120/120, RTT 159,82 ms, CPU 37,76% quota, handover cổng 2.
+
+## 2026-11-29 — Chuẩn bị clip Exp4 baseline PC
+
+- Thêm [kịch bản Exp4](../../submission/demo/exp4-resources.md) với bốn terminal,
+  so sánh Normal và Saturated theo bản ghi đã audit.
+- Kiểm bốn lệnh, 40 dòng tổng hợp và 18 SHA raw của hai lượt minh họa.
+
+## 2026-11-29 — Chuẩn bị clip Exp3 honeydata
+
+- Thêm [kịch bản Exp3](../../submission/demo/exp3-honeydata.md) với bốn lệnh Python
+  hiển thị dữ liệu gốc, bản che, honeydata và đối chiếu từng trường.
+- Kiểm SHA generation/metrics và chạy đủ bốn lệnh với memo d0000.
+
+## 2026-11-29 — Chuẩn bị clip Exp2 PREPARE
+
+- Thêm [kịch bản prepare_70](../../submission/demo/exp2-prepare.md) cho một khối trial,
+  mô tả cấu hình và bằng chứng cho PREPARE, handover integrity, reply và RTT.
+- Kiểm lệnh và viewer bằng log mẫu. Take live để user chạy khi quay.
+
+## 2026-11-29 — Dàn lại báo cáo một cột
+
+Bản thảo Elsevier 12 pt có 36 trang, đủ bảng, hình và trích dẫn. Hồ sơ cục bộ `submission/report/latex/README.md`.
+
+## 2026-11-29 — Chuẩn bị clip Exp1 mã hóa
+
+- Thêm [kịch bản SSH-in-TLS B1](../../submission/demo/exp1-encrypted.md) với mục tiêu
+  kiểm tra, bốn terminal và lời thoại đọc liền mạch.
+- Kiểm cú pháp, chế độ xem bằng log mẫu, host policy và CPU affinity.
+  Take live để user chạy khi quay.
+
+## 2026-11-29 — Chuẩn bị clip Exp1 hai attacker
+
+- Thêm [hướng dẫn và runner](../../submission/demo/README.md) cho một lượt Full `two/nosat`.
+- Thêm bốn lệnh chạy và xem log, tự chọn thư mục take. Kiểm viewer với log mẫu, xác nhận Docker và các image pin sẵn sàng.
+
+## 2026-11-29 — Bổ sung tiêu đề, topology và biểu đồ Exp4
+
+Đã cập nhật Notion trước, giữ mục 5 và 6 của user, đồng bộ LaTeX. Hồ sơ cục bộ `submission/report/latex/README.md`.
+
+## 2026-11-29 — Xuất báo cáo LaTeX
+
+Bản Elsevier hai cột biên dịch thành PDF. Đã đối chiếu bảng, ảnh và trích dẫn. Hồ sơ cục bộ `submission/report/publication.md#bản-latex-2911`.
+
+## 2026-11-29 — Sửa trích dẫn và cách ghi chỉ số trên Notion
+
+Đã cập nhật nguồn, Hình 11 và các đoạn chỉ số liên quan. Hồ sơ cục bộ `submission/report/publication.md#đợt-19-2911`.
+
+## 2026-11-29 — Rà cuối báo cáo Notion
+
+Đã đối chiếu bảng, ảnh, phạm vi đo và nguồn trích dẫn. Hồ sơ cục bộ `submission/report/publication.md#đợt-18-2911`.
+
+## 2026-11-29 — Đổi tên cơ chế thành bàn giao toàn vẹn
+
+Đã cập nhật nội dung, bảng và ảnh. Hồ sơ cục bộ `submission/report/publication.md#đợt-17-2911`.
+
+## 2026-11-29 — Đổi tên Entity Registry trong Exp3
+
+Đã đổi tên trong nội dung và ảnh. Hồ sơ cục bộ `submission/report/publication.md#đợt-16-2911`.
+
+## 2026-11-29 — Đổi tên Handover Integrity
+
+Đã đổi tên trong nội dung và ảnh. Hồ sơ cục bộ `submission/report/publication.md#đợt-15-2911`.
+
+## 2026-11-29 — Nêu tên, hoạt động và mục tiêu của từng cải tiến
+
+Đã sắp lại đoạn cải tiến theo cơ chế và đồng nhất năm biểu đồ.
+Hồ sơ cục bộ `submission/report/publication.md#đợt-14-2911`.
+
+## 2026-11-29 — Ghi tên cấu hình trực tiếp trên biểu đồ
+
+Thay sáu ảnh trên Notion, giữ nội dung user đã cập nhật.
+Hồ sơ cục bộ `submission/report/publication.md#đợt-13-2911`.
+
+## 2026-11-29 — Đưa đối chứng bỏ cơ chế vào từng thực nghiệm
+
+Đã chuyển năm cặp hình và bảng, bỏ mục 4.6 và xác nhận các chỉnh sửa
+của user còn trên trang. Hồ sơ cục bộ `submission/report/publication.md#đợt-12-2911`.
+
+## 2026-11-29 — Sắp lại cấu hình, cải tiến, kết quả và đánh giá
+
+Đã sắp lại Exp1-4 trên Notion, kiểm số liệu bảng, công thức và thứ tự hình.
+Hồ sơ cục bộ `submission/report/publication.md#đợt-11-2911`.
+
+## 2026-11-29 — Nêu đóng góp theo từng thực nghiệm trên Notion
+
+Đã bổ sung cơ chế và số đo kiểm chứng, rút phần đóng góp Exp4 còn một
+câu về cấu hình tái dựng. Hồ sơ cục bộ `submission/report/publication.md#đợt-10-2911`.
+
+## 2026-11-29 — Gộp sáu ô Exp1 vào Hình 5
+
+Cột RTT, RAM và CPU căn theo hai điều kiện tải. Đã đọc lại trên Notion.
+Hồ sơ cục bộ `submission/report/publication.md#đợt-9-2911`.
+
+## 2026-11-29 — Sáu biểu đồ đường Exp1 theo Fig. 4
+
+Thay ba biểu đồ cũ bằng sáu ảnh RTT, RSS và CPU của bản cải tiến. Kiểm
+raw và thứ tự ảnh trên Notion. Hồ sơ cục bộ `submission/report/publication.md#đợt-8-2911`.
+
+## 2026-11-29 — Chọn nhóm duy trì đặc trưng TCP cho báo cáo
+
+Thay Trường hợp 1 bằng đối chứng bỏ T và Clock. Thêm hai biểu đồ đường
+so tải ICMP của bản cải tiến. Hồ sơ cục bộ `submission/report/publication.md#đợt-7-2911`.
+
+## 2026-11-29 — Đổi tên bản cải tiến và dọn ảnh báo cáo
+
+Đã cập nhật nhãn và cách viết hoa trên Notion. Dọn 13 PNG báo cáo đã
+được thay. Hồ sơ cục bộ `submission/report/publication.md#đợt-6-2911`.
+
+## 2026-11-29 — Đồng nhất thuật ngữ báo cáo Notion
+
+Đổi tên mục 4.1 và đồng nhất nhãn trong văn bản, bảng và 8 biểu đồ.
+Hồ sơ cục bộ `submission/report/publication.md#đợt-5-2911`.
+
+## 2026-11-29 — Đối chiếu và chỉnh báo cáo Notion đợt 4
+
+Đã đối chiếu trang user chỉnh với dữ liệu official, sửa phạm vi và định nghĩa
+số đo, chuẩn hóa bảng và thay các biểu đồ nhiều panel. Readback khớp.
+Hồ sơ cục bộ `submission/report/publication.md#đợt-4-2911`.
+
+## 2026-11-29 — Báo cáo Notion đợt 3 và bộ skill viết báo cáo
+
+Viết lại trang theo đủ đề mục bài gốc, vẽ lại 7 hình bằng draw.io, thêm 5
+biểu đồ matplotlib và hyperlink cho 35 tài liệu tham khảo. Đóng gói quy
+trình thành skill `/paper-report` và 4 skill con. Không chạy thêm thí nghiệm.
+Hồ sơ cục bộ `submission/report/publication.md`.
+
+## 2026-11-27 — Báo cáo cuối kỳ trên Notion
+
+Viết báo cáo theo cấu trúc bài gốc từ campaign official, vẽ 7 sơ đồ từ cấu
+hình thật và upload 10 ảnh. Không chạy thêm thí nghiệm.
+Hồ sơ cục bộ `submission/report/publication.md`.
 
 ## 2026-11-22 — Chuẩn hóa cấu trúc và đồng bộ GitHub
 
@@ -1866,7 +2023,7 @@ APIquota/statushai envPASS, pullqualityv1 exit0/26file,globalcredentials giữ.
 
 ## 2026-10-26T21:46:21+07:00 — hoàn tất đợt tiếp tục
 
-- Hai scoreraccanniez COMPLETE/pull0/import đủ: Qwenfull2×1000 và constrainedpilot2×100, matchedcontrol/coderule không đổi.
+- Hai scorerretired-account-redacted COMPLETE/pull0/import đủ: Qwenfull2×1000 và constrainedpilot2×100, matchedcontrol/coderule không đổi.
 - Chọn Qwenhybrid riêng, đủmacro/900ngoàipilot/coverage, công khaiSSgiảm/Fakernganghơn/PHONElặp. Constrainedkhôngchọn.
 - Full directboot rerun3cặp hợp lệ, giữtrial vìtradeoff; phát hiện4serverretranscảcontrol/treatment.
 - ReproACKhandler đỏ→xanh; ba cặp full táchACK4→0retrans, đủ chức năng, chọnExp2blocking_ack. NoLLM/coldboot/payloadblocking giữ nguyên; không giảmboot thêm.

@@ -1,5 +1,8 @@
 # Bàn giao — 2026-12-13
 
+Hồ sơ báo cáo cục bộ tại `submission/report/README.md` có chỉ mục bản nộp,
+nhật ký Notion, LaTeX và nguồn hình.
+
 Docker daemon đang dừng. Các campaign đã audit từ phiên trước. Lần rà soát
 này chạy 432 test offline và kiểm 13 chế độ xem bằng dữ liệu demo cũ.
 

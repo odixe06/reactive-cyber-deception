@@ -10,6 +10,7 @@
 6. [Mục lục docs](docs/README.md) — paper, fidelity, deviations, phân tích, demo, session log, Kaggle và backup.
 7. [Index tải lại PCAP Exp1 SPE](docs/operation/orico-pcap-move-20261212.md) — manifest, asset và cách khôi phục.
 8. [Demo](submission/demo/README.md) — hướng dẫn quay, script và kết quả từng lượt.
+9. Hồ sơ báo cáo cục bộ tại `submission/report/README.md` — PDF nộp, nhật ký Notion, LaTeX và nguồn hình.
 
 Không đọc/tìm `archive/`, raw lịch sử hoặc cache mặc định. `CONTEXT.md` chỉ là
 chỉ mục; không chứa trạng thái/kết quả. Giữ snapshot bằng chứng tại results nguyên vẹn;

@@ -1,6 +1,19 @@
-# Bàn giao — 2026-11-22
+# Bàn giao — 2026-12-13
 
-Stack đo đã dừng. Các campaign hiện hành đã audit.
+Docker daemon đang dừng. Các campaign đã audit từ phiên trước. Lần rà soát
+này chạy 432 test offline và kiểm 13 chế độ xem bằng dữ liệu demo cũ.
+
+[Demo](../../submission/demo/README.md) có năm kịch bản quay.
+[Kết quả](../../submission/demo/results.md) tổng hợp 10 lượt đã chuyển cùng
+336 file dữ liệu. Raw và con trỏ lượt hiện hành ở `submission/demo/runs/` trên
+máy này. Theo dõi các lượt Exp4 bị ngắt hoặc chạm giới hạn nhiệt trong bảng kết quả.
+
+Khi cần quay lượt mới, khởi động Docker và kiểm profile theo
+[runbook](../runbook.md#khôi-phục-khóa-sau-reboot). Kiểm CPU đã nguội trước Exp4.
+Xem kịch bản từng clip để chọn tín hiệu cần quay.
+
+[Chỉ mục khôi phục PCAP Exp1 SPE](orico-pcap-move-20261212.md) ghi vị trí
+và checksum sau đợt dọn 12/12.
 
 | Experiment | Trạng thái và bằng chứng |
 |---|---|
@@ -11,7 +24,7 @@ Stack đo đã dừng. Các campaign hiện hành đã audit.
 
 Đã chuẩn hóa chỉ mục experiment, gom receipt vận hành theo nhóm và chạy
 429 test. Evidence thuộc diện Git ignore của các campaign Exp2–4 mới đã
-kiểm SHA trên [backup private](backup-20261122-evidence/RESTORE.md).
+kiểm SHA trên [backup evidence](backup-20261122-evidence/RESTORE.md).
 Root và snapshot kết quả giữ nguyên.
 
 [Khởi động lại](restart.md), [runbook](../runbook.md),

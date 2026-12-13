@@ -75,7 +75,7 @@ Mới nhất ở trên. Mỗi dòng ghi ngày chốt; khi một quyết định 
 | Máy local | RAM hạn chế (~10 GB): việc nặng chạy **tuần tự**, một việc một lúc; campaign đo mạng chạy một mình, không kèm watcher/phân tích nền | 2026-10-22 |
 | Script dùng chung | `scripts/` ở gốc repo được version; helper Kaggle dùng credential ngoài repo theo process. Skill/instructions/context dự án được version theo yêu cầu2026-11-07; machine-local settings và credentials giữ ngoàiGit | 2026-10-25 |
 | Kaggle | Chỉ theo dõi / báo cáo các kernel **dự án này đã push** (ghi trong [operation/kaggle-runs.md](operation/kaggle-runs.md)); session của dự án khác trên cùng account bỏ qua. Host trên 2×T4 (15 GB/card) theo phương án tối ưu đã đo, ghi trong skill `kaggle-llm-hosting` | 2026-10-22 |
-| Demo | Có hướng dẫn tự chạy lại từng demo bằng tay để quay video: [demo.md](demo.md) | 2026-10-22 |
+| Demo | Có hướng dẫn tự chạy lại từng demo bằng tay để quay video: [demo.md](../submission/demo/README.md) | 2026-10-22 |
 | Git | Repo private qua `gh`; **commit/push không có dòng co-author / "Generated with Claude"**; **tách nhiều commit theo việc** cho dễ đọc; push sau khi test xong | 2026-10-22 |
 | Định hướng | Baseline theo bài: chữ → hình/bảng → code tác giả → lựa chọn rebuild ghi lý do. User 2026-10-25 cho thử tối ưu TLS/Exp2/Exp3, mỗi kỹ thuật ngoài bài phải ghi rõ và chấm riêng trước khi chọn chính. Qwen3/Mistral, Exp2 có honeydata và metric phụ vẫn không đưa vào bảng baseline | 2026-10-25 |
 | Số gói mỗi lần | Theo trục x của hình: **Exp1 250** (Fig. 4), **Exp2 125** (Fig. 5), **Exp4 120** (Fig. 8) | 2026-10-21 |

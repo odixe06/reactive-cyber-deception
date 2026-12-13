@@ -23,5 +23,5 @@ Mean±sampleSD/Nvalid/Nplanned,tỷlệđạt; khôngtínhhaiattackerslàhaiN.
 Runner: python -m experiments.exp1.run --stage baseline_campaign --out results/official/exp1/paper_baseline_recovery_20261105
 
 Trạngtháijobở[handover](../../../../docs/operation/handover.md),
-[registry](../../../classification.json). Khôngrerunrootnàynếusource/profile/
+[registry](../../../../results/classification.json). Khôngrerunrootnàynếusource/profile/
 bootkhác; giữpartial/receipt. Recovery_note ghiquyếtđịnhuser/preflight.

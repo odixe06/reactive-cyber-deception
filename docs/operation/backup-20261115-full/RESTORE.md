@@ -1,6 +1,6 @@
 # Backup full mã hóa — 2026-11-15
 
-Release private: https://github.com/odixe06/reactive-cyber-deception/releases/tag/backup-2026-11-15-spe-full
+GitHub Release: https://github.com/odixe06/reactive-cyber-deception/releases/tag/backup-2026-11-15-spe-full
 
 ## Trạng thái
 
@@ -22,7 +22,7 @@ Archive đã đọc lại so SHA từng member trước upload; GitHub digest/si
 
 ## Khôi phục
 
-Cần `gh` đăng nhập repo private, `zstd`, đủ dung lượng. Tải vào thư mục riêng:
+Cần `gh`, `zstd` và đủ dung lượng. Tải vào thư mục riêng:
 
 ```bash
 mkdir -p /path/to/restore-download

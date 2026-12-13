@@ -63,7 +63,8 @@ Mọi 16 lượt primary H2/SSH (redirect+control, 4 nhánh) có đúng 1 lỗi 
 0,01–0,3 s sau gói cuối tap a1: capture dừng trước teardown client nên không có FIN để làm mốc. Sửa analyzer
 (mốc = FIN/RST attacker, không có → gói cuối tap). Control a_suite noD/noO fail `actual_alert_packet100`
 (Snort ordinal97, như A8) — báo riêng, functional = redirect như launch gate. Raw không đổi; ghi
-`analysis_revision_20261114` trước campaign. [Report](../results/trial/exp1_spe/full_preflight_kernel43_3600_20261114/analysis/REPORT.md).
+`analysis_revision_20261114` trước campaign. Report gốc ở
+`results/trial/exp1_spe/full_preflight_kernel43_3600_20261114/analysis/REPORT.md`.
 
 ## Lỗi104 relay A là reset teardown chung workload — 2026-11-13
 

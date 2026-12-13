@@ -7,7 +7,7 @@ Bắt đầu tại [CONTEXT](../CONTEXT.md) và [bàn giao](operation/handover.m
 | Việc | Tài liệu |
 |---|---|
 | Chọn experiment và cấu hình | [Experiment](../experiments/README.md), [kiến trúc](architecture.md) |
-| Cài đặt, chạy lại hoặc quay demo | [Setup](setup.md), [runbook](runbook.md), [restart](operation/restart.md), [demo](demo.md) |
+| Cài đặt, chạy lại hoặc quay demo | [Setup](setup.md), [runbook](runbook.md), [restart](operation/restart.md), [demo](../submission/demo/README.md) |
 | Đọc số liệu đã audit | [Kết quả](results.md), [danh mục official](../results/official/README.md), [registry](../results/classification.json) |
 | Tra raw, lượt và đối chứng | [Cấu trúc results](../results/README.md), [danh mục trial](../results/trial/README.md), [tổng hợp trial](results-trial.md) |
 | Host mô hình và chấm Exp3 | [LLM hosting](llm-hosting.md), [Kaggle ledger](operation/kaggle-runs.md) |

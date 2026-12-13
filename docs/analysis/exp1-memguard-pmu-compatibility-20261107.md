@@ -11,7 +11,7 @@ chứng job đã dừng. Không đụng Kaggle, source đo hay dữ liệu trial
 - Host được cung cấp: i5-12500H, `7.0.0-42-generic`; CPU0–7 thuộc
   `cpu_core` type4, CPU8–15 thuộc `cpu_atom` type10; `perf_event_paranoid=4`.
   Những giá trị này chưa được đo lại trong audit.
-- Đọc đúng [source local](../../results/trial/exp1/isolation_pilot_20261107/memguard/source/memguard.c),
+- Audit đọc bản local `memguard/source/memguard.c` của trial `isolation_pilot_20261107`,
   đối chiếu [MemGuard commit613be205…](https://github.com/heechul/memguard/blob/613be205f6b2351743866852f631e664d8e4ace4/memguard.c).
   Compat `in_irq→in_hardirq`, `hrtimer_init→hrtimer_setup` đã build nhưng chưa
   load là trạng thái được cung cấp, không phải kết quả thử trong audit.

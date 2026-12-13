@@ -81,6 +81,27 @@ def test_invalid_continuation_block_stops_before_startup(monkeypatch, first_rep)
     assert error.value.code == 2
 
 
+@pytest.mark.parametrize("stage", ["trial", "preflight", "official"])
+def test_demo_output_accepts_only_trial_stage(monkeypatch, stage):
+    from experiments.exp2 import run
+
+    class ReachedPrepare(Exception):
+        pass
+
+    def stop_before_startup():
+        raise ReachedPrepare
+
+    monkeypatch.setattr("sys.argv", ["exp2", "--stage", stage, "--out", "submission/demo/runs/test"])
+    monkeypatch.setattr(run, "prepare", stop_before_startup)
+    if stage == "trial":
+        with pytest.raises(ReachedPrepare):
+            run.main()
+    else:
+        with pytest.raises(SystemExit) as error:
+            run.main()
+        assert error.value.code == 2
+
+
 def frame(src, dst, sport, dport, seq, data, ttl, tsval):
     tcp = dpkt.tcp.TCP(sport=sport, dport=dport, seq=seq, ack=1, flags=dpkt.tcp.TH_ACK | dpkt.tcp.TH_PUSH, data=data,
                        opts=b"\x01\x01\x08\x0a" + tsval.to_bytes(4, "big") + b"\0\0\0\0")

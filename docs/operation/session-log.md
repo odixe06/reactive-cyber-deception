@@ -1,3 +1,10 @@
+## 2026-12-13 — Rà dự án và gom demo
+
+Đã chuyển hướng dẫn, script và 10 lượt demo vào
+[submission/demo](../../submission/demo/README.md). Đối chiếu SHA-256 của
+336 file dữ liệu. Kiểm 432 test, cú pháp code/cấu hình và 13 chế độ xem
+offline. Docker daemon đang dừng. Xem [bàn giao](handover.md) trước khi quay.
+
 ## 2026-11-22 — Chuẩn hóa cấu trúc và đồng bộ GitHub
 
 Chuẩn hóa 5 README experiment, gom 26 receipt, dọn 309 file sinh tạm và xóa
@@ -1971,7 +1978,7 @@ Mỗi phiên một mục (mới nhất ở trên): đã làm gì, kết quả ch
 
 ## 2026-10-22 (01:10–03:00)
 
-- Tài liệu: `CONTEXT.md` thành chỉ mục; nội dung chuyển vào [../decisions.md](../decisions.md), [../findings.md](../findings.md), `docs/operation/` (bàn giao, sổ Kaggle, lệnh khởi động lại, nhật ký); [../demo.md](../demo.md) hướng dẫn demo bằng tay; skill `project-docs`. Script dùng chung chuyển vào `scripts/` (local).
+- Tài liệu: `CONTEXT.md` thành chỉ mục; nội dung chuyển vào [../decisions.md](../decisions.md), [../findings.md](../findings.md), `docs/operation/` (bàn giao, sổ Kaggle, lệnh khởi động lại, nhật ký); [demo](../../submission/demo/README.md) hướng dẫn demo bằng tay; skill `project-docs`. Script dùng chung chuyển vào `scripts/` (local).
 - Kaggle: Llama-3 Exp3 v2 2 × 1000 xong và import; probe gpt-oss llama.cpp đạt (3.73 tài liệu/phút/GPU, 8 slot) → `kaggle/gen_batch_notebook.py` thêm chế độ llama.cpp (bản release, 1 server/GPU, thử 16→12→8 slot, chia shard), push 2 kernel; thêm kernel benchmark cấu hình T4.
 - Campaign xen kẽ `rcd.netexp.campaign` (đích 100/cấu hình); lượt 1 không bão hòa: mọi tiêu chí Exp1 của bài đạt (ΔRTT tại attack 1.1–2.8 ms).
 - CRIU cho Exp1 mã hóa: CRIU 4.3 trong `lab/Dockerfile`; agent `POST lab:8082/migrate` trong `lab/exp1_tls.py` (dump/restore trong netns + mntns của host Mininet, subreaper thu dọn PID); controller chế độ `migrate` (`exp1_tls.yaml`). Smoke: phiên ssh-in-TLS / HTTP/2 / MQTT tiếp tục trên honey, dump ~85 ms, restore ~48 ms.

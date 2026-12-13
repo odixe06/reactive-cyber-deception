@@ -30,8 +30,9 @@ Không phải full cải tiến; TCPcore tác giả, tải/rule/tài nguyên đ�
   invocation đã biết, không nhận là lab tự hoàn tất. Integrity được recompute.
   Không đổi raw RTT/PCAP/backend gốc.
 
-Nguồn: [failure receipt](../../results/official/exp1/paper_baseline_20261105/baseline/one_sat_r1/failure_recovery.json),
-[partial metrics](../../results/official/exp1/paper_baseline_20261105/partial_review/run_metrics.csv).
+Đường dẫn gốc trong cohort `paper_baseline_20261105` là
+`baseline/one_sat_r1/failure_recovery.json` và `partial_review/run_metrics.csv`.
+Xem [hồ sơ dọn cohort cũ](../operation/baseline-reset-20261106/README.md).
 Receipt lúc đầu ghi phương án giữfailedobservation; user sau đó yêu cầu chạy
 lại lượt lỗi, quyết định mới dưới đây thay phương án đó. Các sốpartial vẫn báo.
 

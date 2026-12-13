@@ -19,6 +19,7 @@ for current campaigns and their matched controls. Reports and limitations are su
 | [docs/](docs/README.md) | Setup, runbook, paper comparison, analysis and operation receipts |
 | [results/](results/README.md) | Audited outputs, trials and provenance |
 | [scripts/](scripts/README.md) | Host setup, audits, backups and Kaggle tools |
+| [submission/demo/](submission/demo/README.md) | Demo guides, launchers and result summaries |
 | `controller/`, `ids/`, `lab/`, `rcd/`, `services/` | Shared runtime and libraries |
 
 `archive/` chứa tài liệu cũ cục bộ. `results/live/` dùng cho output tạm của stack.
@@ -29,5 +30,5 @@ for current campaigns and their matched controls. Reports and limitations are su
 [Backup full mã hóa 15/11](docs/operation/backup-20261115-full/RESTORE.md).
 [Backup evidence Exp2–4 ngày 22/11](docs/operation/backup-20261122-evidence/RESTORE.md).
 Git chứa source, cấu hình, báo cáo và evidence được version hóa.
-PCAP và runtime lớn dùng GitHub Release private. `.env` và credentials thật
-do user lưu riêng.
+Repo GitHub hiện công khai. PCAP và runtime lớn có chỉ mục khôi phục riêng.
+`.env` và credentials thật do user lưu riêng.

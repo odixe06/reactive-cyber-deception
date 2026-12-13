@@ -156,8 +156,11 @@ def main(*, max_attempts_per_block=None):
     args.arms, args.reps = args.arms or list(PREFLIGHT), args.reps or 1
     if not 1 <= args.first_rep <= args.reps:
         ap.error("--first-rep must be between 1 and the final repetition")
-    if ROOT / f"results/{'official' if official else 'trial'}/exp2" not in root.parents:
-        ap.error("preflight/trial cohorts live under results/trial/exp2/, official under results/official/exp2/")
+    output_root = ROOT / f"results/{'official' if official else 'trial'}/exp2"
+    demo_trial = args.stage == "trial" and ROOT / "submission/demo/runs" in root.parents
+    if output_root not in root.parents and not demo_trial:
+        ap.error("use results/official/exp2/ for official, results/trial/exp2/ for preflight/trial, "
+                 "or submission/demo/runs/ for demo trials")
     source = prepare()
     cfg_paths = write_configs()
     tasks = plan(args.arms, args.reps, args.first_rep)

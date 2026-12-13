@@ -18,7 +18,7 @@ description: Where this project's knowledge lives and how to keep it current —
 | Official results, progress per experiment | `docs/results.md` | means ± SD, pass rate, N |
 | Where result data lives | `results/official/README.md` (official runs only, controls named next to the runs they pair with); `results/trial/README.md` (every wrong-technique or test batch: experiment, date, what was wrong) | one row per folder; a batch run with a wrong technique moves to `results/trial/<exp>/<batch>/` |
 | How to rerun an experiment, tools used | `docs/runbook.md` | commands + tool table |
-| Manual demo for video recording | `docs/demo.md` | per demo: commands, terminal panes, what to film |
+| Manual demo for video recording | `submission/demo/README.md` | per demo: commands, terminal panes, what to film |
 | LLM hosting (API quota, Kaggle T4 recipes, benchmarks) | `docs/llm-hosting.md` | measured tables |
 | **Latest operation** | `docs/operation/` | see below |
 

@@ -32,7 +32,7 @@ giữ khối 19 dở tại root gốc, xem [audit gián đoạn](../../docs/oper
 > `backup-2026-10-30-v2` ([RESTORE](../../docs/operation/backup-20261030-v2/RESTORE.md)); link `exp1_tls/` dưới đây trỏ tới bản đó.
 
 - Full/ablation preflight56 (`exp1_spe/full_preflight_kernel43_3600_20261114/`): 2026-11-14, trial, N1 mọi nhánh×workload×arm;
-  56/56 không harness anomaly, 28/28 redirect functional sau `analysis_revision_20261114`; [report](exp1_spe/full_preflight_kernel43_3600_20261114/analysis/REPORT.md).
+  56/56 không harness anomaly, 28/28 redirect functional sau `analysis_revision_20261114`. [Tóm tắt audit](../../docs/findings.md#preflight-fullablation-relay-lỗi-sau-tap-end-là-teardown--2026-11-14).
   `exp1_spe/full_smoke_20261114/`: smoke tích hợp, không phải bằng chứng.
 
 - [A source-IP preflight4](exp1_spe/a_isolation_preflight_kernel43_3600_20261113/AUDITED_REPORT.md):2026-11-13,4freshtrial/A-noA×redirect-control/N1/SSH-in-TLS/bốnrole; audit1497checks/276artifactSHA/150sourceSHA/2048attempts=terminalPASS. Endpoint/state đúng nhưng globalrelaygate/performanceFAIL, candidate0/1A; khôngofficial/import/retry. [Protocol](../../experiments/exp1_spe/a_isolation_protocol.json).

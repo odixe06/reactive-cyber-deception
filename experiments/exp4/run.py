@@ -1,4 +1,4 @@
-"""Run Exp4 on a fixed PC surrogate profile, including a single Full trial."""
+"""Run Exp4 on a fixed PC surrogate profile with baseline or Full."""
 
 import argparse
 import csv
@@ -162,14 +162,15 @@ def measure(run, env_name, pps, manifest, protocol):
     return result
 
 
-def run_campaign(root, quota, pilot_root=None, pilot_rates=None, *, full_once=False):
+def run_campaign(root, quota, pilot_root=None, pilot_rates=None, *, full_once=False, full_campaign=False):
     protocol, limits = read(PROTOCOL_PATH), read(LIMITS_PATH)
-    pilot = pilot_root is None and not full_once
+    full = full_once or full_campaign
+    pilot = pilot_root is None and not full
     guard = protocol["housekeeping_guard"]
     period = protocol["cfs_period_us"]
     images = read(IMAGE_PATH)["images"]
-    env = environment("full" if full_once else "baseline", "one")
-    command = FULL_COMMAND if full_once else COMMAND
+    env = environment("full" if full else "baseline", "one")
+    command = FULL_COMMAND if full else COMMAND
     env.update(COMPOSE_FILE=f'{env["COMPOSE_FILE"]}:{HERE / "compose.yaml"}', IDS_RULES=RULES,
                CONTROLLER_CPU_PERIOD=str(period), CONTROLLER_CPU_QUOTA=str(quota), CONTROLLER_MEM="4g")
     sources = [PROTOCOL_PATH, LIMITS_PATH, IMAGE_PATH, POLICY_PATH, Path(__file__).resolve(),
@@ -179,7 +180,7 @@ def run_campaign(root, quota, pilot_root=None, pilot_rates=None, *, full_once=Fa
                ROOT / "scripts/exp1_kaggle_budget.py", ROOT / "ids/run.sh", ROOT / "lab/exp1.py",
                *(ROOT / "rcd/netexp" / name for name in ("run_exp1.py", "measurement_guard.py", "latency_client.py",
                  "icmp_paced.py", "echo_server.py", "analyze_exp1_integrity.py", "snort_stats.py", "aggregate.py"))]
-    if full_once:
+    if full:
         sources.extend(ROOT / "controller/rcd_controller" / name for name in ("app.py", "tcpstate.py"))
     else:
         author = prepare()
@@ -188,9 +189,9 @@ def run_campaign(root, quota, pilot_root=None, pilot_rates=None, *, full_once=Fa
                         *(author / name for name in ("tcp_util.py", "tcp_redirection.py",
                                                      "topology.py", "client.py", "server.py"))])
     manifest = {"platform": boot_profile(), "images": images, "source_sha256": digests(sources), "quota_us": quota}
-    if full_once:
+    if full:
         manifest.update(arm="full", included_in_official_n=False)
-        plan = [(1, "sat", 40)]
+        rate = 40
     elif pilot:
         rates = sorted(set(pilot_rates or protocol["pilot_aggregate_request_pps"]))
         if not 0 < rates[0] <= rates[-1] < REQUEST_PPS:
@@ -204,13 +205,20 @@ def run_campaign(root, quota, pilot_root=None, pilot_rates=None, *, full_once=Fa
         rate = selection["selected_icmp_request_pps"]
         manifest["pilot_root"] = str(pilot_root.relative_to(ROOT))
         manifest["cpu_lock"] = pilot_manifest["cpu_lock"]
+
+    if full_once:
+        plan = [(1, "sat", rate)]
+    elif not pilot:
         plan = [(rep, name, pps) for rep in range(1, protocol["repetitions_per_condition"] + 1)
                 for name, pps in ((("nosat", 0), ("sat", rate)) if rep % 2 else (("sat", rate), ("nosat", 0)))]
 
     manifest_file = root / "manifest.json"
     planned = {**manifest, "plan": [list(entry) for entry in plan], "protocol": protocol, "thermal_guard": limits}
     if root.exists():
-        if full_once or pilot or read(manifest_file) != planned:
+        existing = read(manifest_file)
+        if full_campaign and "cpu_lock" in existing:
+            planned["cpu_lock"] = existing["cpu_lock"]
+        if full_once or pilot or existing != planned:
             raise RuntimeError("Existing cohort has a different frozen configuration")
     else:
         root.mkdir(parents=True)
@@ -230,12 +238,12 @@ def run_campaign(root, quota, pilot_root=None, pilot_rates=None, *, full_once=Fa
     sensor = cpu_package_temperature_sensor()
     if sensor is None:
         raise RuntimeError("CPU package temperature sensor unavailable")
-    monitor_profile = None if pilot or full_once else pilot_manifest["cpu_lock"]
+    monitor_profile = planned.get("cpu_lock")
 
     def verify_before(run):
         nonlocal monitor_profile
         monitor_profile = verify_stack(run, "before_workload", monitor_profile, images, quota, period, command=command)
-        if pilot or full_once:
+        if pilot or full:
             write(root / "manifest.json", {**read(root / "manifest.json"), "cpu_lock": monitor_profile})
         if digests(sources) != manifest["source_sha256"] or boot_profile() != manifest["platform"]:
             raise RuntimeError("Source, kernel or boot changed")
@@ -313,12 +321,12 @@ def run_campaign(root, quota, pilot_root=None, pilot_rates=None, *, full_once=Fa
         return
     df = pd.DataFrame(rows)
     if df.groupby("env")["rep"].nunique().to_dict() != dict.fromkeys(("nosat", "sat"), protocol["repetitions_per_condition"]):
-        raise RuntimeError("Official repetition count mismatch")
+        raise RuntimeError("Exp4 repetition count mismatch")
     metrics = [c for c in df.columns if c not in ("env", "rep", "run", "trigger_at_100", "redirected", "all_replies", "no_rst")]
     aggregate(df, root, ["env"], metrics, ["trigger_at_100", "redirected", "all_replies", "no_rst"])
     write(root / "audit.json", {"status": "PASS", "repetitions_per_condition": df.groupby("env").size().to_dict(),
           "stack_stopped": True, "imported_trial_runs": 0})
-    print("EXP4_BASELINE_COMPLETE", flush=True)
+    print("EXP4_FULL_CAMPAIGN_COMPLETE" if full_campaign else "EXP4_BASELINE_COMPLETE", flush=True)
 
 
 def main():
@@ -328,18 +336,20 @@ def main():
     mode.add_argument("--pilot-quota-us", type=int)
     mode.add_argument("--pilot-root", type=Path)
     mode.add_argument("--full-once", action="store_true", help="Run one Full trial at 1300 µs quota and 40 ICMP requests/s")
+    mode.add_argument("--full-campaign", action="store_true", help="Run Full with 20 trials at each baseline load")
     parser.add_argument("--pilot-rates", type=int, nargs="+", help="Override the trial ICMP rate grid")
     args = parser.parse_args()
     pilot = args.pilot_root.resolve() if args.pilot_root else None
-    if (pilot or args.full_once) and args.pilot_rates:
+    full = args.full_once or args.full_campaign
+    if (pilot or full) and args.pilot_rates:
         parser.error("--pilot-rates requires --pilot-quota-us")
     root = args.out.resolve()
     if ROOT / f"results/{'official' if pilot else 'trial'}/exp4" not in root.parents:
         parser.error("use a fresh results/{official,trial}/exp4/ directory for this stage")
-    quota = 1300 if args.full_once else read(pilot / "manifest.json")["quota_us"] if pilot else args.pilot_quota_us
+    quota = 1300 if full else read(pilot / "manifest.json")["quota_us"] if pilot else args.pilot_quota_us
     if not 1000 <= quota <= read(PROTOCOL_PATH)["cfs_period_us"]:
         parser.error("quota must be 1000 µs or greater, within the CFS period")
-    run_campaign(root, quota, pilot, args.pilot_rates, full_once=args.full_once)
+    run_campaign(root, quota, pilot, args.pilot_rates, full_once=args.full_once, full_campaign=args.full_campaign)
 
 
 if __name__ == "__main__":

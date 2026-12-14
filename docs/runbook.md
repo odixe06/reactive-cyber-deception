@@ -237,6 +237,21 @@ Một lượt dùng một thư mục trial mới. Kiểm `EXP4_FULL_TRIAL_COMPLE
 số reply, RTT và CPU. Guard dừng khi điều kiện đo lệch. Lượt này có N=1.
 Đối chiếu kernel trong manifest của lượt Full và baseline trước khi so kết quả.
 
+### Exp4 Full đủ hai tải
+
+`--full-campaign` chạy 20 cặp. Cặp lẻ chạy 0 rồi 40 ICMP request/s, cặp chẵn
+đảo thứ tự như baseline. Kết quả lưu dưới `results/trial/exp4/`.
+
+```bash
+PY=/home/odixe/Tools/miniconda3/envs/rcd/bin/python
+OUT=results/trial/exp4/full_pc_q013_matched_$(date +%Y%m%d_%H%M%S)
+"$PY" -B -u -m experiments.exp4.run --full-campaign --out "$OUT"
+```
+
+Kiểm `audit.json` đủ 20 lượt mỗi tải, `aggregate.csv` và marker
+`EXP4_FULL_CAMPAIGN_COMPLETE`. Có thể tiếp tục cùng `--out` khi boot, source,
+images và profile còn khớp manifest. Runner kiểm SHA của các lượt đã nhận.
+
 ## Ablation sau full
 
 Saufull280vàreportbaseline–full,launcher riêng;protocolfreeze ở

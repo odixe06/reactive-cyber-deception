@@ -1,0 +1,22 @@
+EXP4_START nosat r1 0 ICMP requests/s
+one_nosat_r1: exit=0
+EXP4_EXCLUDED one_nosat_r1 attempt 1: housekeeping CPU
+one_nosat_r1: exit=0
+EXP4_MEASURED {"env": "nosat", "rep": 1, "run": "one_nosat_r1", "rtt_mean_ms": 156.20596666666668, "rtt_p99_ms": 169.69465, "rtt_max_ms": 171.168, "rtt_near_trigger_deviation_ms": 1.6149999999999807, "ryu_rss_peak_mib": 49.6, "ryu_cpu_pct_one_host_core": 2.07037204361938, "ryu_cpu_pct_of_quota": 15.925938797072153, "controller_cgroup_peak_mib": 63.3, "controller_cgroup_cpu_pct_of_quota": 15.392202670262893, "actual_icmp_request_pps": 0, "correct_replies": 120, "missing_capture_requests": 0, "missing_ids_requests": 0, "daq_dropped": 0, "rst_seen": 0, "server_repeated_start_seq": 0, "trigger_at_100": true, "redirected": true, "all_replies": true, "no_rst": true}
+EXP4_START sat r1 40 ICMP requests/s
+one_sat_r1: exit=0
+EXP4_EXCLUDED one_sat_r1 attempt 1: housekeeping CPU
+one_sat_r1: exit=0
+EXP4_EXCLUDED one_sat_r1 attempt 2: housekeeping CPU
+one_sat_r1: exit=0
+EXP4_EXCLUDED one_sat_r1 attempt 3: housekeeping CPU
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/odixe/project/reactive-cyber-deception/experiments/exp4/run.py", line 356, in <module>
+    main()
+  File "/home/odixe/project/reactive-cyber-deception/experiments/exp4/run.py", line 352, in main
+    run_campaign(root, quota, pilot, args.pilot_rates, full_once=args.full_once, full_campaign=args.full_campaign)
+  File "/home/odixe/project/reactive-cyber-deception/experiments/exp4/run.py", line 293, in run_campaign
+    raise RuntimeError(f"Housekeeping load exceeded its limit at {run}")
+RuntimeError: Housekeeping load exceeded its limit at /home/odixe/project/reactive-cyber-deception/results/trial/exp4/full_pc_q013_kernel48_matched_20261213_203645/one_sat_r1

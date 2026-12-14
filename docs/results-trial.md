@@ -3,6 +3,25 @@
 [Danh mục trial](../results/trial/README.md) ghi từng đợt.
 [Cấu trúc lượt chạy](../results/README.md) dẫn tới raw, chứng từ loại và registry.
 
+## Exp4 envelope Pi 500 MHz, baseline và Full — 2026-12-15
+
+10 khối, 240 ICMP request/s, 40/40 hợp lệ. Baseline RTT 161,9→171,5 ms, CPU Ryu
+7,6→96,7%; Full RTT 157,5→157,2 ms, CPU 4,7→4,8% nhờ ICMP flow cache. Đủ chức
+năng 40/40. [Bảng và cohort](../results/trial/exp4/pi500_baseline_full_20261215.md).
+
+## Exp4 envelope Pi khóa, 500/600 MHz — 2026-12-14
+
+6 cặp mỗi mức, 24/24 hợp lệ. RTT normal 161,8/160,6 ms, sat 176,4/172,4 ms;
+CPU Ryu sat 92,6/95,7% một core; RAM envelope ~112–114 MiB. Tải 220/280 request/s
+chọn bằng pilot. [Bảng và cohort](../results/trial/exp4/pi_locked_20261214.md).
+
+## Exp4 envelope Pi 500 MHz — 2026-12-14
+
+3 cặp ở 220 ICMP request/s, Ryu+Snort chung CPU2–5 trần 500 MHz/4 GiB, không quota.
+RTT normal 161,9 ± 0,1 ms, sat 177,0 ± 4,8 ms; CPU Ryu 7,5% và 91,4% một core;
+RAM envelope ~110 MiB. Đủ chức năng 6/6. RTT normal và CPU sat gần Fig. 8;
+RTT sat chưa tới >500 ms, RAM vẫn thiếu phạm vi OS. [README và raw](../results/trial/exp4/pi_envelope_500mhz_pairs_20261214_203148/README.md).
+
 ## H2 B1 socket probe — 2026-11-12
 
 2/2rawaudit43PASS,76artifactSHA/72frozenSHA;actualMSS1448→524giữ451sample,

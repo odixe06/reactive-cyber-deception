@@ -8,7 +8,7 @@ from pathlib import Path
 HOST_CPUS = "0-1,8-15"
 
 
-def verify_cpu_lock(run: Path) -> None:
+def verify_cpu_lock(run: Path, parents_allowed=frozenset({"rcd.slice"})) -> None:
     host = {u: Path(f"/sys/fs/cgroup/{u}/cpuset.cpus.effective").read_text().strip()
             for u in ("system.slice", "user.slice", "init.scope")}
     parents = {r["Name"]: r["HostConfig"]["CgroupParent"] for r in json.loads(
@@ -29,7 +29,7 @@ def verify_cpu_lock(run: Path) -> None:
                 "cpu_partition": partition, "exclusive_cpus_effective": exclusive,
                 "irq_affinity": irq_affinity}
     (run / "cpu_lock.json").write_text(json.dumps(snapshot, indent=2) + "\n")
-    if (set(host.values()) != {HOST_CPUS} or set(parents.values()) != {"rcd.slice"}
+    if (set(host.values()) != {HOST_CPUS} or not set(parents.values()) <= set(parents_allowed)
             or reserved != "2-7" or memory_min != 9 * 2**30
             or memory_max != str(9 * 2**30) or memory_swap_max != "0"
             or partition not in ("member", "root")

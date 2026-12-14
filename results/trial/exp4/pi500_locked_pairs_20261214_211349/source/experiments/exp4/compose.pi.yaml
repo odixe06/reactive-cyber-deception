@@ -1,0 +1,10 @@
+# Trial Pi envelope: Ryu and Snort share rcd.slice/rcd-pi.slice (CPU2-5 capped at 500 MHz, 4 GiB).
+services:
+  lab:
+    cpuset: "6-7"
+  controller:
+    cgroup_parent: rcd-pi.slice
+    cpuset: "2-5"
+  ids:
+    cgroup_parent: rcd-pi.slice
+    cpuset: "2-5"

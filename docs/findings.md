@@ -1,5 +1,21 @@
 # Phát hiện đã kiểm chứng
 
+## Exp4 — Full không bão hòa trên envelope Pi — 2026-12-15
+
+Cùng 240 ICMP request/s, baseline đưa Ryu lên 96,7% một core 500 MHz, còn Full
+giữ 4,8% và RTT 157 ms vì `icmp_flow_cache` chuyển ICMP xuống OVS sau gói đầu,
+vẫn mirror cho IDS. Ngưỡng pilot 90% sát nhiễu: 220/s cho 87,5–95,1% giữa các ngày.
+[Trial](../results/trial/exp4/pi500_baseline_full_20261215.md).
+
+## Exp4 — xung thực CPU2 trong baseline quota — 2026-12-14
+
+`host_samples.csv` của official baseline cho CPU2 trung vị 400 MHz (normal) và
+692–825 MHz (sat), không phải 3,6 GHz giả định khi đặt quota 0,13. Quota vì vậy
+áp lên core đã chậm; năng lực Ryu thấp hơn ước lượng Pi. Bỏ quota, khóa trần
+500 MHz: CPU Ryu normal 7,5% một core, RTT 162 ms, bão hòa ở ~220 request/s.
+Listing 1 dùng cửa sổ 100 gói/60 s: RTT trên ~600 ms làm mất alert (300 request/s:
+804 ms, 0 alert). [Trial](../results/trial/exp4/pi_envelope_500mhz_pairs_20261214_203148/README.md).
+
 ## Exp4 — baseline PC quota 0,13 — 2026-11-22
 
 Pilot đủ 120 phản hồi ở 40 ICMP request/s. Cùng cấu hình trong campaign,

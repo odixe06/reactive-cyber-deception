@@ -1,3 +1,29 @@
+## 2026-12-15 — Exp4 Pi 500 MHz baseline và Full
+
+Chốt 500 MHz. Thêm `--arms` xen kẽ baseline/Full theo khối, thư mục con theo arm
+và loại lượt theo cohort. Lần chạy đầu dừng do tên thư mục `_full`; chạy lại
+10 khối, 40/40 hợp lệ, host restore. [Kết quả](../../results/trial/exp4/pi500_baseline_full_20261215.md).
+
+## 2026-12-14 — Exp4 envelope Pi khóa, hai mức xung
+
+Thêm `--mhz`, khóa `user.slice` 50% và guard xung. `pi_campaign.sh` chạy pilot và
+6 cặp ở 600 rồi 500 MHz; 24/24 hợp lệ, host restore. [Kết quả](../../results/trial/exp4/pi_locked_20261214.md).
+
+## 2026-12-14 — Exp4 envelope Pi 500 MHz
+
+Khôi phục khóa host theo runbook. Thêm `pi_host.sh`/`pi_profile.py`, pilot ba
+dải tải, chạy 3 cặp ở 220 request/s; 6/6 hợp lệ. Đã trả CPU2–5 về 3,6 GHz,
+host policy khớp. [Kết quả](../../results/trial/exp4/pi_envelope_500mhz_pairs_20261214_203148/README.md).
+
+## 2026-12-13 — Khởi động batch Exp4 Full hai tải
+
+Setup host đạt trên kernel 7.0.0-48. Lượt đơn bị guard CPU ngoài lab loại
+ở 10,13% sau workload. Khởi động 20 cặp Full ở 0 và 40 ICMP request/s,
+đảo thứ tự theo cặp như baseline. Xem [job và output](handover.md).
+
+Job dừng sau ba lượt có tải vượt guard CPU ngoài lab. Lượt không tải đầu tiên
+đã nhận và khớp 9 SHA raw. Giữ cả bốn lượt bị loại ở `runtime_exclusions/`.
+
 ## 2026-12-13 — Gom hồ sơ xuất bản báo cáo
 
 Chuyển hồ sơ Notion, LaTeX, hình và generator vào `submission/report/`.

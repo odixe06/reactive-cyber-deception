@@ -14,6 +14,7 @@ yêu cầu TCP và netem 150 ms. Campaign dùng quota Ryu 0,13 core Intel, trầ
 | Phép đo và guard | [Runner](run.py), [protocol](protocol.json) |
 | Stack và detector | [Compose](compose.yaml), [Listing 1](snort.rules) |
 | Báo cáo | [Audit và plot](report.py) |
+| Trial envelope Pi | [Runner](pi_profile.py), [host](pi_host.sh), [campaign](pi_campaign.sh), [overlay](compose.pi.yaml) |
 | Trial trước | [Legacy runner](../../rcd/netexp/run_exp4.py), [danh mục trial](../../results/trial/README.md) |
 
 ## Chạy lại
@@ -24,6 +25,8 @@ cgroup, image, source, boot và tải nền.
 
 [Lượt Full](../../docs/runbook.md#exp4-full-một-lượt) dùng cùng profile PC
 và tải nền để đo controller Exp1 Full trong một trial riêng.
+[Batch Full hai tải](../../docs/runbook.md#exp4-full-đủ-hai-tải) dùng 20 cặp
+và cùng thứ tự tải với baseline.
 
 ## Kết quả và lượt chạy
 

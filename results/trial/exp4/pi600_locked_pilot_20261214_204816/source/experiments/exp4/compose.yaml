@@ -1,0 +1,18 @@
+services:
+  lab:
+    mem_limit: 4g
+    memswap_limit: 4g
+  controller:
+    cpu_quota: ${CONTROLLER_CPU_QUOTA:?Exp4 requires a calibrated quota}
+    mem_limit: 4g
+    memswap_limit: 4g
+  ids:
+    environment:
+      IDS_RULES: /paper-exp4/snort.rules
+    volumes:
+      - ./experiments/exp4/snort.rules:/paper-exp4/snort.rules:ro
+
+networks:
+  ctrl:
+    name: rcd-exp4-ctrl
+    internal: true
